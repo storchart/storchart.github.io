@@ -388,7 +388,7 @@ $('pinb').onclick=()=>{
 };
 
 window.__ER=()=>{const sc=score();return{les:S.les||'',team:S.team,start:S.start||0,end:S.end||0,hints:S.hints||0,wrong:Object.values(S.wrong||{}).reduce((a,b)=>a+b,0),solved:Object.keys(S.solved||{}).length,total:P.length,doors:[...Array(NR).keys()].filter(roomDone).length,ndoors:NR,score:sc.total,tampered:!!S.tampered}};
-const boot=d=>{S=(d&&d.solved)?d:(load()||fresh());render();tick();if(!S.start)openIntro();if(S.tampered)save();if(S.end)showEnd();setInterval(tick,1000)};
+const boot=d=>{S=(d&&d.solved)?d:(load()||fresh());if(S.start&&!S.les)S=fresh();render();tick();if(!S.start)openIntro();if(S.tampered)save();if(S.end)showEnd();setInterval(tick,1000)};
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
