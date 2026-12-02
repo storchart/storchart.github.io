@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Netwerktest</title>
+<style>
+  body{margin:0;min-height:100vh;background:#0d1117;color:#e6edf3;font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+  #big{font-size:5rem}
+  #txt{font-size:1.5rem;font-weight:700}
+  ul{list-style:none;padding:0;color:#8b949e;text-align:left}
+</style>
+</head>
+<body>
+<div id="big">⏳</div>
+<div id="txt">Netwerk testen…</div>
+<ul id="log"></ul>
+<script type="module">
+const firebaseConfig={
+  apiKey:"AIzaSyCP__1Mag1cH57nPImSxWqF13LkhhODkZk",
+  authDomain:"storchart-escaperoom.firebaseapp.com",
+  databaseURL:"https://storchart-escaperoom-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"storchart-escaperoom",
+  storageBucket:"storchart-escaperoom.firebasestorage.app",
+  messagingSenderId:"761490812454",
+  appId:"1:761490812454:web:c63a53ab6ae34dfd6980e7"
+};
+const log=(ok,t)=>{document.getElementById('log').insertAdjacentHTML('beforeend',`<li>${ok?'✅':'❌'} ${t}</li>`)};
+const fail=t=>{document.getElementById('big').textContent='❌';document.getElementById('txt').textContent='Werkt niet op dit netwerk';log(false,t)};
+const V='https://www.gstatic.com/firebasejs/10.12.2/';
+let m;
+try{m=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-database.js')]);log(true,'Software geladen')}
+catch(e){fail('Software laden mislukt');throw e}
+const [{initializeApp},{getAuth,signInAnonymously},{getDatabase,ref,set,get}]=m;
+const app=initializeApp(firebaseConfig);
+let uid;
+try{uid=(await signInAnonymously(getAuth(app))).user.uid;log(true,'Inloggen gelukt')}
+catch(e){fail('Inloggen mislukt ('+e.code+')');throw e}
+try{
+  const db=getDatabase(app),r=ref(db,`escaperooms/_test/NETTEST/${uid}`),v=Date.now();
+  await Promise.race([set(r,{team:'nettest',score:0,start:v}),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),10000))]);
+  log(true,'Score versturen gelukt');
+  const s=await get(r);
+  if(s.val()?.start!==v)throw new Error('teruglezen klopt niet');
+  log(true,'Score teruglezen gelukt');
+  document.getElementById('big').textContent='✅';
+  document.getElementById('txt').textContent='Alles werkt op dit netwerk!';
+}catch(e){fail('Database mislukt ('+(e.code||e.message)+')')}
+</script>
+</body>
+</html>

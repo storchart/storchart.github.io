@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Live scorebord – docent</title>
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--mut:#8b949e;--grn:#3fb950;--org:#d29922;--red:#f85149}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,sans-serif;padding:24px}
+  h1{margin:0 0 4px;font-size:2rem}
+  .sub{color:var(--mut);margin:0 0 20px}
+  .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:20px}
+  label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--mut)}
+  select,input{font:inherit;font-size:1.1rem;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--txt)}
+  input{text-transform:uppercase;width:11em}
+  button{font:inherit;padding:9px 16px;border-radius:8px;border:0;background:var(--grn);color:#04120a;font-weight:700;cursor:pointer}
+  button.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+  #code{font-size:2.6rem;font-weight:800;letter-spacing:.08em;color:var(--grn)}
+  #status{margin-left:auto;font-size:.9rem;color:var(--mut)}
+  table{width:100%;border-collapse:collapse;font-size:1.35rem}
+  th{text-align:left;color:var(--mut);font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;padding:8px 12px;border-bottom:1px solid var(--line)}
+  td{padding:12px;border-bottom:1px solid var(--line)}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+  tr.top td{background:#1a7f3722}
+  .rank{font-weight:800;width:2.5em}
+  .pts{font-weight:800;font-size:1.6rem}
+  .tag{font-size:.8rem;padding:3px 9px;border-radius:99px;font-weight:700;white-space:nowrap}
+  .busy{background:#d2992233;color:var(--org)}
+  .done{background:#3fb95033;color:var(--grn)}
+  .warn{background:#f8514933;color:var(--red)}
+  .doors{display:inline-flex;gap:4px;vertical-align:middle}
+  .doors i{width:16px;height:22px;border-radius:3px;background:var(--line)}
+  .doors i.o{background:var(--grn)}
+  .empty{color:var(--mut);text-align:center;padding:40px;font-size:1.1rem}
+  .flash td{animation:fl 1.2s}
+  @keyframes fl{from{background:#3fb95055}to{background:transparent}}
+</style>
+</head>
+<body>
+<h1>📡 Live scorebord</h1>
+<p class="sub">Kies de escape room en de lescode. Geef de lescode aan je leerlingen; zij vullen hem in bij de start.</p>
+
+<div class="bar">
+  <label>Escape room
+    <select id="room">
+      <option value="lab-lockdown">☢️ Lab Lockdown (H4/H5 radioactiviteit)</option>
+    </select>
+  </label>
+  <label>Lescode
+    <input id="les" maxlength="20" autocomplete="off" placeholder="bijv. H4A-0312">
+  </label>
+  <button id="go">Volgen</button>
+  <button class="ghost" id="nieuw">Nieuwe lescode maken</button>
+  <span id="status">● verbinden…</span>
+</div>
+
+<div id="codebox" hidden style="margin-bottom:16px">Lescode voor leerlingen: <span id="code"></span></div>
+
+<table>
+  <thead><tr><th>#</th><th>Team</th><th>Deuren</th><th class="n">Opdrachten</th><th class="n">Hints</th><th class="n">Fout</th><th class="n">Tijd</th><th class="n">Punten</th><th>Status</th></tr></thead>
+  <tbody id="tb"><tr><td colspan="9" class="empty">Nog geen lescode gekozen.</td></tr></tbody>
+</table>
+
+<script type="module">
+const firebaseConfig={
+  apiKey:"AIzaSyCP__1Mag1cH57nPImSxWqF13LkhhODkZk",
+  authDomain:"storchart-escaperoom.firebaseapp.com",
+  databaseURL:"https://storchart-escaperoom-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"storchart-escaperoom",
+  storageBucket:"storchart-escaperoom.firebasestorage.app",
+  messagingSenderId:"761490812454",
+  appId:"1:761490812454:web:c63a53ab6ae34dfd6980e7"
+};
+const V='https://www.gstatic.com/firebasejs/10.12.2/';
+const [{initializeApp},{getAuth,signInAnonymously},{getDatabase,ref,onValue,off}]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-database.js')]);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const app=initializeApp(firebaseConfig);
+const db=getDatabase(app);
+let cur=null,teams={},prev={};
+
+try{await signInAnonymously(getAuth(app));}catch(e){$('status').textContent='● inloggen mislukt: '+e.code;}
+onValue(ref(db,'.info/connected'),s=>{$('status').textContent=s.val()?'● live verbonden':'● geen verbinding';$('status').style.color=s.val()?'#3fb950':'#f85149'});
+
+function follow(){
+  const room=$('room').value,les=$('les').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');
+  if(!les){$('les').focus();return}
+  $('les').value=les;
+  if(cur)off(cur);
+  teams={};prev={};
+  cur=ref(db,`escaperooms/${room}/${les}`);
+  $('code').textContent=les;$('codebox').hidden=false;
+  try{localStorage.setItem('docent-last',JSON.stringify({room,les}))}catch(e){}
+  onValue(cur,s=>{teams=s.val()||{};draw()},e=>{$('tb').innerHTML=`<tr><td colspan="9" class="empty">Geen toegang: ${esc(e.message)}</td></tr>`});
+}
+function draw(){
+  const list=Object.entries(teams).map(([id,t])=>({id,...t})).sort((a,b)=>(b.score||0)-(a.score||0)||(a.start||0)-(b.start||0));
+  if(!list.length){$('tb').innerHTML='<tr><td colspan="9" class="empty">Wachten op teams… Laat de leerlingen de lescode invullen.</td></tr>';return}
+  const now=Date.now();
+  $('tb').innerHTML=list.map((t,i)=>{
+    const run=t.start?((t.end||now)-t.start)/1000:0;
+    const doors=Array.from({length:t.ndoors||5},(_,k)=>`<i class="${k<(t.doors||0)?'o':''}"></i>`).join('');
+    const tag=t.tampered?'<span class="tag warn">aangepast!</span>':t.end?'<span class="tag done">ontsnapt ✓</span>':'<span class="tag busy">bezig</span>';
+    const fl=prev[t.id]!==undefined&&prev[t.id]!==t.solved?'flash':'';
+    return `<tr class="${i===0?'top':''} ${fl}"><td class="rank">${i+1}</td><td>${esc(t.team)}</td><td><span class="doors">${doors}</span></td><td class="n">${t.solved||0}/${t.total||'?'}</td><td class="n">${t.hints||0}</td><td class="n">${t.wrong||0}</td><td class="n">${fmt(run)}</td><td class="n pts">${t.score||0}</td><td>${tag}</td></tr>`;
+  }).join('');
+  list.forEach(t=>prev[t.id]=t.solved);
+}
+setInterval(()=>{if(Object.keys(teams).length)draw()},1000);
+
+$('go').onclick=follow;
+$('les').onkeydown=e=>{if(e.key==='Enter')follow()};
+$('nieuw').onclick=()=>{
+  const d=new Date(),abc='ABCDEFGHJKLMNPQRSTUVWXYZ';
+  const r=Array.from({length:3},()=>abc[Math.floor(Math.random()*abc.length)]).join('');
+  $('les').value=`${r}-${String(d.getDate()).padStart(2,'0')}${String(d.getMonth()+1).padStart(2,'0')}`;
+  follow();
+};
+try{const l=JSON.parse(localStorage.getItem('docent-last')||'null');if(l){$('room').value=l.room;$('les').value=l.les;follow()}}catch(e){}
+</script>
+</body>
+</html>

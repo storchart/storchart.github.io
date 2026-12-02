@@ -145,6 +145,7 @@ tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
     <li>Punten: 50 per opgeloste opdracht, +25 als die in één keer goed is, tot 100 punten als je geen hints gebruikt (−25 per hint) en 5 punten per minuut dat je binnen de 40 minuten klaar bent. Je score staat rechtsboven en loopt langzaam af zolang de klok loopt.</li>
   </ul>
   <div class="ans"><label for="team"><b>Teamnaam</b></label><input type="text" id="team" maxlength="30" style="width:14em"><button class="btn" id="startb" type="button">Start de klok</button></div>
+  <div class="ans"><label for="lescode"><b>Lescode</b></label><input type="text" id="lescode" maxlength="20" autocomplete="off" style="width:10em;text-transform:uppercase" placeholder="van je docent"></div>
   <p class="msg bad" id="smsg"></p>
 </div></div>
 
@@ -358,14 +359,14 @@ const closeIntro=()=>{iv.pause();$('ovIntro').classList.remove('on');if(!S.start
 $('ivplay').onclick=()=>{const p=iv.play();if(p&&p.catch)p.catch(()=>{})};
 iv.onplay=()=>{$('ivplay').hidden=true};iv.onpause=()=>{$('ivplay').hidden=false};
 iv.onended=closeIntro;$('ivskip').onclick=closeIntro;$('ibtn').onclick=openIntro;
-$('startb').onclick=()=>{const n=$('team').value.trim();if(!n){$('smsg').textContent='Vul eerst een teamnaam in.';return}S.team=n;S.start=Date.now();save();$('ovStart').classList.remove('on');render();tick()};
+$('startb').onclick=()=>{const n=$('team').value.trim();if(!n){$('smsg').textContent='Vul eerst een teamnaam in.';return}const lc=$('lescode').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');if(!lc){$('smsg').textContent='Vul de lescode in die je docent heeft gegeven.';return}S.les=lc;S.team=n;S.start=Date.now();save();$('ovStart').classList.remove('on');render();tick()};
 $('eclose').onclick=()=>$('ovEnd').classList.remove('on');
 $('fshow').onclick=showEnd;
 $('tbtn').onclick=()=>{$('ovT').classList.add('on')};
 const closeT=()=>{$('ovT').classList.remove('on');$('tbody').hidden=true;$('tlock').hidden=false;$('pin').value=''};
 $('tclose').onclick=closeT;
 $('pinb').onclick=()=>{
-  if($('pin').value.trim().toLowerCase()!=='straling'){$('pin').value='';return}
+  if(hsh($('pin').value.trim().toLowerCase())!=='N05A6B'){$('pin').value='';return}
   const fv=(a,u)=>Array.isArray(a)?(typeof a[0]==='string'?a[0].toUpperCase()+' ('+a.slice(1).join('/')+')':`${String(a[0]).replace('.',',')} ${u} (marge ${String(a[1]*100).replace('.',',')}%)`):`${a} ${u}`;
   const show=p=>{const a=A[p.id];
     if(p.ty==='multi')return p.f.map((f,k)=>`${f[0].replace(/ =$/,'')}: ${fv(a[k],f[1])}`).join('; ');
@@ -386,9 +387,51 @@ $('pinb').onclick=()=>{
   $('reset').onclick=()=>{S=fresh();save();closeT();$('team').value='';$('ovEnd').classList.remove('on');openIntro();render();tick()};
 };
 
+window.__ER=()=>{const sc=score();return{les:S.les||'',team:S.team,start:S.start||0,end:S.end||0,hints:S.hints||0,wrong:Object.values(S.wrong||{}).reduce((a,b)=>a+b,0),solved:Object.keys(S.solved||{}).length,total:P.length,doors:[...Array(NR).keys()].filter(roomDone).length,ndoors:NR,score:sc.total,tampered:!!S.tampered}};
 const boot=d=>{S=(d&&d.solved)?d:(load()||fresh());render();tick();if(!S.start)openIntro();if(S.tampered)save();if(S.end)showEnd();setInterval(tick,1000)};
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+
+<script type="module">
+// ===== Live scorebord (Firebase) =====
+const ROOM_ID='lab-lockdown';
+const firebaseConfig={
+  apiKey:"AIzaSyCP__1Mag1cH57nPImSxWqF13LkhhODkZk",
+  authDomain:"storchart-escaperoom.firebaseapp.com",
+  databaseURL:"https://storchart-escaperoom-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"storchart-escaperoom",
+  storageBucket:"storchart-escaperoom.firebasestorage.app",
+  messagingSenderId:"761490812454",
+  appId:"1:761490812454:web:c63a53ab6ae34dfd6980e7"
+};
+const V='https://www.gstatic.com/firebasejs/10.12.2/';
+let db,uid,api,last='';
+const dot=document.createElement('div');
+dot.style.cssText='position:fixed;left:10px;bottom:10px;z-index:9999;font:12px system-ui;padding:4px 9px;border-radius:99px;background:#0008;color:#fff;pointer-events:none';
+const st=(t,c)=>{dot.textContent=t;dot.style.background=c;};
+document.body.appendChild(dot);st('● verbinden…','#555c');
+try{
+  const [{initializeApp},{getAuth,signInAnonymously,onAuthStateChanged},dbm]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-database.js')]);
+  api=dbm;
+  const app=initializeApp(firebaseConfig);
+  const auth=getAuth(app);
+  db=dbm.getDatabase(app);
+  await signInAnonymously(auth);
+  onAuthStateChanged(auth,u=>{if(u)uid=u.uid});
+  uid=auth.currentUser.uid;
+  dbm.onValue(dbm.ref(db,'.info/connected'),s=>st(s.val()?'● live verbonden':'● offline – scores worden later verstuurd',s.val()?'#1a7f37cc':'#b35900cc'));
+  setInterval(push,3000);push();
+}catch(e){console.warn('Live scorebord niet beschikbaar:',e);st('● geen live scorebord','#8b1a1acc');}
+async function push(){
+  if(!db||!uid||!window.__ER)return;
+  const s=window.__ER();
+  if(!s.les||!s.start)return;
+  const data={team:String(s.team).slice(0,30),start:s.start,end:s.end,hints:s.hints,wrong:s.wrong,solved:s.solved,total:s.total,doors:s.doors,ndoors:s.ndoors,score:Math.max(0,Math.min(2000,Math.round(s.score))),tampered:s.tampered};
+  const key=JSON.stringify(data);if(key===last)return;
+  try{await api.set(api.ref(db,`escaperooms/${ROOM_ID}/${s.les}/${uid}`),{...data,updated:api.serverTimestamp()});last=key;}
+  catch(e){console.warn('Versturen mislukt:',e);}
 }
 </script>
 </body>
