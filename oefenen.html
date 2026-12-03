@@ -159,6 +159,12 @@
 
 <!-- vragensets: één bestand per paragraaf -->
 <script src="oefenen-vragen/v5-h8-1.js"></script>
+<script src="oefenen-vragen/v5-h8-2.js"></script>
+<script src="oefenen-vragen/v5-h8-3.js"></script>
+<script src="oefenen-vragen/v5-h8-4.js"></script>
+<script src="oefenen-vragen/v5-h8-5.js"></script>
+<script src="oefenen-vragen/v5-h8-toets.js"></script>
+<script src="oefenen-vragen/vaardigheden.js"></script>
 
 <script type="module">
 /* ═══════════════════ INSTELLINGEN ═══════════════════ */
@@ -184,12 +190,12 @@ const REGELS={
 /* Blokken in het menu. sleutel = naam van de vragenset (window.OEFENSETS[...]) of null = nog niet beschikbaar */
 const BLOKKEN=[
   {sleutel:'v5h8-1',titel:'§8.1',sub:'Energieomzettingen',ic:'🔄',k:'#58a6ff'},
-  {sleutel:null,titel:'§8.2',sub:'Arbeid en energieomzetting',ic:'🏗️',k:'#58a6ff'},
-  {sleutel:null,titel:'§8.3',sub:'De wet van arbeid en kinetische energie',ic:'🚗',k:'#58a6ff'},
-  {sleutel:null,titel:'§8.4',sub:'Vermogen',ic:'⚡',k:'#58a6ff'},
-  {sleutel:null,titel:'§8.5',sub:'Rendement en chemische energie',ic:'🔥',k:'#58a6ff'},
-  {sleutel:null,titel:'Heel hoofdstuk 8',sub:'Alles door elkaar',ic:'📚',k:'#e3b341'},
-  {sleutel:null,titel:'Algemene vaardigheden',sub:'Omrekenen, significantie, formules omschrijven',ic:'🧰',k:'#bc8cff'}
+  {sleutel:'v5h8-2',titel:'§8.2',sub:'Arbeid en energieomzetting',ic:'🏗️',k:'#58a6ff'},
+  {sleutel:'v5h8-3',titel:'§8.3',sub:'De wet van arbeid en kinetische energie',ic:'🚗',k:'#58a6ff'},
+  {sleutel:'v5h8-4',titel:'§8.4',sub:'Vermogen',ic:'⚡',k:'#58a6ff'},
+  {sleutel:'v5h8-5',titel:'§8.5',sub:'Rendement en chemische energie',ic:'🔥',k:'#58a6ff'},
+  {sleutel:'v5h8-toets',titel:'Heel hoofdstuk 8',sub:'Toets: gemengde vragen op examenniveau',ic:'📚',k:'#e3b341'},
+  {sleutel:'vaardigheden',titel:'Algemene vaardigheden',sub:'Formules omschrijven, eenheden, diagrammen, significantie',ic:'🧰',k:'#bc8cff'}
 ];
 
 /* ═══════════════════ HULPFUNCTIES ═══════════════════ */
@@ -214,10 +220,10 @@ const EH={
   'm s⁻¹':{d:'v',f:1},'km h⁻¹':{d:'v',f:1/3.6},
   'N m⁻¹':{d:'C',f:1},
   '%':{d:'pct',f:1},
-  'N':{d:'F',f:1},'W':{d:'P',f:1},'s':{d:'t',f:1},'m s⁻²':{d:'a',f:1},'kg m⁻³':{d:'rho',f:1}
+  'N':{d:'F',f:1},'kN':{d:'F',f:1e3},'W':{d:'P',f:1},'kW':{d:'P',f:1e3},'MW':{d:'P',f:1e6},'min':{d:'t',f:60},'h':{d:'t',f:3600},'L':{d:'V',f:1e-3},'m³':{d:'V',f:1},'°':{d:'hoek',f:1},'s':{d:'t',f:1},'m s⁻²':{d:'a',f:1},'kg m⁻³':{d:'rho',f:1}
 };
-const STANDAARD={E:['J','kJ'],m:['kg','g'],L:['m','cm'],v:['m s⁻¹','km h⁻¹'],C:['N m⁻¹'],pct:['%']};
-const AFLEID=['J','kJ','kWh','kg','g','m','cm','m s⁻¹','km h⁻¹','N m⁻¹','N','W','s','m s⁻²','%'];
+const STANDAARD={E:['J','kJ'],m:['kg','g'],L:['m','cm'],v:['m s⁻¹','km h⁻¹'],C:['N m⁻¹'],pct:['%'],F:['N'],P:['W','kW'],t:['s'],V:['m³','L'],hoek:['°'],a:['m s⁻²']};
+const AFLEID=['J','kJ','kWh','kg','g','m','cm','m s⁻¹','km h⁻¹','N m⁻¹','N','W','kW','s','m s⁻²','%','L'];
 function eenheidOpties(dim,goed){const andere=schud(AFLEID.filter(u=>EH[u].d!==dim)).slice(0,3);return schud([goed,...andere])}
 /* invoer lezen: 1,8 · 1.8e3 · 1,8·10^3 · 1,8*10^3 · 1,8 x 10^3 */
 function leesGetal(str){
@@ -255,6 +261,17 @@ const H={
     for(let v=0;v<=max;v+=stap){const y=Y(v);g+=`<line x1="${L}" x2="${W-20}" y1="${y}" y2="${y}" stroke="${(v/stap)%5?'#e8ecf1':'#b8c2cf'}"/>`;if((v/stap)%5===0)g+=`<text x="${L-8}" y="${y+4}" font-size="12" text-anchor="end">${v}</text>`}
     bars.forEach((b,i)=>{const x=L+30+i*130,y=Y(b[1]);g+=`<rect x="${x}" y="${y}" width="80" height="${B-y}" fill="${i?'#e8590c':'#1c7ed6'}" opacity=".85"/><text x="${x+40}" y="${B+20}" font-size="14" text-anchor="middle">${b[0]}</text>`});
     return `<svg viewBox="0 0 ${W} ${Hh}" width="${W}">${g}<line x1="${L}" x2="${W-20}" y1="${B}" y2="${B}" stroke="#333"/><line x1="${L}" x2="${L}" y1="${T}" y2="${B}" stroke="#333"/><text x="${L-45}" y="${T+4}" font-size="13" font-style="italic">E (J)</text></svg>`},
+  /* algemeen diagram: o={x:{max,stap,lab,elke},y:{max,stap,lab,elke},lijnen:[[[x,y],..]],vul:xTot|null,raak:[[x1,y1],[x2,y2]]|null} */
+  svgGrafiek(o){const W=520,Hh=340,L=62,B=292,T=18,R=500;const X=x=>L+(x/o.x.max)*(R-L),Y=y=>B-(y/o.y.max)*(B-T);let g='';
+    const lab=v=>String(Math.round(v*1000)/1000).replace('.',',');
+    const nx=Math.round(o.x.max/o.x.stap),ny=Math.round(o.y.max/o.y.stap),ex=o.x.elke||5,ey=o.y.elke||5;
+    for(let i=0;i<=ny;i++){const y=Y(i*o.y.stap);g+=`<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="${i%ey?'#e6eaf0':'#b8c2cf'}"/>`;if(i%ey===0)g+=`<text x="${L-8}" y="${y+4}" font-size="12" text-anchor="end">${lab(i*o.y.stap)}</text>`}
+    for(let i=0;i<=nx;i++){const x=X(i*o.x.stap);g+=`<line y1="${T}" y2="${B}" x1="${x}" x2="${x}" stroke="${i%ex?'#e6eaf0':'#b8c2cf'}"/>`;if(i%ex===0)g+=`<text x="${x}" y="${B+18}" font-size="12" text-anchor="middle">${lab(i*o.x.stap)}</text>`}
+    const pts=o.lijnen[0];
+    if(o.vul!=null){const tot=pts.filter(p=>p[0]<=o.vul+1e-9);g+=`<polygon points="${X(tot[0][0])},${B} ${tot.map(p=>X(p[0])+','+Y(p[1])).join(' ')} ${X(tot[tot.length-1][0])},${B}" fill="#f08c00" opacity=".28"/>`}
+    o.lijnen.forEach((l,i)=>g+=`<polyline points="${l.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="${['#d6336c','#1c7ed6'][i%2]}" stroke-width="2.5"/>`);
+    if(o.raak)g+=`<line x1="${X(o.raak[0][0])}" y1="${Y(o.raak[0][1])}" x2="${X(o.raak[1][0])}" y2="${Y(o.raak[1][1])}" stroke="#2b8a3e" stroke-width="2" stroke-dasharray="7 4"/>`;
+    return `<svg viewBox="0 0 ${W} ${Hh}" width="${W}">${g}<line x1="${L}" x2="${R}" y1="${B}" y2="${B}" stroke="#333"/><line x1="${L}" x2="${L}" y1="${T}" y2="${B}" stroke="#333"/><text x="${L+6}" y="${T+12}" font-size="13" font-style="italic">${o.y.lab}</text><text x="${R}" y="${B-6}" font-size="13" font-style="italic" text-anchor="end">${o.x.lab}</text></svg>`},
   svgBungee(){return `<svg viewBox="0 0 300 260" width="300"><rect x="20" y="20" width="120" height="14" fill="#868e96"/><line x1="80" y1="34" x2="80" y2="140" stroke="#2b8a3e" stroke-width="3"/><text x="88" y="90" font-size="13">lengte elastiek</text><line x1="80" y1="140" x2="80" y2="220" stroke="#2b8a3e" stroke-width="3" stroke-dasharray="6 4"/><text x="88" y="185" font-size="13">uitrekking u</text><circle cx="80" cy="230" r="9" fill="#e67e22"/><text x="96" y="236" font-size="13">laagste punt (v = 0)</text><line x1="40" y1="34" x2="40" y2="230" stroke="#333" marker-end="url(#p)"/><text x="12" y="140" font-size="13" transform="rotate(-90 22 140)">totale val h</text><defs><marker id="p" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z"/></marker></defs></svg>`}
 };
 function toast(t,kl){const e=$('toast');e.innerHTML=t;e.style.borderColor=kl||'var(--grn)';e.classList.add('aan');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('aan'),2800)}
@@ -278,11 +295,11 @@ const fbKlaar=fbInit();
 /* ═══════════════════ STAAT ═══════════════════ */
 let CODE=null,S=null;
 const leeg=()=>({v:1,laatst:0,dagen:{},pauzeTot:0,pauzes:0,pauzeVragen:[],par:{}});
-function normaliseer(s){s=Object.assign(leeg(),s||{});s.dagen=s.dagen||{};s.par=s.par||{};s.pauzeVragen=s.pauzeVragen||[];return s}
+function normaliseer(s){s=Object.assign(leeg(),s||{});s.dagen=s.dagen||{};s.par=s.par||{};s.pauzeVragen=s.pauzeVragen||[];s.toetsen=s.toetsen||{};return s}
 function parStaat(k){
   const P=S.par[k]=S.par[k]||{};P.sets=P.sets||{};P.vragen=P.vragen||{};P.wacht=P.wacht||{};
   OEFENSETS[k].sets.forEach((st,i)=>{const x=P.sets[st.id]=P.sets[st.id]||{};
-    x.g=x.g||0;x.f=x.f||0;x.streak=x.streak||0;x.best=x.best||0;x.recent=x.recent||'';x.klaar=!!x.klaar;x.herh=!!x.herh;x.open=x.open||i===0});
+    x.g=x.g||0;x.f=x.f||0;x.streak=x.streak||0;x.best=x.best||0;x.recent=x.recent||'';x.klaar=!!x.klaar;x.herh=!!x.herh;x.open=x.open||i===0||!!OEFENSETS[k].alleOpen});
   return P;
 }
 let bewaarT=null;
@@ -327,7 +344,8 @@ function toonMenu(){
   BLOKKEN.forEach(b=>{
     const beschikbaar=b.sleutel&&window.OEFENSETS[b.sleutel];
     let label='<span class="label">binnenkort</span>';
-    if(beschikbaar){const P=parStaat(b.sleutel);const n=OEFENSETS[b.sleutel].sets.length,k=OEFENSETS[b.sleutel].sets.filter(s=>P.sets[s.id].klaar).length;
+    if(beschikbaar&&OEFENSETS[b.sleutel].type==='toets'){const T=((S.toetsen||{})[b.sleutel])||[];label=T.length?`<span class="label blu">${T.length}× gemaakt · beste ${Math.max(...T.map(x=>Math.round(x.g/x.n*100)))}%</span>`:'<span class="label">nog niet gemaakt</span>'}
+    else if(beschikbaar){const P=parStaat(b.sleutel);const n=OEFENSETS[b.sleutel].sets.length,k=OEFENSETS[b.sleutel].sets.filter(s=>P.sets[s.id].klaar).length;
       label=k===n?'<span class="label grn">✓ alles beheerst</span>':k?`<span class="label blu">${k} van ${n} sets beheerst</span>`:(P.sets[OEFENSETS[b.sleutel].sets[0].id].g+P.sets[OEFENSETS[b.sleutel].sets[0].id].f)?'<span class="label org">bezig</span>':'<span class="label">nog niet begonnen</span>'}
     const el=document.createElement('button');el.className='blok';el.style.setProperty('--k',b.k);el.disabled=!beschikbaar;
     el.innerHTML=`<span class="ic">${b.ic}</span><b>${b.titel}</b><small>${b.sub}</small>${label}`;
@@ -337,8 +355,10 @@ function toonMenu(){
 
 /* ═══════════════════ PARAGRAAF ═══════════════════ */
 let PK=null;      // sleutel paragraaf
+let laatsteAntw='';
 let M=null;       // huidige modus
 function openPar(k){
+  if(OEFENSETS[k].type==='toets')return toetsIntro(k);
   PK=k;const P=parStaat(k);
   const klaarSets=OEFENSETS[k].sets.filter(s=>P.sets[s.id].klaar);
   if(P.laatsteDag&&P.laatsteDag!==vandaag()&&klaarSets.length&&P.opwarmDag!==vandaag()){
@@ -351,12 +371,13 @@ function openPar(k){
 }
 function maakOpwarmer(k,sets){
   const P=S.par[k],kandidaten=[];
-  sets.forEach(st=>(st.items||st.templates).forEach(it=>{const s=P.vragen[it.id]||{g:0,f:0};kandidaten.push({set:st.id,id:it.id,w:1+3*s.f/(s.g+s.f||1)+(s.g+s.f?0:0.5)+Math.random()})}));
+  sets.forEach(st=>lijstVan(st).forEach(it=>{const s=P.vragen[it.id]||{g:0,f:0};kandidaten.push({set:st.id,id:it.id,w:1+3*s.f/(s.g+s.f||1)+(s.g+s.f?0:0.5)+Math.random()})}));
   kandidaten.sort((a,b)=>b.w-a.w);const gekozen=[],perSet={};
   for(const c of kandidaten){if(gekozen.length>=REGELS.OPWARM)break;if((perSet[c.set]||0)>=2&&sets.length>1)continue;perSet[c.set]=(perSet[c.set]||0)+1;gekozen.push(c)}
   return schud(gekozen);
 }
 function toonPar(){
+  $('vrTerug').onclick=vrTerugStd;
   const k=PK,def=OEFENSETS[k],P=parStaat(k);$('parTitel').textContent=def.titel;$('parSub').textContent='Boek: '+def.boek;
   const g=$('sets');g.innerHTML='';
   def.sets.forEach((st,i)=>{const x=P.sets[st.id];const el=document.createElement('button');el.className='blok';el.style.setProperty('--k',['#58a6ff','#3fb950','#e3b341','#f0883e'][i]);el.disabled=!x.open;
@@ -368,12 +389,14 @@ function toonPar(){
 }
 $('parTerug').onclick=toonMenu;
 $('vrTerug').onclick=()=>{M=null;toonPar()};
+const vrTerugStd=$('vrTerug').onclick;
 
 /* ═══════════════════ VRAAGKEUZE ═══════════════════ */
+const lijstVan=st=>(st.items||[]).concat(st.templates||[]);
 const setDef=id=>OEFENSETS[PK].sets.find(s=>s.id===id);
-const itemDef=(st,id)=>(st.items||st.templates).find(x=>x.id===id);
+const itemDef=(st,id)=>lijstVan(st).find(x=>x.id===id);
 function kiesItem(st){
-  const P=S.par[PK],lijst=st.items||st.templates;
+  const P=S.par[PK],lijst=lijstVan(st);
   // 1. foute vragen die weer aan de beurt zijn
   const due=lijst.filter(it=>P.wacht[it.id]!==undefined&&P.wacht[it.id]<=0&&!M.gezien.slice(-1).includes(it.id));
   if(due.length)return H.kies(due);
@@ -385,11 +408,11 @@ function kiesItem(st){
   let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<bron.length;i++){r-=w[i];if(r<=0)return bron[i]}return bron[bron.length-1];
 }
 function maakVraag(st,it){
-  if(st.type==='mc'){
+  if(!it.gen){
     if(it.type==='twee'){const v1=schud(it.o1.map((t,i)=>({t,i,fb:(it.fb1||[])[i]}))),v2=schud(it.o2.map((t,i)=>({t,i,fb:(it.fb2||[])[i]})));return {soort:'twee',it,v1,v2}}
     return {soort:'mc',it,v:schud(it.o.map((t,i)=>({t,i,fb:(it.fb||[])[i]})))};
   }
-  const g=it.gen(H);const goedEh=g.eenheid||H.kies(STANDAARD[g.dim]);
+  const g=it.gen(H);if(g.dim==='-')return {soort:'reken',it,...g,eh:'',opties:[]};const goedEh=g.eenheid||H.kies(STANDAARD[g.dim]);
   return {soort:'reken',it,...g,eh:goedEh,opties:eenheidOpties(g.dim,goedEh)};
 }
 function volgende(){
@@ -411,6 +434,7 @@ function volgende(){
 
 /* ═══════════════════ VRAAG TEKENEN ═══════════════════ */
 function tekenKop(){
+  if(M&&M.toets)return;
   const st=setDef(M.huidigSet),x=S.par[PK].sets[st.id];
   $('vrSet').innerHTML=`${OEFENSETS[PK].titel} · <b>${st.ic} ${st.naam}</b>`;
   $('vrStreak').innerHTML=M.opwarm?'':`op rij: `+Array.from({length:REGELS.OP_RIJ},(_,j)=>`<span style="color:${j<Math.min(x.streak,REGELS.OP_RIJ)?'var(--grn)':'var(--line)'}">●</span>`).join('');
@@ -428,9 +452,9 @@ function tekenVraag(banner){
     maak(q.v1,'opt1',1);maak(q.v2,'opt2',2);$('btnCheck').onclick=antwoordTwee;
   }else{
     k.innerHTML=`<div class="vraagtekst">${q.tekst}</div>${q.fig?`<div class="fig">${q.fig}</div>`:''}
-      <div class="sigeis">Geef je antwoord in <b>${q.sig}</b> significante cijfers.</div>
+      <div class="sigeis">${q.sigZelf?'Geef je antwoord in het <b>juiste aantal</b> significante cijfers.':`Geef je antwoord in <b>${q.sig}</b> significante cijfers.`}</div>
       <div class="invoer"><input id="inAntw" inputmode="decimal" autocomplete="off" placeholder="getal">
-      <select id="inEh"><option value="">eenheid…</option>${q.opties.map(u=>`<option>${u}</option>`).join('')}</select>
+      ${q.dim==='-'?'<select id="inEh" hidden><option value="-" selected>-</option></select>':`<select id="inEh"><option value="">eenheid…</option>${q.opties.map(u=>`<option>${u}</option>`).join('')}</select>`}
       <button id="btnCheck">Controleer</button></div>
       <div class="hint">Komma of punt mag. Machten van 10 typ je zo: <b>3,2e5</b> of <b>3,2·10^5</b>.</div>
       <p class="fout" id="invFout"></p><div id="fbBox"></div>`;
@@ -440,13 +464,13 @@ function tekenVraag(banner){
 
 /* ═══════════════════ NAKIJKEN ═══════════════════ */
 function antwoordMC(j){
-  const q=M.q,o=q.v[j],goed=o.i===q.it.a;
+  const q=M.q,o=q.v[j],goed=o.i===q.it.a;laatsteAntw=o.t;
   [...$('opt').children].forEach((b,i)=>{b.disabled=true;if(q.v[i].i===q.it.a)b.classList.add('goed');else if(i===j)b.classList.add('fout')});
   const extra=!goed&&o.fb?`<p><b>Waarom niet?</b> ${o.fb}</p>`:'';
   na(goed,`${extra}<p>${q.it.uitleg}</p>`);
 }
 function antwoordTwee(){
-  const q=M.q,o1=q.v1[q.k1],o2=q.v2[q.k2],g1=o1.i===q.it.a1,g2=o2.i===q.it.a2;
+  const q=M.q,o1=q.v1[q.k1],o2=q.v2[q.k2],g1=o1.i===q.it.a1,g2=o2.i===q.it.a2;laatsteAntw=o1.t+' — '+o2.t;
   [['opt1',q.v1,q.it.a1,q.k1],['opt2',q.v2,q.it.a2,q.k2]].forEach(([id,l,a,k])=>[...$(id).children].forEach((b,i)=>{b.disabled=true;b.classList.remove('kies');if(l[i].i===a)b.classList.add('goed');else if(i===k)b.classList.add('fout')}));
   $('btnCheck').remove();
   let t='';if(!g1)t+=`<p><b>Antwoord:</b> niet goed.${o1.fb?' '+o1.fb:''}</p>`;else t+='<p><b>Antwoord:</b> goed.</p>';
@@ -458,21 +482,23 @@ function antwoordReken(){
   if(!inv){$('invFout').textContent='Dit getal kan ik niet lezen. Voorbeelden: 12,5 of 3,2e4 of 3,2·10^4';return}
   if(!eh){$('invFout').textContent='Kies ook een eenheid.';return}
   $('inAntw').disabled=true;$('inEh').disabled=true;$('btnCheck').remove();
-  const ref=q.antw/EH[q.eh].f;
+  const fEh=u=>u==='-'||u===''?1:EH[u].f,dimVan=u=>u==='-'||u===''?'-':EH[u].d;
+  const ref=q.antw/fEh(q.eh);
   let reden=null;
-  if(EH[eh].d!==q.dim)reden=`<b>${esc(eh)}</b> is geen eenheid van de gevraagde grootheid.`;
+  if(dimVan(eh)!==q.dim)reden=`<b>${esc(eh)}</b> is geen eenheid van de gevraagde grootheid.`;
   else{
-    const x=inv.w*EH[eh].f/EH[q.eh].f; // naar de eenheid van het modelantwoord
-    const ok=Math.abs(x-ref)<=REGELS.MARGE*Math.abs(ref)||Math.abs(x-rondSig(ref,q.sig))<=REGELS.MARGE*Math.abs(ref);
+    const x=inv.w*fEh(eh)/fEh(q.eh); // naar de eenheid van het modelantwoord
+    const mg=q.marge||REGELS.MARGE;const ok=Math.abs(x-ref)<=mg*Math.abs(ref)||Math.abs(x-rondSig(ref,q.sig))<=mg*Math.abs(ref);
     if(!ok){const verh=x/ref;
       reden='De waarde klopt niet.';
       if(Math.abs(Math.log10(Math.abs(verh))-Math.round(Math.log10(Math.abs(verh))))<0.01&&Math.round(Math.log10(Math.abs(verh)))!==0)reden+=' Je zit er een factor 10<sup>'+Math.round(Math.log10(Math.abs(verh)))+'</sup> naast: controleer het omrekenen van de eenheden.';
       else if(Math.abs(verh-3.6)<0.08||Math.abs(verh-1/3.6)<0.01)reden+=' Je zit er een factor 3,6 naast: controleer km h⁻¹ ↔ m s⁻¹.';
       else if(Math.abs(verh-2)<0.04||Math.abs(verh-0.5)<0.01)reden+=' Je zit er een factor 2 naast: vergeet je de ½?';
     }
-    else if(REGELS.SIG_STRENG&&(q.sig<inv.sig.min||q.sig>inv.sig.max))reden=`De waarde klopt, maar je gaf ${inv.sig.min===inv.sig.max?inv.sig.min:inv.sig.min+'–'+inv.sig.max} significante cijfers in plaats van ${q.sig}.`;
+    else if(REGELS.SIG_STRENG&&(q.sig<inv.sig.min||q.sig>inv.sig.max))reden=`De waarde klopt, maar je gaf ${inv.sig.min===inv.sig.max?inv.sig.min:inv.sig.min+'–'+inv.sig.max} significante cijfers in plaats van ${q.sig}.${q.sigUitleg?' '+q.sigUitleg:''}`;
   }
-  const antwLijn=`${fmt(ref,q.sig)} ${q.eh}`;
+  const antwLijn=`${fmt(ref,q.sig)}${q.eh?' '+q.eh:''}`;
+  laatsteAntw=`${esc($('inAntw').value)}${eh&&eh!=='-'?' '+esc(eh):''}`;
   const uitleg=(q.uitleg||'').replace('{{ANTW}}',`<b>${antwLijn}</b> (${q.sig} significante cijfers)`);
   na(!reden,(reden?`<p>${reden}</p><p>Het goede antwoord is <b>${antwLijn}</b>.</p>`:'')+uitleg,null,true);
 }
@@ -484,7 +510,7 @@ function registreer(setId,qid,goed,telStreak){
   const dg=S.dagen[d]=S.dagen[d]||{g:0,f:0};dg[goed?'g':'f']++;
   P.laatsteDag=d;
   // wachtrij foute vragen
-  const st=setDef(setId);(st.items||st.templates).forEach(it=>{if(it.id!==qid&&P.wacht[it.id]!==undefined)P.wacht[it.id]--});
+  const st=setDef(setId);lijstVan(st).forEach(it=>{if(it.id!==qid&&P.wacht[it.id]!==undefined)P.wacht[it.id]--});
   if(goed)delete P.wacht[qid];else P.wacht[qid]=REGELS.TERUG_NA;
   if(telStreak){
     x.streak=goed?x.streak+1:0;x.best=Math.max(x.best,x.streak);
@@ -501,6 +527,7 @@ function registreer(setId,qid,goed,telStreak){
   bewaar();return ev;
 }
 function na(goed,html,kop,reken){
+  if(M&&M.toets)return toetsNa(goed,html);
   const q=M.q,st=q.st,opwarm=!!M.opwarm,ev=registreer(st.id,q.it.id,goed,!opwarm&&!(M.dwingNu&&M.dwingNu.steun));
   if(opwarm&&!goed)M.opwarmFout[st.id]=(M.opwarmFout[st.id]||0)+1;
   tekenKop();
@@ -510,9 +537,9 @@ function na(goed,html,kop,reken){
     const nu=M.dwingNu;
     if(st.id==='gevorderd'&&nu&&nu.id===q.it.id&&!nu.steun&&q.it.steun&&q.it.steun.length){
       // twee keer achter elkaar mis op dezelfde lastige vraag → eerst een basisvraag als tussenstap
-      const sid=H.kies(q.it.steun);M.dwing={set:'basis',id:sid,steun:true,banner:'🪜 Eerst een tussenstap: oefen dit onderdeel apart.',daarna:{set:st.id,id:q.it.id,banner:'🔁 En nu weer de lastige vraag, met andere getallen.'}};knopTekst='Tussenstap';
-    }else if(nu&&nu.steun){M.dwing={set:'basis',id:q.it.id,steun:true,banner:'🔁 Dezelfde tussenstap, met andere getallen.',daarna:nu.daarna};knopTekst='Zelfde vraag, andere getallen'}
-    else{M.dwing={set:st.id,id:q.it.id,banner:'🔁 Dezelfde vraag, met andere getallen.'};knopTekst='Zelfde vraag, andere getallen'}
+      const sid=H.kies(q.it.steun);M.dwing={set:'basis',id:sid,steun:true,banner:'🪜 Eerst een tussenstap: oefen dit onderdeel apart.',daarna:{set:st.id,id:q.it.id,banner:'🔁 En nu weer een vergelijkbare lastige vraag.'}};knopTekst='Tussenstap';
+    }else if(nu&&nu.steun){M.dwing={set:'basis',id:q.it.id,steun:true,banner:'🔁 Een vergelijkbare tussenstap, met andere getallen.',daarna:nu.daarna};knopTekst='Vergelijkbare vraag'}
+    else{M.dwing={set:st.id,id:q.it.id,banner:'🔁 Een vergelijkbare vraag, met andere getallen.'};knopTekst='Vergelijkbare vraag'}
   }else if(!opwarm&&goed&&M.dwingNu&&M.dwingNu.daarna){M.dwing=M.dwingNu.daarna;knopTekst='Terug naar de lastige vraag'}
   $('fbBox').innerHTML=`<div class="fb ${goed?'goed':'fout'}"><h3>${goed?H.kies(['✓ Goed!','✓ Helemaal goed!','✓ Juist!','✓ Netjes!']):'✗ '+(kop||'Helaas, niet goed')}</h3>${goed?`<details><summary>Uitleg bekijken</summary>${html}</details>`:html}</div><div class="acties"><button id="btnVolg">${knopTekst} →</button></div>`;
   $('btnVolg').onclick=()=>verwerkEvents(ev);$('btnVolg').focus();
@@ -521,7 +548,7 @@ function verwerkEvents(ev){
   if(ev.includes('pauze')){if(M&&M.opwarm){const f=M.opwarmFout;if(Object.values(f).reduce((x,y)=>x+y,0)>=2){Object.keys(f).forEach(k=>S.par[PK].sets[k].herh=true);bewaar()}M=null}return toonPauze()}
   const sets=OEFENSETS[PK].sets,i=sets.findIndex(s=>s.id===M.q.st.id),volg=sets[i+1];
   if(ev.includes('klaar')){
-    return melding('🎉',`${REGELS.OP_RIJ} op rij goed!`,volg?`Je beheerst <b>${sets[i].naam}</b>. De set <b>${volg.naam}</b> is nu open. Ga door naar de volgende set!`:`Je beheerst alle sets van ${OEFENSETS[PK].titel}. Knap gedaan!`,
+    return melding('🎉',`${REGELS.OP_RIJ} op rij goed!`,volg?`Je beheerst <b>${sets[i].naam}</b>.${OEFENSETS[PK].alleOpen?'':` De set <b>${volg.naam}</b> is nu open.`} Ga door naar de volgende set!`:`Je beheerst alle sets van ${OEFENSETS[PK].titel}. Knap gedaan!`,
       volg?[[`Naar ${volg.naam} →`,()=>{M={set:volg.id,gezien:[]};volgende()}],['Nog even hier doorgaan',volgende,'ghost']]:[['Naar het overzicht',toonPar],['Nog even doorgaan',volgende,'ghost']]);
   }
   if(ev.includes('weer5')&&volg&&!M.dwing)return melding('💪',`Weer ${REGELS.OP_RIJ} op rij!`,`Dit gaat goed. Tijd voor <b>${volg.naam}</b>?`,[[`Naar ${volg.naam} →`,()=>{M={set:volg.id,gezien:[]};volgende()}],['Nog even hier doorgaan',volgende,'ghost']]);
@@ -535,6 +562,63 @@ function eindeOpwarmer(){
     melding('🔁','Even opfrissen',`Je had ${nFout} van de ${M.opwarmN} herhaalvragen fout. Oefen nog wat in <b>${namen}</b>: haal daar 3 op rij goed.`,[['Naar het overzicht',toonPar]]);
   }else melding('👍','Opwarmer klaar',nFout?'Bijna alles goed. Ga lekker verder!':'Alles goed, de stof zit er nog in. Ga lekker verder!',[['Naar het overzicht',toonPar]]);
   M=null;
+}
+
+/* ═══════════════════ TOETS ═══════════════════ */
+function terugNaarStd(){$('vrTerug').onclick=vrTerugStd}
+function toetsIntro(k){
+  const T=OEFENSETS[k];PK=null;M=null;
+  const eerdere=((S.toetsen||{})[k])||[];
+  toon('vraag');$('vrSet').innerHTML=`<b>📚 ${T.titel}</b>`;$('vrStreak').innerHTML='';$('vrBanner').innerHTML='';
+  $('vrKaart').innerHTML=`<h2>📚 ${T.titel}</h2><p>${T.intro}</p>
+    ${eerdere.length?`<p class="hint">Eerder gemaakt: ${eerdere.slice(-5).map(x=>Math.round(x.g/x.n*100)+'%').join(' · ')}</p>`:''}
+    <div class="acties"><button id="tStart">Start de toets →</button></div>`;
+  $('vrTerug').onclick=()=>{M=null;terugNaarStd();toonMenu()};
+  $('tStart').onclick=()=>{
+    const rij=[];
+    T.delen.forEach(d=>{const P=OEFENSETS[d.par];if(!P)return;
+      Object.entries(d.uit).forEach(([sid,n])=>{const st=P.sets.find(s=>s.id===sid);schud(lijstVan(st)).slice(0,n).forEach(it=>rij.push({par:d.par,st,it}))})});
+    const comb={id:'combi',naam:T.combiNaam||'Gecombineerd',templates:T.combi};
+    const combi=schud(T.combi).slice(0,T.nCombi).map(it=>({par:'combi',st:comb,it}));
+    M={toets:k,rij:schud(rij).concat(combi),i:0,res:[]};
+    toetsVraag();
+  };
+}
+function toetsVraag(){
+  const T=OEFENSETS[M.toets],r=M.rij[M.i];M.q=maakVraag(r.st,r.it);M.q.st=r.st;M.q.par=r.par;M.huidigSet=r.st.id;
+  tekenVraag('');
+  $('vrSet').innerHTML=`<b>📚 ${T.titel}</b> · vraag ${M.i+1} van ${M.rij.length}`;
+  $('vrStreak').innerHTML=`<span class="hint">${r.par==='combi'?(T.combiNaam||'Gecombineerd'):OEFENSETS[r.par].titel}</span>`;
+  $('vrTerug').onclick=()=>melding('⚠️','Toets stoppen?','Je antwoorden tot nu toe worden niet bewaard.',[['Stoppen',()=>{M=null;terugNaarStd();toonMenu()},'ghost'],['Doorgaan',null]]);
+}
+function toetsNa(goed,html){
+  const q=M.q;M.res.push({par:q.par,goed,html,tekst:q.soort==='reken'?q.tekst:q.it.v,fig:q.fig||'',jij:laatsteAntw});
+  M.i++;
+  if(M.i<M.rij.length)return toetsVraag();
+  toetsUitslag();
+}
+function toetsUitslag(){
+  const k=M.toets,T=OEFENSETS[k],per={};let g=0;
+  M.res.forEach(r=>{const p=per[r.par]=per[r.par]||{g:0,n:0};p.n++;if(r.goed){p.g++;g++}});
+  S.toetsen=S.toetsen||{};S.toetsen[k]=(S.toetsen[k]||[]).concat({t:Date.now(),g,n:M.res.length,per}).slice(-10);
+  const d=vandaag(),dg=S.dagen[d]=S.dagen[d]||{g:0,f:0};dg.g+=g;dg.f+=M.res.length-g;bewaar();
+  const naam=p=>p==='combi'?(T.combiNaam||'Gecombineerd'):OEFENSETS[p].titel;
+  const balk=p=>{const x=per[p],pc=Math.round(x.g/x.n*100),kl=pc>=80?'var(--grn)':pc>=50?'var(--org)':'var(--red)';
+    return `<tr><td style="padding:6px 8px 6px 0">${naam(p)}</td><td style="width:45%"><div style="background:var(--line);border-radius:6px;height:14px"><div style="width:${pc}%;background:${kl};height:14px;border-radius:6px"></div></div></td><td style="padding:0 10px;white-space:nowrap">${x.g} / ${x.n}</td><td>${pc<80&&p!=='combi'?`<button class="ghost" style="padding:4px 10px;font-size:.85rem" data-par="${p}">oefenen →</button>`:''}</td></tr>`};
+  const volgorde=T.delen.map(d=>d.par).filter(p=>per[p]).concat(per.combi?['combi']:[]);
+  const pc=Math.round(g/M.res.length*100);
+  $('vrSet').innerHTML=`<b>📚 ${T.titel}</b> · uitslag`;$('vrStreak').innerHTML='';$('vrBanner').innerHTML='';
+  $('vrKaart').innerHTML=`<h2>${pc>=80?'🎉':pc>=55?'👍':'📕'} Je score: ${g} van ${M.res.length} goed (${pc}%)</h2>
+    <p class="sub">Per onderdeel. Onder de 80%? Oefen die paragraaf nog eens.</p>
+    <table style="width:100%;border-collapse:collapse">${volgorde.map(balk).join('')}</table>
+    <h3 style="margin-top:22px">Alle vragen nakijken</h3>
+    ${M.res.map((r,i)=>`<details style="border-top:1px solid var(--line);padding:6px 0"><summary style="color:var(--txt)">${r.goed?'✅':'❌'} Vraag ${i+1} · <span class="hint">${naam(r.par)}</span></summary>
+      <div style="margin:8px 0">${r.tekst}</div>${r.fig?`<div class="fig">${r.fig}</div>`:''}<p><b>Jouw antwoord:</b> ${r.jij||'–'}</p><div class="fb ${r.goed?'goed':'fout'}">${r.html}</div></details>`).join('')}
+    <div class="acties"><button id="tOpnieuw">Nog een keer (nieuwe vragen)</button><button class="ghost" id="tMenu">Naar het menu</button></div>`;
+  $('vrKaart').querySelectorAll('[data-par]').forEach(b=>b.onclick=()=>{M=null;terugNaarStd();openPar(b.dataset.par)});
+  $('tOpnieuw').onclick=()=>toetsIntro(k);$('tMenu').onclick=()=>{M=null;terugNaarStd();toonMenu()};
+  $('vrTerug').onclick=()=>{M=null;terugNaarStd();toonMenu()};
+  scrollTo(0,0);
 }
 
 /* ═══════════════════ PAUZE ═══════════════════ */
@@ -554,7 +638,7 @@ function toonPauze(){
 const opgeslagen=localStorage.getItem('oefenen:code');
 if(opgeslagen){toon('login');$('inCode').value=opgeslagen.slice(0,3)+'-'+opgeslagen.slice(3);login(opgeslagen,true)}else toon('login');
 /* voor testen in de console */
-window.__oefenen={H,leesGetal,fmt,rondSig,get S(){return S},get q(){return M&&M.q}};
+window.__oefenen={H,leesGetal,fmt,rondSig,EH,get S(){return S},get q(){return M&&M.q}};
 </script>
 </body>
 </html>
