@@ -128,7 +128,7 @@
   <h1 id="parTitel"></h1>
   <p class="sub" id="parSub"></p>
   <div class="grid" id="sets"></div>
-  <p class="hint" style="margin-top:18px">Een volgende set gaat open als je in de vorige set <b>5 vragen achter elkaar</b> goed hebt.</p>
+  <p class="hint" id="parHint" style="margin-top:18px">Een volgende set gaat open als je in de vorige set <b>5 vragen achter elkaar</b> goed hebt.</p>
 </section>
 
 <!-- ═════ VRAAG ═════ -->
@@ -379,6 +379,7 @@ function maakOpwarmer(k,sets){
 }
 function toonPar(){
   $('vrTerug').onclick=vrTerugStd;
+  $('parHint').hidden=!!OEFENSETS[PK].alleOpen;
   const k=PK,def=OEFENSETS[k],P=parStaat(k);$('parTitel').textContent=def.titel;$('parSub').textContent='Boek: '+def.boek;
   const g=$('sets');g.innerHTML='';
   def.sets.forEach((st,i)=>{const x=P.sets[st.id];const el=document.createElement('button');el.className='blok';el.style.setProperty('--k',['#58a6ff','#3fb950','#e3b341','#f0883e'][i]);el.disabled=!x.open;
