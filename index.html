@@ -5,33 +5,77 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Storchart – natuurkunde spellen</title>
   <style>
-    body{margin:0;min-height:100vh;background:#0d1117;color:#e6edf3;font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;padding:2rem;box-sizing:border-box}
-    h1{font-size:2.2rem;margin:0}
-    p{color:#9da7b3;margin:0}
-    .kaart{display:block;background:#161b22;border:2px solid #2ea043;border-radius:14px;padding:1.4rem 2rem;text-decoration:none;color:inherit;max-width:420px;width:100%;transition:transform .15s,box-shadow .15s}
-    .kaart:hover{transform:translateY(-3px);box-shadow:0 0 24px #2ea04366}
-    .kaart h2{margin:0 0 .3rem;color:#3fb950}
+    :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--mut:#9da7b3}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:var(--bg);color:var(--txt);font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;padding:2rem 1.2rem}
+    h1{font-size:2.2rem;margin:0;text-align:center}
+    p{color:var(--mut);margin:0}
+    .view{display:none;flex-direction:column;align-items:center;gap:1rem;width:100%;max-width:440px}
+    .view.aan{display:flex}
+    .kaart{display:flex;gap:1rem;align-items:center;background:var(--card);border:2px solid var(--k,#2ea043);border-radius:14px;padding:1.2rem 1.4rem;text-decoration:none;color:inherit;width:100%;transition:transform .15s,box-shadow .15s;cursor:pointer;font:inherit;text-align:left}
+    .kaart:hover{transform:translateY(-3px);box-shadow:0 0 24px color-mix(in srgb,var(--k,#2ea043) 40%,transparent)}
+    .kaart .ic{font-size:2.4rem;line-height:1}
+    .kaart h2{margin:0 0 .25rem;color:var(--k,#3fb950);font-size:1.3rem}
+    .kaart.binnenkort{opacity:.5;cursor:default}
+    .kaart.binnenkort:hover{transform:none;box-shadow:none}
+    .label{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:99px;background:#30363d;color:var(--mut);margin-left:.4rem;vertical-align:middle}
+    .terug{color:var(--mut);text-decoration:none;align-self:flex-start}
+    .terug:hover{color:var(--txt)}
+    .kaart p b{color:var(--txt)}
+    .kop{font-size:.85rem;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;align-self:flex-start;margin-top:.4rem}
   </style>
 </head>
 <body>
-  <h1>🎮 Natuurkunde spellen</h1>
-  <p>Kies je spel</p>
-  <a class="kaart" href="beklimming.html" style="border-color:#d29922">
-    <h2 style="color:#e3b341">🏔️ De Beklimming</h2>
-    <p>Vragenspel · klim langs vijf kampen en scoor punten</p>
-  </a>
-  <h2 style="margin:1rem 0 0;font-size:1.3rem">🔒 Escape rooms</h2>
-  <a class="kaart" href="lab-lockdown.html">
-    <h2>☢️ Lab Lockdown</h2>
-    <p>H4/H5 · Radioactiviteit (H5)</p>
-  </a>
-  <a class="kaart" href="vrije-val.html">
-    <h2>🎢 De Vrije Val</h2>
-    <p>V5 · Energie (H8 §8.1–8.3)</p>
-  </a>
-  <a class="kaart" href="roodverschuiving.html">
-    <h2>🔭 Roodverschuiving</h2>
-    <p>V6 · Astrofysica (H14 §14.1–14.2)</p>
-  </a>
+
+  <!-- ═════ HOOFDMENU ═════ -->
+  <div class="view" id="home">
+    <h1>🎮 Natuurkunde spellen</h1>
+    <p>Waar wil je mee aan de slag?</p>
+    <a class="kaart" href="#escaperooms" style="--k:#3fb950">
+      <span class="ic">🔒</span><div><h2>Escape rooms</h2><p>Los de opdrachten op en ontsnap met je team</p></div>
+    </a>
+    <a class="kaart" href="#beklimming" style="--k:#e3b341">
+      <span class="ic">🏔️</span><div><h2>De Beklimming</h2><p>Klim langs vijf kampen en scoor zoveel mogelijk punten</p></div>
+    </a>
+    <div class="kaart binnenkort" style="--k:#58a6ff">
+      <span class="ic">🎯</span><div><h2>Individueel oefenen <span class="label">binnenkort</span></h2><p>Oefen in je eigen tempo</p></div>
+    </div>
+  </div>
+
+  <!-- ═════ ESCAPE ROOMS ═════ -->
+  <div class="view" id="escaperooms">
+    <a class="terug" href="#">← terug</a>
+    <h1>🔒 Escape rooms</h1>
+    <p>Kies je escape room</p>
+    <a class="kaart" href="lab-lockdown.html">
+      <span class="ic">☢️</span><div><h2>HAVO · Hoofdstuk 5</h2><p>Ioniserende straling: <b>Lab Lockdown</b></p></div>
+    </a>
+    <a class="kaart" href="vrije-val.html">
+      <span class="ic">🎢</span><div><h2>VWO · Hoofdstuk 8</h2><p>Arbeid en energie: <b>De Vrije Val</b></p></div>
+    </a>
+    <a class="kaart" href="roodverschuiving.html">
+      <span class="ic">🔭</span><div><h2>VWO · Hoofdstuk 14</h2><p>Astrofysica: <b>Roodverschuiving</b></p></div>
+    </a>
+  </div>
+
+  <!-- ═════ DE BEKLIMMING ═════ -->
+  <div class="view" id="beklimming">
+    <a class="terug" href="#">← terug</a>
+    <h1>🏔️ De Beklimming</h1>
+    <p>Heb je een lescode van je docent? Kies dan de bovenste knop.</p>
+    <a class="kaart" href="beklimming.html" style="--k:#e3b341">
+      <span class="ic">🔑</span><div><h2>Meedoen met lescode</h2><p>In de les, samen met de klas</p></div>
+    </a>
+    <div class="kop">Zelf oefenen (zonder lescode)</div>
+    <a class="kaart" href="beklimming.html?oefen=v5-h8" style="--k:#e3b341">
+      <span class="ic">⚡</span><div><h2>VWO · Hoofdstuk 8</h2><p>Arbeid en energie</p></div>
+    </a>
+  </div>
+
+<script>
+function toon(){const id=(location.hash||'#home').slice(1);const v=document.getElementById(id)||document.getElementById('home');
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('aan',x===v));window.scrollTo(0,0)}
+addEventListener('hashchange',toon);toon();
+</script>
 </body>
 </html>
