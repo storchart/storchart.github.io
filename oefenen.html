@@ -195,7 +195,7 @@ const BLOKKEN=[
   {sleutel:'v5h8-4',titel:'§8.4',sub:'Vermogen',ic:'⚡',k:'#58a6ff'},
   {sleutel:'v5h8-5',titel:'§8.5',sub:'Rendement en chemische energie',ic:'🔥',k:'#58a6ff'},
   {sleutel:'v5h8-toets',titel:'Heel hoofdstuk 8',sub:'Toets: gemengde vragen op examenniveau',ic:'📚',k:'#e3b341'},
-  {sleutel:'vaardigheden',titel:'Algemene vaardigheden',sub:'Formules omschrijven, eenheden, diagrammen, significantie',ic:'🧰',k:'#bc8cff'}
+  {sleutel:'vaardigheden',titel:'Algemene vaardigheden',sub:'Formules, eenheden, omrekenen, diagrammen, rechte lijnen, verbanden, goniometrie, significantie',ic:'🧰',k:'#bc8cff'}
 ];
 
 /* ═══════════════════ HULPFUNCTIES ═══════════════════ */
@@ -220,7 +220,7 @@ const EH={
   'm s⁻¹':{d:'v',f:1},'km h⁻¹':{d:'v',f:1/3.6},
   'N m⁻¹':{d:'C',f:1},
   '%':{d:'pct',f:1},
-  'N':{d:'F',f:1},'kN':{d:'F',f:1e3},'W':{d:'P',f:1},'kW':{d:'P',f:1e3},'MW':{d:'P',f:1e6},'min':{d:'t',f:60},'h':{d:'t',f:3600},'L':{d:'V',f:1e-3},'m³':{d:'V',f:1},'°':{d:'hoek',f:1},'s':{d:'t',f:1},'m s⁻²':{d:'a',f:1},'kg m⁻³':{d:'rho',f:1}
+  'N':{d:'F',f:1},'C':{d:'Q',f:1},'mC':{d:'Q',f:1e-3},'kN':{d:'F',f:1e3},'W':{d:'P',f:1},'kW':{d:'P',f:1e3},'MW':{d:'P',f:1e6},'min':{d:'t',f:60},'h':{d:'t',f:3600},'L':{d:'V',f:1e-3},'m³':{d:'V',f:1},'°':{d:'hoek',f:1},'s':{d:'t',f:1},'m s⁻²':{d:'a',f:1},'kg m⁻³':{d:'rho',f:1}
 };
 const STANDAARD={E:['J','kJ'],m:['kg','g'],L:['m','cm'],v:['m s⁻¹','km h⁻¹'],C:['N m⁻¹'],pct:['%'],F:['N'],P:['W','kW'],t:['s'],V:['m³','L'],hoek:['°'],a:['m s⁻²']};
 const AFLEID=['J','kJ','kWh','kg','g','m','cm','m s⁻¹','km h⁻¹','N m⁻¹','N','W','kW','s','m s⁻²','%','L'];
@@ -270,6 +270,7 @@ const H={
     const pts=o.lijnen[0];
     if(o.vul!=null){const tot=pts.filter(p=>p[0]<=o.vul+1e-9);g+=`<polygon points="${X(tot[0][0])},${B} ${tot.map(p=>X(p[0])+','+Y(p[1])).join(' ')} ${X(tot[tot.length-1][0])},${B}" fill="#f08c00" opacity=".28"/>`}
     o.lijnen.forEach((l,i)=>g+=`<polyline points="${l.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="${['#d6336c','#1c7ed6'][i%2]}" stroke-width="2.5"/>`);
+    (o.punten||[]).forEach(p=>g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="#1c7ed6"/>`);
     if(o.raak)g+=`<line x1="${X(o.raak[0][0])}" y1="${Y(o.raak[0][1])}" x2="${X(o.raak[1][0])}" y2="${Y(o.raak[1][1])}" stroke="#2b8a3e" stroke-width="2" stroke-dasharray="7 4"/>`;
     return `<svg viewBox="0 0 ${W} ${Hh}" width="${W}">${g}<line x1="${L}" x2="${R}" y1="${B}" y2="${B}" stroke="#333"/><line x1="${L}" x2="${L}" y1="${T}" y2="${B}" stroke="#333"/><text x="${L+6}" y="${T+12}" font-size="13" font-style="italic">${o.y.lab}</text><text x="${R}" y="${B-6}" font-size="13" font-style="italic" text-anchor="end">${o.x.lab}</text></svg>`},
   svgBungee(){return `<svg viewBox="0 0 300 260" width="300"><rect x="20" y="20" width="120" height="14" fill="#868e96"/><line x1="80" y1="34" x2="80" y2="140" stroke="#2b8a3e" stroke-width="3"/><text x="88" y="90" font-size="13">lengte elastiek</text><line x1="80" y1="140" x2="80" y2="220" stroke="#2b8a3e" stroke-width="3" stroke-dasharray="6 4"/><text x="88" y="185" font-size="13">uitrekking u</text><circle cx="80" cy="230" r="9" fill="#e67e22"/><text x="96" y="236" font-size="13">laagste punt (v = 0)</text><line x1="40" y1="34" x2="40" y2="230" stroke="#333" marker-end="url(#p)"/><text x="12" y="140" font-size="13" transform="rotate(-90 22 140)">totale val h</text><defs><marker id="p" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z"/></marker></defs></svg>`}
@@ -412,7 +413,9 @@ function maakVraag(st,it){
     if(it.type==='twee'){const v1=schud(it.o1.map((t,i)=>({t,i,fb:(it.fb1||[])[i]}))),v2=schud(it.o2.map((t,i)=>({t,i,fb:(it.fb2||[])[i]})));return {soort:'twee',it,v1,v2}}
     return {soort:'mc',it,v:schud(it.o.map((t,i)=>({t,i,fb:(it.fb||[])[i]})))};
   }
-  const g=it.gen(H);if(g.dim==='-')return {soort:'reken',it,...g,eh:'',opties:[]};const goedEh=g.eenheid||H.kies(STANDAARD[g.dim]);
+  const g=it.gen(H);
+  if(g.mc){const it2=Object.assign({},it,{v:g.v,a:0,uitleg:g.uitleg,fb:g.fb});return {soort:'mc',it:it2,fig:g.fig,v:schud(g.o.map((t,i)=>({t,i,fb:(g.fb||[])[i]})))}}
+  if(g.dim==='-')return {soort:'reken',it,...g,eh:'',opties:[]};const goedEh=g.eenheid||H.kies(STANDAARD[g.dim]);
   return {soort:'reken',it,...g,eh:goedEh,opties:eenheidOpties(g.dim,goedEh)};
 }
 function volgende(){
@@ -443,7 +446,7 @@ function tekenVraag(banner){
   toon("vraag");tekenKop();$("vrBanner").innerHTML=banner?`<div class="banner">${banner}</div>`:'';
   const q=M.q,k=$('vrKaart');
   if(q.soort==='mc'){
-    k.innerHTML=`<div class="vraagtekst">${q.it.v}</div><div class="opties" id="opt"></div><div id="fbBox"></div>`;
+    k.innerHTML=`<div class="vraagtekst">${q.it.v}</div>${q.fig?`<div class="fig">${q.fig}</div>`:''}<div class="opties" id="opt"></div><div id="fbBox"></div>`;
     q.v.forEach((o,j)=>{const b=document.createElement('button');b.className='optie';b.innerHTML=o.t;b.onclick=()=>antwoordMC(j);$('opt').appendChild(b)});
   }else if(q.soort==='twee'){
     k.innerHTML=`<div class="vraagtekst">${q.it.v}</div><div class="deel">1 · Je antwoord</div><div class="opties" id="opt1"></div><div class="deel">2 · De reden</div><div class="opties" id="opt2"></div><div class="acties"><button id="btnCheck" disabled>Controleer</button></div><div id="fbBox"></div>`;
