@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Dashboard – individueel oefenen</title>
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--card2:#1c2330;--line:#30363d;--txt:#e6edf3;--mut:#8b949e;--grn:#3fb950;--org:#d29922;--red:#f85149;--blu:#58a6ff;--pur:#bc8cff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,sans-serif;padding:24px}
+  h1{margin:0 0 4px;font-size:2rem}
+  h2{margin:0 0 10px;font-size:1.3rem}
+  .sub{color:var(--mut);margin:0 0 16px}
+  a{color:var(--blu)}
+  .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+  label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--mut)}
+  label.rij{flex-direction:row;align-items:center;gap:6px}
+  select,input,textarea{font:inherit;font-size:1.05rem;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--txt)}
+  textarea{width:100%;min-height:150px}
+  button{font:inherit;padding:9px 16px;border-radius:8px;border:0;background:var(--grn);color:#04120a;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.35;cursor:not-allowed}
+  button.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+  button.red{background:var(--red);color:#fff}
+  button.klein{padding:5px 10px;font-size:.85rem}
+  .status{margin-left:auto;font-size:.9rem;color:var(--mut)}
+  .kaart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+  #inlog .kaart{max-width:440px;margin:8vh auto}
+  table{width:100%;border-collapse:collapse;font-size:1.02rem}
+  th{text-align:left;color:var(--mut);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  tbody tr{cursor:pointer}
+  tbody tr:hover td{background:#ffffff08}
+  tr.sel td{background:#58a6ff14}
+  .chip{display:inline-flex;align-items:center;gap:4px;font-size:.82rem;padding:3px 9px;border-radius:99px;font-weight:700;white-space:nowrap}
+  .c-niet{background:#30363d;color:var(--mut)}
+  .c-bezig{background:#d2992233;color:var(--org)}
+  .c-klaar{background:#3fb95033;color:var(--grn)}
+  .c-herh{background:#f8514933;color:var(--red)}
+  .c-dicht{background:transparent;color:#484f58}
+  .gf{font-size:.75rem;color:var(--mut);font-weight:400}
+  .oud{color:var(--org)}
+  .empty{color:var(--mut);text-align:center;padding:34px}
+  .twee{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:900px){.twee{grid-template-columns:1fr}}
+  .dagen{display:flex;align-items:flex-end;gap:3px;height:110px;margin:8px 0 4px;border-bottom:1px solid var(--line)}
+  .dagen div{flex:1;display:flex;flex-direction:column-reverse;min-width:6px}
+  .dagen i{display:block}
+  .dagen .g{background:var(--grn)}.dagen .f{background:var(--red)}
+  .leg{font-size:.8rem;color:var(--mut);display:flex;justify-content:space-between}
+  ol.lastig{margin:6px 0 0;padding-left:1.3em}
+  ol.lastig li{margin-bottom:6px}
+  ol.lastig small{color:var(--mut)}
+  .tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+  .tabs a{background:var(--card);color:var(--txt);border:1px solid var(--line);padding:9px 16px;border-radius:8px;text-decoration:none}
+  .tabs a.aan{background:var(--blu);color:#03122a;border-color:var(--blu);font-weight:700}
+  .melding{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+  .melding.aan{display:flex}
+  .melding .kaart{max-width:560px;width:100%}
+  .hint{color:var(--mut);font-size:.85rem}
+  .code{font-family:ui-monospace,monospace;letter-spacing:.05em}
+  @media print{
+    body{background:#fff;color:#000;padding:0}
+    body>*:not(#print){display:none!important}
+    #print{display:grid!important;grid-template-columns:1fr 1fr;gap:0}
+    .strook{border:1px dashed #999;padding:14px 16px;break-inside:avoid;font-size:14px}
+    .strook b{font-size:24px;font-family:monospace;letter-spacing:.1em}
+  }
+  #print{display:none}
+</style>
+</head>
+<body>
+<div class="tabs"><a href="docent.html#er">🔒 Escape rooms</a><a href="docent.html#bk">🏔️ De Beklimming</a><a class="aan" href="oefenen-docent.html">🎯 Individueel oefenen</a></div>
+
+<!-- ═════ INLOGGEN ═════ -->
+<section id="inlog">
+  <div class="kaart">
+    <h1>🎯 Individueel oefenen</h1>
+    <p class="sub">Docentwachtwoord. Hiermee worden je klassen en (versleuteld) de namen van je leerlingen opgehaald.</p>
+    <input id="inPw" type="password" style="width:100%" autocomplete="current-password" placeholder="wachtwoord">
+    <label class="rij" style="margin:10px 0"><input type="checkbox" id="inOnthoud"> Onthoud op dit apparaat</label>
+    <button id="btnInlog" style="width:100%">Inloggen</button>
+    <p class="hint" id="inlogInfo"></p>
+  </div>
+</section>
+
+<!-- ═════ DASHBOARD ═════ -->
+<section id="dash" hidden>
+  <h1>🎯 Individueel oefenen</h1>
+  <p class="sub">Leerlingen loggen in op <b>storchart.github.io/oefenen.html</b> met hun eigen code.</p>
+  <div class="bar">
+    <label>Klas <select id="selKlas"></select></label>
+    <label>Paragraaf <select id="selPar"></select></label>
+    <button class="ghost" id="btnNieuweKlas">+ Nieuwe klas</button>
+    <button class="ghost" id="btnCodes" disabled>+ Leerlingen / codes</button>
+    <button class="ghost" id="btnPrint" disabled>🖨 Codes printen</button>
+    <button class="ghost" id="btnCsv" disabled>⬇ Overzicht (CSV)</button>
+    <span class="status" id="st">● verbinden…</span>
+    <button class="ghost klein" id="btnUit">Uitloggen</button>
+  </div>
+  <div class="kaart" style="padding:8px 8px 4px">
+    <table>
+      <thead id="thd"></thead>
+      <tbody id="tb"><tr><td class="empty">Maak eerst een klas aan.</td></tr></tbody>
+    </table>
+  </div>
+  <div class="twee">
+    <div class="kaart" id="detail"><h2>Leerling</h2><p class="hint">Klik op een leerling in de tabel voor details.</p></div>
+    <div class="kaart" id="klasinfo"><h2>Klas</h2><p class="hint">–</p></div>
+  </div>
+</section>
+
+<div class="melding" id="ml"><div class="kaart" id="mlInhoud"></div></div>
+<div id="print"></div>
+
+<!-- vragensets (voor de namen van vragen en sets) -->
+<script src="oefensets/v5-h8-1.js"></script>
+
+<script type="module">
+const firebaseConfig={
+  apiKey:"AIzaSyCP__1Mag1cH57nPImSxWqF13LkhhODkZk",
+  authDomain:"storchart-escaperoom.firebaseapp.com",
+  databaseURL:"https://storchart-escaperoom-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"storchart-escaperoom",
+  storageBucket:"storchart-escaperoom.firebasestorage.app",
+  messagingSenderId:"761490812454",
+  appId:"1:761490812454:web:c63a53ab6ae34dfd6980e7"
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=s=>String(s||'').replace(/<[^>]+>/g,'');
+const fmtCode=c=>c.slice(0,3)+'-'+c.slice(3);
+const dagKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function geleden(ts){if(!ts)return '–';const d=Math.floor((new Date().setHours(0,0,0,0)-new Date(ts).setHours(0,0,0,0))/864e5);
+  const tijd=new Date(ts).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
+  return d<=0?'vandaag '+tijd:d===1?'gisteren':d<7?d+' dagen geleden':new Date(ts).toLocaleDateString('nl-NL',{day:'numeric',month:'short'})}
+function melding(html){$('mlInhoud').innerHTML=html;$('ml').classList.add('aan')}
+function sluit(){$('ml').classList.remove('aan')}
+
+/* ── Firebase ── */
+const V='https://www.gstatic.com/firebasejs/10.12.2/';
+const [{initializeApp},{getAuth,signInAnonymously},D]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-database.js')]);
+const {getDatabase,ref,onValue,off,set,get,update,remove}=D;
+const app=initializeApp(firebaseConfig);let db=null;
+try{await signInAnonymously(getAuth(app));db=getDatabase(app);$('st').textContent='● online';$('st').style.color='var(--grn)'}
+catch(e){$('st').textContent='● geen verbinding: '+e.code;$('st').style.color='var(--red)';$('inlogInfo').textContent='Geen verbinding met Firebase ('+e.code+').'}
+
+/* ── wachtwoord → sleutel (pad) en AES-sleutel (namen) ── */
+let SL=null,AES=null;
+const enc=new TextEncoder();
+const hex=buf=>[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function sleutels(pw){
+  const sl=hex(await crypto.subtle.digest('SHA-256',enc.encode('storchart-oefenen|'+pw)));
+  const basis=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
+  const aes=await crypto.subtle.deriveKey({name:'PBKDF2',salt:enc.encode('storchart-oefenen-namen'),iterations:150000,hash:'SHA-256'},basis,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  return {sl,aes};
+}
+async function versleutel(t){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},AES,enc.encode(t));const u=new Uint8Array(12+ct.byteLength);u.set(iv);u.set(new Uint8Array(ct),12);return b64(u)}
+async function ontsleutel(s){try{const u=unb64(s);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},AES,u.slice(12));return new TextDecoder().decode(pt)}catch(e){return '(?)'}}
+
+/* ── inloggen ── */
+async function inloggen(pw,stil){
+  if(!db)return;if(!pw||pw.length<6){$('inlogInfo').textContent='Kies een wachtwoord van minstens 6 tekens.';return}
+  $('btnInlog').disabled=true;$('inlogInfo').textContent='Bezig…';
+  const k=await sleutels(pw);
+  const bestaat=(await get(ref(db,'oefenen/docent/'+k.sl+'/aangemaakt'))).exists();
+  if(!bestaat&&!stil){
+    $('btnInlog').disabled=false;$('inlogInfo').textContent='';
+    melding(`<h2>Nieuw wachtwoord?</h2><p>Onder dit wachtwoord staan nog geen klassen. Is dit de eerste keer, dan maak ik een nieuwe omgeving aan.</p><p class="hint">Typfout? Dan kom je in een lege omgeving terecht. Klik dan op Annuleren en probeer het opnieuw. Vergeet dit wachtwoord niet: zonder wachtwoord kun je de klassen en namen niet meer terugvinden.</p><div style="display:flex;gap:10px;margin-top:12px"><button id="mlJa">Nieuwe omgeving maken</button><button class="ghost" id="mlNee">Annuleren</button></div>`);
+    $('mlNee').onclick=sluit;$('mlJa').onclick=async()=>{sluit();await set(ref(db,'oefenen/docent/'+k.sl+'/aangemaakt'),Date.now());start(k,pw)};return;
+  }
+  if(!bestaat){localStorage.removeItem('oefenen-docent:pw');$('btnInlog').disabled=false;$('inlogInfo').textContent='';return}
+  start(k,pw);
+}
+function start(k,pw){
+  SL=k.sl;AES=k.aes;$('btnInlog').disabled=false;
+  if($('inOnthoud').checked||localStorage.getItem('oefenen-docent:pw'))localStorage.setItem('oefenen-docent:pw',pw);
+  $('inlog').hidden=true;$('dash').hidden=false;luisterKlassen();
+}
+$('btnInlog').onclick=()=>inloggen($('inPw').value);
+$('inPw').addEventListener('keydown',e=>{if(e.key==='Enter')inloggen($('inPw').value)});
+$('btnUit').onclick=()=>{localStorage.removeItem('oefenen-docent:pw');location.reload()};
+const ont=localStorage.getItem('oefenen-docent:pw');if(ont&&db){$('inOnthoud').checked=true;inloggen(ont,true)}
+
+/* ── paragrafen ── */
+const PARS=Object.keys(window.OEFENSETS||{});
+PARS.forEach(k=>$('selPar').insertAdjacentHTML('beforeend',`<option value="${k}">${esc(OEFENSETS[k].titel)}</option>`));
+$('selPar').onchange=teken;
+
+/* ── klassen ── */
+let KLASSEN={},NAMEN={},DATA={},luisteraars=[],SEL=null;
+function luisterKlassen(){
+  onValue(ref(db,'oefenen/docent/'+SL+'/klassen'),async s=>{
+    KLASSEN=s.val()||{};const sel=$('selKlas'),oud=sel.value||localStorage.getItem('oefenen-docent:klas');sel.innerHTML='';
+    const ids=Object.keys(KLASSEN).sort((a,b)=>KLASSEN[a].naam.localeCompare(KLASSEN[b].naam,'nl',{numeric:true}));
+    ids.forEach(id=>sel.insertAdjacentHTML('beforeend',`<option value="${id}">${esc(KLASSEN[id].naam)} (${Object.keys(KLASSEN[id].codes||{}).length})</option>`));
+    if(ids.includes(oud))sel.value=oud;
+    // namen ontsleutelen
+    for(const id of ids)for(const [c,v] of Object.entries(KLASSEN[id].codes||{}))if(v&&v.n&&NAMEN[c]===undefined)NAMEN[c]=await ontsleutel(v.n);
+    ['btnCodes','btnPrint','btnCsv'].forEach(b=>$(b).disabled=!ids.length);
+    kiesKlas();
+  });
+}
+$('selKlas').onchange=()=>{localStorage.setItem('oefenen-docent:klas',$('selKlas').value);SEL=null;kiesKlas()};
+function kiesKlas(){
+  luisteraars.forEach(r=>off(r));luisteraars=[];DATA={};
+  const id=$('selKlas').value;if(!id){teken();return}
+  Object.keys(KLASSEN[id].codes||{}).forEach(c=>{const r=ref(db,'oefenen/voortgang/'+c);luisteraars.push(r);onValue(r,s=>{DATA[c]=s.val();teken()})});
+  teken();
+}
+$('btnNieuweKlas').onclick=()=>{
+  melding(`<h2>Nieuwe klas</h2><label>Naam van de klas<input id="mlKlas" placeholder="bijv. 5V2 2026-2027"></label><div style="display:flex;gap:10px;margin-top:14px"><button id="mlOk">Aanmaken</button><button class="ghost" id="mlNee">Annuleren</button></div>`);
+  $('mlKlas').focus();$('mlNee').onclick=sluit;
+  $('mlOk').onclick=async()=>{const n=$('mlKlas').value.trim();if(!n)return;const id='k'+Date.now().toString(36);
+    await set(ref(db,'oefenen/docent/'+SL+'/klassen/'+id),{naam:n,gemaakt:Date.now()});localStorage.setItem('oefenen-docent:klas',id);sluit()};
+};
+
+/* ── codes aanmaken ── */
+const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const nieuweCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>ABC[b%ABC.length]).join('');
+$('btnCodes').onclick=()=>{
+  const id=$('selKlas').value;
+  melding(`<h2>Leerlingen toevoegen aan ${esc(KLASSEN[id].naam)}</h2>
+    <p class="hint">Eén naam per regel (plakken uit Magister mag). Iedere leerling krijgt een eigen code. De namen worden versleuteld opgeslagen: alleen met jouw wachtwoord zijn ze leesbaar. Liever geen namen? Vul dan alleen een aantal in.</p>
+    <textarea id="mlNamen" placeholder="Anna de Vries&#10;Bram Jansen&#10;…"></textarea>
+    <label style="margin-top:8px">…of alleen een aantal codes (zonder namen)<input id="mlAantal" type="number" min="1" max="60" style="width:7em"></label>
+    <div style="display:flex;gap:10px;margin-top:14px"><button id="mlOk">Codes maken</button><button class="ghost" id="mlNee">Annuleren</button></div><p class="hint" id="mlInfo"></p>`);
+  $('mlNee').onclick=sluit;
+  $('mlOk').onclick=async()=>{
+    let namen=$('mlNamen').value.split('\n').map(s=>s.trim()).filter(Boolean);
+    if(!namen.length){const n=parseInt($('mlAantal').value,10);if(!(n>0))return;namen=Array.from({length:Math.min(n,60)},()=>'')}
+    $('mlOk').disabled=true;const upd={};
+    for(let i=0;i<namen.length;i++){
+      $('mlInfo').textContent=`Code ${i+1} van ${namen.length}…`;
+      let c;for(let t=0;t<10;t++){c=nieuweCode();try{await set(ref(db,'oefenen/codes/'+c),{klas:KLASSEN[id].naam,gemaakt:Date.now()});break}catch(e){c=null}}
+      if(!c){$('mlInfo').textContent='Er ging iets mis bij het aanmaken. Staan de Firebase-regels goed?';$('mlOk').disabled=false;return}
+      upd[c]={t:Date.now()};if(namen[i]){upd[c].n=await versleutel(namen[i]);NAMEN[c]=namen[i]}
+    }
+    await update(ref(db,'oefenen/docent/'+SL+'/klassen/'+id+'/codes'),upd);sluit();
+  };
+};
+
+/* ── tabel ── */
+function setStatus(x){
+  if(!x||!(x.g+x.f))return x&&x.open?['c-niet','–']:['c-dicht','🔒'];
+  if(x.herh)return ['c-herh','↻ herhalen'];
+  if(x.klaar)return ['c-klaar','✓ beheerst'];
+  return ['c-bezig',`bezig · beste reeks ${x.best||0}`];
+}
+function rijen(){
+  const id=$('selKlas').value;if(!id)return [];
+  return Object.keys(KLASSEN[id].codes||{}).map(c=>({c,naam:NAMEN[c]||'',S:DATA[c]})).sort((a,b)=>(a.naam||'~').localeCompare(b.naam||'~','nl')||a.c.localeCompare(b.c));
+}
+function teken(){
+  const pk=$('selPar').value,def=OEFENSETS[pk];
+  $('thd').innerHTML=`<tr><th>Leerling</th><th>Code</th>${def.sets.map((s,i)=>`<th>${s.ic} ${i+1}. ${esc(s.naam)}</th>`).join('')}<th class="n">Goed</th><th class="n">Fout</th><th class="n">Dagen</th><th class="n">Pauzes</th><th>Laatst actief</th></tr>`;
+  const R=rijen();
+  if(!R.length){$('tb').innerHTML=`<tr><td colspan="${def.sets.length+7}" class="empty">${$('selKlas').value?'Nog geen leerlingen. Klik op “+ Leerlingen / codes”.':'Maak eerst een klas aan.'}</td></tr>`;tekenKlas();return}
+  $('tb').innerHTML=R.map(r=>{
+    const P=r.S&&r.S.par&&r.S.par[pk];let g=0,f=0;
+    const cellen=def.sets.map(s=>{const x=P&&P.sets&&P.sets[s.id];if(x){g+=x.g||0;f+=x.f||0}const [kl,t]=setStatus(x);return `<td><span class="chip ${kl}">${t}</span>${x&&(x.g+x.f)?`<div class="gf">${x.g} ✓ · ${x.f} ✗</div>`:''}</td>`}).join('');
+    const dagen=r.S&&r.S.dagen?Object.keys(r.S.dagen).length:0,oud=r.S&&r.S.laatst&&Date.now()-r.S.laatst>7*864e5;
+    const pauze=r.S&&r.S.pauzeTot>Date.now()?' ⏸':'';
+    return `<tr data-c="${r.c}" class="${SEL===r.c?'sel':''}"><td>${esc(r.naam)||'<span class="hint">(geen naam)</span>'}</td><td class="code">${fmtCode(r.c)}</td>${cellen}<td class="n">${g}</td><td class="n">${f}</td><td class="n">${dagen}</td><td class="n">${(r.S&&r.S.pauzes)||0}${pauze}</td><td class="${oud?'oud':''}">${r.S?geleden(r.S.laatst):'<span class="hint">nooit</span>'}</td></tr>`}).join('');
+  [...$('tb').querySelectorAll('tr[data-c]')].forEach(tr=>tr.onclick=()=>{SEL=tr.dataset.c;teken()});
+  tekenDetail();tekenKlas();
+}
+function vraagTitel(def,qid){for(const s of def.sets){const it=(s.items||s.templates).find(i=>i.id===qid);if(it)return {set:s,t:strip(it.titel||it.v)}}return {set:null,t:qid}}
+function dagGrafiek(dagen,n){
+  const nu=new Date();let max=1;const r=[];
+  for(let i=n-1;i>=0;i--){const d=new Date(nu);d.setDate(d.getDate()-i);const x=(dagen||{})[dagKey(d)]||{g:0,f:0};max=Math.max(max,x.g+x.f);r.push(x)}
+  return `<div class="dagen">${r.map(x=>`<div title="${x.g} goed, ${x.f} fout"><i class="g" style="height:${x.g/max*100}px"></i><i class="f" style="height:${x.f/max*100}px"></i></div>`).join('')}</div><div class="leg"><span>${n} dagen geleden</span><span>vandaag</span></div>`;
+}
+function tekenDetail(){
+  const el=$('detail');if(!SEL||!(KLASSEN[$('selKlas').value].codes||{})[SEL]){el.innerHTML='<h2>Leerling</h2><p class="hint">Klik op een leerling in de tabel voor details.</p>';return}
+  const pk=$('selPar').value,def=OEFENSETS[pk],S=DATA[SEL],P=S&&S.par&&S.par[pk];
+  let h=`<h2>${esc(NAMEN[SEL]||'(geen naam)')} <span class="code hint">${fmtCode(SEL)}</span></h2>`;
+  if(!S){el.innerHTML=h+'<p class="hint">Heeft nog niet ingelogd.</p>'+knoppen();koppel();return}
+  h+=`<p class="hint">Laatst actief: ${geleden(S.laatst)} · ${Object.keys(S.dagen||{}).length} dagen geoefend${S.pauzeTot>Date.now()?' · <b style="color:var(--org)">nu in pauze</b>':''}</p>`;
+  h+='<b>Activiteit, laatste 28 dagen</b>'+dagGrafiek(S.dagen,28);
+  if(P){h+='<table style="margin-top:12px;font-size:.95rem"><tr><th>Set</th><th>Status</th><th class="n">✓</th><th class="n">✗</th><th class="n">Nu op rij</th><th class="n">Beste reeks</th></tr>'+def.sets.map(s=>{const x=(P.sets||{})[s.id]||{};const [kl,t]=setStatus(x);return `<tr><td>${s.ic} ${esc(s.naam)}</td><td><span class="chip ${kl}">${t}</span></td><td class="n">${x.g||0}</td><td class="n">${x.f||0}</td><td class="n">${x.streak||0}</td><td class="n">${x.best||0}</td></tr>`}).join('')+'</table>';
+    const lastig=Object.entries(P.vragen||{}).filter(([,v])=>v.f>0).sort((a,b)=>b[1].f-a[1].f||(a[1].g-b[1].g)).slice(0,6);
+    if(lastig.length)h+='<p style="margin:14px 0 0"><b>Vaakst fout</b></p><ol class="lastig">'+lastig.map(([q,v])=>{const t=vraagTitel(def,q);return `<li>${esc(t.t)}<br><small>${t.set?t.set.naam:''} · ${v.f}× fout, ${v.g}× goed</small></li>`}).join('')+'</ol>';
+  }else h+='<p class="hint">Nog niet begonnen aan deze paragraaf.</p>';
+  el.innerHTML=h+knoppen();koppel();
+  function knoppen(){return `<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="ghost klein" id="dNaam">Naam wijzigen</button><button class="ghost klein" id="dWis">Voortgang wissen</button><button class="ghost klein" id="dDel" style="color:var(--red)">Code verwijderen</button></div>`}
+  function koppel(){
+    const kid=$('selKlas').value,c=SEL;
+    $('dNaam').onclick=async()=>{const n=prompt('Naam voor '+fmtCode(c),NAMEN[c]||'');if(n===null)return;NAMEN[c]=n.trim();await update(ref(db,`oefenen/docent/${SL}/klassen/${kid}/codes/${c}`),{n:n.trim()?await versleutel(n.trim()):null});teken()};
+    $('dWis').onclick=async()=>{if(!confirm(`Alle voortgang van ${NAMEN[c]||fmtCode(c)} wissen? Dit kan niet ongedaan worden gemaakt.`))return;await remove(ref(db,'oefenen/voortgang/'+c))};
+    $('dDel').onclick=async()=>{if(!confirm(`Code ${fmtCode(c)} (${NAMEN[c]||'geen naam'}) en alle voortgang verwijderen? De leerling kan daarna niet meer inloggen.`))return;
+      await remove(ref(db,'oefenen/voortgang/'+c));await remove(ref(db,`oefenen/docent/${SL}/klassen/${kid}/codes/${c}`));await remove(ref(db,'oefenen/codes/'+c));SEL=null};
+  }
+}
+function tekenKlas(){
+  const el=$('klasinfo'),pk=$('selPar').value,def=OEFENSETS[pk],R=rijen();
+  if(!R.length){el.innerHTML='<h2>Klas</h2><p class="hint">–</p>';return}
+  const begonnen=R.filter(r=>r.S&&r.S.par&&r.S.par[pk]).length;
+  const perSet=def.sets.map(s=>R.filter(r=>r.S&&r.S.par&&r.S.par[pk]&&r.S.par[pk].sets&&r.S.par[pk].sets[s.id]&&r.S.par[pk].sets[s.id].klaar).length);
+  const week=R.filter(r=>r.S&&r.S.laatst&&Date.now()-r.S.laatst<7*864e5).length;
+  const tot={};R.forEach(r=>{const P=r.S&&r.S.par&&r.S.par[pk];if(!P)return;Object.entries(P.vragen||{}).forEach(([q,v])=>{const t=tot[q]=tot[q]||{g:0,f:0,n:0};t.g+=v.g;t.f+=v.f;if(v.f)t.n++})});
+  const lastig=Object.entries(tot).filter(([,v])=>v.g+v.f>=3).sort((a,b)=>b[1].f/(b[1].g+b[1].f)-a[1].f/(a[1].g+a[1].f)).slice(0,6);
+  const nu=new Date(),dagen={};R.forEach(r=>Object.entries((r.S&&r.S.dagen)||{}).forEach(([d,x])=>{const t=dagen[d]=dagen[d]||{g:0,f:0};t.g+=x.g;t.f+=x.f}));
+  el.innerHTML=`<h2>${esc(KLASSEN[$('selKlas').value].naam)}</h2>
+    <p>${begonnen} van ${R.length} leerlingen begonnen aan ${esc(def.titel)} · ${week} actief in de afgelopen 7 dagen</p>
+    <table style="font-size:.95rem">${def.sets.map((s,i)=>`<tr><td>${s.ic} ${esc(s.naam)}</td><td class="n"><b>${perSet[i]}</b> / ${R.length} beheerst</td></tr>`).join('')}</table>
+    <p style="margin:14px 0 0"><b>Activiteit klas, laatste 28 dagen</b></p>${dagGrafiek(dagen,28)}
+    ${lastig.length?'<p style="margin:14px 0 0"><b>Lastigste vragen in deze klas</b></p><ol class="lastig">'+lastig.map(([q,v])=>{const t=vraagTitel(def,q);return `<li>${esc(t.t)}<br><small>${t.set?t.set.naam:''} · ${Math.round(v.f/(v.g+v.f)*100)}% fout · ${v.n} leerling(en)</small></li>`}).join('')+'</ol>':''}`;
+}
+
+/* ── printen en exporteren ── */
+$('btnPrint').onclick=()=>{
+  const k=KLASSEN[$('selKlas').value];
+  $('print').innerHTML=rijen().map(r=>`<div class="strook">${esc(r.naam)||'&nbsp;'} · ${esc(k.naam)}<br>Ga naar <u>storchart.github.io/oefenen.html</u><br>Jouw code: <b>${fmtCode(r.c)}</b></div>`).join('');
+  print();
+};
+$('btnCsv').onclick=()=>{
+  const pk=$('selPar').value,def=OEFENSETS[pk];
+  const kop=['naam','code',...def.sets.flatMap(s=>[s.naam+' status',s.naam+' goed',s.naam+' fout']),'dagen geoefend','pauzes','laatst actief'];
+  const regels=rijen().map(r=>{const P=r.S&&r.S.par&&r.S.par[pk];
+    return [r.naam,fmtCode(r.c),...def.sets.flatMap(s=>{const x=P&&P.sets&&P.sets[s.id];return [setStatus(x)[1],x?x.g:0,x?x.f:0]}),r.S?Object.keys(r.S.dagen||{}).length:0,r.S?r.S.pauzes||0:0,r.S&&r.S.laatst?new Date(r.S.laatst).toLocaleString('nl-NL'):'']});
+  const csv='﻿'+[kop,...regels].map(rr=>rr.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='oefenen-'+KLASSEN[$('selKlas').value].naam.replace(/[^\w-]+/g,'_')+'.csv';a.click();
+};
+setInterval(()=>{if(!$('dash').hidden)teken()},60000);
+</script>
+</body>
+</html>

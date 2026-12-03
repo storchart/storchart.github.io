@@ -14,6 +14,7 @@
   .tabs{display:flex;gap:8px;margin:0 0 16px}
   .tabs button{background:var(--card);color:var(--txt);border:1px solid var(--line);font-size:1.05rem;padding:10px 18px}
   .tabs button.aan{background:var(--grn);color:#04120a;border-color:var(--grn)}
+  .tabs a.tablink{background:var(--card);color:var(--txt);border:1px solid var(--line);font-size:1.05rem;padding:10px 18px;border-radius:8px;text-decoration:none}
   .sectie{display:none}.sectie.aan{display:block}
   .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
   label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--mut)}
@@ -67,7 +68,7 @@
 </head>
 <body>
 <h1>📡 Dashboard</h1>
-<div class="tabs"><button data-tab="er">🔒 Escape rooms</button><button data-tab="bk">🏔️ De Beklimming</button></div>
+<div class="tabs"><button data-tab="er">🔒 Escape rooms</button><button data-tab="bk">🏔️ De Beklimming</button><a class="tablink" href="oefenen-docent.html">🎯 Individueel oefenen</a></div>
 
 <!-- ════════ ESCAPE ROOMS ════════ -->
 <div class="sectie" id="tab-er">
@@ -149,7 +150,7 @@ const maakCode=()=>{const d=new Date(),abc='ABCDEFGHJKLMNPQRSTUVWXYZ';
 function tab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('aan',b.dataset.tab===t));
   document.querySelectorAll('.sectie').forEach(s=>s.classList.toggle('aan',s.id==='tab-'+t));try{localStorage.setItem('docent-tab',t)}catch(e){}}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
-tab((()=>{try{return localStorage.getItem('docent-tab')||'er'}catch(e){return'er'}})());
+tab(['er','bk'].includes(location.hash.slice(1))?location.hash.slice(1):(()=>{try{return localStorage.getItem('docent-tab')||'er'}catch(e){return'er'}})());
 
 /* firebase */
 const V='https://www.gstatic.com/firebasejs/10.12.2/';
