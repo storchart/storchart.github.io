@@ -170,7 +170,19 @@
 <script src="oefenen-vragen/v5-h9-3.js"></script>
 <script src="oefenen-vragen/v5-h9-4.js"></script>
 <script src="oefenen-vragen/v5-h9-toets.js"></script>
+<script src="oefenen-vragen/v6-h14-1.js"></script>
+<script src="oefenen-vragen/v6-h14-2.js"></script>
+<script src="oefenen-vragen/v6-h14-3.js"></script>
+<script src="oefenen-vragen/v6-h14-4.js"></script>
+<script src="oefenen-vragen/v6-h14-toets.js"></script>
 <script src="oefenen-vragen/vaardigheden.js"></script>
+<script src="oefenen-vragen/h4-h3-1.js"></script>
+<script src="oefenen-vragen/h4-h3-2.js"></script>
+<script src="oefenen-vragen/h4-h3-3.js"></script>
+<script src="oefenen-vragen/h4-h3-4.js"></script>
+<script src="oefenen-vragen/h4-h3-5.js"></script>
+<script src="oefenen-vragen/h4-h3-toets.js"></script>
+<script src="oefenen-vragen/vaardigheden-havo.js"></script>
 
 <script type="module">
 /* ═══════════════════ INSTELLINGEN ═══════════════════ */
@@ -193,25 +205,43 @@ const REGELS={
   TERUG_NA:3,          // een foute vraag komt na zoveel andere vragen terug
   OPWARM:3             // herhaalvragen bij terugkomst op een nieuwe dag
 };
-/* Menu: eerst een hoofdstuk kiezen, dan een blok. sleutel = naam van de vragenset (window.OEFENSETS[...]) of null = nog niet beschikbaar */
-const HOOFDSTUKKEN=[
-  {id:'v5h8',titel:'VWO 5 · Hoofdstuk 8',naam:'Energie',ic:'⚡',k:'#58a6ff',blokken:[
-    {sleutel:'v5h8-1',titel:'§8.1',sub:'Energieomzettingen',ic:'🔄',k:'#58a6ff'},
-    {sleutel:'v5h8-2',titel:'§8.2',sub:'Arbeid en energieomzetting',ic:'🏗️',k:'#58a6ff'},
-    {sleutel:'v5h8-3',titel:'§8.3',sub:'De wet van arbeid en kinetische energie',ic:'🚗',k:'#58a6ff'},
-    {sleutel:'v5h8-4',titel:'§8.4',sub:'Vermogen',ic:'⚡',k:'#58a6ff'},
-    {sleutel:'v5h8-5',titel:'§8.5',sub:'Rendement en chemische energie',ic:'🔥',k:'#58a6ff'},
-    {sleutel:'v5h8-toets',titel:'Heel hoofdstuk 8',sub:'Toets: gemengde vragen op examenniveau',ic:'📚',k:'#e3b341'}]},
-  {id:'v5h9',titel:'VWO 5 · Hoofdstuk 9',naam:'Elektrische velden',ic:'🔌',k:'#39c5cf',blokken:[
-    {sleutel:'v5h9-1',titel:'§9.1',sub:'Elektrische lading',ic:'🎈',k:'#39c5cf'},
-    {sleutel:'v5h9-2',titel:'§9.2',sub:'Elektrische kracht',ic:'🧲',k:'#39c5cf'},
-    {sleutel:'v5h9-3',titel:'§9.3',sub:'Elektrisch veld en spanning',ic:'🌩️',k:'#39c5cf'},
-    {sleutel:'v5h9-4',titel:'§9.4',sub:'Energie en versnellen',ic:'🚀',k:'#39c5cf'},
-    {sleutel:'v5h9-toets',titel:'Heel hoofdstuk 9',sub:'Toets: gemengde vragen op examenniveau',ic:'📚',k:'#e3b341'}]}
-];
-/* blokken die los van een hoofdstuk staan (op het startscherm) */
-const ALGEMEEN=[
-  {sleutel:'vaardigheden',titel:'Algemene vaardigheden',sub:'Formules, eenheden, omrekenen, diagrammen, rechte lijnen, verbanden, goniometrie, significantie',ic:'🧰',k:'#bc8cff'}
+/* Menu: eerst het niveau (HAVO/VWO), dan een hoofdstuk, dan een blok.
+   sleutel = naam van de vragenset (window.OEFENSETS[...]) of null = nog niet beschikbaar */
+const NIVEAUS=[
+  {id:'havo',titel:'HAVO',sub:'Havo 4 en havo 5',ic:'📘',k:'#f0883e',hoofdstukken:[
+    {id:'h4h3',titel:'HAVO 4 · Hoofdstuk 3',naam:'Kracht en beweging',ic:'🏋️',k:'#f0883e',blokken:[
+      {sleutel:'h4h3-1',titel:'§3.1',sub:'Eigenschappen van krachten',ic:'➡️',k:'#f0883e'},
+      {sleutel:'h4h3-2',titel:'§3.2',sub:'De eerste wet van Newton',ic:'⚖️',k:'#f0883e'},
+      {sleutel:'h4h3-3',titel:'§3.3',sub:'De tweede wet van Newton',ic:'🚀',k:'#f0883e'},
+      {sleutel:'h4h3-4',titel:'§3.4',sub:'De derde wet van Newton',ic:'⛸️',k:'#f0883e'},
+      {sleutel:'h4h3-5',titel:'§3.5',sub:'Weerstandskrachten',ic:'🪂',k:'#f0883e'},
+      {sleutel:'h4h3-toets',titel:'Heel hoofdstuk 3',sub:'Toets: gemengde vragen op examenniveau',ic:'📚',k:'#e3b341'}]}
+  ],algemeen:[
+    {sleutel:'vaardigheden-havo',titel:'Algemene vaardigheden',sub:'Formules, eenheden, omrekenen, diagrammen, verbanden, vectoren tekenen, significantie',ic:'🧰',k:'#bc8cff'}
+  ]},
+  {id:'vwo',titel:'VWO',sub:'Vwo 4, 5 en 6',ic:'📗',k:'#58a6ff',hoofdstukken:[
+    {id:'v5h8',titel:'VWO 5 · Hoofdstuk 8',naam:'Energie',ic:'⚡',k:'#58a6ff',blokken:[
+      {sleutel:'v5h8-1',titel:'§8.1',sub:'Energieomzettingen',ic:'🔄',k:'#58a6ff'},
+      {sleutel:'v5h8-2',titel:'§8.2',sub:'Arbeid en energieomzetting',ic:'🏗️',k:'#58a6ff'},
+      {sleutel:'v5h8-3',titel:'§8.3',sub:'De wet van arbeid en kinetische energie',ic:'🚗',k:'#58a6ff'},
+      {sleutel:'v5h8-4',titel:'§8.4',sub:'Vermogen',ic:'⚡',k:'#58a6ff'},
+      {sleutel:'v5h8-5',titel:'§8.5',sub:'Rendement en chemische energie',ic:'🔥',k:'#58a6ff'},
+      {sleutel:'v5h8-toets',titel:'Heel hoofdstuk 8',sub:'Toets: gemengde vragen op examenniveau',ic:'📚',k:'#e3b341'}]},
+    {id:'v5h9',titel:'VWO 5 · Hoofdstuk 9',naam:'Elektrische velden',ic:'🔌',k:'#39c5cf',blokken:[
+      {sleutel:'v5h9-1',titel:'§9.1',sub:'Elektrische lading',ic:'🎈',k:'#39c5cf'},
+      {sleutel:'v5h9-2',titel:'§9.2',sub:'Elektrische kracht',ic:'🧲',k:'#39c5cf'},
+      {sleutel:'v5h9-3',titel:'§9.3',sub:'Elektrisch veld en spanning',ic:'🌩️',k:'#39c5cf'},
+      {sleutel:'v5h9-4',titel:'§9.4',sub:'Energie en versnellen',ic:'🚀',k:'#39c5cf'},
+      {sleutel:'v5h9-toets',titel:'Heel hoofdstuk 9',sub:'Toets: gemengde vragen op examenniveau',ic:'📚',k:'#e3b341'}]},
+    {id:'v6h14',titel:'VWO 6 · Hoofdstuk 14',naam:'Astrofysica',ic:'🌟',k:'#a371f7',blokken:[
+      {sleutel:'v6h14-1',titel:'§14.1',sub:'Energie van sterren',ic:'☀️',k:'#a371f7'},
+      {sleutel:'v6h14-2',titel:'§14.2',sub:'Dopplereffect',ic:'🌌',k:'#a371f7'},
+      {sleutel:'v6h14-3',titel:'§14.3',sub:'Stralingsvermogen',ic:'🔆',k:'#a371f7'},
+      {sleutel:'v6h14-4',titel:'§14.4',sub:'Kenmerken van sterren',ic:'⭐',k:'#a371f7'},
+      {sleutel:'v6h14-toets',titel:'Heel hoofdstuk 14',sub:'Toets: gemengde vragen op examenniveau',ic:'📚',k:'#e3b341'}]}
+  ],algemeen:[
+    {sleutel:'vaardigheden',titel:'Algemene vaardigheden',sub:'Formules, eenheden, omrekenen, diagrammen, rechte lijnen, verbanden, goniometrie, significantie',ic:'🧰',k:'#bc8cff'}
+  ]}
 ];
 
 /* ═══════════════════ HULPFUNCTIES ═══════════════════ */
@@ -234,7 +264,7 @@ const EH={
   'kg':{d:'m',f:1},'g':{d:'m',f:1e-3},
   'm':{d:'L',f:1},'cm':{d:'L',f:0.01},'mm':{d:'L',f:0.001},'km':{d:'L',f:1000},
   'm s⁻¹':{d:'v',f:1},'km h⁻¹':{d:'v',f:1/3.6},
-  'N m⁻¹':{d:'C',f:1},
+  'N m⁻¹':{d:'C',f:1},'kN m⁻¹':{d:'C',f:1e3},
   '%':{d:'pct',f:1},
   'N':{d:'F',f:1},'C':{d:'Q',f:1},'mC':{d:'Q',f:1e-3},'kN':{d:'F',f:1e3},'W':{d:'P',f:1},'kW':{d:'P',f:1e3},'MW':{d:'P',f:1e6},'min':{d:'t',f:60},'h':{d:'t',f:3600},'L':{d:'V',f:1e-3},'m³':{d:'V',f:1},'°':{d:'hoek',f:1},'s':{d:'t',f:1},'m s⁻²':{d:'a',f:1},'kg m⁻³':{d:'rho',f:1},
   /* H9 elektrische velden */
@@ -243,10 +273,15 @@ const EH={
   'N C⁻¹':{d:'Ev',f:1},'kN C⁻¹':{d:'Ev',f:1e3},'V m⁻¹':{d:'Ev',f:1},'kV m⁻¹':{d:'Ev',f:1e3},'MV m⁻¹':{d:'Ev',f:1e6},
   'eV':{d:'E',f:1.602e-19},'keV':{d:'E',f:1.602e-16},'MeV':{d:'E',f:1.602e-13},'GJ':{d:'E',f:1e9},'µJ':{d:'E',f:1e-6},
   'ms':{d:'t',f:1e-3},'µs':{d:'t',f:1e-6},'mg':{d:'m',f:1e-6},'nm':{d:'L',f:1e-9},'pm':{d:'L',f:1e-12},
-  'C m⁻²':{d:'sig',f:1},'Hz':{d:'f',f:1},'MHz':{d:'f',f:1e6}
+  'C m⁻²':{d:'sig',f:1},'Hz':{d:'f',f:1},'MHz':{d:'f',f:1e6},
+  /* H14 astrofysica */
+  'K':{d:'temp',f:1},'µm':{d:'L',f:1e-6},'W m⁻²':{d:'I',f:1},'kW m⁻²':{d:'I',f:1e3},'km s⁻¹':{d:'v',f:1e3},
+  'u':{d:'m',f:1.66054e-27},'jaar':{d:'t',f:3.156e7},'dag':{d:'t',f:86400},
+  'lichtjaar':{d:'L',f:9.461e15},'pc':{d:'L',f:3.086e16},'Mpc':{d:'L',f:3.086e22},'AE':{d:'L',f:1.496e11},'R☉':{d:'L',f:6.96e8},
+  's⁻¹':{d:'H',f:1},'km s⁻¹ Mpc⁻¹':{d:'H',f:1e3/3.086e22}
 };
-const STANDAARD={E:['J','kJ'],m:['kg','g'],L:['m','cm'],v:['m s⁻¹','km h⁻¹'],C:['N m⁻¹'],pct:['%'],F:['N'],P:['W','kW'],t:['s'],V:['m³','L'],hoek:['°'],a:['m s⁻²'],Q:['C','µC'],U:['V','kV'],Ev:['N C⁻¹','V m⁻¹'],sig:['C m⁻²'],f:['Hz']};
-const AFLEID=['J','kJ','kWh','kg','g','m','cm','m s⁻¹','km h⁻¹','N m⁻¹','N','W','kW','s','m s⁻²','%','L','V','kV','N C⁻¹','µC','nC','mN','eV','C m⁻²'];
+const STANDAARD={E:['J','kJ'],m:['kg','g'],L:['m','cm'],v:['m s⁻¹','km h⁻¹'],C:['N m⁻¹'],pct:['%'],F:['N'],P:['W','kW'],t:['s'],V:['m³','L'],hoek:['°'],a:['m s⁻²'],Q:['C','µC'],U:['V','kV'],Ev:['N C⁻¹','V m⁻¹'],sig:['C m⁻²'],f:['Hz'],temp:['K'],I:['W m⁻²'],H:['s⁻¹']};
+const AFLEID=['J','kJ','kWh','kg','g','m','cm','m s⁻¹','km h⁻¹','N m⁻¹','N','W','kW','s','m s⁻²','%','L','V','kV','N C⁻¹','µC','nC','mN','eV','C m⁻²','K','W m⁻²','km s⁻¹','nm','jaar'];
 function eenheidOpties(dim,goed){const andere=schud(AFLEID.filter(u=>EH[u].d!==dim)).slice(0,3);return schud([goed,...andere])}
 /* invoer lezen: 1,8 · 1.8e3 · 1,8·10^3 · 1,8*10^3 · 1,8 x 10^3 */
 function leesGetal(str){
@@ -360,10 +395,12 @@ async function login(code,stil){
 $('btnLogin').onclick=()=>login($('inCode').value);
 $('inCode').addEventListener('keydown',e=>{if(e.key==='Enter')login($('inCode').value)});
 $('inCode').addEventListener('input',e=>{let v=schoon(e.target.value).slice(0,6);if(v.length>3)v=v.slice(0,3)+'-'+v.slice(3);e.target.value=v});
-$('uitlog').onclick=()=>{localStorage.removeItem('oefenen:code');CODE=null;S=null;$('kopRechts').hidden=true;$('inCode').value='';toon('login')};
+$('uitlog').onclick=()=>{localStorage.removeItem('oefenen:code');CODE=null;S=null;NIV=null;HK=null;$('kopRechts').hidden=true;$('inCode').value='';toon('login')};
 
 /* ═══════════════════ MENU ═══════════════════ */
-let HK=null;      // gekozen hoofdstuk (null = startscherm)
+let NIV=null;     // gekozen niveau (null = niveaukeuze)
+let HK=null;      // gekozen hoofdstuk (null = lijst met hoofdstukken)
+const niveau=()=>NIVEAUS.find(n=>n.id===NIV);
 function blokLabel(b){
   if(OEFENSETS[b.sleutel].type==='toets'){const T=((S.toetsen||{})[b.sleutel])||[];return T.length?`<span class="label blu">${T.length}× gemaakt · beste ${Math.max(...T.map(x=>Math.round(x.g/x.n*100)))}%</span>`:'<span class="label">nog niet gemaakt</span>'}
   const P=parStaat(b.sleutel),sets=OEFENSETS[b.sleutel].sets,n=sets.length,k=sets.filter(s=>P.sets[s.id].klaar).length;
@@ -379,23 +416,33 @@ function hkVoortgang(h){
   let n=0,k=0,bezig=0;h.blokken.forEach(b=>{const D=b.sleutel&&window.OEFENSETS[b.sleutel];if(!D||D.type==='toets')return;const P=parStaat(b.sleutel);D.sets.forEach(st=>{n++;if(P.sets[st.id].klaar)k++;if(P.sets[st.id].g+P.sets[st.id].f)bezig++})});
   return !n?'<span class="label">binnenkort</span>':k===n?'<span class="label grn">✓ alles beheerst</span>':k?`<span class="label blu">${k} van ${n} sets beheerst</span>`:bezig?'<span class="label org">bezig</span>':'<span class="label">nog niet begonnen</span>';
 }
-function toonStart(){
-  HK=null;$('menuTitel').textContent='🎯 Kies een hoofdstuk';$('menuTerug').hidden=true;
+function toonNiveaus(){
+  NIV=null;HK=null;$('menuTitel').textContent='🎯 Kies je niveau';$('menuTerug').hidden=true;
   const g=$('blokken');g.innerHTML='';
-  HOOFDSTUKKEN.forEach(h=>{const el=document.createElement('button');el.className='blok';el.style.setProperty('--k',h.k);
+  NIVEAUS.forEach(n=>{const el=document.createElement('button');el.className='blok';el.style.setProperty('--k',n.k);
+    el.innerHTML=`<span class="ic">${n.ic}</span><b>${n.titel}</b><small>${n.sub}</small>${hkVoortgang({blokken:n.hoofdstukken.flatMap(h=>h.blokken)})}`;
+    el.onclick=()=>{NIV=n.id;HK=null;toonStart()};g.appendChild(el)});
+  toon('menu');
+}
+function toonStart(){
+  const n=niveau();if(!n)return toonNiveaus();
+  HK=null;$('menuTitel').textContent=`${n.ic} ${n.titel} – kies een hoofdstuk`;$('menuTerug').hidden=false;$('menuTerug').textContent='← kies een ander niveau';
+  const g=$('blokken');g.innerHTML='';
+  n.hoofdstukken.forEach(h=>{const el=document.createElement('button');el.className='blok';el.style.setProperty('--k',h.k);
     el.innerHTML=`<span class="ic">${h.ic}</span><b>${h.titel}</b><small>${h.naam}</small>${hkVoortgang(h)}`;
     el.onclick=()=>{HK=h.id;toonMenu()};g.appendChild(el)});
-  ALGEMEEN.forEach(b=>g.appendChild(blokKnop(b,()=>{HK=null;openPar(b.sleutel)})));
+  n.algemeen.forEach(b=>g.appendChild(blokKnop(b,()=>{HK=null;openPar(b.sleutel)})));
   toon('menu');
 }
 function toonMenu(){
-  const h=HOOFDSTUKKEN.find(x=>x.id===HK);if(!h)return toonStart();
-  $('menuTitel').textContent=`${h.ic} ${h.titel} – ${h.naam}`;$('menuTerug').hidden=false;
+  const n=niveau();if(!n)return toonNiveaus();
+  const h=n.hoofdstukken.find(x=>x.id===HK);if(!h)return toonStart();
+  $('menuTitel').textContent=`${h.ic} ${h.titel} – ${h.naam}`;$('menuTerug').hidden=false;$('menuTerug').textContent='← alle hoofdstukken';
   const g=$('blokken');g.innerHTML='';
   h.blokken.forEach(b=>g.appendChild(blokKnop(b)));
   toon('menu');
 }
-$('menuTerug').onclick=toonStart;
+$('menuTerug').onclick=()=>{if(HK){HK=null;toonStart()}else toonNiveaus()};
 
 /* ═══════════════════ PARAGRAAF ═══════════════════ */
 let PK=null;      // sleutel paragraaf

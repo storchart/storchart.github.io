@@ -14,6 +14,7 @@
   .sub{color:var(--mut);margin:0 0 16px}
   a{color:var(--blu)}
   .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+  .vink span{display:flex;align-items:center;gap:6px;color:var(--txt);padding:8px 0;cursor:pointer}.vink input{width:auto;margin:0}
   label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--mut)}
   label.rij{flex-direction:row;align-items:center;gap:6px}
   select,input,textarea{font:inherit;font-size:1.05rem;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--txt)}
@@ -92,6 +93,7 @@
   <div class="bar">
     <label>Klas <select id="selKlas"></select></label>
     <label>Paragraaf <select id="selPar"></select></label>
+    <label class="vink"><span><input type="checkbox" id="chkActief"> Verberg leerlingen die nog nooit actief waren</span></label>
     <button class="ghost" id="btnNieuweKlas">+ Nieuwe klas</button>
     <button class="ghost" id="btnCodes" disabled>+ Leerlingen / codes</button>
     <button class="ghost" id="btnPrint" disabled>🖨 Codes printen</button>
@@ -126,7 +128,19 @@
 <script src="oefenen-vragen/v5-h9-3.js"></script>
 <script src="oefenen-vragen/v5-h9-4.js"></script>
 <script src="oefenen-vragen/v5-h9-toets.js"></script>
+<script src="oefenen-vragen/v6-h14-1.js"></script>
+<script src="oefenen-vragen/v6-h14-2.js"></script>
+<script src="oefenen-vragen/v6-h14-3.js"></script>
+<script src="oefenen-vragen/v6-h14-4.js"></script>
+<script src="oefenen-vragen/v6-h14-toets.js"></script>
 <script src="oefenen-vragen/vaardigheden.js"></script>
+<script src="oefenen-vragen/h4-h3-1.js"></script>
+<script src="oefenen-vragen/h4-h3-2.js"></script>
+<script src="oefenen-vragen/h4-h3-3.js"></script>
+<script src="oefenen-vragen/h4-h3-4.js"></script>
+<script src="oefenen-vragen/h4-h3-5.js"></script>
+<script src="oefenen-vragen/h4-h3-toets.js"></script>
+<script src="oefenen-vragen/vaardigheden-havo.js"></script>
 
 <script type="module">
 const firebaseConfig={
@@ -198,7 +212,12 @@ const ont=localStorage.getItem('oefenen-docent:pw');if(ont&&db){$('inOnthoud').c
 
 /* ── paragrafen ── */
 const PARS=Object.keys(window.OEFENSETS||{});
-PARS.forEach(k=>$('selPar').insertAdjacentHTML('beforeend',`<option value="${k}">${esc(OEFENSETS[k].titel)}</option>`));
+/* gegroepeerd per niveau/hoofdstuk, afgeleid uit de sleutel (v5h8-1 → VWO 5 · H8, h4h3-2 → HAVO 4 · H3) */
+const groepVan=k=>{if(k==='vaardigheden')return 'VWO · Algemeen';if(k==='vaardigheden-havo')return 'HAVO · Algemeen';
+  const m=k.match(/^([hv])(\d)h(\d+)/);return m?`${m[1]==='h'?'HAVO':'VWO'} ${m[2]} · H${m[3]}`:'Overig'};
+const GROEPEN={};PARS.forEach(k=>(GROEPEN[groepVan(k)]=GROEPEN[groepVan(k)]||[]).push(k));
+Object.keys(GROEPEN).sort((x,y)=>(x.startsWith('HAVO')?0:1)-(y.startsWith('HAVO')?0:1)||x.localeCompare(y)).forEach(gn=>
+  $('selPar').insertAdjacentHTML('beforeend',`<optgroup label="${esc(gn)}">${GROEPEN[gn].map(k=>`<option value="${k}">${esc(OEFENSETS[k].titel)}</option>`).join('')}</optgroup>`));
 $('selPar').onchange=teken;
 
 /* ── klassen ── */
@@ -265,18 +284,24 @@ function rijen(){
   const id=$('selKlas').value;if(!id)return [];
   return Object.keys(KLASSEN[id].codes||{}).map(c=>({c,naam:NAMEN[c]||'',S:DATA[c]})).sort((a,b)=>(a.naam||'~').localeCompare(b.naam||'~','nl')||a.c.localeCompare(b.c));
 }
+/* nooit actief = nog geen enkele vraag beantwoord */
+const ooitActief=r=>!!(r.S&&(r.S.laatst||Object.keys(r.S.dagen||{}).length));
+$('chkActief').checked=localStorage.getItem('oefenen-docent:verberg')==='1';
+$('chkActief').onchange=()=>{localStorage.setItem('oefenen-docent:verberg',$('chkActief').checked?'1':'0');teken()};
+function zichtbaar(R){return $('chkActief').checked?R.filter(ooitActief):R}
+function verborgenRij(R,V,kol){const n=R.length-V.length;return n?`<tr><td colspan="${kol}" class="hint" style="padding:8px">${n} leerling${n>1?'en':''} die nog nooit actief ${n>1?'waren':'was'} verborgen.</td></tr>`:''}
 function teken(){
   const pk=$('selPar').value,def=OEFENSETS[pk];
   if(def.type==='toets')return tekenToets(pk,def);
   $('thd').innerHTML=`<tr><th>Leerling</th><th>Code</th>${def.sets.map((s,i)=>`<th>${s.ic} ${i+1}. ${esc(s.naam)}</th>`).join('')}<th class="n">Goed</th><th class="n">Fout</th><th class="n">Dagen</th><th class="n">Pauzes</th><th>Laatst actief</th></tr>`;
-  const R=rijen();
+  const R=rijen(),V=zichtbaar(R);
   if(!R.length){$('tb').innerHTML=`<tr><td colspan="${def.sets.length+7}" class="empty">${$('selKlas').value?'Nog geen leerlingen. Klik op “+ Leerlingen / codes”.':'Maak eerst een klas aan.'}</td></tr>`;tekenKlas();return}
-  $('tb').innerHTML=R.map(r=>{
+  $('tb').innerHTML=V.map(r=>{
     const P=r.S&&r.S.par&&r.S.par[pk];let g=0,f=0;
     const cellen=def.sets.map(s=>{const x=P&&P.sets&&P.sets[s.id];if(x){g+=x.g||0;f+=x.f||0}const [kl,t]=setStatus(x);return `<td><span class="chip ${kl}">${t}</span>${x&&(x.g+x.f)?`<div class="gf">${x.g} ✓ · ${x.f} ✗</div>`:''}</td>`}).join('');
     const dagen=r.S&&r.S.dagen?Object.keys(r.S.dagen).length:0,oud=r.S&&r.S.laatst&&Date.now()-r.S.laatst>7*864e5;
     const pauze=r.S&&r.S.pauzeTot>Date.now()?' ⏸':'';
-    return `<tr data-c="${r.c}" class="${SEL===r.c?'sel':''}"><td>${esc(r.naam)||'<span class="hint">(geen naam)</span>'}</td><td class="code">${fmtCode(r.c)}</td>${cellen}<td class="n">${g}</td><td class="n">${f}</td><td class="n">${dagen}</td><td class="n">${(r.S&&r.S.pauzes)||0}${pauze}</td><td class="${oud?'oud':''}">${r.S?geleden(r.S.laatst):'<span class="hint">nooit</span>'}</td></tr>`}).join('');
+    return `<tr data-c="${r.c}" class="${SEL===r.c?'sel':''}"><td>${esc(r.naam)||'<span class="hint">(geen naam)</span>'}</td><td class="code">${fmtCode(r.c)}</td>${cellen}<td class="n">${g}</td><td class="n">${f}</td><td class="n">${dagen}</td><td class="n">${(r.S&&r.S.pauzes)||0}${pauze}</td><td class="${oud?'oud':''}">${r.S?geleden(r.S.laatst):'<span class="hint">nooit</span>'}</td></tr>`}).join('')+verborgenRij(R,V,def.sets.length+7);
   [...$('tb').querySelectorAll('tr[data-c]')].forEach(tr=>tr.onclick=()=>{SEL=tr.dataset.c;teken()});
   tekenDetail();tekenKlas();
 }
@@ -333,11 +358,11 @@ function toetsDelen(def){return def.delen.map(d=>({k:d.par,naam:OEFENSETS[d.par]
 function tekenToets(pk,def){
   const delen=toetsDelen(def);
   $('thd').innerHTML=`<tr><th>Leerling</th><th>Code</th><th class="n">Pogingen</th><th>Laatste</th><th>Beste</th>${delen.map(d=>`<th>${esc(d.naam)}</th>`).join('')}<th>Laatst gemaakt</th></tr>`;
-  const R=rijen();
+  const R=rijen(),V=zichtbaar(R);
   if(!R.length){$('tb').innerHTML=`<tr><td colspan="${delen.length+6}" class="empty">Nog geen leerlingen.</td></tr>`;tekenToetsKlas();return}
-  $('tb').innerHTML=R.map(r=>{const T=(r.S&&r.S.toetsen&&r.S.toetsen[pk])||[];const L=T[T.length-1];
+  $('tb').innerHTML=V.map(r=>{const T=(r.S&&r.S.toetsen&&r.S.toetsen[pk])||[];const L=T[T.length-1];
     const beste=T.length?Math.max(...T.map(x=>pct(x.g,x.n))):null;
-    return `<tr data-c="${r.c}" class="${SEL===r.c?'sel':''}"><td>${esc(r.naam)||'<span class="hint">(geen naam)</span>'}</td><td class="code">${fmtCode(r.c)}</td><td class="n">${T.length}</td><td>${L?pctChip(pct(L.g,L.n))+` <span class="gf">${L.g}/${L.n}</span>`:pctChip(null)}</td><td>${pctChip(beste)}</td>${delen.map(d=>`<td>${L&&L.per&&L.per[d.k]?pctChip(pct(L.per[d.k].g,L.per[d.k].n)):pctChip(null)}</td>`).join('')}<td>${L?geleden(L.t):'<span class="hint">nooit</span>'}</td></tr>`}).join('');
+    return `<tr data-c="${r.c}" class="${SEL===r.c?'sel':''}"><td>${esc(r.naam)||'<span class="hint">(geen naam)</span>'}</td><td class="code">${fmtCode(r.c)}</td><td class="n">${T.length}</td><td>${L?pctChip(pct(L.g,L.n))+` <span class="gf">${L.g}/${L.n}</span>`:pctChip(null)}</td><td>${pctChip(beste)}</td>${delen.map(d=>`<td>${L&&L.per&&L.per[d.k]?pctChip(pct(L.per[d.k].g,L.per[d.k].n)):pctChip(null)}</td>`).join('')}<td>${L?geleden(L.t):'<span class="hint">nooit</span>'}</td></tr>`}).join('')+verborgenRij(R,V,delen.length+6);
   [...$('tb').querySelectorAll('tr[data-c]')].forEach(tr=>tr.onclick=()=>{SEL=tr.dataset.c;teken()});
   tekenToetsDetail();tekenToetsKlas();
 }
