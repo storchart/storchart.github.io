@@ -382,7 +382,7 @@ function toonPar(){
   $('parHint').hidden=!!OEFENSETS[PK].alleOpen;
   const k=PK,def=OEFENSETS[k],P=parStaat(k);$('parTitel').textContent=def.titel;$('parSub').textContent='Boek: '+def.boek;
   const g=$('sets');g.innerHTML='';
-  def.sets.forEach((st,i)=>{const x=P.sets[st.id];const el=document.createElement('button');el.className='blok';el.style.setProperty('--k',['#58a6ff','#3fb950','#e3b341','#f0883e'][i]);el.disabled=!x.open;
+  def.sets.forEach((st,i)=>{const x=P.sets[st.id];const el=document.createElement('button');el.className='blok';el.style.setProperty('--k',['#58a6ff','#3fb950','#e3b341','#f0883e','#bc8cff','#39c5cf','#f778ba','#a5d6ff'][i%8]);el.disabled=!x.open;
     const label=!x.open?'<span class="label">🔒 op slot</span>':x.herh?'<span class="label red">↻ herhaling nodig</span>':x.klaar?'<span class="label grn">✓ beheerst</span>':(x.g+x.f)?'<span class="label org">bezig</span>':'<span class="label blu">open</span>';
     const dots=Array.from({length:REGELS.OP_RIJ},(_,j)=>`<i class="${j<Math.min(x.streak,REGELS.OP_RIJ)?'v':''}"></i>`).join('');
     el.innerHTML=`<span class="ic">${st.ic}</span><b>${i+1}. ${st.naam}</b><small>${st.info}</small>${label}${x.open?`<div class="stippen" title="op rij goed">${dots}</div><small>${x.g} goed · ${x.f} fout</small>`:''}`;
