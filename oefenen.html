@@ -203,7 +203,8 @@ const REGELS={
   MARGE:0.02,          // toegestane afwijking rekenvragen (2%)
   SIG_STRENG:true,     // verkeerd aantal significante cijfers = fout
   TERUG_NA:3,          // een foute vraag komt na zoveel andere vragen terug
-  OPWARM:3             // herhaalvragen bij terugkomst op een nieuwe dag
+  OPWARM:3,            // herhaalvragen bij terugkomst op een nieuwe dag
+  ACTIEF_GAT:5         // actieve tijd: een pauze tussen twee handelingen van langer dan zoveel minuten telt niet mee
 };
 /* Menu: eerst het niveau (HAVO/VWO), dan een hoofdstuk, dan een blok.
    sleutel = naam van de vragenset (window.OEFENSETS[...]) of null = nog niet beschikbaar */
@@ -370,6 +371,22 @@ function bewaar(){
   },300);
 }
 
+/* ═══════════════════ TIJD ═══════════════════
+   S.tijd[dag] = {a: actieve seconden, o: seconden dat de pagina zichtbaar openstond (ingelogd)}.
+   Actief = tijd tussen twee handelingen (klikken/typen) die hooguit REGELS.ACTIEF_GAT minuten uit elkaar liggen.
+   Tijd wordt apart opgeslagen en verandert 'laatst actief' niet. */
+let laatsteActie=0,tijdT=null;
+function tijdDag(){const d=vandaag();S.tijd=S.tijd||{};return S.tijd[d]=S.tijd[d]||{a:0,o:0}}
+function slaTijdOp(){clearTimeout(tijdT);tijdT=null;if(!S||!CODE)return;
+  try{localStorage.setItem('oefenen:'+CODE,JSON.stringify(S))}catch(e){}
+  if(db)fb.set(fb.ref(db,'oefenen/voortgang/'+CODE+'/tijd'),S.tijd||{}).catch(e=>console.warn(e))}
+function bewaarTijd(){if(!tijdT)tijdT=setTimeout(slaTijdOp,20000)}
+function actie(){if(!S||!CODE)return;const nu=Date.now(),gat=nu-laatsteActie;
+  if(laatsteActie&&gat<=REGELS.ACTIEF_GAT*60000){tijdDag().a+=Math.round(gat/1000);bewaarTijd()}laatsteActie=nu}
+document.addEventListener('pointerdown',actie,true);document.addEventListener('keydown',actie,true);
+setInterval(()=>{if(S&&CODE&&document.visibilityState==='visible'){tijdDag().o+=30;bewaarTijd()}},30000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){laatsteActie=0;if(tijdT)slaTijdOp()}});
+
 /* ═══════════════════ INLOGGEN ═══════════════════ */
 const schoon=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 async function login(code,stil){
@@ -395,7 +412,7 @@ async function login(code,stil){
 $('btnLogin').onclick=()=>login($('inCode').value);
 $('inCode').addEventListener('keydown',e=>{if(e.key==='Enter')login($('inCode').value)});
 $('inCode').addEventListener('input',e=>{let v=schoon(e.target.value).slice(0,6);if(v.length>3)v=v.slice(0,3)+'-'+v.slice(3);e.target.value=v});
-$('uitlog').onclick=()=>{localStorage.removeItem('oefenen:code');CODE=null;S=null;NIV=null;HK=null;$('kopRechts').hidden=true;$('inCode').value='';toon('login')};
+$('uitlog').onclick=()=>{if(tijdT)slaTijdOp();laatsteActie=0;localStorage.removeItem('oefenen:code');CODE=null;S=null;NIV=null;HK=null;$('kopRechts').hidden=true;$('inCode').value='';toon('login')};
 
 /* ═══════════════════ MENU ═══════════════════ */
 let NIV=null;     // gekozen niveau (null = niveaukeuze)
@@ -732,7 +749,7 @@ function toonPauze(){
 const opgeslagen=localStorage.getItem('oefenen:code');
 if(opgeslagen){toon('login');$('inCode').value=opgeslagen.slice(0,3)+'-'+opgeslagen.slice(3);login(opgeslagen,true)}else toon('login');
 /* voor testen in de console */
-window.__oefenen={H,leesGetal,fmt,rondSig,EH,get S(){return S},get q(){return M&&M.q}};
+window.__oefenen={tijdDag:()=>S&&tijdDag(),H,leesGetal,fmt,rondSig,EH,get S(){return S},get q(){return M&&M.q}};
 </script>
 </body>
 </html>

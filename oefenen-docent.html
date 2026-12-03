@@ -98,6 +98,7 @@
     <button class="ghost" id="btnCodes" disabled>+ Leerlingen / codes</button>
     <button class="ghost" id="btnPrint" disabled>🖨 Codes printen</button>
     <button class="ghost" id="btnCsv" disabled>⬇ Overzicht (CSV)</button>
+    <button class="ghost" id="btnKlasWeg" disabled>🗑 Klas verwijderen</button>
     <span class="status" id="st">● verbinden…</span>
     <button class="ghost klein" id="btnUit">Uitloggen</button>
   </div>
@@ -230,7 +231,7 @@ function luisterKlassen(){
     if(ids.includes(oud))sel.value=oud;
     // namen ontsleutelen
     for(const id of ids)for(const [c,v] of Object.entries(KLASSEN[id].codes||{}))if(v&&v.n&&NAMEN[c]===undefined)NAMEN[c]=await ontsleutel(v.n);
-    ['btnCodes','btnPrint','btnCsv'].forEach(b=>$(b).disabled=!ids.length);
+    ['btnCodes','btnPrint','btnCsv','btnKlasWeg'].forEach(b=>$(b).disabled=!ids.length);
     kiesKlas();
   });
 }
@@ -246,6 +247,28 @@ $('btnNieuweKlas').onclick=()=>{
   $('mlKlas').focus();$('mlNee').onclick=sluit;
   $('mlOk').onclick=async()=>{const n=$('mlKlas').value.trim();if(!n)return;const id='k'+Date.now().toString(36);
     await set(ref(db,'oefenen/docent/'+SL+'/klassen/'+id),{naam:n,gemaakt:Date.now()});localStorage.setItem('oefenen-docent:klas',id);sluit()};
+};
+
+/* ── klas verwijderen ── */
+$('btnKlasWeg').onclick=()=>{
+  const id=$('selKlas').value;if(!id)return;const k=KLASSEN[id],codes=Object.keys(k.codes||{});
+  melding(`<h2>Klas ${esc(k.naam)} verwijderen?</h2>
+    <p>De klas en de codes van alle <b>${codes.length}</b> leerlingen worden verwijderd, met al hun voortgang. Deze leerlingen kunnen daarna niet meer inloggen. Dit kan niet ongedaan worden gemaakt.</p>
+    <p class="hint">Wil je de resultaten bewaren? Download dan eerst het overzicht (CSV).</p>
+    <label>Typ ter bevestiging de naam van de klas: <b>${esc(k.naam)}</b><input id="mlBevestig" autocomplete="off"></label>
+    <div style="display:flex;gap:10px;margin-top:14px"><button id="mlOk" disabled>Definitief verwijderen</button><button class="ghost" id="mlNee">Annuleren</button></div><p class="hint" id="mlInfo"></p>`);
+  $('mlNee').onclick=sluit;$('mlBevestig').focus();
+  $('mlBevestig').oninput=()=>$('mlOk').disabled=$('mlBevestig').value.trim()!==k.naam;
+  $('mlOk').onclick=async()=>{
+    $('mlOk').disabled=true;$('mlNee').disabled=true;
+    try{
+      luisteraars.forEach(r=>off(r));luisteraars=[];
+      for(let i=0;i<codes.length;i++){const c=codes[i];$('mlInfo').textContent=`Leerling ${i+1} van ${codes.length}…`;
+        await remove(ref(db,'oefenen/voortgang/'+c));await remove(ref(db,'oefenen/codes/'+c));delete NAMEN[c]}
+      await remove(ref(db,'oefenen/docent/'+SL+'/klassen/'+id));
+      localStorage.removeItem('oefenen-docent:klas');SEL=null;sluit();
+    }catch(e){console.warn(e);$('mlInfo').textContent='Er ging iets mis ('+(e.code||e.message)+'). Probeer het opnieuw.';$('mlNee').disabled=false}
+  };
 };
 
 /* ── codes aanmaken ── */
@@ -284,8 +307,8 @@ function rijen(){
   const id=$('selKlas').value;if(!id)return [];
   return Object.keys(KLASSEN[id].codes||{}).map(c=>({c,naam:NAMEN[c]||'',S:DATA[c]})).sort((a,b)=>(a.naam||'~').localeCompare(b.naam||'~','nl')||a.c.localeCompare(b.c));
 }
-/* nooit actief = nog geen enkele vraag beantwoord */
-const ooitActief=r=>!!(r.S&&(r.S.laatst||Object.keys(r.S.dagen||{}).length));
+/* nooit actief = nog geen vraag beantwoord en nog geen actieve tijd */
+const ooitActief=r=>!!(r.S&&(r.S.laatst||Object.keys(r.S.dagen||{}).length||Object.values(r.S.tijd||{}).some(x=>x&&x.a>0)));
 $('chkActief').checked=localStorage.getItem('oefenen-docent:verberg')==='1';
 $('chkActief').onchange=()=>{localStorage.setItem('oefenen-docent:verberg',$('chkActief').checked?'1':'0');teken()};
 function zichtbaar(R){return $('chkActief').checked?R.filter(ooitActief):R}
@@ -293,19 +316,34 @@ function verborgenRij(R,V,kol){const n=R.length-V.length;return n?`<tr><td colsp
 function teken(){
   const pk=$('selPar').value,def=OEFENSETS[pk];
   if(def.type==='toets')return tekenToets(pk,def);
-  $('thd').innerHTML=`<tr><th>Leerling</th><th>Code</th>${def.sets.map((s,i)=>`<th>${s.ic} ${i+1}. ${esc(s.naam)}</th>`).join('')}<th class="n">Goed</th><th class="n">Fout</th><th class="n">Dagen</th><th class="n">Pauzes</th><th>Laatst actief</th></tr>`;
+  $('thd').innerHTML=`<tr><th>Leerling</th><th>Code</th>${def.sets.map((s,i)=>`<th>${s.ic} ${i+1}. ${esc(s.naam)}</th>`).join('')}<th class="n">Goed</th><th class="n">Fout</th><th class="n">Dagen</th><th class="n" title="Actieve minuten in de afgelopen 7 dagen">Actief 7 d</th><th class="n">Pauzes</th><th>Laatst actief</th></tr>`;
   const R=rijen(),V=zichtbaar(R);
-  if(!R.length){$('tb').innerHTML=`<tr><td colspan="${def.sets.length+7}" class="empty">${$('selKlas').value?'Nog geen leerlingen. Klik op “+ Leerlingen / codes”.':'Maak eerst een klas aan.'}</td></tr>`;tekenKlas();return}
+  if(!R.length){$('tb').innerHTML=`<tr><td colspan="${def.sets.length+8}" class="empty">${$('selKlas').value?'Nog geen leerlingen. Klik op “+ Leerlingen / codes”.':'Maak eerst een klas aan.'}</td></tr>`;tekenKlas();return}
   $('tb').innerHTML=V.map(r=>{
     const P=r.S&&r.S.par&&r.S.par[pk];let g=0,f=0;
     const cellen=def.sets.map(s=>{const x=P&&P.sets&&P.sets[s.id];if(x){g+=x.g||0;f+=x.f||0}const [kl,t]=setStatus(x);return `<td><span class="chip ${kl}">${t}</span>${x&&(x.g+x.f)?`<div class="gf">${x.g} ✓ · ${x.f} ✗</div>`:''}</td>`}).join('');
     const dagen=r.S&&r.S.dagen?Object.keys(r.S.dagen).length:0,oud=r.S&&r.S.laatst&&Date.now()-r.S.laatst>7*864e5;
     const pauze=r.S&&r.S.pauzeTot>Date.now()?' ⏸':'';
-    return `<tr data-c="${r.c}" class="${SEL===r.c?'sel':''}"><td>${esc(r.naam)||'<span class="hint">(geen naam)</span>'}</td><td class="code">${fmtCode(r.c)}</td>${cellen}<td class="n">${g}</td><td class="n">${f}</td><td class="n">${dagen}</td><td class="n">${(r.S&&r.S.pauzes)||0}${pauze}</td><td class="${oud?'oud':''}">${r.S?geleden(r.S.laatst):'<span class="hint">nooit</span>'}</td></tr>`}).join('')+verborgenRij(R,V,def.sets.length+7);
+    return `<tr data-c="${r.c}" class="${SEL===r.c?'sel':''}"><td>${esc(r.naam)||'<span class="hint">(geen naam)</span>'}</td><td class="code">${fmtCode(r.c)}</td>${cellen}<td class="n">${g}</td><td class="n">${f}</td><td class="n">${dagen}</td><td class="n">${minuten(actief7(r.S))} min</td><td class="n">${(r.S&&r.S.pauzes)||0}${pauze}</td><td class="${oud?'oud':''}">${r.S?geleden(r.S.laatst):'<span class="hint">nooit</span>'}</td></tr>`}).join('')+verborgenRij(R,V,def.sets.length+8);
   [...$('tb').querySelectorAll('tr[data-c]')].forEach(tr=>tr.onclick=()=>{SEL=tr.dataset.c;teken()});
   tekenDetail();tekenKlas();
 }
 function vraagTitel(def,qid){for(const s of def.sets){const it=(s.items||s.templates).find(i=>i.id===qid);if(it)return {set:s,t:strip(it.titel||it.v)}}return {set:null,t:qid}}
+/* actieve tijd per dag (S.tijd, bijgehouden door oefenen.html) */
+const minuten=sec=>Math.round((sec||0)/60);
+function actief7(S){if(!S||!S.tijd)return 0;let t=0;for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);t+=((S.tijd[dagKey(d)]||{}).a)||0}return t}
+function tijdBlok(S){
+  const T=S.tijd||{},D=S.dagen||{},rijen=[];let ta=0,to=0,ta7=0,to7=0;
+  Object.values(T).forEach(x=>{ta+=x.a||0;to+=x.o||0});
+  for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()-i);const k=dagKey(d),x=T[k]||{},v=D[k]||{g:0,f:0};
+    if(i<7){ta7+=x.a||0;to7+=x.o||0}
+    if((x.a||0)+(x.o||0)+v.g+v.f>0)rijen.push(`<tr><td>${i===0?'vandaag':i===1?'gisteren':d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})}</td><td class="n"><b>${minuten(x.a)}</b></td><td class="n">${minuten(x.o)}</td><td class="n">${v.g+v.f}</td><td class="n">${v.g+v.f?Math.round(v.g/(v.g+v.f)*100)+'%':'–'}</td></tr>`)}
+  let h=`<p style="margin:14px 0 4px"><b>Tijd</b> <span class="hint">(actief = er wordt geklikt of getypt; een stilte van meer dan 5 minuten telt niet mee)</span></p>`;
+  if(!Object.keys(T).length)return h+'<p class="hint">Nog geen tijd gemeten (wordt bijgehouden sinds december 2026).</p>';
+  h+=`<p>Afgelopen 7 dagen: <b>${minuten(ta7)} min actief</b> van ${minuten(to7)} min open${to7?` (${Math.round(ta7/to7*100)}%)`:''} · totaal ${minuten(ta)} min actief</p>`;
+  h+=rijen.length?`<table style="font-size:.95rem"><tr><th>Dag</th><th class="n">Actief (min)</th><th class="n">Open (min)</th><th class="n">Vragen</th><th class="n">Goed</th></tr>${rijen.join('')}</table>`:'<p class="hint">Geen activiteit in de afgelopen 14 dagen.</p>';
+  return h;
+}
 function dagGrafiek(dagen,n){
   const nu=new Date();let max=1;const r=[];
   for(let i=n-1;i>=0;i--){const d=new Date(nu);d.setDate(d.getDate()-i);const x=(dagen||{})[dagKey(d)]||{g:0,f:0};max=Math.max(max,x.g+x.f);r.push(x)}
@@ -318,7 +356,7 @@ function tekenDetail(){
   let h=`<h2>${esc(NAMEN[SEL]||'(geen naam)')} <span class="code hint">${fmtCode(SEL)}</span></h2>`;
   if(!S){el.innerHTML=h+'<p class="hint">Heeft nog niet ingelogd.</p>'+knoppen();koppel();return}
   h+=`<p class="hint">Laatst actief: ${geleden(S.laatst)} · ${Object.keys(S.dagen||{}).length} dagen geoefend${S.pauzeTot>Date.now()?' · <b style="color:var(--org)">nu in pauze</b>':''}</p>`;
-  h+='<b>Activiteit, laatste 28 dagen</b>'+dagGrafiek(S.dagen,28);
+  h+='<b>Activiteit, laatste 28 dagen</b>'+dagGrafiek(S.dagen,28)+tijdBlok(S);
   if(P){h+='<table style="margin-top:12px;font-size:.95rem"><tr><th>Set</th><th>Status</th><th class="n">✓</th><th class="n">✗</th><th class="n">Nu op rij</th><th class="n">Beste reeks</th></tr>'+def.sets.map(s=>{const x=(P.sets||{})[s.id]||{};const [kl,t]=setStatus(x);return `<tr><td>${s.ic} ${esc(s.naam)}</td><td><span class="chip ${kl}">${t}</span></td><td class="n">${x.g||0}</td><td class="n">${x.f||0}</td><td class="n">${x.streak||0}</td><td class="n">${x.best||0}</td></tr>`}).join('')+'</table>';
     const lastig=Object.entries(P.vragen||{}).filter(([,v])=>v.f>0).sort((a,b)=>b[1].f-a[1].f||(a[1].g-b[1].g)).slice(0,6);
     if(lastig.length)h+='<p style="margin:14px 0 0"><b>Vaakst fout</b></p><ol class="lastig">'+lastig.map(([q,v])=>{const t=vraagTitel(def,q);return `<li>${esc(t.t)}<br><small>${t.set?t.set.naam:''} · ${v.f}× fout, ${v.g}× goed</small></li>`}).join('')+'</ol>';
@@ -397,9 +435,9 @@ $('btnCsv').onclick=()=>{
     const regels=rijen().map(r=>{const T=(r.S&&r.S.toetsen&&r.S.toetsen[pk])||[];const L=T[T.length-1];return [r.naam,fmtCode(r.c),T.length,L?pct(L.g,L.n):'',T.length?Math.max(...T.map(x=>pct(x.g,x.n))):'',...delen.map(d=>L&&L.per&&L.per[d.k]?pct(L.per[d.k].g,L.per[d.k].n):''),L?new Date(L.t).toLocaleString('nl-NL'):'']});
     const csv='\ufeff'+[kop,...regels].map(rr=>rr.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='toets-'+KLASSEN[$('selKlas').value].naam.replace(/[^\w-]+/g,'_')+'.csv';a.click();return}
-  const kop=['naam','code',...def.sets.flatMap(s=>[s.naam+' status',s.naam+' goed',s.naam+' fout']),'dagen geoefend','pauzes','laatst actief'];
+  const kop=['naam','code',...def.sets.flatMap(s=>[s.naam+' status',s.naam+' goed',s.naam+' fout']),'dagen geoefend','actieve min (7 d)','actieve min (totaal)','pauzes','laatst actief'];
   const regels=rijen().map(r=>{const P=r.S&&r.S.par&&r.S.par[pk];
-    return [r.naam,fmtCode(r.c),...def.sets.flatMap(s=>{const x=P&&P.sets&&P.sets[s.id];return [setStatus(x)[1],x?x.g:0,x?x.f:0]}),r.S?Object.keys(r.S.dagen||{}).length:0,r.S?r.S.pauzes||0:0,r.S&&r.S.laatst?new Date(r.S.laatst).toLocaleString('nl-NL'):'']});
+    return [r.naam,fmtCode(r.c),...def.sets.flatMap(s=>{const x=P&&P.sets&&P.sets[s.id];return [setStatus(x)[1],x?x.g:0,x?x.f:0]}),r.S?Object.keys(r.S.dagen||{}).length:0,minuten(actief7(r.S)),minuten(Object.values((r.S&&r.S.tijd)||{}).reduce((t,x)=>t+(x.a||0),0)),r.S?r.S.pauzes||0:0,r.S&&r.S.laatst?new Date(r.S.laatst).toLocaleString('nl-NL'):'']});
   const csv='﻿'+[kop,...regels].map(rr=>rr.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='oefenen-'+KLASSEN[$('selKlas').value].naam.replace(/[^\w-]+/g,'_')+'.csv';a.click();
 };
