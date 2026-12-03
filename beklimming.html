@@ -115,6 +115,7 @@ table.pt td.n,table.pt th.n{text-align:right}
 <div class="scherm aan" id="sIntro">
   <div class="wrap intro">
     <div class="kaart">
+      <a href="index.html#beklimming" class="mut" style="text-decoration:none;font-size:.9rem">← startpagina</a>
       <div class="center"><div class="logo">🏔️</div><h1>De Beklimming</h1>
       <p class="mut">Klim zo hoog mogelijk en scoor zoveel mogelijk punten.</p></div>
 
@@ -211,7 +212,7 @@ table.pt td.n,table.pt th.n{text-align:right}
 
 <script>
 /* ═══════════════ INSTELLINGEN ═══════════════ */
-const SETS_LIJST=[{id:'v5-h8',titel:'V5 · H8 Energie'}];
+const SETS_LIJST=[{id:'v5-h8',titel:'VWO · Hoofdstuk 8 – Arbeid en energie'}];
 const KAMPEN=[
   {naam:'Basiskamp',kort:'Basis',goed:10,fout:5,soort:'mc'},
   {naam:'Rotswand',kort:'Rotswand',goed:25,fout:10,soort:'mc'},
@@ -255,7 +256,7 @@ function parseNum(s){
 function laadSet(id){
   return new Promise((ok,nee)=>{
     if(window.BEKLIMMING_SETS&&BEKLIMMING_SETS[id])return ok(BEKLIMMING_SETS[id]);
-    const sc=document.createElement('script');sc.src='sets/'+id+'.js?v='+Date.now();
+    const sc=document.createElement('script');sc.src='beklimming-vragen/'+id+'.js?v='+Date.now();
     sc.onload=()=>BEKLIMMING_SETS&&BEKLIMMING_SETS[id]?ok(BEKLIMMING_SETS[id]):nee(new Error('set leeg'));
     sc.onerror=()=>nee(new Error('Vragenset "'+id+'" niet gevonden'));document.head.appendChild(sc);
   });
@@ -380,6 +381,8 @@ $('btnLes').onclick=async()=>{
   }catch(e){$('foutLes').textContent='Verbinden mislukt ('+(e.code||e.message)+'). Probeer het opnieuw.'}
 };
 $('btnOefen').onclick=()=>{$('stapCode').hidden=true;$('stapOefen').hidden=false};
+(function(){const q=new URLSearchParams(location.search).get('oefen');
+  if(q&&SETS_LIJST.some(s=>s.id===q)){$('inSetOefen').value=q;$('stapCode').hidden=true;$('stapOefen').hidden=false}})();
 $('btnTerug1').onclick=()=>{$('stapOefen').hidden=true;$('stapCode').hidden=false};
 $('btnOefenVerder').onclick=async()=>{
   try{SET=await laadSet($('inSetOefen').value)}catch(e){alert(e.message);return}
