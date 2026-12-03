@@ -4,7 +4,7 @@
    Rekenvragen: a = goed antwoord in de gevraagde eenheid, tol = toegestane relatieve afwijking. */
 window.BEKLIMMING_SETS = window.BEKLIMMING_SETS || {};
 window.BEKLIMMING_SETS['v5-h8'] = {
-  titel: 'V5 · H8 Energie',
+  titel: 'VWO · Hoofdstuk 8 – Arbeid en energie',
   bron: 'Polaris vwo 5 – hoofdstuk 8 (§8.1–8.5)',
   kampen: [
   /* ───────────── KAMP 1 · Basiskamp ───────────── */
