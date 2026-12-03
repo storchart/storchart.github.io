@@ -115,7 +115,7 @@ window.OEFENSETS['h4h3-2'] = {
         const m = H.n(0.50, 8.0, 2), u = H.n(2.0, 15, 2); const C = m.v * G / (u.v / 100), sig = Math.min(m.s, u.s);
         return { tekst: `Een blok met een massa van ${m.t} kg hangt stil aan een veer. De veer rekt ${u.t} cm uit.<br>Bereken de veerconstante van de veer.`, antw: C, dim: 'C', sig, eenheid: C >= 1000 ? H.kies(['N m⁻¹', 'kN m⁻¹']) : 'N m⁻¹',
           uitleg: H.uitw([`<i>m</i> = ${m.t} kg`, `<i>u</i> = ${u.t} cm = ${H.f(u.v / 100, u.s)} m`], '<i>C</i>', ['Evenwicht: <i>F</i><sub>z</sub> = <i>F</i><sub>v</sub> → <i>mg</i> = <i>Cu</i>', `<i>C</i> = <i>mg</i>/<i>u</i> = ${m.t} × 9,81 / ${H.f(u.v / 100, u.s)} = ${H.f(C, 4)} N m⁻¹`]) }; } },
-    { id: 'g-wieg', titel: 'Wieg aan een veer (examen 2016)', steun: ['b-veer'], gen(H) {
+    { id: 'g-wieg', titel: 'Wieg aan een veer', steun: ['b-veer'], gen(H) {
         const C = H.n(1.0, 3.0, 2), m = H.n(8.0, 15, 3); const u = m.v * G / (C.v * 1000), sig = Math.min(C.s, m.s);
         return { tekst: `Een babywieg hangt aan een veer. Op de verpakking staat: <i>C</i><sub>veer</sub> = ${C.t} kN m⁻¹ en <i>m</i><sub>wieg</sub> = ${m.t} kg.<br>Bereken hoe ver de veer is uitgerekt als de lege wieg stil aan de veer hangt.`, antw: u, dim: 'L', sig, eenheid: 'cm',
           uitleg: H.uitw([`<i>C</i> = ${C.t} kN m⁻¹ = ${H.f(C.v * 1000, C.s)} N m⁻¹`, `<i>m</i> = ${m.t} kg`], '<i>u</i>', ['Evenwicht: <i>Cu</i> = <i>mg</i>', `<i>u</i> = ${m.t} × 9,81 / ${H.f(C.v * 1000, C.s)} = ${H.f(u, 3)} m`, '<span class="let">Let op: kN m⁻¹ omrekenen naar N m⁻¹.</span>']) }; } },

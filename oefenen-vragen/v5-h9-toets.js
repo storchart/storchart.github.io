@@ -1,6 +1,6 @@
 /* Individueel oefenen – VWO 5 · H9 Elektrische velden · Toets heel hoofdstuk
    Per paragraaf 1 leg-uitvraag + 1 lastige rekenvraag (uit de paragraafbestanden), plus gecombineerde
-   opgaven op examenniveau (hieronder). Geen feedback tijdens de toets; aan het eind een overzicht per paragraaf. */
+   opgaven over het hele hoofdstuk (hieronder). Geen feedback tijdens de toets; aan het eind een overzicht per paragraaf. */
 window.OEFENSETS = window.OEFENSETS || {};
 (function () {
 const E0 = 1.602e-19, FC = 8.99e9, ME = 9.109e-31, MP = 1.673e-27, MA = 6.645e-27;
@@ -8,7 +8,7 @@ window.OEFENSETS['v5h9-toets'] = {
   type: 'toets',
   titel: 'Toets hoofdstuk 9 – Elektrische velden',
   boek: 'Polaris vwo 5, hoofdstuk 9',
-  intro: 'Je krijgt <b>12 vragen</b>: van elke paragraaf een leg-uitvraag en een lastige rekenvraag, en daarna 4 gecombineerde opgaven op examenniveau. Je ziet pas aan het eind wat goed en fout was, met per paragraaf je score en alle uitwerkingen. Houd je boek dicht en je rekenmachine en Binas bij de hand.',
+  intro: 'Je krijgt <b>12 vragen</b>: van elke paragraaf een leg-uitvraag en een lastige rekenvraag, en daarna 4 gecombineerde opgaven over het hele hoofdstuk. Je ziet pas aan het eind wat goed en fout was, met per paragraaf je score en alle uitwerkingen. Houd je boek dicht en je rekenmachine en Binas bij de hand.',
   delen: [
     { par: 'v5h9-1', uit: { uitleg: 1, gevorderd: 1 } },
     { par: 'v5h9-2', uit: { uitleg: 1, gevorderd: 1 } },
@@ -16,7 +16,7 @@ window.OEFENSETS['v5h9-toets'] = {
     { par: 'v5h9-4', uit: { uitleg: 1, gevorderd: 1 } }
   ],
   nCombi: 4,
-  combiNaam: 'Gecombineerd (examenniveau)',
+  combiNaam: 'Gecombineerde opgaven',
   combi: [
     { id: 'c-millikan', titel: 'Proef van Millikan', gen(H) {
         const v = H.n(0.20, 0.80, 2), d = H.n(4.0, 6.0, 2), n = H.int(2, 8); const eta = 18e-6, rho = 920;

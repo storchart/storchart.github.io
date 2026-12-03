@@ -1,6 +1,6 @@
 /* Individueel oefenen – HAVO 4 · H3 Kracht en beweging · Toets heel hoofdstuk
    Per paragraaf 1 leg-uitvraag + 1 lastige rekenvraag (uit de paragraafbestanden), plus gecombineerde
-   opgaven op examenniveau (hieronder). Geen feedback tijdens de toets; aan het eind een overzicht per paragraaf. */
+   opgaven over het hele hoofdstuk (hieronder). Geen feedback tijdens de toets; aan het eind een overzicht per paragraaf. */
 window.OEFENSETS = window.OEFENSETS || {};
 (function () {
 const G = 9.81;
@@ -8,7 +8,7 @@ window.OEFENSETS['h4h3-toets'] = {
   type: 'toets',
   titel: 'Toets hoofdstuk 3 – Kracht en beweging',
   boek: 'Polaris havo 4, hoofdstuk 3',
-  intro: 'Je krijgt <b>14 vragen</b>: van elke paragraaf een leg-uitvraag en een lastige rekenvraag, en daarna 4 gecombineerde opgaven op examenniveau. Je ziet pas aan het eind wat goed en fout was, met per paragraaf je score en alle uitwerkingen. Houd je boek dicht en je rekenmachine en Binas bij de hand.',
+  intro: 'Je krijgt <b>14 vragen</b>: van elke paragraaf een leg-uitvraag en een lastige rekenvraag, en daarna 4 gecombineerde opgaven over het hele hoofdstuk. Je ziet pas aan het eind wat goed en fout was, met per paragraaf je score en alle uitwerkingen. Houd je boek dicht en je rekenmachine en Binas bij de hand.',
   delen: [
     { par: 'h4h3-1', uit: { uitleg: 1, gevorderd: 1 } },
     { par: 'h4h3-2', uit: { uitleg: 1, gevorderd: 1 } },
@@ -17,7 +17,7 @@ window.OEFENSETS['h4h3-toets'] = {
     { par: 'h4h3-5', uit: { uitleg: 1, gevorderd: 1 } }
   ],
   nCombi: 4,
-  combiNaam: 'Gecombineerd (examenniveau)',
+  combiNaam: 'Gecombineerde opgaven',
   combi: [
     { id: 'c-liftkabels', titel: 'Liftkooi aan kabels', gen(H) {
         const m = H.int(8, 16) * 100, n = H.kies([4, 6, 8, 12, 16]), v = H.n(1.5, 4.0, 2), t = H.n(3.0, 6.0, 2); const a = v.v / t.v, Fs = m * (G + a) / n;
@@ -30,7 +30,7 @@ window.OEFENSETS['h4h3-toets'] = {
         const fig = H.svgGrafiek({ x: { max: 50, stap: 2.5, lab: 'v (km/h)', elke: 4 }, y: { max: 90, stap: 2.5, lab: 'Fw,l (N)', elke: 4 }, lijnen: [pts] });
         return { tekst: `Het diagram geeft de luchtweerstandskracht op een fietser als functie van de snelheid. De rolweerstandskracht is ${Fr},0 N. De massa van fietser en fiets samen is ${m} kg. Bij een snelheid van ${v} km h⁻¹ trapt de fietser met een kracht van ${Ft} N.<br>Bepaal de versnelling van de fietser op dat moment.`, fig, antw: a, dim: 'a', sig: 2, eenheid: 'm s⁻²', marge: 0.08,
           uitleg: H.uitw([`<i>F</i><sub>trap</sub> = ${Ft} N, <i>F</i><sub>w,r</sub> = ${Fr},0 N, <i>m</i> = ${m} kg`], '<i>a</i>', [`Aflezen bij ${v} km h⁻¹: <i>F</i><sub>w,l</sub> ≈ ${H.f(Fl, 2)} N`, `<i>F</i><sub>res</sub> = ${Ft} − ${Fr},0 − ${H.f(Fl, 2)} = ${H.f(Ft - Fr - Fl, 3)} N`, `<i>a</i> = ${H.f(Ft - Fr - Fl, 3)} / ${m} = ${H.f(a, 3)} m s⁻²`, '<span class="let">Aflezen: je antwoord mag 8% afwijken.</span>']) }; } },
-    { id: 'c-schakelen', titel: 'Testrit: weerstand tijdens het schakelen (examen 2007)', gen(H) {
+    { id: 'c-schakelen', titel: 'Testrit: weerstand tijdens het schakelen', gen(H) {
         const m = H.int(10, 18) * 100, v1 = H.n(13.5, 15.0, 3), dv = H.kies([0.20, 0.25, 0.30, 0.40]), t = H.kies([0.40, 0.50, 0.60]); const a = dv / t, Fw = m * a;
         return { tekst: `Een auto van ${m} kg maakt een testrit op een horizontale weg. Tijdens het schakelen is de motor ontkoppeld en werken alleen de weerstandskrachten. In die tijd neemt de snelheid in ${H.f(t, 2)} s af van ${v1.t} m s⁻¹ tot ${H.f(v1.v - dv, 3)} m s⁻¹.<br>Bereken de grootte van de weerstandskrachten tijdens het schakelen.`, antw: Fw, dim: 'F', sig: 2, eenheid: 'N',
           uitleg: H.uitw([`<i>m</i> = ${m} kg`, `Δ<i>v</i> = ${H.f(v1.v - dv, 3)} − ${v1.t} = −${H.f(dv, 2)} m s⁻¹`, `Δ<i>t</i> = ${H.f(t, 2)} s`], '<i>F</i><sub>w</sub>', [`<i>a</i> = Δ<i>v</i>/Δ<i>t</i> = −${H.f(dv, 2)} / ${H.f(t, 2)} = −${H.f(a, 3)} m s⁻²`, 'Alleen weerstand: <i>F</i><sub>res</sub> = <i>F</i><sub>w</sub>', `<i>F</i><sub>w</sub> = <i>m</i>·|<i>a</i>| = ${m} × ${H.f(a, 3)} = ${H.f(Fw, 3)} N`]) }; } },

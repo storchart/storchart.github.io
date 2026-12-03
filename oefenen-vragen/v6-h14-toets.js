@@ -1,6 +1,6 @@
 /* Individueel oefenen – VWO 6 · H14 Astrofysica · Toets heel hoofdstuk
    Per paragraaf 1 leg-uitvraag + 1 lastige rekenvraag (uit de paragraafbestanden), plus gecombineerde
-   opgaven op examenniveau (hieronder). Geen feedback tijdens de toets; aan het eind een overzicht per paragraaf. */
+   opgaven over het hele hoofdstuk (hieronder). Geen feedback tijdens de toets; aan het eind een overzicht per paragraaf. */
 window.OEFENSETS = window.OEFENSETS || {};
 (function () {
 const SB = 5.670e-8, KW = 2.90e-3, PZON = 3.83e26, RZON = 6.96e8, MZON = 1.989e30, AE = 1.496e11, LJ = 9.461e15, PC = 3.086e16, JR = 3.156e7, C = 3.00e8, U = 1.66054e-27;
@@ -17,7 +17,7 @@ window.OEFENSETS['v6h14-toets'] = {
   type: 'toets',
   titel: 'Toets hoofdstuk 14 – Astrofysica',
   boek: 'Polaris vwo 6, hoofdstuk 14',
-  intro: 'Je krijgt <b>12 vragen</b>: van elke paragraaf een leg-uitvraag en een lastige rekenvraag, en daarna 4 gecombineerde opgaven op examenniveau. Je ziet pas aan het eind wat goed en fout was, met per paragraaf je score en alle uitwerkingen. Houd je boek dicht en je rekenmachine en Binas bij de hand.',
+  intro: 'Je krijgt <b>12 vragen</b>: van elke paragraaf een leg-uitvraag en een lastige rekenvraag, en daarna 4 gecombineerde opgaven over het hele hoofdstuk. Je ziet pas aan het eind wat goed en fout was, met per paragraaf je score en alle uitwerkingen. Houd je boek dicht en je rekenmachine en Binas bij de hand.',
   delen: [
     { par: 'v6h14-1', uit: { uitleg: 1, gevorderd: 1 } },
     { par: 'v6h14-2', uit: { uitleg: 1, gevorderd: 1 } },
@@ -25,7 +25,7 @@ window.OEFENSETS['v6h14-toets'] = {
     { par: 'v6h14-4', uit: { uitleg: 1, gevorderd: 1 } }
   ],
   nCombi: 4,
-  combiNaam: 'Gecombineerd (examenniveau)',
+  combiNaam: 'Gecombineerde opgaven',
   combi: [
     { id: 'c-ster-aarde', titel: 'Van planckkromme naar intensiteit op aarde', gen(H) {
         const l = H.n(250, 900, 3), f = H.n(1.2, 40, 2), d = H.n(8.0, 600, 2), T = KW / (l.v * 1e-9), R = f.v * RZON, P = SB * 4 * Math.PI * R * R * T ** 4, r = d.v * LJ, I = P / (4 * Math.PI * r * r), sig = 2;

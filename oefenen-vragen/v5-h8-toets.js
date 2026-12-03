@@ -1,6 +1,6 @@
 /* Individueel oefenen – VWO 5 · H8 Energie · Toets heel hoofdstuk
    Per paragraaf 1 leg-uitvraag + 1 lastige rekenvraag (uit de paragraafbestanden), plus gecombineerde
-   opgaven op examenniveau (hieronder). Geen feedback tijdens de toets; aan het eind een overzicht per paragraaf. */
+   opgaven over het hele hoofdstuk (hieronder). Geen feedback tijdens de toets; aan het eind een overzicht per paragraaf. */
 window.OEFENSETS = window.OEFENSETS || {};
 (function () {
 const rad = d => d * Math.PI / 180;
@@ -8,7 +8,7 @@ window.OEFENSETS['v5h8-toets'] = {
   type: 'toets',
   titel: 'Toets hoofdstuk 8 – Energie',
   boek: 'Polaris vwo 5, hoofdstuk 8',
-  intro: 'Je krijgt <b>14 vragen</b>: van elke paragraaf een leg-uitvraag en een lastige rekenvraag, en daarna 4 gecombineerde opgaven op examenniveau. Je ziet pas aan het eind wat goed en fout was, met per paragraaf je score en alle uitwerkingen. Houd je boek dicht en je rekenmachine en Binas bij de hand.',
+  intro: 'Je krijgt <b>14 vragen</b>: van elke paragraaf een leg-uitvraag en een lastige rekenvraag, en daarna 4 gecombineerde opgaven over het hele hoofdstuk. Je ziet pas aan het eind wat goed en fout was, met per paragraaf je score en alle uitwerkingen. Houd je boek dicht en je rekenmachine en Binas bij de hand.',
   delen: [
     { par: 'v5h8-1', uit: { uitleg: 1, gevorderd: 1 } },
     { par: 'v5h8-2', uit: { uitleg: 1, gevorderd: 1 } },
@@ -17,7 +17,7 @@ window.OEFENSETS['v5h8-toets'] = {
     { par: 'v5h8-5', uit: { uitleg: 1, gevorderd: 1 } }
   ],
   nCombi: 4,
-  combiNaam: 'Gecombineerd (examenniveau)',
+  combiNaam: 'Gecombineerde opgaven',
   combi: [
     { id: 'c-kraan-diesel', titel: 'Kraan op diesel', gen(H) {
         const m = H.n(800, 2500, 2), h = H.n(10, 40, 2), e = H.kies([30, 35, 40]); const E = m.v * 9.81 * h.v, V = E / (e / 100) / 36e9 * 1e6, sig = 2;
