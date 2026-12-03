@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De Beklimming</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--card2:#1c2330;--line:#30363d;--txt:#e6edf3;--mut:#8b949e;--grn:#3fb950;--grn2:#2ea043;--org:#d29922;--red:#f85149;--blu:#58a6ff;--sky:#1f6feb}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 18px;font-weight:700;background:var(--grn2);color:#fff}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+button.warn{background:var(--org);color:#1a1200}
+input,select{font:inherit;font-size:1.05rem;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--txt);width:100%}
+input:focus,select:focus{outline:2px solid var(--blu);border-color:transparent}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.scherm{display:none}.scherm.aan{display:block}
+.kaart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+h1{margin:0 0 6px;font-size:2rem}
+.mut{color:var(--mut)}
+.center{text-align:center}
+.rij{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+label.veld{display:block;margin:12px 0}
+label.veld span{display:block;font-size:.85rem;color:var(--mut);margin-bottom:4px}
+.fout{color:var(--red);min-height:1.3em;margin-top:8px}
+/* intro */
+.intro{max-width:520px;margin:6vh auto}
+.logo{font-size:3.4rem;line-height:1}
+.regels{font-size:.92rem;color:var(--mut);line-height:1.5;margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.regels b{color:var(--txt)}
+table.pt{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0}
+table.pt td,table.pt th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+table.pt td.n,table.pt th.n{text-align:right}
+/* top bar */
+.top{display:grid;grid-template-columns:1fr auto auto auto;gap:10px;align-items:center;margin-bottom:10px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;text-align:center;min-width:92px}
+.pill small{display:block;font-size:.7rem;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.pill b{font-size:1.35rem;font-variant-numeric:tabular-nums}
+#tScore{color:var(--grn)}
+.tijdkrap b{color:var(--red)!important;animation:puls 1s infinite}
+@keyframes puls{50%{opacity:.5}}
+.wie{font-size:1.1rem;font-weight:700}
+.wie small{display:block;font-weight:400;color:var(--mut);font-size:.82rem}
+/* berg */
+.berg{background:linear-gradient(#0f1d33,#0d1117);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.berg svg{display:block;width:100%;height:auto}
+.kampknop{cursor:pointer}
+.kampknop.dicht{cursor:not-allowed}
+.kampknop:not(.dicht):hover circle.ring{stroke:#fff}
+/* vraag */
+.vraagkop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.badge{font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--card2);border:1px solid var(--line)}
+.badge.g{color:var(--grn);border-color:#2ea04366}
+.badge.o{color:var(--org);border-color:#d2992266}
+.badge.b{color:var(--blu);border-color:#58a6ff66}
+.leider{background:#1f6feb22;border:1px solid #1f6feb66;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:1.05rem}
+.leider b{color:var(--blu)}
+.vtekst{font-size:1.2rem;line-height:1.5;margin:4px 0 14px}
+.opties{display:grid;gap:10px}
+.optie{text-align:left;background:var(--card2);border:2px solid var(--line);color:var(--txt);font-weight:500;padding:14px 16px;border-radius:12px;font-size:1.05rem;line-height:1.35;display:flex;gap:12px;align-items:flex-start}
+.optie:hover:not(:disabled){border-color:var(--blu)}
+.optie .lt{font-weight:800;color:var(--mut);min-width:1.2em}
+.optie.goed{border-color:var(--grn);background:#2ea04322}
+.optie.mis{border-color:var(--red);background:#f8514922}
+.optie.weg{opacity:.25}
+.antw{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.antw input{max-width:220px;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.eenh{font-size:1.2rem;font-weight:700;color:var(--mut)}
+.jokers{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.jokers button{background:var(--card2);border:1px solid var(--line);color:var(--txt);font-weight:600;font-size:.9rem;padding:8px 12px}
+.hintbox{margin-top:12px;background:#d2992218;border:1px solid #d2992266;border-radius:10px;padding:10px 14px;color:#f0c674}
+.feedback{margin-top:16px;border-radius:12px;padding:14px 16px;line-height:1.5}
+.feedback.goed{background:#2ea04322;border:1px solid var(--grn)}
+.feedback.mis{background:#f8514922;border:1px solid var(--red)}
+.feedback.nog{background:#d2992222;border:1px solid var(--org)}
+.feedback h3{margin:0 0 6px}
+.grafiek{background:#fff;border-radius:10px;margin:0 0 14px;max-width:560px}
+.grafiek svg{display:block;width:100%;height:auto}
+.keuze{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.keuze button{padding:18px 8px;font-size:1.2rem;background:var(--card2);border:2px solid var(--line);color:var(--txt)}
+.keuze button:hover{border-color:var(--org)}
+.keuze button small{display:block;font-size:.78rem;color:var(--mut);font-weight:500;margin-top:4px}
+.kies{padding:30px 10px;text-align:center}
+.kies .groot{font-size:1.25rem;margin-bottom:6px}
+/* popups */
+.overlay{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.overlay.aan{display:flex}
+.overlay .kaart{max-width:480px;width:100%;text-align:center}
+.overlay .emoji{font-size:3.2rem}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%) translateY(-250%);visibility:hidden;background:var(--card);border:1px solid var(--grn);border-radius:12px;padding:10px 18px;font-weight:700;z-index:60;transition:transform .35s;max-width:92vw;text-align:center}
+.toast.aan{transform:translateX(-50%) translateY(0);visibility:visible}
+.plus{position:fixed;font-weight:900;font-size:2rem;pointer-events:none;z-index:70;animation:op 1.3s forwards}
+@keyframes op{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-70px)}}
+.vlag{animation:vl 2s infinite alternate}
+@keyframes vl{to{transform:skewY(-6deg)}}
+/* eind */
+.eindscore{font-size:3.4rem;font-weight:900;color:var(--grn)}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{font-size:1.3rem}
+.ledenrij input{margin-bottom:8px}
+@media (max-width:640px){
+  .top{grid-template-columns:1fr 1fr 1fr}
+  .top .wie{grid-column:1/-1}
+  .vtekst{font-size:1.08rem}
+  .keuze{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ═════════ INTRO / INLOGGEN ═════════ -->
+<div class="scherm aan" id="sIntro">
+  <div class="wrap intro">
+    <div class="kaart">
+      <div class="center"><div class="logo">🏔️</div><h1>De Beklimming</h1>
+      <p class="mut">Klim zo hoog mogelijk en scoor zoveel mogelijk punten.</p></div>
+
+      <div id="stapCode">
+        <label class="veld"><span>Lescode (krijg je van je docent)</span>
+          <input id="inLes" maxlength="20" autocomplete="off" placeholder="bijv. KTR-0312" style="text-transform:uppercase"></label>
+        <button id="btnLes" style="width:100%">Verder</button>
+        <div class="fout" id="foutLes"></div>
+        <p class="center mut" style="margin:14px 0 6px">of</p>
+        <button class="ghost" id="btnOefen" style="width:100%">Oefenen zonder lescode</button>
+        <div id="hervatBox" style="margin-top:12px"></div>
+      </div>
+
+      <div id="stapOefen" hidden>
+        <label class="veld"><span>Vragenset</span><select id="inSetOefen"></select></label>
+        <label class="veld"><span>Speelvorm</span>
+          <select id="inModusOefen"><option value="solo">Solo</option><option value="teams">Team (samen op één apparaat)</option></select></label>
+        <label class="veld" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="inZonderTijd" style="width:auto"> <span style="margin:0">Zonder tijdslimiet oefenen</span></label>
+        <button id="btnOefenVerder" style="width:100%">Verder</button>
+        <button class="ghost" id="btnTerug1" style="width:100%;margin-top:8px">Terug</button>
+      </div>
+
+      <div id="stapNaam" hidden>
+        <p id="naamInfo" class="mut"></p>
+        <div id="velden"></div>
+        <button id="btnStart" style="width:100%;margin-top:8px">Start de beklimming</button>
+        <div class="fout" id="foutNaam"></div>
+      </div>
+
+      <div class="regels">
+        <b>Zo werkt het</b>
+        <table class="pt">
+          <tr><th>Kamp</th><th>Soort vraag</th><th class="n">Goed</th><th class="n">Fout</th></tr>
+          <tr><td>1 Basiskamp</td><td>meerkeuze uit de tekst</td><td class="n">+10</td><td class="n">−5</td></tr>
+          <tr><td>2 Rotswand</td><td>meerkeuze ‘leg uit’</td><td class="n">+25</td><td class="n">−10</td></tr>
+          <tr><td>3 Gletsjer</td><td>eenvoudige rekensom</td><td class="n">+20</td><td class="n">−10</td></tr>
+          <tr><td>4 Bergkam</td><td>lastige rekensom</td><td class="n">+40</td><td class="n">−20</td></tr>
+          <tr><td>5 Top</td><td>bepaal (grafiek)</td><td class="n">+50</td><td class="n">−25</td></tr>
+        </table>
+        🔓 <b>3 goed op rij</b> in een kamp opent het volgende kamp. Teruggaan mag altijd.<br>
+        🔥 <b>Streak:</b> 3 op rij → punten ×1,5 · 5 op rij → ×2.<br>
+        🎲 In kamp 4 en 5 kies je zelf je <b>inzet</b> (×1, ×2 of ×3).<br>
+        🃏 Je hebt één <b>50/50-joker</b> en één <b>hintjoker</b> (hint = halve punten).<br>
+        🔁 Rekenvraag fout? Nog één poging voor de halve punten.<br>
+        Gokken loont niet: fout kost punten!
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════ WACHTEN ═════════ -->
+<div class="scherm" id="sWacht">
+  <div class="wrap intro"><div class="kaart center">
+    <div class="logo">⛺</div><h1>Klaar voor vertrek</h1>
+    <p class="mut" id="wachtTekst">Wacht tot de docent de beklimming start…</p>
+    <p id="wachtWie" style="font-size:1.2rem;font-weight:700"></p>
+  </div></div>
+</div>
+
+<!-- ═════════ SPEL ═════════ -->
+<div class="scherm" id="sSpel">
+  <div class="wrap">
+    <div class="top">
+      <div class="wie" id="tWie"></div>
+      <div class="pill"><small>Punten</small><b id="tScore">0</b></div>
+      <div class="pill"><small>Streak</small><b id="tStreak">0</b></div>
+      <div class="pill" id="pTijd"><small>Tijd</small><b id="tTijd">30:00</b></div>
+    </div>
+    <div class="berg" id="berg"></div>
+    <div class="kaart" id="paneel"></div>
+  </div>
+</div>
+
+<!-- ═════════ EINDE ═════════ -->
+<div class="scherm" id="sEind">
+  <div class="wrap" style="max-width:720px">
+    <div class="kaart center" id="eindPaneel"></div>
+  </div>
+</div>
+
+<div class="overlay" id="ovCheck"><div class="kaart">
+  <div class="emoji">🔎</div><h2 style="margin:6px 0">Uitlegcheck!</h2>
+  <p id="checkTekst" style="font-size:1.25rem"></p>
+  <p class="mut">De docent komt naar je toe. Leg je laatste antwoord uit.<br>Goed uitgelegd: <b style="color:var(--grn)">+30</b> · niet goed: <b style="color:var(--red)">−30</b></p>
+</div></div>
+
+<div class="overlay" id="ovMelding"><div class="kaart">
+  <div class="emoji" id="melEmoji"></div><h2 id="melKop" style="margin:6px 0"></h2>
+  <p id="melTekst" style="font-size:1.1rem"></p>
+  <div id="melKnoppen" class="rij" style="justify-content:center;margin-top:12px"></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══════════════ INSTELLINGEN ═══════════════ */
+const SETS_LIJST=[{id:'v5-h8',titel:'V5 · H8 Energie'}];
+const KAMPEN=[
+  {naam:'Basiskamp',kort:'Basis',goed:10,fout:5,soort:'mc'},
+  {naam:'Rotswand',kort:'Rotswand',goed:25,fout:10,soort:'mc'},
+  {naam:'Gletsjer',kort:'Gletsjer',goed:20,fout:10,soort:'num'},
+  {naam:'Bergkam',kort:'Bergkam',goed:40,fout:20,soort:'num'},
+  {naam:'Top',kort:'Top',goed:50,fout:25,soort:'num'}];
+const RANGEN=[[0,'Wandelaar','🚶'],[100,'Klimmer','🧗'],[300,'Gids','🧭'],[600,'Bergbeklimmer','🏔️']];
+const OP_RIJ=3, CHECK_PUNTEN=30, SOLOWAND_KANS=0.2, DUUR_STANDAARD=30;
+const firebaseConfig={
+  apiKey:"AIzaSyCP__1Mag1cH57nPImSxWqF13LkhhODkZk",
+  authDomain:"storchart-escaperoom.firebaseapp.com",
+  databaseURL:"https://storchart-escaperoom-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId:"storchart-escaperoom",
+  storageBucket:"storchart-escaperoom.firebasestorage.app",
+  messagingSenderId:"761490812454",
+  appId:"1:761490812454:web:c63a53ab6ae34dfd6980e7"
+};
+
+/* ═══════════════ HULPJES ═══════════════ */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const nl=x=>String(x).replace('.',',');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const stripHtml=s=>String(s).replace(/<[^>]+>/g,'');
+function toon(id){document.querySelectorAll('.scherm').forEach(s=>s.classList.toggle('aan',s.id===id))}
+function toast(t,kleur){const el=$('toast');el.innerHTML=t;el.style.borderColor=kleur||'var(--grn)';el.classList.add('aan');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('aan'),2600)}
+function plus(n,el){const r=(el||$('tScore')).getBoundingClientRect();const d=document.createElement('div');d.className='plus';d.textContent=(n>0?'+':'')+n;d.style.color=n>=0?'var(--grn)':'var(--red)';d.style.left=(r.left+r.width/2-30)+'px';d.style.top=(r.top)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1400)}
+function melding(emoji,kop,tekst,knoppen){
+  $('melEmoji').textContent=emoji;$('melKop').textContent=kop;$('melTekst').innerHTML=tekst;
+  const k=$('melKnoppen');k.innerHTML='';
+  (knoppen||[{t:'Verder'}]).forEach(b=>{const btn=document.createElement('button');btn.textContent=b.t;if(b.ghost)btn.className='ghost';btn.onclick=()=>{$('ovMelding').classList.remove('aan');b.f&&b.f()};k.appendChild(btn)});
+  $('ovMelding').classList.add('aan');
+}
+function parseNum(s){
+  s=String(s).trim().replace(/\s+/g,'').replace(/,/g,'.').replace(/[·×x*]10\^?/i,'e').replace(/E/,'e');
+  s=s.replace(/e([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/,(m,p)=>'e'+p.replace(/⁻/,'-').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)));
+  if(!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/.test(s))return NaN;
+  return Number(s);
+}
+function laadSet(id){
+  return new Promise((ok,nee)=>{
+    if(window.BEKLIMMING_SETS&&BEKLIMMING_SETS[id])return ok(BEKLIMMING_SETS[id]);
+    const sc=document.createElement('script');sc.src='sets/'+id+'.js?v='+Date.now();
+    sc.onload=()=>BEKLIMMING_SETS&&BEKLIMMING_SETS[id]?ok(BEKLIMMING_SETS[id]):nee(new Error('set leeg'));
+    sc.onerror=()=>nee(new Error('Vragenset "'+id+'" niet gevonden'));document.head.appendChild(sc);
+  });
+}
+
+/* ═══════════════ GRAFIEK ═══════════════ */
+function stuiter(t){const g=9.81,h=[2.0,1.4,0.98,0.69];let t0=0;
+  let tv=Math.sqrt(2*h[0]/g);if(t<=tv)return h[0]-0.5*g*t*t;t0=tv;
+  for(let i=1;i<h.length;i++){const ts=Math.sqrt(2*h[i]/g);if(t<=t0+2*ts){const d=t-t0-ts;return h[i]-0.5*g*d*d}t0+=2*ts}return 0}
+function tekenGrafiek(G){
+  const W=560,H=380,ml=58,mr=18,mt=16,mb=50,pw=W-ml-mr,ph=H-mt-mb;
+  const X=x=>ml+x/G.xmax*pw,Y=y=>mt+ph-y/G.ymax*ph;
+  let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="13">`;
+  const lijnenGrid=(stap,kleur,bw)=>{if(!stap)return'';let o='';
+    for(let x=0;x<=G.xmax+1e-9;x+=stap)o+=`<line x1="${X(x)}" y1="${mt}" x2="${X(x)}" y2="${mt+ph}" stroke="${kleur}" stroke-width="${bw}"/>`;
+    return o};
+  const lijnenGridY=(stap,kleur,bw)=>{if(!stap)return'';let o='';
+    for(let y=0;y<=G.ymax+1e-9;y+=stap)o+=`<line x1="${ml}" y1="${Y(y)}" x2="${ml+pw}" y2="${Y(y)}" stroke="${kleur}" stroke-width="${bw}"/>`;
+    return o};
+  s+=lijnenGrid(G.xmin,'#e3e8ef',1)+lijnenGridY(G.ymin,'#e3e8ef',1)+lijnenGrid(G.xmaj,'#b8c2d0',1)+lijnenGridY(G.ymaj,'#b8c2d0',1);
+  s+=`<line x1="${ml}" y1="${mt+ph}" x2="${ml+pw+6}" y2="${mt+ph}" stroke="#111" stroke-width="1.6"/><line x1="${ml}" y1="${mt+ph}" x2="${ml}" y2="${mt-6}" stroke="#111" stroke-width="1.6"/>`;
+  const r=v=>Math.round(v*1000)/1000;
+  for(let x=0;x<=G.xmax+1e-9;x+=G.xmaj)s+=`<text x="${X(x)}" y="${mt+ph+18}" text-anchor="middle" fill="#222">${nl(r(x))}</text>`;
+  for(let y=0;y<=G.ymax+1e-9;y+=G.ymaj)s+=`<text x="${ml-8}" y="${Y(y)+4}" text-anchor="end" fill="#222">${nl(r(y))}</text>`;
+  s+=`<text x="${ml+pw}" y="${H-8}" text-anchor="end" fill="#111" font-weight="700" font-size="14">${esc(G.xlab)}</text>`;
+  s+=`<text x="${ml-6}" y="${mt-2}" text-anchor="start" fill="#111" font-weight="700" font-size="14" transform="translate(${ml+6},0)">${esc(G.ylab)}</text>`;
+  G.lijnen.forEach(L=>{let p=[];
+    if(L.pts)p=L.pts;else{const f=L.f==='stuiter'?stuiter:L.f;const n=400;for(let i=0;i<=n;i++){const x=L.x0+(L.x1-L.x0)*i/n;p.push([x,f(x)])}}
+    s+=`<polyline fill="none" stroke="#c0392b" stroke-width="2.6" stroke-linejoin="round" points="${p.map(q=>X(q[0]).toFixed(1)+','+Y(Math.min(q[1],G.ymax*1.02)).toFixed(1)).join(' ')}"/>`;});
+  return s+'</svg>';
+}
+
+/* ═══════════════ TOESTAND ═══════════════ */
+let SET=null, S=null, FB=null, META=null, srvOffset=0, timerInt=null, opslaanT=null;
+const nu=()=>Date.now()+srvOffset;
+function nieuweStaat(o){
+  return {les:o.les||null,set:o.set,modus:o.modus,naam:o.naam,leden:o.leden,score:0,streak:0,besteStreak:0,
+    kampOpen:0,kamp:0,beurt:0,jokers:{half:1,hint:1},checks:[],
+    perKamp:KAMPEN.map((k,i)=>({g:0,f:0,pnt:0,reeks:0,reeksLeiders:[],gedaan:[],volgorde:shuffle([...Array(SET.kampen[i].vragen.length).keys()])})),
+    lid:o.leden.map(n=>({n,g:0,f:0})),start:Date.now(),eind:null,klaar:false,zonderTijd:!!o.zonderTijd,duur:o.duur||DUUR_STANDAARD,lokaleStart:o.lokaleStart||null,laatste:null,
+    huidig:null};
+}
+const sleutel=()=>'beklimming:'+(S.les||'oefen')+':'+S.set;
+function bewaar(){try{localStorage.setItem(sleutel(),JSON.stringify(S));localStorage.setItem('beklimming:laatst',sleutel())}catch(e){}
+  if(FB&&S.les){clearTimeout(opslaanT);opslaanT=setTimeout(stuurNaarFB,250)}}
+function rang(sc){let r=RANGEN[0];RANGEN.forEach(x=>{if(sc>=x[0])r=x});return r}
+const leider=()=>S.modus==='teams'?S.leden[S.beurt%S.leden.length]:S.naam;
+
+/* ═══════════════ FIREBASE ═══════════════ */
+async function fbInit(){
+  if(FB)return FB;
+  const V='https://www.gstatic.com/firebasejs/10.12.2/';
+  const [A,Au,D]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-database.js')]);
+  const app=A.initializeApp(firebaseConfig);
+  const auth=Au.getAuth(app);const cred=await Au.signInAnonymously(auth);
+  const db=D.getDatabase(app);
+  D.onValue(D.ref(db,'.info/serverTimeOffset'),s=>{srvOffset=s.val()||0});
+  FB={D,db,uid:cred.user.uid};return FB;
+}
+function stuurNaarFB(){
+  if(!FB||!S||!S.les)return;
+  const d={naam:S.naam,modus:S.modus,leden:S.leden,score:S.score,streak:S.streak,kamp:S.kamp+1,kampOpen:S.kampOpen+1,
+    perKamp:S.perKamp.map(k=>({g:k.g,f:k.f,p:k.pnt})),lid:S.lid,start:S.start,klaar:S.klaar,
+    updated:FB.D.serverTimestamp()};
+  if(S.laatste)d.laatste=S.laatste;
+  FB.D.set(FB.D.ref(FB.db,`beklimming/${S.les}/spelers/${FB.uid}`),d).catch(e=>console.warn('opslaan mislukt',e));
+}
+function luisterMeta(){
+  FB.D.onValue(FB.D.ref(FB.db,`beklimming/${S.les}/meta`),s=>{
+    META=s.val();if(!META)return;
+    if(META.status==='klaar'&&S&&!S.klaar){einde('De docent heeft de beklimming gestopt.');return}
+    if(META.status==='loopt'&&$('sWacht').classList.contains('aan')){toon('sSpel');teken();startTimer()}
+  });
+  FB.D.onValue(FB.D.ref(FB.db,`beklimming/${S.les}/cmd/${FB.uid}`),s=>verwerkCheck(s.val()));
+}
+function verwerkCheck(c){
+  const ov=$('ovCheck');
+  if(!c){ov.classList.remove('aan');return}
+  if(S.checks.includes(c.id)){ov.classList.remove('aan');return}
+  if(c.status==='open'){
+    $('checkTekst').innerHTML=S.modus==='teams'?`<b style="color:var(--blu)">${esc(c.naam||leider())}</b> legt uit.`:`<b style="color:var(--blu)">${esc(S.naam)}</b>, jij legt uit.`;
+    ov.classList.add('aan');
+  }else if(c.status==='goed'||c.status==='fout'){
+    S.checks.push(c.id);ov.classList.remove('aan');
+    const n=c.status==='goed'?CHECK_PUNTEN:-CHECK_PUNTEN;S.score+=n;plus(n);
+    toast(c.status==='goed'?'🔎 Uitlegcheck goed: +'+CHECK_PUNTEN:'🔎 Uitlegcheck niet goed: −'+CHECK_PUNTEN,c.status==='goed'?'var(--grn)':'var(--red)');
+    bewaar();tekenTop();
+  }
+}
+
+/* ═══════════════ INTRO ═══════════════ */
+let INTRO={};
+SETS_LIJST.forEach(s=>$('inSetOefen').insertAdjacentHTML('beforeend',`<option value="${s.id}">${esc(s.titel)}</option>`));
+(function hervat(){
+  try{const k=localStorage.getItem('beklimming:laatst');const st=k&&JSON.parse(localStorage.getItem(k)||'null');
+    if(st&&!st.klaar){$('hervatBox').innerHTML=`<button class="ghost" style="width:100%" id="btnHervat">↩︎ Verder als <b>${esc(st.naam)}</b>${st.les?' ('+esc(st.les)+')':' (oefenen)'}</button>`;
+      $('btnHervat').onclick=()=>hervatSpel(st);}
+  }catch(e){}
+})();
+async function hervatSpel(st){
+  try{SET=await laadSet(st.set)}catch(e){$('foutLes').textContent=e.message;return}
+  S=st;
+  if(S.les){try{await fbInit();luisterMeta();
+      const m=(await FB.D.get(FB.D.ref(FB.db,`beklimming/${S.les}/meta`))).val();META=m;
+      if(m&&m.status==='klaar'){einde('Deze beklimming is al afgelopen.');return}
+      if(m&&m.status==='wacht'){toon('sWacht');$('wachtWie').textContent=S.naam;return}
+    }catch(e){toast('Geen verbinding met de docent – je speelt lokaal verder','var(--org)')}}
+  toon('sSpel');teken();startTimer();stuurNaarFB();
+}
+$('inLes').onkeydown=e=>{if(e.key==='Enter')$('btnLes').click()};
+$('btnLes').onclick=async()=>{
+  const les=$('inLes').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');
+  if(!les){$('foutLes').textContent='Vul de lescode in.';return}
+  $('foutLes').textContent='Verbinden…';
+  try{await fbInit();
+    const m=(await FB.D.get(FB.D.ref(FB.db,`beklimming/${les}/meta`))).val();
+    if(!m){$('foutLes').textContent='Deze lescode bestaat niet. Controleer hem bij je docent.';return}
+    if(m.status==='klaar'){$('foutLes').textContent='Deze beklimming is al afgelopen.';return}
+    META=m;SET=await laadSet(m.set);
+    INTRO={les,set:m.set,modus:m.modus,duur:m.duur};
+    $('foutLes').textContent='';naamStap();
+  }catch(e){$('foutLes').textContent='Verbinden mislukt ('+(e.code||e.message)+'). Probeer het opnieuw.'}
+};
+$('btnOefen').onclick=()=>{$('stapCode').hidden=true;$('stapOefen').hidden=false};
+$('btnTerug1').onclick=()=>{$('stapOefen').hidden=true;$('stapCode').hidden=false};
+$('btnOefenVerder').onclick=async()=>{
+  try{SET=await laadSet($('inSetOefen').value)}catch(e){alert(e.message);return}
+  INTRO={les:null,set:$('inSetOefen').value,modus:$('inModusOefen').value,zonderTijd:$('inZonderTijd').checked,duur:DUUR_STANDAARD};
+  $('stapOefen').hidden=true;naamStap();
+};
+function naamStap(){
+  $('stapCode').hidden=true;$('stapNaam').hidden=false;
+  const team=INTRO.modus==='teams';
+  $('naamInfo').innerHTML=`<b>${esc(SET.titel)}</b> · ${team?'Teamspel: speel samen op één apparaat. Om de beurt ben je <b>touwleider</b> en klik jij het antwoord aan.':'Solo: je speelt voor jezelf.'}`;
+  if(team){
+    $('velden').innerHTML=`<label class="veld"><span>Teamnaam</span><input id="inTeam" maxlength="24"></label>
+      <div class="veld"><span class="mut" style="font-size:.85rem">Namen van de teamleden (2–5)</span><div class="ledenrij" id="ledenrij"></div>
+      <button class="ghost" id="btnLidErbij" type="button">+ teamlid</button></div>`;
+    const erbij=()=>{const n=$('ledenrij').children.length;if(n>=5)return;$('ledenrij').insertAdjacentHTML('beforeend',`<input class="lid" maxlength="20" placeholder="Naam ${n+1}">`)};
+    erbij();erbij();erbij();$('btnLidErbij').onclick=erbij;
+  }else{
+    $('velden').innerHTML=`<label class="veld"><span>Je naam</span><input id="inNaam" maxlength="24"></label>`;
+  }
+}
+$('btnStart').onclick=async()=>{
+  let naam,leden;
+  if(INTRO.modus==='teams'){
+    naam=$('inTeam').value.trim();leden=[...document.querySelectorAll('.lid')].map(i=>i.value.trim()).filter(Boolean);
+    if(!naam){$('foutNaam').textContent='Vul een teamnaam in.';return}
+    if(leden.length<2){$('foutNaam').textContent='Vul minstens twee namen in.';return}
+    if(new Set(leden.map(x=>x.toLowerCase())).size!==leden.length){$('foutNaam').textContent='Gebruik verschillende namen.';return}
+  }else{naam=$('inNaam').value.trim();leden=[naam];if(!naam){$('foutNaam').textContent='Vul je naam in.';return}}
+  S=nieuweStaat({...INTRO,naam,leden,lokaleStart:INTRO.les?null:Date.now()});
+  bewaar();
+  if(S.les){luisterMeta();stuurNaarFB();
+    if(!META||META.status!=='loopt'){toon('sWacht');$('wachtWie').textContent=naam;return}}
+  toon('sSpel');teken();startTimer();
+};
+
+/* ═══════════════ TIMER ═══════════════ */
+function eindTijd(){
+  if(S.les){if(!META||!META.start)return null;return META.start+(META.duur||DUUR_STANDAARD)*60000}
+  if(S.zonderTijd)return null;return S.lokaleStart+S.duur*60000;
+}
+function startTimer(){
+  clearInterval(timerInt);
+  const tik=()=>{const e=eindTijd();
+    if(e===null){$('tTijd').textContent=S.les?'–':'∞';return}
+    const rest=(e-nu())/1000;$('tTijd').textContent=fmt(rest);
+    $('pTijd').classList.toggle('tijdkrap',rest<=60);
+    if(rest<=0&&!S.klaar)einde('De tijd is om!');};
+  tik();timerInt=setInterval(tik,500);
+}
+
+/* ═══════════════ TEKENEN ═══════════════ */
+function teken(){tekenTop();tekenBerg();tekenPaneel()}
+function tekenTop(){
+  const r=rang(S.score);
+  $('tWie').innerHTML=`${r[2]} ${esc(S.naam)}<small>${r[1]}${S.modus==='teams'?' · '+S.leden.map(esc).join(', '):''}${S.les?' · '+esc(S.les):' · oefenen'}</small>`;
+  $('tScore').textContent=S.score;
+  const m=S.streak>=5?' ×2':S.streak>=3?' ×1,5':'';
+  $('tStreak').innerHTML=(S.streak>=3?'🔥':'')+S.streak+`<span style="font-size:.8rem;color:var(--org)">${m}</span>`;
+}
+const KPOS=[[70,232],[200,178],[318,128],[430,82],[530,36]];
+function tekenBerg(){
+  let s=`<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">
+  <defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b4a63"/><stop offset="1" stop-color="#1d2533"/></linearGradient></defs>
+  <polygon points="0,260 120,190 170,205 260,140 300,150 380,95 420,105 530,18 600,80 600,260" fill="url(#bg1)"/>
+  <polygon points="480,58 530,18 575,58 552,52 532,62 510,50" fill="#e6edf3" opacity=".85"/>
+  <polyline points="${KPOS.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#8b949e" stroke-width="2" stroke-dasharray="5 6"/>`;
+  KPOS.forEach((p,i)=>{
+    const open=i<=S.kampOpen,huidig=i===S.kamp,k=S.perKamp[i],op=k.gedaan.length>=SET.kampen[i].vragen.length;
+    const kleur=!open?'#30363d':op?'#6e7681':huidig?'#d29922':'#2ea043';
+    s+=`<g class="kampknop ${open&&!op?'':'dicht'}" data-k="${i}">
+      <circle class="ring" cx="${p[0]}" cy="${p[1]}" r="20" fill="${kleur}" stroke="${huidig?'#fff':'#0d1117'}" stroke-width="3"/>
+      <text x="${p[0]}" y="${p[1]+6}" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">${open?(op?'✓':i+1):'🔒'}</text>
+      <text x="${i===4?p[0]-30:p[0]}" y="${p[1]+(i===4?2:38)}" text-anchor="${i===4?'end':'middle'}" font-size="12.5" fill="#e6edf3" font-weight="700">${KAMPEN[i].naam}</text>
+      <text x="${i===4?p[0]-30:p[0]}" y="${p[1]+(i===4?16:52)}" text-anchor="${i===4?'end':'middle'}" font-size="11" fill="#8b949e">${k.gedaan.length}/${SET.kampen[i].vragen.length}${open&&!op&&i<4&&S.kampOpen===i?' · reeks '+k.reeks+'/'+OP_RIJ:''}</text>
+    </g>`;
+    if(i===4&&open)s+=`<g class="vlag" transform-origin="${p[0]} ${p[1]-22}"><line x1="${p[0]+14}" y1="${p[1]-14}" x2="${p[0]+14}" y2="${p[1]-44}" stroke="#fff" stroke-width="2"/><polygon points="${p[0]+14},${p[1]-44} ${p[0]+36},${p[1]-37} ${p[0]+14},${p[1]-30}" fill="#f85149"/></g>`;
+  });
+  const p=KPOS[S.kamp];s+=`<text x="${p[0]+(S.kamp===4?22:-50)}" y="${p[1]+(S.kamp===4?30:8)}" font-size="24">🧗</text></svg>`;
+  $('berg').innerHTML=s;
+  $('berg').querySelectorAll('.kampknop').forEach(g=>g.onclick=()=>{
+    const i=+g.dataset.k;if(i>S.kampOpen){toast('🔒 Eerst '+OP_RIJ+' goed op rij in '+KAMPEN[S.kampOpen].naam,'var(--org)');return}
+    if(S.perKamp[i].gedaan.length>=SET.kampen[i].vragen.length){toast('Alle vragen van '+KAMPEN[i].naam+' zijn gedaan','var(--org)');return}
+    if(S.huidig&&S.huidig.fase==='vraag'){toast('Maak eerst deze vraag af','var(--org)');return}
+    S.kamp=i;S.huidig=null;bewaar();teken();});
+}
+function tekenPaneel(){
+  if(S.klaar)return;
+  const p=$('paneel');const ki=S.kamp,k=S.perKamp[ki],K=KAMPEN[ki];
+  if(k.gedaan.length>=SET.kampen[ki].vragen.length&&(!S.huidig||S.huidig.fase!=='uitleg')){
+    const vrij=S.perKamp.findIndex((x,i)=>i<=S.kampOpen&&x.gedaan.length<SET.kampen[i].vragen.length);
+    p.innerHTML=`<div class="kies"><div class="groot">✓ Alle vragen van <b>${K.naam}</b> zijn gedaan.</div>
+      <p class="mut">${vrij>=0?'Kies een ander kamp op de berg.':'Je hebt alle vragen gehad! Wacht tot de tijd om is.'}</p></div>`;return;
+  }
+  if(!S.huidig){
+    // nieuwe vraag klaarzetten
+    const idx=k.volgorde.find(i=>!k.gedaan.includes(i));
+    S.huidig={kamp:ki,idx,fase:(ki>=3?'inzet':'vraag'),inzet:1,solo:false,poging:1,hint:false,weg:[],opties:null};
+    if(S.modus==='teams'&&ki>=1&&Math.random()<SOLOWAND_KANS)S.huidig.soloAanbod=true;
+    const Q=SET.kampen[ki].vragen[idx];
+    if(K.soort==='mc')S.huidig.opties=shuffle(Q.o.map((t,i)=>i));
+    bewaar();
+  }
+  const H=S.huidig;
+  if(H.soloAanbod&&H.fase!=='uitleg'&&!H.soloBeslist){
+    p.innerHTML=`<div class="kies"><div style="font-size:2.6rem">🧗‍♀️</div><div class="groot"><b>Solo-wand!</b></div>
+      <p><b style="color:var(--blu)">${esc(leider())}</b> mag deze vraag <b>zonder overleg</b> beantwoorden.<br>Goed = <b>dubbele punten</b>, fout = <b>dubbele straf</b>.</p>
+      <div class="rij" style="justify-content:center;margin-top:12px"><button class="warn" id="soloJa">Durven we!</button><button class="ghost" id="soloNee">Nee, samen</button></div></div>`;
+    $('soloJa').onclick=()=>{H.solo=true;H.soloBeslist=true;bewaar();tekenPaneel()};
+    $('soloNee').onclick=()=>{H.soloBeslist=true;bewaar();tekenPaneel()};return;
+  }
+  if(H.fase==='inzet'){
+    p.innerHTML=`<div class="kies"><div class="groot">🎲 <b>${K.naam}</b>: kies je inzet</div>
+      <p class="mut">Je ziet de vraag pas na het kiezen. Goed = ${K.goed} × inzet, fout = −${K.fout} × inzet.${H.solo?' (Solo-wand: nog eens ×2)':''}</p>
+      <div class="keuze">${[1,2,3].map(n=>`<button data-n="${n}">×${n}<small>+${K.goed*n*(H.solo?2:1)} / −${K.fout*n*(H.solo?2:1)}</small></button>`).join('')}</div></div>`;
+    p.querySelectorAll('.keuze button').forEach(b=>b.onclick=()=>{H.inzet=+b.dataset.n;H.fase='vraag';bewaar();tekenPaneel()});return;
+  }
+  const Q=SET.kampen[ki].vragen[H.idx];
+  const mult=H.inzet*(H.solo?2:1);
+  let h=`<div class="vraagkop"><div class="rij"><span class="badge g">Kamp ${ki+1} · ${K.naam}</span><span class="badge">vraag ${k.gedaan.length+1}/${SET.kampen[ki].vragen.length}</span>
+    ${mult>1?`<span class="badge o">inzet ×${mult}</span>`:''}${H.solo?'<span class="badge b">solo-wand</span>':''}</div>
+    <span class="mut" style="font-size:.9rem">+${K.goed*mult} / −${K.fout*mult}</span></div>`;
+  if(S.modus==='teams')h+=`<div class="leider">🧗 Touwleider: <b>${esc(leider())}</b>${H.solo?' – zonder overleg!':' – overleg mag, '+esc(leider())+' klikt.'}</div>`;
+  if(Q.grafiek)h+=`<div class="grafiek">${tekenGrafiek(Q.grafiek)}</div>`;
+  h+=`<div class="vtekst">${Q.v}</div>`;
+  if(K.soort==='mc'){
+    h+='<div class="opties">'+H.opties.map((oi,j)=>`<button class="optie ${H.weg.includes(oi)?'weg':''} ${H.fase==='uitleg'?(oi===Q.a?'goed':(oi===H.gekozen?'mis':'')):''}" data-o="${oi}" ${H.fase==='uitleg'||H.weg.includes(oi)?'disabled':''}><span class="lt">${'ABCD'[j]}</span><span>${Q.o[oi]}</span></button>`).join('')+'</div>';
+  }else{
+    h+=`<div class="antw"><input id="inAntw" inputmode="decimal" autocomplete="off" placeholder="antwoord" ${H.fase==='uitleg'?'disabled':''} value="${esc(H.invoer||'')}"><span class="eenh">${esc(Q.eenheid)}</span>
+      ${H.fase==='uitleg'?'':'<button id="btnCheck">Controleer</button>'}</div>
+      <div class="mut" style="font-size:.85rem;margin-top:6px">Komma mag. Machten van 10: bijv. 2,5e3 of 2,5·10^3. Geef je antwoord in ${esc(Q.eenheid)}.</div>`;
+  }
+  if(H.fase!=='uitleg'){
+    h+=`<div class="jokers">${K.soort==='mc'?`<button id="jHalf" ${S.jokers.half&&!H.weg.length?'':'disabled'}>✂️ 50/50 (${S.jokers.half})</button>`:''}
+      <button id="jHint" ${S.jokers.hint&&!H.hint&&Q.hint?'':'disabled'}>💡 Hint – halve punten (${S.jokers.hint})</button></div>`;
+  }
+  if(H.hint&&Q.hint)h+=`<div class="hintbox">💡 ${Q.hint}</div>`;
+  if(H.melding)h+=H.melding;
+  if(H.fase==='uitleg')h+=`<div style="margin-top:14px;text-align:right"><button id="btnVolgende">Volgende vraag →</button></div>`;
+  p.innerHTML=h;
+  if(K.soort==='mc'&&H.fase!=='uitleg')p.querySelectorAll('.optie').forEach(b=>b.onclick=()=>beantwoord(+b.dataset.o));
+  if(K.soort!=='mc'&&H.fase!=='uitleg'){const i=$('inAntw');i.focus();i.onkeydown=e=>{if(e.key==='Enter')$('btnCheck').click()};i.oninput=()=>{H.invoer=i.value};
+    $('btnCheck').onclick=()=>{const x=parseNum(i.value);if(isNaN(x)){toast('Vul een getal in','var(--org)');return}H.invoer=i.value;beantwoord(x)}}
+  if($('jHalf'))$('jHalf').onclick=()=>{S.jokers.half--;const fout=shuffle(H.opties.filter(o=>o!==Q.a)).slice(0,2);H.weg=fout;bewaar();tekenPaneel();tekenTop()};
+  if($('jHint'))$('jHint').onclick=()=>{S.jokers.hint--;H.hint=true;bewaar();tekenPaneel()};
+  if($('btnVolgende'))$('btnVolgende').onclick=volgende;
+}
+
+/* ═══════════════ ANTWOORD VERWERKEN ═══════════════ */
+function beantwoord(x){
+  const H=S.huidig,ki=H.kamp,K=KAMPEN[ki],k=S.perKamp[ki],Q=SET.kampen[ki].vragen[H.idx];
+  const mc=K.soort==='mc';
+  const goed=mc?x===Q.a:Math.abs(x-Q.a)<=Math.abs(Q.a)*(Q.tol||0.02)+1e-12;
+  const mult=H.inzet*(H.solo?2:1);
+  const wie=leider();const lid=S.lid.find(l=>l.n===wie);
+  const juist=mc?Q.o[Q.a]:`${nl(Q.a)} ${Q.eenheid}`;
+  if(mc)H.gekozen=x;
+  if(goed){
+    S.streak++;S.besteStreak=Math.max(S.besteStreak,S.streak);
+    const sm=S.streak>=5?2:S.streak>=3?1.5:1;
+    let pnt=K.goed*mult*sm*(H.hint?0.5:1)*(H.poging===2?0.5:1);pnt=Math.round(pnt);
+    S.score+=pnt;k.g++;k.pnt+=pnt;if(lid)lid.g++;
+    k.reeks++;k.reeksLeiders.push(wie);
+    plus(pnt);
+    const extra=[sm>1?`streak ×${nl(sm)}`:'',H.hint?'hint ×½':'',H.poging===2?'2e poging ×½':'',mult>1?`inzet ×${mult}`:''].filter(Boolean).join(' · ');
+    H.melding=`<div class="feedback goed"><h3>✅ Goed! +${pnt}</h3>${extra?`<div class="mut" style="margin-bottom:6px">${extra}</div>`:''}${Q.uitleg}</div>`;
+    afronden(true,juist);checkOntgrendel(ki);
+  }else{
+    S.streak=0;k.reeks=0;k.reeksLeiders=[];
+    if(!mc&&H.poging===1){
+      H.poging=2;H.melding=`<div class="feedback nog"><h3>❌ Niet goed – nog één poging</h3>Kijk je berekening na (eenheid? macht van 10?). Goed bij de 2e poging = halve punten.</div>`;
+      bewaar();tekenTop();tekenPaneel();tekenBerg();return;
+    }
+    const st=K.fout*mult;S.score-=st;k.f++;k.pnt-=st;if(lid)lid.f++;plus(-st);
+    H.melding=`<div class="feedback mis"><h3>❌ Fout: −${st}</h3>${mc?'':`Goede antwoord: <b>${esc(juist)}</b><br>`}${Q.uitleg}</div>`;
+    afronden(false,juist);
+  }
+}
+function afronden(goed,juist){
+  const H=S.huidig,ki=H.kamp,k=S.perKamp[ki],Q=SET.kampen[ki].vragen[H.idx];
+  k.gedaan.push(H.idx);H.fase='uitleg';
+  S.laatste={kamp:ki+1,vraag:stripHtml(Q.v).slice(0,220),antwoord:stripHtml(juist).slice(0,160),goed,wie:leider(),t:Date.now()};
+  // kamp leeg zonder reeks? dan toch door (zonder bonus)
+  if(k.gedaan.length>=SET.kampen[ki].vragen.length&&S.kampOpen===ki&&ki<4){
+    if(ki+1===4&&!topToegestaan()){}else{S.kampOpen=ki+1;setTimeout(()=>toast('⛺ '+KAMPEN[ki+1].naam+' is open (alle vragen van '+KAMPEN[ki].naam+' gedaan)'),500)}
+  }
+  bewaar();teken();
+}
+function topToegestaan(){
+  if(S.modus!=='teams')return true;
+  return S.lid.every(l=>l.g>=2);
+}
+function checkOntgrendel(ki){
+  const k=S.perKamp[ki];
+  if(ki!==S.kampOpen||ki>=4||k.reeks<OP_RIJ)return;
+  const nodig=Math.min(OP_RIJ,S.leden.length);
+  const verschillend=new Set(k.reeksLeiders.slice(-OP_RIJ)).size;
+  if(S.modus==='teams'&&verschillend<nodig)return;
+  if(ki+1===4&&!topToegestaan()){
+    const mist=S.lid.filter(l=>l.g<2).map(l=>l.n);
+    setTimeout(()=>melding('🪢','Gezamenlijke top','De top gaat pas open als <b>iedereen</b> minstens 2 vragen goed heeft als touwleider.<br>Nog nodig: <b>'+mist.map(esc).join(', ')+'</b>'),400);return;
+  }
+  S.kampOpen=ki+1;
+  setTimeout(()=>melding(ki+1===4?'🚩':'⛺',KAMPEN[ki+1].naam+' bereikt!',`${OP_RIJ} goed op rij: kamp ${ki+2} is open.<br>Daar zijn de vragen meer punten waard (+${KAMPEN[ki+1].goed}), maar fout kost ook meer (−${KAMPEN[ki+1].fout}).`,
+    [{t:'Naar '+KAMPEN[ki+1].naam,f:()=>{S.kamp=ki+1;S.huidig=null;bewaar();teken()}},{t:'Nog even hier',ghost:true}]),450);
+}
+function volgende(){
+  S.huidig=null;
+  if(S.modus==='teams')S.beurt=(S.beurt+1)%S.leden.length;
+  // gezamenlijke top alsnog openen?
+  if(S.kampOpen===3&&S.perKamp[3].gedaan.length>=SET.kampen[3].vragen.length&&topToegestaan())S.kampOpen=4;
+  bewaar();teken();window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ═══════════════ EINDE ═══════════════ */
+function einde(reden){
+  if(S.klaar&&$('sEind').classList.contains('aan'))return;
+  S.klaar=true;S.eind=Date.now();clearInterval(timerInt);bewaar();if(FB&&S.les)stuurNaarFB();
+  $('ovCheck').classList.remove('aan');$('ovMelding').classList.remove('aan');
+  const r=rang(S.score);
+  $('eindPaneel').innerHTML=`<div class="logo">${S.kampOpen===4?'🏔️':'⛺'}</div><h1>${esc(reden)}</h1>
+    <p class="mut">${esc(S.naam)}${S.modus==='teams'?' · '+S.leden.map(esc).join(', '):''}</p>
+    <div class="eindscore">${S.score}</div><div style="font-size:1.2rem">${r[2]} ${r[1]} · hoogste kamp: <b>${KAMPEN[S.kampOpen].naam}</b> · beste streak: <b>${S.besteStreak}</b></div>
+    <div class="statgrid">${S.perKamp.map((k,i)=>`<div class="stat"><div class="mut" style="font-size:.8rem">${i+1} ${KAMPEN[i].naam}</div><b>${k.g} ✓ · ${k.f} ✗</b><div class="mut">${k.pnt>=0?'+':''}${k.pnt} punten</div></div>`).join('')}</div>
+    ${S.modus==='teams'?`<h3 style="margin-top:20px">Als touwleider</h3><div class="statgrid">${S.lid.map(l=>`<div class="stat"><b>${esc(l.n)}</b><div>${l.g} ✓ · ${l.f} ✗</div></div>`).join('')}</div>`:''}
+    <p class="mut" style="margin-top:18px">Kijk vooral naar het kamp waar je de meeste punten verloor: daar zit nog winst.</p>
+    <button class="ghost" onclick="try{localStorage.removeItem(sleutel())}catch(e){};location.reload()">Opnieuw beginnen</button>`;
+  toon('sEind');
+}
+</script>
+</body>
+</html>

@@ -4,44 +4,74 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>Live scorebord – docent</title>
+<title>Dashboard – docent</title>
 <style>
-  :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--mut:#8b949e;--grn:#3fb950;--org:#d29922;--red:#f85149}
+  :root{--bg:#0d1117;--card:#161b22;--card2:#1c2330;--line:#30363d;--txt:#e6edf3;--mut:#8b949e;--grn:#3fb950;--org:#d29922;--red:#f85149;--blu:#58a6ff}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,sans-serif;padding:24px}
   h1{margin:0 0 4px;font-size:2rem}
-  .sub{color:var(--mut);margin:0 0 20px}
-  .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:20px}
+  .sub{color:var(--mut);margin:0 0 16px}
+  .tabs{display:flex;gap:8px;margin:0 0 16px}
+  .tabs button{background:var(--card);color:var(--txt);border:1px solid var(--line);font-size:1.05rem;padding:10px 18px}
+  .tabs button.aan{background:var(--grn);color:#04120a;border-color:var(--grn)}
+  .sectie{display:none}.sectie.aan{display:block}
+  .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
   label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--mut)}
   select,input{font:inherit;font-size:1.1rem;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--txt)}
-  input{text-transform:uppercase;width:11em}
+  input.code{text-transform:uppercase;width:11em}
+  input.kort{width:5em}
   button{font:inherit;padding:9px 16px;border-radius:8px;border:0;background:var(--grn);color:#04120a;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.35;cursor:not-allowed}
   button.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
-  #code{font-size:2.6rem;font-weight:800;letter-spacing:.08em;color:var(--grn)}
-  #status{margin-left:auto;font-size:.9rem;color:var(--mut)}
-  table{width:100%;border-collapse:collapse;font-size:1.35rem}
-  th{text-align:left;color:var(--mut);font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;padding:8px 12px;border-bottom:1px solid var(--line)}
-  td{padding:12px;border-bottom:1px solid var(--line)}
-  td.n{text-align:right;font-variant-numeric:tabular-nums}
+  button.org{background:var(--org);color:#1a1200}
+  button.red{background:var(--red);color:#fff}
+  button.klein{padding:5px 10px;font-size:.85rem}
+  .code-groot{font-size:2.6rem;font-weight:800;letter-spacing:.08em;color:var(--grn)}
+  .status{margin-left:auto;font-size:.9rem;color:var(--mut)}
+  table{width:100%;border-collapse:collapse;font-size:1.25rem}
+  th{text-align:left;color:var(--mut);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;padding:8px 10px;border-bottom:1px solid var(--line)}
+  td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   tr.top td{background:#1a7f3722}
   .rank{font-weight:800;width:2.5em}
-  .pts{font-weight:800;font-size:1.6rem}
+  .pts{font-weight:800;font-size:1.5rem}
   .tag{font-size:.8rem;padding:3px 9px;border-radius:99px;font-weight:700;white-space:nowrap}
   .busy{background:#d2992233;color:var(--org)}
   .done{background:#3fb95033;color:var(--grn)}
   .warn{background:#f8514933;color:var(--red)}
+  .wait{background:#58a6ff33;color:var(--blu)}
   .doors{display:inline-flex;gap:4px;vertical-align:middle}
   .doors i{width:16px;height:22px;border-radius:3px;background:var(--line)}
   .doors i.o{background:var(--grn)}
   .empty{color:var(--mut);text-align:center;padding:40px;font-size:1.1rem}
   .flash td{animation:fl 1.2s}
   @keyframes fl{from{background:#3fb95055}to{background:transparent}}
+  /* beklimming */
+  .ctrl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+  .klok{font-size:2.4rem;font-weight:800;font-variant-numeric:tabular-nums}
+  .berg{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end;margin-bottom:18px}
+  .kamp{background:linear-gradient(#1f2a3d,#161b22);border:1px solid var(--line);border-radius:12px 12px 4px 4px;padding:10px;min-height:120px;display:flex;flex-direction:column}
+  .kamp h3{margin:0 0 8px;font-size:1rem;display:flex;justify-content:space-between}
+  .kamp h3 span{color:var(--mut);font-weight:600}
+  .kamp:nth-child(1){min-height:120px}.kamp:nth-child(2){min-height:160px}.kamp:nth-child(3){min-height:200px}.kamp:nth-child(4){min-height:240px}.kamp:nth-child(5){min-height:280px;border-color:#d2992288}
+  .chip{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:3px 10px;margin:0 4px 6px 0;font-size:.95rem}
+  .chip b{color:var(--grn);margin-left:4px}
+  .mini{display:inline-flex;gap:3px}
+  .mini span{font-size:.75rem;padding:2px 5px;border-radius:5px;background:var(--card2);border:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .leden{font-size:.8rem;color:var(--mut)}
+  .checkpaneel{background:#1f6feb22;border:1px solid #1f6feb88;border-radius:10px;padding:10px 12px;font-size:1rem;margin-top:6px}
+  .checkpaneel b{color:var(--blu)}
+  .checkpaneel .ant{color:var(--grn)}
+  .alleenkijken{color:var(--org);font-size:.9rem}
 </style>
 </head>
 <body>
-<h1>📡 Live scorebord</h1>
-<p class="sub">Kies de escape room en de lescode. Geef de lescode aan je leerlingen; zij vullen hem in bij de start.</p>
+<h1>📡 Dashboard</h1>
+<div class="tabs"><button data-tab="er">🔒 Escape rooms</button><button data-tab="bk">🏔️ De Beklimming</button></div>
 
+<!-- ════════ ESCAPE ROOMS ════════ -->
+<div class="sectie" id="tab-er">
+<p class="sub">Kies de escape room en de lescode. Geef de lescode aan je leerlingen; zij vullen hem in bij de start.</p>
 <div class="bar">
   <label>Escape room
     <select id="room">
@@ -51,19 +81,50 @@
     </select>
   </label>
   <label>Lescode
-    <input id="les" maxlength="20" autocomplete="off" placeholder="bijv. H4A-0312">
+    <input id="les" class="code" maxlength="20" autocomplete="off" placeholder="bijv. H4A-0312">
   </label>
   <button id="go">Volgen</button>
   <button class="ghost" id="nieuw">Nieuwe lescode maken</button>
-  <span id="status">● verbinden…</span>
+  <span class="status st">● verbinden…</span>
 </div>
-
-<div id="codebox" hidden style="margin-bottom:16px">Lescode voor leerlingen: <span id="code"></span></div>
-
+<div id="codebox" hidden style="margin-bottom:16px">Lescode voor leerlingen: <span id="code" class="code-groot"></span></div>
 <table>
   <thead><tr><th>#</th><th>Team</th><th>Deuren</th><th class="n">Opdrachten</th><th class="n">Hints</th><th class="n">Fout</th><th class="n">Tijd</th><th class="n">Punten</th><th>Status</th></tr></thead>
   <tbody id="tb"><tr><td colspan="9" class="empty">Nog geen lescode gekozen.</td></tr></tbody>
 </table>
+</div>
+
+<!-- ════════ DE BEKLIMMING ════════ -->
+<div class="sectie" id="tab-bk">
+<p class="sub">Maak een lescode, kies de speelvorm en start de klok. Leerlingen openen <b>storchart.github.io/beklimming.html</b> en vullen de lescode in.</p>
+<div class="bar">
+  <label>Vragenset <select id="bkSet"></select></label>
+  <label>Speelvorm <select id="bkModus"><option value="teams">Teams (één laptop per team)</option><option value="solo">Solo (ieder voor zich)</option></select></label>
+  <label>Minuten <input id="bkDuur" class="kort" type="number" min="5" max="120" value="30"></label>
+  <button id="bkNieuw">Nieuwe lescode maken</button>
+  <span style="width:1px;align-self:stretch;background:var(--line)"></span>
+  <label>Bestaande lescode <input id="bkLes" class="code" maxlength="20" autocomplete="off"></label>
+  <button class="ghost" id="bkVolg">Volgen</button>
+  <span class="status st">● verbinden…</span>
+</div>
+
+<div class="ctrl" id="bkCtrl" hidden>
+  <div>Lescode<br><span id="bkCode" class="code-groot"></span></div>
+  <div><span class="tag" id="bkStatus"></span><div class="leden" id="bkInfo" style="margin-top:6px"></div></div>
+  <div class="klok" id="bkKlok">–</div>
+  <button id="bkStart">▶ Start</button>
+  <button class="ghost" id="bkPlus">+5 min</button>
+  <button class="red" id="bkStop">■ Stop</button>
+  <span class="alleenkijken" id="bkAlleen" hidden>Alleen meekijken: deze lescode is op een ander apparaat gemaakt.</span>
+</div>
+
+<div class="berg" id="bkBerg" hidden></div>
+<table id="bkTabel" hidden>
+  <thead><tr><th>#</th><th>Naam</th><th>Kamp</th><th class="n">Punten</th><th class="n">Streak</th><th>Per kamp (✓/✗)</th><th id="bkThLid">Touwleiders</th><th class="n">Actief</th><th>Uitlegcheck</th></tr></thead>
+  <tbody id="bkTb"></tbody>
+</table>
+<p class="empty" id="bkLeeg">Maak een nieuwe lescode of volg een bestaande.</p>
+</div>
 
 <script type="module">
 const firebaseConfig={
@@ -75,18 +136,35 @@ const firebaseConfig={
   messagingSenderId:"761490812454",
   appId:"1:761490812454:web:c63a53ab6ae34dfd6980e7"
 };
-const V='https://www.gstatic.com/firebasejs/10.12.2/';
-const [{initializeApp},{getAuth,signInAnonymously},{getDatabase,ref,onValue,off}]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-database.js')]);
+const SETS_LIJST=[{id:'v5-h8',titel:'V5 · H8 Energie'}];
+const KAMPNAMEN=['Basiskamp','Rotswand','Gletsjer','Bergkam','Top'];
+
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const maakCode=()=>{const d=new Date(),abc='ABCDEFGHJKLMNPQRSTUVWXYZ';
+  return Array.from({length:3},()=>abc[Math.floor(Math.random()*abc.length)]).join('')+'-'+String(d.getDate()).padStart(2,'0')+String(d.getMonth()+1).padStart(2,'0')};
+
+/* tabs */
+function tab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('aan',b.dataset.tab===t));
+  document.querySelectorAll('.sectie').forEach(s=>s.classList.toggle('aan',s.id==='tab-'+t));try{localStorage.setItem('docent-tab',t)}catch(e){}}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+tab((()=>{try{return localStorage.getItem('docent-tab')||'er'}catch(e){return'er'}})());
+
+/* firebase */
+const V='https://www.gstatic.com/firebasejs/10.12.2/';
+const [{initializeApp},{getAuth,signInAnonymously},{getDatabase,ref,onValue,off,set,update,remove,serverTimestamp}]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-database.js')]);
 const app=initializeApp(firebaseConfig);
 const db=getDatabase(app);
+let uid=null,offset=0;
+const nu=()=>Date.now()+offset;
+const zetStatus=(t,k)=>document.querySelectorAll('.st').forEach(e=>{e.textContent=t;e.style.color=k});
+try{uid=(await signInAnonymously(getAuth(app))).user.uid;}catch(e){zetStatus('● inloggen mislukt: '+e.code,'#f85149');}
+onValue(ref(db,'.info/connected'),s=>zetStatus(s.val()?'● live verbonden':'● geen verbinding',s.val()?'#3fb950':'#f85149'));
+onValue(ref(db,'.info/serverTimeOffset'),s=>{offset=s.val()||0});
+
+/* ═════════ ESCAPE ROOMS (ongewijzigd) ═════════ */
 let cur=null,teams={},prev={};
-
-try{await signInAnonymously(getAuth(app));}catch(e){$('status').textContent='● inloggen mislukt: '+e.code;}
-onValue(ref(db,'.info/connected'),s=>{$('status').textContent=s.val()?'● live verbonden':'● geen verbinding';$('status').style.color=s.val()?'#3fb950':'#f85149'});
-
 function follow(){
   const room=$('room').value,les=$('les').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');
   if(!les){$('les').focus();return}
@@ -112,16 +190,108 @@ function draw(){
   list.forEach(t=>prev[t.id]=t.solved);
 }
 setInterval(()=>{if(Object.keys(teams).length)draw()},1000);
-
 $('go').onclick=follow;
 $('les').onkeydown=e=>{if(e.key==='Enter')follow()};
-$('nieuw').onclick=()=>{
-  const d=new Date(),abc='ABCDEFGHJKLMNPQRSTUVWXYZ';
-  const r=Array.from({length:3},()=>abc[Math.floor(Math.random()*abc.length)]).join('');
-  $('les').value=`${r}-${String(d.getDate()).padStart(2,'0')}${String(d.getMonth()+1).padStart(2,'0')}`;
-  follow();
-};
+$('nieuw').onclick=()=>{$('les').value=maakCode();follow()};
 try{const l=JSON.parse(localStorage.getItem('docent-last')||'null');if(l){$('room').value=l.room;$('les').value=l.les;follow()}}catch(e){}
+
+/* ═════════ DE BEKLIMMING ═════════ */
+SETS_LIJST.forEach(s=>$('bkSet').insertAdjacentHTML('beforeend',`<option value="${s.id}">${esc(s.titel)}</option>`));
+let bkLes=null,bkMeta=null,bkSpelers={},bkCmd={},bkRefs=[];
+const eigenaar=()=>bkMeta&&bkMeta.owner===uid;
+
+async function bkNieuw(){
+  if(!uid){alert('Niet ingelogd bij Firebase.');return}
+  const les=maakCode();
+  const meta={owner:uid,set:$('bkSet').value,modus:$('bkModus').value,duur:Math.max(5,Math.min(120,+$('bkDuur').value||30)),status:'wacht',gemaakt:serverTimestamp()};
+  try{await set(ref(db,`beklimming/${les}/meta`),meta);bkVolg(les)}catch(e){alert('Aanmaken mislukt: '+e.message+'\nStaan de nieuwe Firebase-regels erin?')}
+}
+function bkVolg(les){
+  les=(les||$('bkLes').value).trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');
+  if(!les){$('bkLes').focus();return}
+  bkRefs.forEach(r=>off(r));bkRefs=[];bkSpelers={};bkCmd={};bkMeta=null;
+  bkLes=les;$('bkLes').value=les;$('bkCode').textContent=les;
+  ['bkCtrl','bkBerg','bkTabel'].forEach(i=>$(i).hidden=false);$('bkLeeg').hidden=true;
+  try{localStorage.setItem('docent-bk-last',les)}catch(e){}
+  const rm=ref(db,`beklimming/${les}/meta`),rs=ref(db,`beklimming/${les}/spelers`),rc=ref(db,`beklimming/${les}/cmd`);
+  bkRefs=[rm,rs,rc];
+  onValue(rm,s=>{bkMeta=s.val();bkTekenCtrl();bkTeken()},e=>alert('Geen toegang: '+e.message));
+  onValue(rs,s=>{bkSpelers=s.val()||{};bkTeken()});
+  onValue(rc,s=>{bkCmd=s.val()||{};bkTeken()});
+}
+function bkEind(){return bkMeta&&bkMeta.start?bkMeta.start+(bkMeta.duur||30)*60000:null}
+function bkTekenCtrl(){
+  const m=bkMeta;
+  if(!m){$('bkStatus').className='tag warn';$('bkStatus').textContent='lescode bestaat niet';$('bkInfo').textContent='';['bkStart','bkPlus','bkStop'].forEach(i=>$(i).disabled=true);return}
+  const st={wacht:['wait','wacht op start'],loopt:['busy','bezig'],klaar:['done','afgelopen']}[m.status]||['wait',m.status];
+  $('bkStatus').className='tag '+st[0];$('bkStatus').textContent=st[1];
+  const set=SETS_LIJST.find(s=>s.id===m.set);
+  $('bkInfo').textContent=`${set?set.titel:m.set} · ${m.modus==='teams'?'Teams':'Solo'} · ${m.duur} min`;
+  $('bkThLid').textContent=m.modus==='teams'?'Touwleiders (✓/✗)':'';
+  const own=eigenaar();$('bkAlleen').hidden=own;
+  $('bkStart').disabled=!own||m.status!=='wacht';$('bkPlus').disabled=!own||m.status!=='loopt';$('bkStop').disabled=!own||m.status==='klaar';
+}
+function bkKlok(){
+  if(!bkMeta){$('bkKlok').textContent='–';return}
+  if(bkMeta.status==='wacht'){$('bkKlok').textContent=fmt((bkMeta.duur||30)*60);return}
+  if(bkMeta.status==='klaar'){$('bkKlok').textContent='0:00';return}
+  const e=bkEind();$('bkKlok').textContent=e?fmt((e-nu())/1000):'–';
+  $('bkKlok').style.color=e&&e-nu()<60000?'var(--red)':'';
+}
+setInterval(()=>{bkKlok();if(Object.keys(bkSpelers).length)bkTekenActief()},1000);
+$('bkStart').onclick=()=>update(ref(db,`beklimming/${bkLes}/meta`),{status:'loopt',start:serverTimestamp()});
+$('bkPlus').onclick=()=>update(ref(db,`beklimming/${bkLes}/meta`),{duur:(bkMeta.duur||30)+5});
+$('bkStop').onclick=()=>{if(confirm('Beklimming stoppen voor iedereen?'))update(ref(db,`beklimming/${bkLes}/meta`),{status:'klaar'})};
+$('bkNieuw').onclick=bkNieuw;
+$('bkVolg').onclick=()=>bkVolg();
+$('bkLes').onkeydown=e=>{if(e.key==='Enter')bkVolg()};
+
+function bkLijst(){return Object.entries(bkSpelers).map(([id,p])=>({id,...p})).sort((a,b)=>(b.score||0)-(a.score||0))}
+function bkTeken(){
+  const L=bkLijst();
+  // berg
+  $('bkBerg').innerHTML=KAMPNAMEN.map((n,i)=>{
+    const hier=L.filter(p=>(p.kampOpen||1)===i+1);
+    return `<div class="kamp"><h3>${i===4?'🚩 ':''}${i+1} ${n}<span>${hier.length}</span></h3><div>${hier.map(p=>`<span class="chip">${esc(p.naam)}<b>${p.score||0}</b></span>`).join('')}</div></div>`;
+  }).join('');
+  // tabel
+  if(!L.length){$('bkTb').innerHTML=`<tr><td colspan="9" class="empty">Wachten op ${bkMeta&&bkMeta.modus==='solo'?'leerlingen':'teams'}… Laat ze de lescode <b>${esc(bkLes||'')}</b> invullen.</td></tr>`;return}
+  const own=eigenaar(),teams=bkMeta&&bkMeta.modus==='teams';
+  $('bkTb').innerHTML=L.map((p,i)=>{
+    const pk=(p.perKamp||[]).map((k,j)=>`<span title="${KAMPNAMEN[j]}: ${k.p||0} punten">${j+1}: ${k.g||0}/${k.f||0}</span>`).join('');
+    const lid=teams?(p.lid||[]).map(l=>`${esc(l.n)} <span style="color:var(--grn)">${l.g}</span>/<span style="color:var(--red)">${l.f}</span>`).join(' · '):'';
+    const c=bkCmd[p.id];
+    let actie='';
+    if(c&&c.status==='open'){
+      const la=p.laatste;
+      actie=`<div class="checkpaneel">🔎 <b>${esc(c.naam)}</b> legt uit:<br>${la?`<span style="font-size:.9rem">${esc(la.vraag)}</span><br>Antwoord: <span class="ant">${esc(la.antwoord)}</span> · ${la.goed?'✅ was goed':'❌ was fout'}`:'<i>nog geen vraag beantwoord</i>'}
+        <div style="margin-top:8px;display:flex;gap:6px"><button class="klein" data-ok="${p.id}">✓ +30</button><button class="klein red" data-nok="${p.id}">✗ −30</button><button class="klein ghost" data-weg="${p.id}">annuleer</button></div></div>`;
+    }else{
+      actie=`<button class="klein org" data-check="${p.id}" ${own&&bkMeta.status!=='klaar'?'':'disabled'}>🔎 Check</button>${c&&c.status!=='open'?` <span class="leden">laatste: ${c.status==='goed'?'✓':'✗'} ${esc(c.naam)}</span>`:''}`;
+    }
+    return `<tr class="${i===0?'top':''}"><td class="rank">${i+1}</td>
+      <td>${esc(p.naam)}${teams?`<div class="leden">${(p.leden||[]).map(esc).join(', ')}</div>`:''}${p.klaar?' <span class="tag done">klaar</span>':''}</td>
+      <td>${KAMPNAMEN[(p.kampOpen||1)-1]}<div class="leden">nu in ${KAMPNAMEN[(p.kamp||1)-1]}</div></td>
+      <td class="n pts">${p.score||0}</td><td class="n">${p.streak>=3?'🔥':''}${p.streak||0}</td>
+      <td><span class="mini">${pk}</span></td><td class="leden" style="font-size:.9rem">${lid}</td>
+      <td class="n actief" data-t="${p.updated||0}"></td><td>${actie}</td></tr>`;
+  }).join('');
+  bkTekenActief();
+  const tb=$('bkTb');
+  tb.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>{
+    const p=bkSpelers[b.dataset.check];const namen=(p.leden&&p.leden.length?p.leden:[p.naam]);
+    const naam=namen[Math.floor(Math.random()*namen.length)];
+    set(ref(db,`beklimming/${bkLes}/cmd/${b.dataset.check}`),{id:Date.now().toString(36),naam,status:'open'});
+  });
+  tb.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>update(ref(db,`beklimming/${bkLes}/cmd/${b.dataset.ok}`),{status:'goed'}));
+  tb.querySelectorAll('[data-nok]').forEach(b=>b.onclick=()=>update(ref(db,`beklimming/${bkLes}/cmd/${b.dataset.nok}`),{status:'fout'}));
+  tb.querySelectorAll('[data-weg]').forEach(b=>b.onclick=()=>remove(ref(db,`beklimming/${bkLes}/cmd/${b.dataset.weg}`)));
+}
+function bkTekenActief(){
+  document.querySelectorAll('#bkTb .actief').forEach(td=>{const t=+td.dataset.t;if(!t){td.textContent='';return}
+    const s=Math.max(0,(nu()-t)/1000);td.textContent=s<60?Math.floor(s)+' s':Math.floor(s/60)+' min';td.style.color=s>180?'var(--org)':''});
+}
+try{const l=localStorage.getItem('docent-bk-last');if(l)bkVolg(l)}catch(e){}
 </script>
 </body>
 </html>
