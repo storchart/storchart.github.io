@@ -347,7 +347,7 @@ const closeIntro=()=>{iv.pause();$('ovIntro').classList.remove('on');if(!S.start
 $('ivplay').onclick=()=>{const p=iv.play();if(p&&p.catch)p.catch(()=>{})};
 iv.onplay=()=>{$('ivplay').hidden=true};iv.onpause=()=>{$('ivplay').hidden=false};
 iv.onended=closeIntro;$('ivskip').onclick=closeIntro;$('ibtn').onclick=openIntro;
-$('startb').onclick=()=>{const n=$('team').value.trim();if(!n){$('smsg').textContent='Vul eerst een teamnaam in.';return}const lc=$('lescode').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');if(!lc){$('smsg').textContent='Vul de lescode in die je docent heeft gegeven.';return}S.les=lc;S.team=n;S.start=Date.now();save();$('ovStart').classList.remove('on');render();tick()};
+$('startb').onclick=async()=>{const n=$('team').value.trim();if(!n){$('smsg').textContent='Vul eerst een teamnaam in.';return}const lc=$('lescode').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');if(!lc){$('smsg').textContent='Vul de lescode in die je docent heeft gegeven.';return}if(!window.__lesCheck){$('smsg').textContent='Nog geen verbinding met de server. Wacht een paar seconden en probeer het opnieuw.';return}$('startb').disabled=true;$('smsg').textContent='Lescode controleren…';const r=await window.__lesCheck(lc);$('startb').disabled=false;if(r!=='ok'){$('smsg').textContent=r;return}$('smsg').textContent='';S.les=lc;S.team=n;S.start=Date.now();save();$('ovStart').classList.remove('on');render();tick()};
 $('eclose').onclick=()=>$('ovEnd').classList.remove('on');
 $('fshow').onclick=showEnd;
 $('tbtn').onclick=()=>{$('ovT').classList.add('on');$('pin').focus()};
@@ -402,9 +402,11 @@ try{
   await signInAnonymously(auth);
   onAuthStateChanged(auth,u=>{if(u)uid=u.uid});
   uid=auth.currentUser.uid;
+  /* alleen starten met een lescode die de docent in het dashboard heeft aangemaakt */
+  window.__lesCheck=async les=>{try{const s=await dbm.get(dbm.ref(db,'escaperooms-lessen/'+les));if(!s.exists())return 'Deze lescode bestaat niet. Controleer hem bij je docent.';if((s.val()||{}).room!==ROOM_ID)return 'Deze lescode hoort bij een andere escape room. Controleer hem bij je docent.';return 'ok'}catch(e){return 'Controleren mislukt ('+(e.code||e.message)+'). Probeer het opnieuw.'}};
   dbm.onValue(dbm.ref(db,'.info/connected'),s=>st(s.val()?'● live verbonden':'● offline – scores worden later verstuurd',s.val()?'#1a7f37cc':'#b35900cc'));
   setInterval(push,3000);push();
-}catch(e){console.warn('Live scorebord niet beschikbaar:',e);st('● geen live scorebord','#8b1a1acc');}
+}catch(e){console.warn('Live scorebord niet beschikbaar:',e);window.__lesCheck=async()=>'Geen verbinding met de server. Zonder geldige lescode van je docent kun je niet starten.';st('● geen live scorebord','#8b1a1acc');}
 async function push(){
   if(!db||!uid||!window.__ER)return;
   const s=window.__ER();

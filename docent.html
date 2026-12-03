@@ -72,7 +72,7 @@
 
 <!-- ════════ ESCAPE ROOMS ════════ -->
 <div class="sectie" id="tab-er">
-<p class="sub">Kies de escape room en de lescode. Geef de lescode aan je leerlingen; zij vullen hem in bij de start.</p>
+<p class="sub">Kies de escape room en maak een lescode (of vul een eerdere in en klik Volgen). Geef de lescode aan je leerlingen; zij kunnen alleen starten met een lescode die hier is aangemaakt.</p>
 <div class="bar">
   <label>Escape room
     <select id="room">
@@ -154,7 +154,7 @@ tab(['er','bk'].includes(location.hash.slice(1))?location.hash.slice(1):(()=>{tr
 
 /* firebase */
 const V='https://www.gstatic.com/firebasejs/10.12.2/';
-const [{initializeApp},{getAuth,signInAnonymously},{getDatabase,ref,onValue,off,set,update,remove,serverTimestamp}]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-database.js')]);
+const [{initializeApp},{getAuth,signInAnonymously},{getDatabase,ref,onValue,off,get,set,update,remove,serverTimestamp}]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-database.js')]);
 const app=initializeApp(firebaseConfig);
 const db=getDatabase(app);
 let uid=null,offset=0;
@@ -166,10 +166,15 @@ onValue(ref(db,'.info/serverTimeOffset'),s=>{offset=s.val()||0});
 
 /* ═════════ ESCAPE ROOMS (ongewijzigd) ═════════ */
 let cur=null,teams={},prev={};
-function follow(){
+async function follow(){
   const room=$('room').value,les=$('les').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');
   if(!les){$('les').focus();return}
   $('les').value=les;
+  /* lescode vastleggen: leerlingen kunnen alleen starten met een lescode die hier is aangemaakt */
+  try{const rl=ref(db,`escaperooms-lessen/${les}`),sl=await get(rl);
+    if(!sl.exists())await set(rl,{room,owner:uid,aangemaakt:serverTimestamp()});
+    else if((sl.val()||{}).room!==room){alert('Lescode '+les+' hoort bij een andere escape room ('+sl.val().room+'). Maak een nieuwe lescode.');return}
+  }catch(e){alert('Lescode vastleggen mislukt: '+e.message+'\nStaan de nieuwe Firebase-regels erin?');return}
   if(cur)off(cur);
   teams={};prev={};
   cur=ref(db,`escaperooms/${room}/${les}`);

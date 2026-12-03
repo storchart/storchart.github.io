@@ -124,18 +124,7 @@ table.pt td.n,table.pt th.n{text-align:right}
           <input id="inLes" maxlength="20" autocomplete="off" placeholder="bijv. KTR-0312" style="text-transform:uppercase"></label>
         <button id="btnLes" style="width:100%">Verder</button>
         <div class="fout" id="foutLes"></div>
-        <p class="center mut" style="margin:14px 0 6px">of</p>
-        <button class="ghost" id="btnOefen" style="width:100%">Oefenen zonder lescode</button>
         <div id="hervatBox" style="margin-top:12px"></div>
-      </div>
-
-      <div id="stapOefen" hidden>
-        <label class="veld"><span>Vragenset</span><select id="inSetOefen"></select></label>
-        <label class="veld"><span>Speelvorm</span>
-          <select id="inModusOefen"><option value="solo">Solo</option><option value="teams">Team (samen op één apparaat)</option></select></label>
-        <label class="veld" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="inZonderTijd" style="width:auto"> <span style="margin:0">Zonder tijdslimiet oefenen</span></label>
-        <button id="btnOefenVerder" style="width:100%">Verder</button>
-        <button class="ghost" id="btnTerug1" style="width:100%;margin-top:8px">Terug</button>
       </div>
 
       <div id="stapNaam" hidden>
@@ -349,10 +338,9 @@ function verwerkCheck(c){
 
 /* ═══════════════ INTRO ═══════════════ */
 let INTRO={};
-SETS_LIJST.forEach(s=>$('inSetOefen').insertAdjacentHTML('beforeend',`<option value="${s.id}">${esc(s.titel)}</option>`));
 (function hervat(){
   try{const k=localStorage.getItem('beklimming:laatst');const st=k&&JSON.parse(localStorage.getItem(k)||'null');
-    if(st&&!st.klaar){$('hervatBox').innerHTML=`<button class="ghost" style="width:100%" id="btnHervat">↩︎ Verder als <b>${esc(st.naam)}</b>${st.les?' ('+esc(st.les)+')':' (oefenen)'}</button>`;
+    if(st&&!st.klaar&&st.les){ /* alleen spellen met lescode hervatten */$('hervatBox').innerHTML=`<button class="ghost" style="width:100%" id="btnHervat">↩︎ Verder als <b>${esc(st.naam)}</b>${st.les?' ('+esc(st.les)+')':' (oefenen)'}</button>`;
       $('btnHervat').onclick=()=>hervatSpel(st);}
   }catch(e){}
 })();
@@ -379,15 +367,6 @@ $('btnLes').onclick=async()=>{
     INTRO={les,set:m.set,modus:m.modus,duur:m.duur};
     $('foutLes').textContent='';naamStap();
   }catch(e){$('foutLes').textContent='Verbinden mislukt ('+(e.code||e.message)+'). Probeer het opnieuw.'}
-};
-$('btnOefen').onclick=()=>{$('stapCode').hidden=true;$('stapOefen').hidden=false};
-(function(){const q=new URLSearchParams(location.search).get('oefen');
-  if(q&&SETS_LIJST.some(s=>s.id===q)){$('inSetOefen').value=q;$('stapCode').hidden=true;$('stapOefen').hidden=false}})();
-$('btnTerug1').onclick=()=>{$('stapOefen').hidden=true;$('stapCode').hidden=false};
-$('btnOefenVerder').onclick=async()=>{
-  try{SET=await laadSet($('inSetOefen').value)}catch(e){alert(e.message);return}
-  INTRO={les:null,set:$('inSetOefen').value,modus:$('inModusOefen').value,zonderTijd:$('inZonderTijd').checked,duur:DUUR_STANDAARD};
-  $('stapOefen').hidden=true;naamStap();
 };
 function naamStap(){
   $('stapCode').hidden=true;$('stapNaam').hidden=false;
