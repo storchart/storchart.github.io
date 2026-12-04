@@ -214,6 +214,12 @@
 <script src="oefenen-vragen/h4-h3-4.js"></script>
 <script src="oefenen-vragen/h4-h3-5.js"></script>
 <script src="oefenen-vragen/h4-h3-toets.js"></script>
+<script src="oefenen-vragen/h4-h5-1.js"></script>
+<script src="oefenen-vragen/h4-h5-2.js"></script>
+<script src="oefenen-vragen/h4-h5-3.js"></script>
+<script src="oefenen-vragen/h4-h5-4.js"></script>
+<script src="oefenen-vragen/h4-h5-5.js"></script>
+<script src="oefenen-vragen/h4-h5-toets.js"></script>
 <script src="oefenen-vragen/vaardigheden-havo.js"></script>
 
 <script type="module">
@@ -259,7 +265,14 @@ const NIVEAUS=[
       {sleutel:'h4h3-3',titel:'§3.3',sub:'De tweede wet van Newton',ic:'🚀',k:'#f0883e'},
       {sleutel:'h4h3-4',titel:'§3.4',sub:'De derde wet van Newton',ic:'⛸️',k:'#f0883e'},
       {sleutel:'h4h3-5',titel:'§3.5',sub:'Weerstandskrachten',ic:'🪂',k:'#f0883e'},
-      {sleutel:'h4h3-toets',titel:'Heel hoofdstuk 3',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]}
+      {sleutel:'h4h3-toets',titel:'Heel hoofdstuk 3',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]},
+    {id:'h4h5',titel:'HAVO 4 · Hoofdstuk 5',naam:'Radioactiviteit',ic:'☢️',k:'#d29922',blokken:[
+      {sleutel:'h4h5-1',titel:'§5.1',sub:'Het atoommodel',ic:'⚛️',k:'#d29922'},
+      {sleutel:'h4h5-2',titel:'§5.2',sub:'Radioactief verval',ic:'💥',k:'#d29922'},
+      {sleutel:'h4h5-3',titel:'§5.3',sub:'Halveringstijd',ic:'⏳',k:'#d29922'},
+      {sleutel:'h4h5-4',titel:'§5.4',sub:'Activiteit',ic:'📟',k:'#d29922'},
+      {sleutel:'h4h5-5',titel:'§5.5',sub:'Doordringend vermogen en dracht',ic:'🧱',k:'#d29922'},
+      {sleutel:'h4h5-toets',titel:'Heel hoofdstuk 5',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]}
   ],algemeen:[
     {sleutel:'vaardigheden-havo',titel:'Algemene vaardigheden',sub:'Formules, eenheden, omrekenen, diagrammen, verbanden, vectoren tekenen, significantie',ic:'🧰',k:'#bc8cff'}
   ]},
@@ -327,10 +340,12 @@ const EH={
   'A':{d:'Ia',f:1},'mA':{d:'Ia',f:1e-3},'µA':{d:'Ia',f:1e-6},'kA':{d:'Ia',f:1e3},
   'Ω':{d:'R',f:1},'kΩ':{d:'R',f:1e3},'MΩ':{d:'R',f:1e6},'mΩ':{d:'R',f:1e-3},
   'Ω m':{d:'rhoE',f:1},'m²':{d:'A2',f:1},'mm²':{d:'A2',f:1e-6},'mV':{d:'U',f:1e-3},
-  'Ah':{d:'Q',f:3600},'mAh':{d:'Q',f:3.6},'°C':{d:'tC',f:1},'lux':{d:'lux',f:1}
+  'Ah':{d:'Q',f:3600},'mAh':{d:'Q',f:3.6},'°C':{d:'tC',f:1},'lux':{d:'lux',f:1},
+  /* havo 4 H5 radioactiviteit (Act = activiteit) */
+  'Bq':{d:'Act',f:1},'kBq':{d:'Act',f:1e3},'MBq':{d:'Act',f:1e6},'GBq':{d:'Act',f:1e9},'µg':{d:'m',f:1e-9},'ng':{d:'m',f:1e-12}
 };
-const STANDAARD={E:['J','kJ'],m:['kg','g'],L:['m','cm'],v:['m s⁻¹','km h⁻¹'],C:['N m⁻¹'],pct:['%'],F:['N'],P:['W','kW'],t:['s'],V:['m³','L'],hoek:['°'],a:['m s⁻²'],Q:['C','µC'],U:['V','kV'],Ev:['N C⁻¹','V m⁻¹'],sig:['C m⁻²'],f:['Hz'],temp:['K'],I:['W m⁻²'],H:['s⁻¹'],Ia:['A','mA'],R:['Ω','kΩ'],rhoE:['Ω m'],A2:['m²','mm²'],tC:['°C'],lux:['lux']};
-const AFLEID=['J','kJ','kWh','kg','g','m','cm','m s⁻¹','km h⁻¹','N m⁻¹','N','W','kW','s','m s⁻²','%','L','V','kV','N C⁻¹','µC','nC','mN','eV','C m⁻²','K','W m⁻²','km s⁻¹','nm','jaar','A','mA','Ω','kΩ','Ω m','mm²','mAh'];
+const STANDAARD={E:['J','kJ'],m:['kg','g'],L:['m','cm'],v:['m s⁻¹','km h⁻¹'],C:['N m⁻¹'],pct:['%'],F:['N'],P:['W','kW'],t:['s'],V:['m³','L'],hoek:['°'],a:['m s⁻²'],Q:['C','µC'],U:['V','kV'],Ev:['N C⁻¹','V m⁻¹'],sig:['C m⁻²'],f:['Hz'],temp:['K'],I:['W m⁻²'],H:['s⁻¹'],Ia:['A','mA'],R:['Ω','kΩ'],rhoE:['Ω m'],A2:['m²','mm²'],tC:['°C'],lux:['lux'],Act:['Bq','kBq']};
+const AFLEID=['J','kJ','kWh','kg','g','m','cm','m s⁻¹','km h⁻¹','N m⁻¹','N','W','kW','s','m s⁻²','%','L','V','kV','N C⁻¹','µC','nC','mN','eV','C m⁻²','K','W m⁻²','km s⁻¹','nm','jaar','A','mA','Ω','kΩ','Ω m','mm²','mAh','Bq','kBq'];
 function eenheidOpties(dim,goed){const andere=schud(AFLEID.filter(u=>EH[u].d!==dim)).slice(0,3);return schud([goed,...andere])}
 /* invoer lezen: 1,8 · 1.8e3 · 1,8·10^3 · 1,8*10^3 · 1,8 x 10^3 */
 function leesGetal(str){
