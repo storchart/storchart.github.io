@@ -90,6 +90,7 @@ window.OEFENSETS['v6h14-1'] = {
         const o = H.kies([{ w: 'De huid van een mens', t: [31, 37] }, { w: 'Een kopje thee', t: [60, 90] }, { w: 'Een kookplaat', t: [250, 450] }, { w: 'Lava', t: [900, 1200] }, { w: 'De gloeidraad van een lamp', t: [2200, 2700] }, { w: 'Het oppervlak van Venus', t: [440, 470] }]);
         const tc = H.int(o.t[0], o.t[1]), T = tc + 273, l = KW / T, sig = 3, eh = l > 1e-6 ? 'µm' : 'nm';
         return { tekst: `${o.w} heeft een temperatuur van ${tc} °C. ${KWT}<br>Bereken bij welke golflengte de uitgezonden straling de grootste intensiteit heeft.`, antw: l, dim: 'L', sig, eenheid: eh,
+          valk: [[KW / tc, 'Je vulde de temperatuur in °C in. Reken eerst om naar kelvin: <i>T</i> = <i>t</i> + 273.']],
           uitleg: H.uitw([`<i>T</i> = ${tc} + 273 = ${T} K`], 'λ<sub>max</sub>', ['λ<sub>max</sub> = <i>k</i><sub>W</sub>/<i>T</i>', `λ<sub>max</sub> = 2,90·10⁻³ / ${T} = ${H.f(l, 3)} m`]) }; } },
     { id: 'b-u-MeV', titel: 'Massadefect in u → energie in MeV', gen(H) {
         const dm = H.n(0.0010, 0.0300, 3), E = dm.v * UMEV * 1.602e-13, sig = 3;
