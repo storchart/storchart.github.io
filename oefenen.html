@@ -202,6 +202,12 @@
 <script src="oefenen-vragen/v6-h14-4.js"></script>
 <script src="oefenen-vragen/v6-h14-toets.js"></script>
 <script src="oefenen-vragen/vaardigheden.js"></script>
+<script src="oefenen-vragen/h4-h2-1.js"></script>
+<script src="oefenen-vragen/h4-h2-2.js"></script>
+<script src="oefenen-vragen/h4-h2-3.js"></script>
+<script src="oefenen-vragen/h4-h2-4.js"></script>
+<script src="oefenen-vragen/h4-h2-5.js"></script>
+<script src="oefenen-vragen/h4-h2-toets.js"></script>
 <script src="oefenen-vragen/h4-h3-1.js"></script>
 <script src="oefenen-vragen/h4-h3-2.js"></script>
 <script src="oefenen-vragen/h4-h3-3.js"></script>
@@ -240,6 +246,13 @@ const REGELS={
    sleutel = naam van de vragenset (window.OEFENSETS[...]) of null = nog niet beschikbaar */
 const NIVEAUS=[
   {id:'havo',titel:'HAVO',sub:'Havo 4 en havo 5',ic:'📘',k:'#f0883e',hoofdstukken:[
+    {id:'h4h2',titel:'HAVO 4 · Hoofdstuk 2',naam:'Elektriciteit',ic:'🔌',k:'#3fb950',blokken:[
+      {sleutel:'h4h2-1',titel:'§2.1',sub:'Spanning en stroomsterkte',ic:'🔋',k:'#3fb950'},
+      {sleutel:'h4h2-2',titel:'§2.2',sub:'De wet van Ohm',ic:'📈',k:'#3fb950'},
+      {sleutel:'h4h2-3',titel:'§2.3',sub:'Weerstand',ic:'🌡️',k:'#3fb950'},
+      {sleutel:'h4h2-4',titel:'§2.4',sub:'Serie- en parallelschakelingen',ic:'🔀',k:'#3fb950'},
+      {sleutel:'h4h2-5',titel:'§2.5',sub:'Gemengde en sensorschakelingen',ic:'🎛️',k:'#3fb950'},
+      {sleutel:'h4h2-toets',titel:'Heel hoofdstuk 2',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]},
     {id:'h4h3',titel:'HAVO 4 · Hoofdstuk 3',naam:'Kracht en beweging',ic:'🏋️',k:'#f0883e',blokken:[
       {sleutel:'h4h3-1',titel:'§3.1',sub:'Eigenschappen van krachten',ic:'➡️',k:'#f0883e'},
       {sleutel:'h4h3-2',titel:'§3.2',sub:'De eerste wet van Newton',ic:'⚖️',k:'#f0883e'},
@@ -309,10 +322,15 @@ const EH={
   'K':{d:'temp',f:1},'µm':{d:'L',f:1e-6},'W m⁻²':{d:'I',f:1},'kW m⁻²':{d:'I',f:1e3},'km s⁻¹':{d:'v',f:1e3},
   'u':{d:'m',f:1.66054e-27},'jaar':{d:'t',f:3.156e7},'dag':{d:'t',f:86400},
   'lichtjaar':{d:'L',f:9.461e15},'pc':{d:'L',f:3.086e16},'Mpc':{d:'L',f:3.086e22},'AE':{d:'L',f:1.496e11},'R☉':{d:'L',f:6.96e8},
-  's⁻¹':{d:'H',f:1},'km s⁻¹ Mpc⁻¹':{d:'H',f:1e3/3.086e22}
+  's⁻¹':{d:'H',f:1},'km s⁻¹ Mpc⁻¹':{d:'H',f:1e3/3.086e22},
+  /* havo 4 H2 elektriciteit (Ia = stroomsterkte, R = weerstand, rhoE = soortelijke weerstand, A2 = oppervlakte, tC = temperatuur in °C) */
+  'A':{d:'Ia',f:1},'mA':{d:'Ia',f:1e-3},'µA':{d:'Ia',f:1e-6},'kA':{d:'Ia',f:1e3},
+  'Ω':{d:'R',f:1},'kΩ':{d:'R',f:1e3},'MΩ':{d:'R',f:1e6},'mΩ':{d:'R',f:1e-3},
+  'Ω m':{d:'rhoE',f:1},'m²':{d:'A2',f:1},'mm²':{d:'A2',f:1e-6},'mV':{d:'U',f:1e-3},
+  'Ah':{d:'Q',f:3600},'mAh':{d:'Q',f:3.6},'°C':{d:'tC',f:1},'lux':{d:'lux',f:1}
 };
-const STANDAARD={E:['J','kJ'],m:['kg','g'],L:['m','cm'],v:['m s⁻¹','km h⁻¹'],C:['N m⁻¹'],pct:['%'],F:['N'],P:['W','kW'],t:['s'],V:['m³','L'],hoek:['°'],a:['m s⁻²'],Q:['C','µC'],U:['V','kV'],Ev:['N C⁻¹','V m⁻¹'],sig:['C m⁻²'],f:['Hz'],temp:['K'],I:['W m⁻²'],H:['s⁻¹']};
-const AFLEID=['J','kJ','kWh','kg','g','m','cm','m s⁻¹','km h⁻¹','N m⁻¹','N','W','kW','s','m s⁻²','%','L','V','kV','N C⁻¹','µC','nC','mN','eV','C m⁻²','K','W m⁻²','km s⁻¹','nm','jaar'];
+const STANDAARD={E:['J','kJ'],m:['kg','g'],L:['m','cm'],v:['m s⁻¹','km h⁻¹'],C:['N m⁻¹'],pct:['%'],F:['N'],P:['W','kW'],t:['s'],V:['m³','L'],hoek:['°'],a:['m s⁻²'],Q:['C','µC'],U:['V','kV'],Ev:['N C⁻¹','V m⁻¹'],sig:['C m⁻²'],f:['Hz'],temp:['K'],I:['W m⁻²'],H:['s⁻¹'],Ia:['A','mA'],R:['Ω','kΩ'],rhoE:['Ω m'],A2:['m²','mm²'],tC:['°C'],lux:['lux']};
+const AFLEID=['J','kJ','kWh','kg','g','m','cm','m s⁻¹','km h⁻¹','N m⁻¹','N','W','kW','s','m s⁻²','%','L','V','kV','N C⁻¹','µC','nC','mN','eV','C m⁻²','K','W m⁻²','km s⁻¹','nm','jaar','A','mA','Ω','kΩ','Ω m','mm²','mAh'];
 function eenheidOpties(dim,goed){const andere=schud(AFLEID.filter(u=>EH[u].d!==dim)).slice(0,3);return schud([goed,...andere])}
 /* invoer lezen: 1,8 · 1.8e3 · 1,8·10^3 · 1,8*10^3 · 1,8 x 10^3 */
 function leesGetal(str){
