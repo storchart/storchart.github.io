@@ -427,11 +427,12 @@ const isUit=(k,id)=>!!(UIT&&UIT[k]&&UIT[k][id]);
 function parStaat(k){
   const P=S.par[k]=S.par[k]||{};P.sets=P.sets||{};P.vragen=P.vragen||{};P.wacht=P.wacht||{};
   OEFENSETS[k].sets.forEach((st,i)=>{const x=P.sets[st.id]=P.sets[st.id]||{};
-    x.g=x.g||0;x.f=x.f||0;x.streak=x.streak||0;x.best=x.best||0;x.recent=x.recent||'';x.klaar=!!x.klaar;x.herh=!!x.herh;x.open=x.open||i===0||!!OEFENSETS[k].alleOpen});
+    x.g=x.g||0;x.f=x.f||0;x.streak=x.streak||0;x.best=x.best||0;x.recent=x.recent||'';x.klaar=!!x.klaar;x.herh=!!x.herh;x.open=x.open||i===0||!!OEFENSETS[k].alleOpen||!!window.__PREVIEW});
   return P;
 }
 let bewaarT=null;
 function bewaar(){
+  if(window.__PREVIEW)return;   // docent-bekijkmodus: niets bewaren
   S.laatst=Date.now();
   try{localStorage.setItem('oefenen:'+CODE,JSON.stringify(S))}catch(e){}
   const c=CODE,st=S;clearTimeout(bewaarT);bewaarT=setTimeout(async()=>{
@@ -879,7 +880,7 @@ function registreer(setId,qid,goed,telStreak){
   if(st.id==='theorie'){
     x.recent=(x.recent+(goed?'1':'0')).slice(-REGELS.PAUZE_VENSTER);
     if(!goed){S.pauzeVragen=(S.pauzeVragen||[]).concat(qid).slice(-6)}
-    if([...x.recent].filter(c=>c==='0').length>=REGELS.PAUZE_FOUT){S.pauzeTot=Date.now()+REGELS.PAUZE_MIN*60000;S.pauzes=(S.pauzes||0)+1;S.pauzeBoek=OEFENSETS[PK].boek;S.pauzePar=PK;x.recent='';ev.push('pauze')}
+    if(!window.__PREVIEW&&[...x.recent].filter(c=>c==='0').length>=REGELS.PAUZE_FOUT){S.pauzeTot=Date.now()+REGELS.PAUZE_MIN*60000;S.pauzes=(S.pauzes||0)+1;S.pauzeBoek=OEFENSETS[PK].boek;S.pauzePar=PK;x.recent='';ev.push('pauze')}
   }
   bewaar();return ev;
 }
@@ -1005,9 +1006,13 @@ function toonPauze(){
 
 /* ═══════════════════ START ═══════════════════ */
 const opgeslagen=localStorage.getItem('oefenen:code');
-if(opgeslagen){toon('login');$('inCode').value=opgeslagen.slice(0,3)+'-'+opgeslagen.slice(3);login(opgeslagen,true)}else toon('login');
+if(new URLSearchParams(location.search).has('docent')){/* docent-bekijkmodus: docentmodus.js start window.__oefenenPreview */}
+else if(opgeslagen){toon('login');$('inCode').value=opgeslagen.slice(0,3)+'-'+opgeslagen.slice(3);login(opgeslagen,true)}else toon('login');
 /* voor testen in de console */
 window.__oefenen={tijdDag:()=>S&&tijdDag(),get UIT(){return UIT},get OPDRACHT(){return OPDRACHT},H,leesGetal,fmt,rondSig,EH,get S(){return S},get q(){return M&&M.q}};
+/* docent-bekijkmodus (via docentmodus.js, na het docentwachtwoord op de startpagina) */
+window.__oefenenPreview=()=>{window.__PREVIEW=true;CODE=null;S=normaliseer(null);OPDRACHT=null;UIT={};M=null;PK=null;$('kopRechts').hidden=true;toonNiveaus()};
 </script>
+<script src="docentmodus.js"></script>
 </body>
 </html>

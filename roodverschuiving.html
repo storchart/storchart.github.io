@@ -176,7 +176,7 @@ const fresh=()=>({team:'',start:0,end:0,pen:0,hints:0,solved:{},wrong:{},hint:{}
 const hsh=s=>{let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36).toUpperCase().padStart(7,'0').slice(-6)};
 const sig=x=>hsh(KEY+JSON.stringify([x.team,x.start,x.end,x.pen,x.hints,x.solved,x.wrong,x.hint]));
 const codeFor=(team,total)=>hsh(KEY+'|'+String(team).trim().toLowerCase()+'|'+total);
-const save=()=>{try{if(!S.tampered)S.sig=sig(S);localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{if(window.__PREVIEW)return;try{if(!S.tampered)S.sig=sig(S);localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const AKEY=KEY+'-archief';
 const getArch=()=>{try{return JSON.parse(localStorage.getItem(AKEY)||'[]')}catch(e){return []}};
 const toArch=()=>{try{const a=getArch(),t=score().total;a.push({team:S.team,total:t,code:codeFor(S.team,t),end:S.end,tamp:!!S.tampered});localStorage.setItem(AKEY,JSON.stringify(a))}catch(e){}};
@@ -242,7 +242,7 @@ function card(p){
 function render(){setTimeout(updPts,0);
   $('tn').textContent=S.team||'–';
   $('hl').textContent=MAXH-S.hints;
-  const fin=twoDone();
+  const fin=window.__PREVIEW||twoDone();
   if(S.room===2&&!fin)S.room=0;
   $('tabs').innerHTML=ROOMS.map((r,i)=>`<button class="tab ${(i<2?roomDone(i):S.end)?'done':''}" role="tab" aria-selected="${S.room===i}" data-t="${i}" ${i===2&&!fin?'disabled':''}><span class="dot"></span>${r.t} <small>${r.p}</small></button>`).join('');
   const Rm=ROOMS[S.room];
@@ -253,7 +253,7 @@ function render(){setTimeout(updPts,0);
 function check(id){
   const p=P.find(q=>q.id===id),m=$('m'+id),now=Date.now();
   if(!S.start||S.locked)return;
-  if(S.cool[id]>now){m.className='msg bad';m.textContent=`Geblokkeerd, nog ${Math.ceil((S.cool[id]-now)/1000)} s.`;return}
+  if(!window.__PREVIEW&&S.cool[id]>now){m.className='msg bad';m.textContent=`Geblokkeerd, nog ${Math.ceil((S.cool[id]-now)/1000)} s.`;return}
   let ok=false;const a=A[id],v=S.inp[id]||{};
   if(p.ty==='num'){const x=parseNum(v.x||'');if(isNaN(x)){m.className='msg bad';m.textContent='Dit is geen getal. Typ alleen het getal, in '+p.u+'.';return}ok=Math.abs(Math.abs(x)-a[0])<=Math.abs(a[0])*a[1]}
   else{if(p.rows.some((_,i)=>v[i]===undefined||v[i]==='')){m.className='msg bad';m.textContent='Vul eerst alles in.';return}ok=a.map(String).every((c,i)=>String(v[i])===c)}
@@ -315,8 +315,8 @@ $('eclose').onclick=()=>$('ovEnd').classList.remove('on');
 $('fshow').onclick=showEnd;
 $('tbtn').onclick=()=>{$('ovT').classList.add('on');$('pin').focus()};
 $('tclose').onclick=()=>{$('ovT').classList.remove('on');$('tbody').hidden=true;$('tlock').hidden=false;$('pin').value=''};
-$('pinb').onclick=()=>{
-  if(hsh($('pin').value.trim().toLowerCase())!=='OGZNAP'){$('pin').value='';return}
+$('pinb').onclick=async()=>{
+  if(!(window.__pwOk&&await window.__pwOk($('pin').value))){$('pin').value='';return}
   const show=id=>{const a=A[id],p=P.find(q=>q.id===id);if(p.ty==='num')return `${String(a[0]).replace('.',',')} ${p.u} (marge ${String(Math.round(a[1]*100))}%)`;if(p.ty==='sel')return a.map(j=>p.opts[j]).join('; ');return a.join(' ')};
   $('tbody').innerHTML=`<table><thead><tr><th>Opdracht</th><th>Antwoord</th></tr></thead><tbody>${P.map(p=>`<tr><td>${p.id} ${p.t}</td><td>${show(p.id)}</td></tr>`).join('')}</tbody></table>
    <p class="data">Team: ${esc(S.team||'–')} · opgelost: ${Object.keys(S.solved).length}/${P.length} · hints: ${S.hints}</p>
@@ -333,11 +333,14 @@ $('pinb').onclick=()=>{
 };
 
 window.__ER=()=>{const sc=score();return{les:S.les||'',team:S.team,start:S.start||0,end:S.end||0,hints:S.hints||0,wrong:Object.values(S.wrong||{}).reduce((a,b)=>a+b,0),solved:Object.keys(S.solved||{}).length,total:P.length,doors:[0,1,2].filter(roomDone).length,ndoors:3,score:sc.total,tampered:!!S.tampered,pen:S.pen||0,limit:LIMIT,locked:S.locked||'',joined:!!S.joined}};
-window.__ERC={join:(t,l)=>{S.team=t;S.les=l;S.joined=true;save()},begin:t=>{if(S.start)return;S.start=t;save();$('ovStart').classList.remove('on');if($('ovIntro'))$('ovIntro').classList.remove('on');try{if(typeof iv!=='undefined')iv.pause()}catch(e){};render();tick()},lock:r=>{if(S.locked)return;S.locked=r;S.lockedAt=Date.now();save();try{$('ovEnd').classList.remove('on')}catch(e){};render();tick()},reset:()=>{S=fresh();save();location.reload()}};
+window.__ERC={join:(t,l)=>{S.team=t;S.les=l;S.joined=true;save()},begin:t=>{if(S.start)return;S.start=t;save();$('ovStart').classList.remove('on');if($('ovIntro'))$('ovIntro').classList.remove('on');try{if(typeof iv!=='undefined')iv.pause()}catch(e){};render();tick()},lock:r=>{if(S.locked)return;S.locked=r;S.lockedAt=Date.now();save();try{$('ovEnd').classList.remove('on')}catch(e){};render();tick()},reset:()=>{S=fresh();save();location.reload()},preview:()=>{S=fresh();S.team='Docent';S.start=Date.now();S.room=0;$('ovStart').classList.remove('on');if($('ovIntro'))$('ovIntro').classList.remove('on');try{$('ovEnd').classList.remove('on')}catch(e){};try{if(typeof iv!=='undefined')iv.pause()}catch(e){};render();tick()}};
+window.__ERshow=(()=>{const show=id=>{const a=A[id],p=P.find(q=>q.id===id);if(p.ty==='num')return `${String(a[0]).replace('.',',')} ${p.u} (marge ${String(Math.round(a[1]*100))}%)`;if(p.ty==='sel')return a.map(j=>p.opts[j]).join('; ');return a.join(' ')};return id=>show(id)})();window.__ERq=id=>P.find(q=>q.id===id);
+
 const boot=()=>{S=load()||fresh();if(S.start&&!S.les)S=fresh();if(S.joined&&!S.start){render();tick();setInterval(tick,1000);return}render();tick();if(!S.start)$('ovStart').classList.add('on');if(S.tampered)save();if(S.end)showEnd();setInterval(tick,1000)};
 boot();
 }
 </script>
+<script src="docentmodus.js"></script>
 <script>window.ER_ROOM='roodverschuiving'</script>
 <script type="module" src="live.js"></script>
 </body>

@@ -9,7 +9,8 @@
 // De escape room levert window.__ER() (stand) en window.__ERC (besturing).
 // =====================================================================
 const ROOM = window.ER_ROOM;
-window.__LIVE_PENDING = true;
+const PREVIEW = new URLSearchParams(location.search).has('docent');   // docent-bekijkmodus: geen sessie, niets versturen
+window.__LIVE_PENDING = !PREVIEW;
 
 const firebaseConfig = {
   apiKey: "AIzaSyCP__1Mag1cH57nPImSxWqF13LkhhODkZk",
@@ -84,14 +85,15 @@ function showEnd() {
 }
 
 // Al afgesloten (bijv. na herladen): eindscherm direct tonen, ook zonder internet.
-if (window.__ER && window.__ER().locked) showEnd();
+if (!PREVIEW && window.__ER && window.__ER().locked) showEnd();
 
 // ---------- Firebase ----------
 let api, db, uid, offset = 0, sess = null, unsub = null, last = '';
 const now = () => Date.now() + offset;
 const sRef = (les) => api.ref(db, `sessies/${ROOM}/${les}`);
 const tRef = (les) => api.ref(db, `escaperooms/${ROOM}/${les}/${uid}`);
-try {
+if (PREVIEW) dot.remove();
+else try {
   const [{ initializeApp }, { getAuth, signInAnonymously }, dbm] = await Promise.all([import(V + 'firebase-app.js'), import(V + 'firebase-auth.js'), import(V + 'firebase-database.js')]);
   api = dbm;
   const app = initializeApp(firebaseConfig);

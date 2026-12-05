@@ -202,7 +202,7 @@ const fresh=()=>({team:'',start:0,end:0,pen:0,hints:0,solved:{},wrong:{},hint:{}
 const hsh=s=>{let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36).toUpperCase().padStart(7,'0').slice(-6)};
 const sig=x=>hsh(KEY+JSON.stringify([x.team,x.start,x.end,x.pen,x.hints,x.solved,x.wrong,x.hint]));
 const codeFor=(team,total)=>hsh(KEY+'|'+String(team).trim().toLowerCase()+'|'+total);
-const save=()=>{try{if(!S.tampered)S.sig=sig(S);localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{if(window.__PREVIEW)return;try{if(!S.tampered)S.sig=sig(S);localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const AKEY=KEY+'-archief';
 const getArch=()=>{try{return JSON.parse(localStorage.getItem(AKEY)||'[]')}catch(e){return []}};
 const toArch=()=>{try{const a=getArch(),t=score().total;a.push({team:S.team,total:t,code:codeFor(S.team,t),end:S.end,tamp:!!S.tampered});localStorage.setItem(AKEY,JSON.stringify(a))}catch(e){}};
@@ -226,7 +226,7 @@ function drawHall(){
   const sv=$('hall'),W=1000,dw=120,gap=(W-40-6*dw)/5;
   let g=`<rect width="1000" height="250" fill="var(--wall)"/><rect y="212" width="1000" height="38" fill="var(--floor)"/>
    <rect y="22" width="1000" height="8" fill="var(--line)"/>`;
-  const fin=allRooms();
+  const fin=window.__PREVIEW||allRooms();
   ROOMS.forEach((R,i)=>{
     const x=20+i*(dw+gap),y=62,h=150,exit=i===NR,open=exit?!!S.end:roomDone(i),lock=exit&&!fin;
     const shift=open?dw-14:0;
@@ -272,7 +272,7 @@ function card(p){
 function render(){setTimeout(updPts,0);
   $('tn').textContent=S.team||'–';
   $('hl').textContent=MAXH-S.hints;
-  const fin=allRooms();
+  const fin=window.__PREVIEW||allRooms();
   if(S.room===NR&&!fin)S.room=0;
   $('tabs').innerHTML=ROOMS.map((r,i)=>`<button class="tab ${(i<NR?roomDone(i):S.end)?'done':''}" role="tab" aria-selected="${S.room===i}" data-t="${i}" ${i===NR&&!fin?'disabled':''}><span class="dot"></span>${r.t} <small>${r.p}</small></button>`).join('');
   const R=ROOMS[S.room];
@@ -290,7 +290,7 @@ function fieldOk(a,val){
 function check(id){
   const p=P.find(q=>q.id===id),m=$('m'+id),now=Date.now();
   if(!S.start||S.locked)return;
-  if(S.cool[id]>now){m.className='msg bad';m.textContent=`Geblokkeerd, nog ${Math.ceil((S.cool[id]-now)/1000)} s.`;return}
+  if(!window.__PREVIEW&&S.cool[id]>now){m.className='msg bad';m.textContent=`Geblokkeerd, nog ${Math.ceil((S.cool[id]-now)/1000)} s.`;return}
   const a=A[id],v=S.inp[id]||{};let ok;
   if(p.ty==='multi'){
     if(p.f.some((_,k)=>!String(v[k]||'').trim())){m.className='msg bad';m.textContent='Vul eerst alle vakjes in.';return}
@@ -365,8 +365,8 @@ $('fshow').onclick=showEnd;
 $('tbtn').onclick=()=>{$('ovT').classList.add('on')};
 const closeT=()=>{$('ovT').classList.remove('on');$('tbody').hidden=true;$('tlock').hidden=false;$('pin').value=''};
 $('tclose').onclick=closeT;
-$('pinb').onclick=()=>{
-  if(hsh($('pin').value.trim().toLowerCase())!=='N05A6B'){$('pin').value='';return}
+$('pinb').onclick=async()=>{
+  if(!(window.__pwOk&&await window.__pwOk($('pin').value))){$('pin').value='';return}
   const fv=(a,u)=>Array.isArray(a)?(typeof a[0]==='string'?a[0].toUpperCase()+' ('+a.slice(1).join('/')+')':`${String(a[0]).replace('.',',')} ${u} (marge ${String(a[1]*100).replace('.',',')}%)`):`${a} ${u}`;
   const show=p=>{const a=A[p.id];
     if(p.ty==='multi')return p.f.map((f,k)=>`${f[0].replace(/ =$/,'')}: ${fv(a[k],f[1])}`).join('; ');
@@ -388,13 +388,21 @@ $('pinb').onclick=()=>{
 };
 
 window.__ER=()=>{const sc=score();return{les:S.les||'',team:S.team,start:S.start||0,end:S.end||0,hints:S.hints||0,wrong:Object.values(S.wrong||{}).reduce((a,b)=>a+b,0),solved:Object.keys(S.solved||{}).length,total:P.length,doors:[...Array(NR).keys()].filter(roomDone).length,ndoors:NR,score:sc.total,tampered:!!S.tampered,pen:S.pen||0,limit:LIMIT,locked:S.locked||'',joined:!!S.joined}};
-window.__ERC={join:(t,l)=>{S.team=t;S.les=l;S.joined=true;save()},begin:t=>{if(S.start)return;S.start=t;save();$('ovStart').classList.remove('on');if($('ovIntro'))$('ovIntro').classList.remove('on');try{if(typeof iv!=='undefined')iv.pause()}catch(e){};render();tick()},lock:r=>{if(S.locked)return;S.locked=r;S.lockedAt=Date.now();save();try{$('ovEnd').classList.remove('on')}catch(e){};render();tick()},reset:()=>{S=fresh();save();location.reload()}};
+window.__ERC={join:(t,l)=>{S.team=t;S.les=l;S.joined=true;save()},begin:t=>{if(S.start)return;S.start=t;save();$('ovStart').classList.remove('on');if($('ovIntro'))$('ovIntro').classList.remove('on');try{if(typeof iv!=='undefined')iv.pause()}catch(e){};render();tick()},lock:r=>{if(S.locked)return;S.locked=r;S.lockedAt=Date.now();save();try{$('ovEnd').classList.remove('on')}catch(e){};render();tick()},reset:()=>{S=fresh();save();location.reload()},preview:()=>{S=fresh();S.team='Docent';S.start=Date.now();S.room=0;$('ovStart').classList.remove('on');if($('ovIntro'))$('ovIntro').classList.remove('on');try{$('ovEnd').classList.remove('on')}catch(e){};try{if(typeof iv!=='undefined')iv.pause()}catch(e){};render();tick()}};
+window.__ERshow=(()=>{const fv=(a,u)=>Array.isArray(a)?(typeof a[0]==='string'?a[0].toUpperCase()+' ('+a.slice(1).join('/')+')':`${String(a[0]).replace('.',',')} ${u} (marge ${String(a[1]*100).replace('.',',')}%)`):`${a} ${u}`;
+  const show=p=>{const a=A[p.id];
+    if(p.ty==='multi')return p.f.map((f,k)=>`${f[0].replace(/ =$/,'')}: ${fv(a[k],f[1])}`).join('; ');
+    if(p.ty==='check')return a.map(i=>p.o[i]).join(', ');
+    if(p.ty==='sel')return a.map(j=>p.o[j]).join('; ');
+    return a.join(' ')};return id=>show(P.find(q=>q.id===id))})();window.__ERq=id=>P.find(q=>q.id===id);
+
 const boot=d=>{S=(d&&d.solved)?d:(load()||fresh());if(S.start&&!S.les)S=fresh();if(S.joined&&!S.start){render();tick();setInterval(tick,1000);return}render();tick();if(!S.start)openIntro();if(S.tampered)save();if(S.end)showEnd();setInterval(tick,1000)};
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
 
+<script src="docentmodus.js"></script>
 <script>window.ER_ROOM='lab-lockdown'</script>
 <script type="module" src="live.js"></script>
 </body>

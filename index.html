@@ -23,6 +23,15 @@
     .terug:hover{color:var(--txt)}
     .kaart p b{color:var(--txt)}
     .kop{font-size:.85rem;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;align-self:flex-start;margin-top:.4rem}
+    .docentlink{margin-top:1rem;font-size:.9rem;color:var(--mut);text-decoration:none;border:1px dashed var(--line);border-radius:10px;padding:.5rem .9rem}
+    .docentlink:hover{color:var(--txt);border-color:#8b5cf6}
+    #dpw{display:flex;flex-direction:column;gap:.6rem;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem}
+    #dpw input{font:inherit;font-size:1.1rem;padding:.6rem .8rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--txt)}
+    #dpw button,.uit{font:inherit;font-weight:700;padding:.6rem 1rem;border-radius:8px;border:0;background:#7c3aed;color:#fff;cursor:pointer}
+    .uit{background:transparent;border:1px solid var(--line);color:var(--mut);font-weight:500}
+    .fout{color:#f85149;min-height:1.2em}
+    #dlijst{width:100%;display:flex;flex-direction:column;gap:1rem}
+    #dpw[hidden],#dlijst[hidden]{display:none}
   </style>
 </head>
 <body>
@@ -40,6 +49,7 @@
     <a class="kaart" href="oefenen.html" style="--k:#58a6ff">
       <span class="ic">🎯</span><div><h2>Individueel oefenen</h2><p>Oefen in je eigen tempo met je persoonlijke code</p></div>
     </a>
+    <a class="docentlink" href="#docent">🔑 Docent</a>
   </div>
 
   <!-- ═════ ESCAPE ROOMS ═════ -->
@@ -56,6 +66,24 @@
     <a class="kaart" href="roodverschuiving.html">
       <span class="ic">🔭</span><div><h2>VWO · Hoofdstuk 14</h2><p>Astrofysica: <b>Roodverschuiving</b></p></div>
     </a>
+    <a class="docentlink" href="#docent">🔑 Docent: bekijken met antwoorden</a>
+  </div>
+
+  <!-- ═════ DOCENT: BEKIJKMODUS ESCAPE ROOMS ═════ -->
+  <div class="view" id="docent">
+    <a class="terug" href="#">← terug</a>
+    <h1>🔑 Docent</h1>
+    <div id="dpw">
+      <p>Docentwachtwoord: bekijk de escape rooms, De Beklimming en Individueel oefenen vooraf, met bij elke vraag het antwoord.</p>
+      <input type="password" id="dpwin" autocomplete="current-password" placeholder="wachtwoord">
+      <button id="dpwgo" type="button">Inloggen</button>
+      <p class="fout" id="dpwf"></p>
+    </div>
+    <div id="dlijst" hidden>
+      <p>Bekijkmodus: er loopt geen klok, er wordt niets opgeslagen en niets naar het scorebord of de voortgang van leerlingen gestuurd.</p>
+      <div id="dkaarten" style="display:flex;flex-direction:column;gap:1rem"></div>
+      <button class="uit" id="duit" type="button">Uitloggen</button>
+    </div>
   </div>
 
   <!-- ═════ DE BEKLIMMING ═════ -->
@@ -66,12 +94,38 @@
     <a class="kaart" href="beklimming.html" style="--k:#e3b341">
       <span class="ic">🔑</span><div><h2>Meedoen met lescode</h2><p>In de les, samen met de klas</p></div>
     </a>
+    <a class="docentlink" href="#docent">🔑 Docent: bekijken met antwoorden</a>
   </div>
 
 <script>
 function toon(){const id=(location.hash||'#home').slice(1);const v=document.getElementById(id)||document.getElementById('home');
   document.querySelectorAll('.view').forEach(x=>x.classList.toggle('aan',x===v));window.scrollTo(0,0)}
 addEventListener('hashchange',toon);toon();
+
+/* docent: bekijkmodus escape rooms (wachtwoord gecontroleerd met docentmodus.js) */
+const dLijst=()=>{
+  document.getElementById('dpw').hidden=true;document.getElementById('dlijst').hidden=false;
+  const kaart=(href,ic,titel,tekst)=>`<a class="kaart" href="${href}?docent=1" style="--k:#8b5cf6"><span class="ic">${ic}</span><div><h2>${titel}</h2><p>${tekst}</p></div></a>`;
+  document.getElementById('dkaarten').innerHTML='<div class="kop">🔒 Escape rooms</div>'+[...document.querySelectorAll('#escaperooms a.kaart')].map(a=>{
+    const k=a.cloneNode(true);k.href=a.getAttribute('href')+'?docent=1';k.style.setProperty('--k','#8b5cf6');return k.outerHTML}).join('')
+    +'<div class="kop">🏔️ De Beklimming</div>'+kaart('beklimming.html','🏔️','Alle vragensets','Alle vragen per kamp, met antwoord, hint en uitleg')
+    +'<div class="kop">🎯 Individueel oefenen</div>'+kaart('oefenen.html','🎯','Alle paragrafen en toetsen','Zonder leerlingcode; bij elke vraag het antwoord');
+};
+const dCheck=async()=>{
+  const t=sessionStorage.getItem('er-docent');
+  if(t&&window.__pwOk&&await window.__pwOk(t))dLijst();
+  else{document.getElementById('dpw').hidden=false;document.getElementById('dlijst').hidden=true}
+};
+document.getElementById('dpwgo').onclick=async()=>{
+  const v=document.getElementById('dpwin').value;
+  if(await window.__pwOk(v)){sessionStorage.setItem('er-docent',v);document.getElementById('dpwin').value='';document.getElementById('dpwf').textContent='';dLijst()}
+  else{document.getElementById('dpwf').textContent='Onjuist wachtwoord.';document.getElementById('dpwin').value=''}
+};
+document.getElementById('dpwin').onkeydown=e=>{if(e.key==='Enter')document.getElementById('dpwgo').click()};
+document.getElementById('duit').onclick=()=>{sessionStorage.removeItem('er-docent');dCheck()};
+addEventListener('hashchange',()=>{if(location.hash==='#docent')dCheck()});
 </script>
+<script src="docentmodus.js"></script>
+<script>if(location.hash==='#docent')setTimeout(dCheck,0)</script>
 </body>
 </html>
