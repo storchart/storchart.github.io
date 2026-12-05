@@ -64,6 +64,44 @@
   .checkpaneel b{color:var(--blu)}
   .checkpaneel .ant{color:var(--grn)}
   .alleenkijken{color:var(--org);font-size:.9rem}
+  /* escape rooms: sessie, podium */
+  #erPanel{display:none;align-items:center;gap:28px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:16px}
+  #erPanel.on{display:flex}
+  .blk small{display:block;color:var(--mut);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+  #erTimer{font-size:3rem;font-weight:800;font-variant-numeric:tabular-nums}
+  #erTimer.late{color:var(--red)}
+  #erState{font-size:1.15rem;font-weight:700}
+  #erActs{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+  #erNote{color:var(--org);font-size:.95rem;width:100%;margin:0}
+  button.huge{font-size:1.4rem;padding:13px 30px;border-radius:12px}
+  .tag.over{background:#a371f733;color:#c297ff}
+  #pod{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;background:radial-gradient(ellipse at 50% 0%,#1c2645 0%,#05070d 70%);overflow:hidden}
+  #pod.on{display:flex}
+  #pod h2{font-size:clamp(32px,4.5vw,60px);margin:3vh 0 0;z-index:3}
+  #pod .sub2{color:var(--mut);font-size:clamp(15px,1.6vw,20px);margin:.3em 0 0;z-index:3}
+  #stage{position:relative;flex:1;width:100%;max-width:1200px;display:flex;align-items:flex-end;justify-content:center;gap:2vw;padding:0 3vw}
+  .spot{position:absolute;bottom:0;pointer-events:none;filter:blur(2px);z-index:0}
+  .col{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:clamp(150px,24vw,300px);opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s}
+  .col.in{opacity:1;transform:none}
+  .col .medal{font-size:clamp(44px,6vw,84px);line-height:1}
+  .col .nm{font-size:clamp(20px,2.6vw,36px);font-weight:800;text-align:center;margin:.25em 0 .1em;word-break:break-word}
+  .col .sc{font-size:clamp(18px,2.2vw,30px);font-weight:700;margin-bottom:.5em}
+  .col .blokje{width:100%;border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:center;font-size:clamp(50px,7vw,110px);font-weight:900;padding-top:.15em;color:#0d1117aa}
+  .c1 .blokje{height:38vh;background:linear-gradient(180deg,#ffe58a,#d9a91a)}
+  .c2 .blokje{height:26vh;background:linear-gradient(180deg,#f1f4f8,#a9b3c1)}
+  .c3 .blokje{height:18vh;background:linear-gradient(180deg,#f2c095,#b97436)}
+  .c1 .nm,.c1 .sc{color:#ffd75e;text-shadow:0 0 24px #ffd75e88}
+  .c2 .nm,.c2 .sc{color:#d7dde6}
+  .c3 .nm,.c3 .sc{color:#e0a36b}
+  .c1 .medal{animation:bob 2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-10px) scale(1.06)}}
+  #rest{z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;padding:14px 20px 18px;font-size:clamp(14px,1.5vw,19px);color:#c9d1d9;max-width:1100px}
+  #rest span b{color:var(--mut);margin-right:4px}
+  #podx{position:absolute;top:14px;right:16px;z-index:4}
+  #confetti{position:absolute;inset:0;pointer-events:none;z-index:1}
+  #splash{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;background:#05070df2;font-size:clamp(40px,7vw,96px);font-weight:900}
+  #splash.on{display:flex}
+  #splash small{font-size:clamp(16px,2vw,24px);font-weight:500;color:var(--mut);margin-top:.6em}
 </style>
 </head>
 <body>
@@ -72,7 +110,7 @@
 
 <!-- ════════ ESCAPE ROOMS ════════ -->
 <div class="sectie" id="tab-er">
-<p class="sub">Kies de escape room en maak een lescode (of vul een eerdere in en klik Volgen). Geef de lescode aan je leerlingen; zij kunnen alleen starten met een lescode die hier is aangemaakt.</p>
+<p class="sub">Kies de escape room en maak een lescode. Teams loggen in en wachten; jij start de klok voor iedereen tegelijk. Na afloop sluit de lescode en verschijnt het podium.</p>
 <div class="bar">
   <label>Escape room
     <select id="room">
@@ -82,16 +120,26 @@
     </select>
   </label>
   <label>Lescode
-    <input id="les" class="code" maxlength="20" autocomplete="off" placeholder="bijv. H4A-0312">
+    <input id="les" class="code" maxlength="20" autocomplete="off" placeholder="bijv. KPR-0412">
   </label>
-  <button id="go">Volgen</button>
-  <button class="ghost" id="nieuw">Nieuwe lescode maken</button>
+  <button class="ghost" id="go">Volgen</button>
+  <button id="nieuw">Nieuwe lescode maken</button>
   <span class="status st">● verbinden…</span>
 </div>
-<div id="codebox" hidden style="margin-bottom:16px">Lescode voor leerlingen: <span id="code" class="code-groot"></span></div>
+<div id="erPanel">
+  <div class="blk"><small>Lescode voor leerlingen</small><span id="code" class="code-groot"></span></div>
+  <div class="blk"><small>Status</small><span id="erState"></span></div>
+  <div class="blk"><small>Tijd</small><span id="erTimer">–</span></div>
+  <div id="erActs">
+    <button class="huge" id="erStart" hidden>▶ Start escape room</button>
+    <button class="red" id="erStop" hidden>■ Nu beëindigen</button>
+    <button id="erPod" hidden>🏆 Toon podium</button>
+  </div>
+  <p id="erNote" hidden></p>
+</div>
 <table>
-  <thead><tr><th>#</th><th>Team</th><th>Deuren</th><th class="n">Opdrachten</th><th class="n">Hints</th><th class="n">Fout</th><th class="n">Tijd</th><th class="n">Punten</th><th>Status</th></tr></thead>
-  <tbody id="tb"><tr><td colspan="9" class="empty">Nog geen lescode gekozen.</td></tr></tbody>
+  <thead><tr><th>#</th><th>Team</th><th>Kamers</th><th class="n">Opdrachten</th><th class="n">Hints</th><th class="n">Fout</th><th class="n">Tijd</th><th class="n">Punten</th><th>Status</th></tr></thead>
+  <tbody id="tb"><tr><td colspan="9" class="empty">Maak een nieuwe lescode of volg een bestaande.</td></tr></tbody>
 </table>
 </div>
 
@@ -125,6 +173,16 @@
   <tbody id="bkTb"></tbody>
 </table>
 <p class="empty" id="bkLeeg">Maak een nieuwe lescode of volg een bestaande.</p>
+</div>
+
+<div id="splash"><div>⏰ De tijd is om!</div><small>Eindscores worden opgehaald…</small></div>
+<div id="pod">
+  <canvas id="confetti"></canvas>
+  <button class="ghost" id="podx">✕ Terug naar tabel</button>
+  <h2>🏆 De winnaars</h2>
+  <p class="sub2" id="podsub"></p>
+  <div id="stage"></div>
+  <div id="rest"></div>
 </div>
 
 <script type="module">
@@ -164,42 +222,137 @@ try{uid=(await signInAnonymously(getAuth(app))).user.uid;}catch(e){zetStatus('�
 onValue(ref(db,'.info/connected'),s=>zetStatus(s.val()?'● live verbonden':'● geen verbinding',s.val()?'#3fb950':'#f85149'));
 onValue(ref(db,'.info/serverTimeOffset'),s=>{offset=s.val()||0});
 
-/* ═════════ ESCAPE ROOMS (ongewijzigd) ═════════ */
-let cur=null,teams={},prev={};
-async function follow(){
-  const room=$('room').value,les=$('les').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');
-  if(!les){$('les').focus();return}
-  $('les').value=les;
-  /* lescode vastleggen: leerlingen kunnen alleen starten met een lescode die hier is aangemaakt */
-  try{const rl=ref(db,`escaperooms-lessen/${les}`),sl=await get(rl);
-    if(!sl.exists())await set(rl,{room,owner:uid,aangemaakt:serverTimestamp()});
-    else if((sl.val()||{}).room!==room){alert('Lescode '+les+' hoort bij een andere escape room ('+sl.val().room+'). Maak een nieuwe lescode.');return}
-  }catch(e){alert('Lescode vastleggen mislukt: '+e.message+'\nStaan de nieuwe Firebase-regels erin?');return}
-  if(cur)off(cur);
-  teams={};prev={};
-  cur=ref(db,`escaperooms/${room}/${les}`);
-  $('code').textContent=les;$('codebox').hidden=false;
-  try{localStorage.setItem('docent-last',JSON.stringify({room,les}))}catch(e){}
-  onValue(cur,s=>{teams=s.val()||{};draw()},e=>{$('tb').innerHTML=`<tr><td colspan="9" class="empty">Geen toegang: ${esc(e.message)}</td></tr>`});
+/* ═════════ ESCAPE ROOMS ═════════ */
+/* speeltijd per escape room (seconden) – vul aan bij een nieuwe escape room */
+const ROOMS={'lab-lockdown':{dur:2400,naam:'Lab Lockdown'},'vrije-val':{dur:2400,naam:'De Vrije Val'},'roodverschuiving':{dur:1500,naam:'Roodverschuiving'}};
+let erRoom=null,erLes=null,sess=null,teams={},prev={},erRefs=[],podShownFor=null,ending=false;
+const sRef=()=>ref(db,`sessies/${erRoom}/${erLes}`);
+const owner=()=>sess&&uid&&sess.owner===uid;
+const clean=v=>v.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');
+const sessOver=()=>sess&&(sess.state==='ended'||(sess.state==='running'&&sess.endAt&&nu()>=sess.endAt));
+
+function follow(r,l){
+  erRefs.forEach(x=>off(x));erRefs=[];
+  erRoom=r;erLes=l;sess=null;teams={};prev={};podShownFor=null;ending=false;
+  $('room').value=r;$('les').value=l;$('code').textContent=l;$('erPanel').classList.add('on');
+  $('pod').classList.remove('on');stopConfetti();
+  try{localStorage.setItem('docent-last',JSON.stringify({room:r,les:l}))}catch(e){}
+  const a=sRef(),b=ref(db,`escaperooms/${r}/${l}`);erRefs=[a,b];
+  onValue(a,x=>{sess=x.val();erUi();draw()});
+  onValue(b,x=>{teams=x.val()||{};draw();if($('pod').classList.contains('on'))podium(false)},e=>{$('tb').innerHTML=`<tr><td colspan="9" class="empty">Geen toegang: ${esc(e.message)}</td></tr>`});
+  erUi();draw();
+}
+async function nieuweLes(){
+  if(!uid){alert('Niet ingelogd bij Firebase.');return}
+  const r=$('room').value,l=maakCode();
+  try{
+    await set(ref(db,`escaperooms-lessen/${l}`),{room:r,owner:uid,aangemaakt:serverTimestamp()});
+    await set(ref(db,`sessies/${r}/${l}`),{owner:uid,state:'lobby',duration:(ROOMS[r]?.dur||2400)*1000,created:serverTimestamp()});
+    follow(r,l);
+  }catch(e){alert('Lescode maken mislukt: '+e.message+'\nStaat het blok "sessies" in de Firebase-regels?')}
+}
+$('go').onclick=()=>{const l=clean($('les').value);if(!l){$('les').focus();return}follow($('room').value,l)};
+$('les').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+$('nieuw').onclick=nieuweLes;
+$('erStart').onclick=async()=>{
+  if(!owner())return;
+  const startAt=Math.round(nu()+4000);   /* 3-2-1 aftellen op de laptops */
+  try{await update(sRef(),{state:'running',startAt,endAt:startAt+sess.duration})}catch(e){alert('Starten mislukt: '+e.message)}
+};
+$('erStop').onclick=async()=>{
+  const b=$('erStop');
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Zeker? Klik nogmaals';setTimeout(()=>{delete b.dataset.sure;b.textContent='■ Nu beëindigen'},4000);return}
+  delete b.dataset.sure;b.textContent='■ Nu beëindigen';
+  try{await update(sRef(),{state:'ended',endAt:Math.round(nu())})}catch(e){alert('Stoppen mislukt: '+e.message)}
+};
+$('erPod').onclick=()=>podium(true);
+$('podx').onclick=()=>{$('pod').classList.remove('on');stopConfetti()};
+
+function erUi(){
+  if(!erLes)return;
+  const n=Object.keys(teams).length;
+  $('erNote').hidden=true;
+  if(!sess){$('erState').textContent='onbekende lescode';['erStart','erStop','erPod'].forEach(i=>$(i).hidden=true);$('erTimer').textContent='–';
+    $('erNote').hidden=false;$('erNote').textContent='Deze lescode is niet gevonden (of gemaakt met de oude versie van het scorebord). Maak een nieuwe lescode.';return}
+  const st=sess.state,over=sessOver();
+  $('erState').textContent=st==='lobby'?`wacht op start · ${n} team${n===1?'':'s'} ingelogd`:over?'afgelopen':'bezig';
+  $('erStart').hidden=!(st==='lobby'&&owner());$('erStart').disabled=n===0;
+  $('erStop').hidden=!(st==='running'&&!over&&owner());
+  $('erPod').hidden=!over;
+  if(!owner()&&!over){$('erNote').hidden=false;$('erNote').textContent='Alleen meekijken: deze lescode is op een ander apparaat gemaakt. Starten en stoppen kan alleen daar.'}
+  if(st==='lobby')$('erTimer').textContent=fmt(sess.duration/1000);
+}
+setInterval(()=>{
+  if(!sess)return;
+  if(sess.state==='running'&&sess.startAt){
+    const t=nu();
+    if(t<sess.startAt){$('erTimer').textContent='start over '+Math.ceil((sess.startAt-t)/1000);return}
+    const left=(sess.endAt-t)/1000;
+    $('erTimer').textContent=fmt(Math.ceil(left));$('erTimer').classList.toggle('late',left<300);
+    if(left<=0&&!ending){ending=true;finish()}
+  }else if(sess.state==='ended'){
+    $('erTimer').textContent='0:00';
+    if(podShownFor!==erLes&&!ending){ending=true;finish()}
+  }
+  if(Object.keys(teams).length)draw();
+},1000);
+async function finish(){
+  erUi();
+  $('splash').classList.add('on');
+  if(owner()&&sess.state!=='ended'){try{await update(sRef(),{state:'ended'})}catch(e){}}
+  setTimeout(()=>{$('splash').classList.remove('on');podium(true)},5000);   /* laatste scores binnen laten komen */
+}
+function ranked(){
+  return Object.entries(teams).map(([id,t])=>({id,...t})).sort((a,b)=>(b.score||0)-(a.score||0)||((a.end||9e15)-(b.end||9e15))||(b.solved||0)-(a.solved||0));
 }
 function draw(){
-  const list=Object.entries(teams).map(([id,t])=>({id,...t})).sort((a,b)=>(b.score||0)-(a.score||0)||(a.start||0)-(b.start||0));
-  if(!list.length){$('tb').innerHTML='<tr><td colspan="9" class="empty">Wachten op teams… Laat de leerlingen de lescode invullen.</td></tr>';return}
-  const now=Date.now();
+  const list=ranked();
+  if(!list.length){$('tb').innerHTML=`<tr><td colspan="9" class="empty">${sess?'Wachten op teams… Laat de leerlingen de lescode invullen.':'Maak een nieuwe lescode of volg een bestaande.'}</td></tr>`;erUi();return}
+  const t0=nu(),over=sessOver(),eind=sess&&sess.endAt?Math.min(sess.endAt,t0):t0;
   $('tb').innerHTML=list.map((t,i)=>{
-    const run=t.start?((t.end||now)-t.start)/1000:0;
+    const run=t.start?((t.end||eind)-t.start)/1000:0;
     const doors=Array.from({length:t.ndoors||5},(_,k)=>`<i class="${k<(t.doors||0)?'o':''}"></i>`).join('');
-    const tag=t.tampered?'<span class="tag warn">aangepast!</span>':t.end?'<span class="tag done">ontsnapt ✓</span>':'<span class="tag busy">bezig</span>';
+    const tag=t.tampered?'<span class="tag warn">aangepast!</span>':t.end?'<span class="tag done">ontsnapt ✓</span>':(t.start&&over)?'<span class="tag over">tijd op</span>':t.start?'<span class="tag busy">bezig</span>':'<span class="tag wait">ingelogd</span>';
     const fl=prev[t.id]!==undefined&&prev[t.id]!==t.solved?'flash':'';
-    return `<tr class="${i===0?'top':''} ${fl}"><td class="rank">${i+1}</td><td>${esc(t.team)}</td><td><span class="doors">${doors}</span></td><td class="n">${t.solved||0}/${t.total||'?'}</td><td class="n">${t.hints||0}</td><td class="n">${t.wrong||0}</td><td class="n">${fmt(run)}</td><td class="n pts">${t.score||0}</td><td>${tag}</td></tr>`;
+    return `<tr class="${i===0&&t.start?'top':''} ${fl}"><td class="rank">${i+1}</td><td>${esc(t.team)}</td><td><span class="doors">${doors}</span></td><td class="n">${t.solved||0}/${t.total||'?'}</td><td class="n">${t.hints||0}</td><td class="n">${t.wrong||0}</td><td class="n">${fmt(Math.max(0,run))}</td><td class="n pts">${t.score||0}</td><td>${tag}</td></tr>`;
   }).join('');
   list.forEach(t=>prev[t.id]=t.solved);
+  erUi();
 }
-setInterval(()=>{if(Object.keys(teams).length)draw()},1000);
-$('go').onclick=follow;
-$('les').onkeydown=e=>{if(e.key==='Enter')follow()};
-$('nieuw').onclick=()=>{$('les').value=maakCode();follow()};
-try{const l=JSON.parse(localStorage.getItem('docent-last')||'null');if(l){$('room').value=l.room;$('les').value=l.les;follow()}}catch(e){}
+
+/* podium: nr 1 in het midden en het hoogst, met confetti; nr 2 en 3 in een zachtere spotlight */
+function podium(fresh){
+  podShownFor=erLes;
+  const l=ranked();
+  $('podsub').textContent=`${ROOMS[erRoom]?.naam||erRoom} · lescode ${erLes} · ${l.length} team${l.length===1?'':'s'}`;
+  const top=[l[1],l[0],l[2]],cls=['c2','c1','c3'],medal=['🥈','🥇','🥉'],nr=[2,1,3];
+  const spot=i=>{const w=['34%','44%','34%'][i],left=['8%','28%','58%'][i],a=[.22,.42,.18][i];
+    return `<div class="spot" style="left:${left};width:${w};height:100%;background:linear-gradient(180deg,rgba(255,250,220,${a}) 0%,rgba(255,250,220,${a*0.35}) 60%,transparent 100%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)"></div>`};
+  $('stage').innerHTML=[0,1,2].map(i=>top[i]?spot(i):'').join('')+top.map((t,i)=>t?`<div class="col ${cls[i]}"><div class="medal">${medal[i]}</div><div class="nm">${esc(t.team)}</div><div class="sc">${t.score||0} punten</div><div class="blokje">${nr[i]}</div></div>`:`<div class="col ${cls[i]}" style="visibility:hidden"><div class="blokje"></div></div>`).join('');
+  $('rest').innerHTML=l.slice(3).map((t,i)=>`<span><b>${i+4}.</b>${esc(t.team)} – ${t.score||0}</span>`).join('');
+  $('pod').classList.add('on');
+  const cols=[...document.querySelectorAll('#stage .col')];
+  if(fresh){
+    cols.forEach(c=>c.classList.remove('in'));
+    setTimeout(()=>cols[2]?.classList.add('in'),400);
+    setTimeout(()=>cols[0]?.classList.add('in'),1400);
+    setTimeout(()=>{cols[1]?.classList.add('in');if(top[1])startConfetti()},2600);
+  }else cols.forEach(c=>c.classList.add('in'));
+}
+let raf=null,parts=[];
+function startConfetti(){
+  const c=$('confetti'),x=c.getContext('2d');
+  const rs=()=>{c.width=innerWidth;c.height=innerHeight};rs();addEventListener('resize',rs);
+  const col=['#ffd75e','#ff6b6b','#4dabf7','#69db7c','#f783ac','#ffa94d','#ffffff'];
+  const add=n=>{for(let i=0;i<n;i++)parts.push({x:c.width*(0.3+Math.random()*0.4),y:-20-Math.random()*c.height*0.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*3,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.3,w:6+Math.random()*8,h:8+Math.random()*10,c:col[Math.floor(Math.random()*col.length)]})};
+  parts=[];add(260);const t0=performance.now();
+  const step=t=>{x.clearRect(0,0,c.width,c.height);if(t-t0<12000&&parts.length<500)add(4);
+    parts.forEach(p=>{p.x+=p.vx+Math.sin((t/600)+p.r)*0.8;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2)));x.restore()});
+    parts=parts.filter(p=>p.y<c.height+30);raf=parts.length?requestAnimationFrame(step):null};
+  if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(step);
+}
+function stopConfetti(){if(raf)cancelAnimationFrame(raf);raf=null;parts=[];const c=$('confetti');c.getContext('2d').clearRect(0,0,c.width,c.height)}
+try{const l=JSON.parse(localStorage.getItem('docent-last')||'null');if(l&&l.les)follow(l.room,l.les)}catch(e){}
 
 /* ═════════ DE BEKLIMMING ═════════ */
 SETS_LIJST.forEach(s=>$('bkSet').insertAdjacentHTML('beforeend',`<option value="${s.id}">${esc(s.titel)}</option>`));

@@ -144,7 +144,7 @@ tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
     <li>Jullie hebben 4 hints. Elke hint kost 2 minuten.</li>
     <li>Punten: 50 per opgeloste opdracht, +25 als die in één keer goed is, tot 100 punten als je geen hints gebruikt (−25 per hint) en 5 punten per minuut dat je binnen de 40 minuten klaar bent. Je score staat rechtsboven en loopt langzaam af zolang de klok loopt.</li>
   </ul>
-  <div class="ans"><label for="team"><b>Teamnaam</b></label><input type="text" id="team" maxlength="30" style="width:14em"><button class="btn" id="startb" type="button">Start de klok</button></div>
+  <div class="ans"><label for="team"><b>Teamnaam</b></label><input type="text" id="team" maxlength="30" style="width:14em"><button class="btn" id="startb" type="button">Inloggen</button></div>
   <div class="ans"><label for="lescode"><b>Lescode</b></label><input type="text" id="lescode" maxlength="20" autocomplete="off" style="width:10em;text-transform:uppercase" placeholder="van je docent"></div>
   <p class="msg bad" id="smsg"></p>
 </div></div>
@@ -289,7 +289,7 @@ function fieldOk(a,val){
 }
 function check(id){
   const p=P.find(q=>q.id===id),m=$('m'+id),now=Date.now();
-  if(!S.start)return;
+  if(!S.start||S.locked)return;
   if(S.cool[id]>now){m.className='msg bad';m.textContent=`Geblokkeerd, nog ${Math.ceil((S.cool[id]-now)/1000)} s.`;return}
   const a=A[id],v=S.inp[id]||{};let ok;
   if(p.ty==='multi'){
@@ -319,7 +319,7 @@ function tick(){updPts();
 }
 function score(){
   const solved=P.filter(p=>S.solved[p.id]),clean=solved.filter(p=>!S.wrong[p.id]);
-  const real=S.start?((S.end||Date.now())-S.start)/1000:null;
+  const real=S.start?((S.end||(S.locked?S.start+LIMIT*1000:Date.now()))-S.start)/1000:null;
   const tb=real===null?0:Math.max(0,Math.floor((LIMIT-real)/12));
   const hb=Math.max(0,HBASE-25*S.hints);
   const rows=[
@@ -351,7 +351,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.t!==undefined){S.room=+b.dataset.t;save();render();return}
   if(b.dataset.v&&b.dataset.p){inp(b.dataset.p)[b.dataset.i]=b.dataset.v;save();keepRender();return}
   if(b.dataset.c){check(b.dataset.c);return}
-  if(b.dataset.h){if(S.hints>=MAXH)return;S.hints++;S.pen+=PEN;S.hint[b.dataset.h]=true;save();keepRender();tick()}
+  if(b.dataset.h){if(S.hints>=MAXH||S.locked)return;S.hints++;S.pen+=PEN;S.hint[b.dataset.h]=true;save();keepRender();tick()}
 });
 const iv=$('iv');
 const openIntro=()=>{$('ovStart').classList.remove('on');$('ovIntro').classList.add('on');try{iv.currentTime=0}catch(e){}};
@@ -359,7 +359,7 @@ const closeIntro=()=>{iv.pause();$('ovIntro').classList.remove('on');if(!S.start
 $('ivplay').onclick=()=>{const p=iv.play();if(p&&p.catch)p.catch(()=>{})};
 iv.onplay=()=>{$('ivplay').hidden=true};iv.onpause=()=>{$('ivplay').hidden=false};
 iv.onended=closeIntro;$('ivskip').onclick=closeIntro;$('ibtn').onclick=openIntro;
-$('startb').onclick=async()=>{const n=$('team').value.trim();if(!n){$('smsg').textContent='Vul eerst een teamnaam in.';return}const lc=$('lescode').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');if(!lc){$('smsg').textContent='Vul de lescode in die je docent heeft gegeven.';return}if(!window.__lesCheck){$('smsg').textContent='Nog geen verbinding met de server. Wacht een paar seconden en probeer het opnieuw.';return}$('startb').disabled=true;$('smsg').textContent='Lescode controleren…';const r=await window.__lesCheck(lc);$('startb').disabled=false;if(r!=='ok'){$('smsg').textContent=r;return}$('smsg').textContent='';S.les=lc;S.team=n;S.start=Date.now();save();$('ovStart').classList.remove('on');render();tick()};
+$('startb').onclick=()=>{const n=$('team').value.trim();if(!n){$('smsg').textContent='Vul eerst een teamnaam in.';return}const lc=$('lescode').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');if(!lc){$('smsg').textContent='Vul de lescode in die je docent heeft gegeven.';return}if(!window.__LIVE){$('smsg').textContent=window.__LIVE_PENDING?'Nog geen verbinding met de server. Wacht een paar seconden en probeer het opnieuw.':'Geen verbinding met de server. Zonder geldige lescode van je docent kun je niet starten.';return}window.__LIVE.join(n,lc)};
 $('eclose').onclick=()=>$('ovEnd').classList.remove('on');
 $('fshow').onclick=showEnd;
 $('tbtn').onclick=()=>{$('ovT').classList.add('on')};
@@ -387,54 +387,15 @@ $('pinb').onclick=()=>{
   $('reset').onclick=()=>{S=fresh();save();closeT();$('team').value='';$('ovEnd').classList.remove('on');openIntro();render();tick()};
 };
 
-window.__ER=()=>{const sc=score();return{les:S.les||'',team:S.team,start:S.start||0,end:S.end||0,hints:S.hints||0,wrong:Object.values(S.wrong||{}).reduce((a,b)=>a+b,0),solved:Object.keys(S.solved||{}).length,total:P.length,doors:[...Array(NR).keys()].filter(roomDone).length,ndoors:NR,score:sc.total,tampered:!!S.tampered}};
-const boot=d=>{S=(d&&d.solved)?d:(load()||fresh());if(S.start&&!S.les)S=fresh();render();tick();if(!S.start)openIntro();if(S.tampered)save();if(S.end)showEnd();setInterval(tick,1000)};
+window.__ER=()=>{const sc=score();return{les:S.les||'',team:S.team,start:S.start||0,end:S.end||0,hints:S.hints||0,wrong:Object.values(S.wrong||{}).reduce((a,b)=>a+b,0),solved:Object.keys(S.solved||{}).length,total:P.length,doors:[...Array(NR).keys()].filter(roomDone).length,ndoors:NR,score:sc.total,tampered:!!S.tampered,pen:S.pen||0,limit:LIMIT,locked:S.locked||'',joined:!!S.joined}};
+window.__ERC={join:(t,l)=>{S.team=t;S.les=l;S.joined=true;save()},begin:t=>{if(S.start)return;S.start=t;save();$('ovStart').classList.remove('on');if($('ovIntro'))$('ovIntro').classList.remove('on');try{if(typeof iv!=='undefined')iv.pause()}catch(e){};render();tick()},lock:r=>{if(S.locked)return;S.locked=r;S.lockedAt=Date.now();save();try{$('ovEnd').classList.remove('on')}catch(e){};render();tick()},reset:()=>{S=fresh();save();location.reload()}};
+const boot=d=>{S=(d&&d.solved)?d:(load()||fresh());if(S.start&&!S.les)S=fresh();if(S.joined&&!S.start){render();tick();setInterval(tick,1000);return}render();tick();if(!S.start)openIntro();if(S.tampered)save();if(S.end)showEnd();setInterval(tick,1000)};
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
 
-<script type="module">
-// ===== Live scorebord (Firebase) =====
-const ROOM_ID='lab-lockdown';
-const firebaseConfig={
-  apiKey:"AIzaSyCP__1Mag1cH57nPImSxWqF13LkhhODkZk",
-  authDomain:"storchart-escaperoom.firebaseapp.com",
-  databaseURL:"https://storchart-escaperoom-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId:"storchart-escaperoom",
-  storageBucket:"storchart-escaperoom.firebasestorage.app",
-  messagingSenderId:"761490812454",
-  appId:"1:761490812454:web:c63a53ab6ae34dfd6980e7"
-};
-const V='https://www.gstatic.com/firebasejs/10.12.2/';
-let db,uid,api,last='';
-const dot=document.createElement('div');
-dot.style.cssText='position:fixed;left:10px;bottom:10px;z-index:9999;font:12px system-ui;padding:4px 9px;border-radius:99px;background:#0008;color:#fff;pointer-events:none';
-const st=(t,c)=>{dot.textContent=t;dot.style.background=c;};
-document.body.appendChild(dot);st('● verbinden…','#555c');
-try{
-  const [{initializeApp},{getAuth,signInAnonymously,onAuthStateChanged},dbm]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-database.js')]);
-  api=dbm;
-  const app=initializeApp(firebaseConfig);
-  const auth=getAuth(app);
-  db=dbm.getDatabase(app);
-  await signInAnonymously(auth);
-  onAuthStateChanged(auth,u=>{if(u)uid=u.uid});
-  uid=auth.currentUser.uid;
-  /* alleen starten met een lescode die de docent in het dashboard heeft aangemaakt */
-  window.__lesCheck=async les=>{try{const s=await dbm.get(dbm.ref(db,'escaperooms-lessen/'+les));if(!s.exists())return 'Deze lescode bestaat niet. Controleer hem bij je docent.';if((s.val()||{}).room!==ROOM_ID)return 'Deze lescode hoort bij een andere escape room. Controleer hem bij je docent.';return 'ok'}catch(e){return 'Controleren mislukt ('+(e.code||e.message)+'). Probeer het opnieuw.'}};
-  dbm.onValue(dbm.ref(db,'.info/connected'),s=>st(s.val()?'● live verbonden':'● offline – scores worden later verstuurd',s.val()?'#1a7f37cc':'#b35900cc'));
-  setInterval(push,3000);push();
-}catch(e){console.warn('Live scorebord niet beschikbaar:',e);window.__lesCheck=async()=>'Geen verbinding met de server. Zonder geldige lescode van je docent kun je niet starten.';st('● geen live scorebord','#8b1a1acc');}
-async function push(){
-  if(!db||!uid||!window.__ER)return;
-  const s=window.__ER();
-  if(!s.les||!s.start)return;
-  const data={team:String(s.team).slice(0,30),start:s.start,end:s.end,hints:s.hints,wrong:s.wrong,solved:s.solved,total:s.total,doors:s.doors,ndoors:s.ndoors,score:Math.max(0,Math.min(2000,Math.round(s.score))),tampered:s.tampered};
-  const key=JSON.stringify(data);if(key===last)return;
-  try{await api.set(api.ref(db,`escaperooms/${ROOM_ID}/${s.les}/${uid}`),{...data,updated:api.serverTimestamp()});last=key;}
-  catch(e){console.warn('Versturen mislukt:',e);}
-}
-</script>
+<script>window.ER_ROOM='lab-lockdown'</script>
+<script type="module" src="live.js"></script>
 </body>
 </html>
