@@ -1,0 +1,134 @@
+{
+  "rules": {
+    "escaperooms": {
+      "$room": {
+        "$les": {
+          ".read": "auth != null",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('escaperooms-lessen').child($les).exists() && root.child('sessies').child($room).child($les).exists() && (root.child('sessies').child($room).child($les).child('state').val() === 'lobby' || (root.child('sessies').child($room).child($les).child('endAt').exists() && now < root.child('sessies').child($room).child($les).child('endAt').val() + 120000))",
+            ".validate": "newData.hasChildren(['team', 'score', 'start'])",
+            "team": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 30"
+            },
+            "score": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2000"
+            },
+            "start": {
+              ".validate": "newData.isNumber()"
+            },
+            "end": {
+              ".validate": "newData.isNumber()"
+            },
+            "hints": {
+              ".validate": "newData.isNumber()"
+            },
+            "wrong": {
+              ".validate": "newData.isNumber()"
+            },
+            "solved": {
+              ".validate": "newData.isNumber()"
+            },
+            "total": {
+              ".validate": "newData.isNumber()"
+            },
+            "doors": {
+              ".validate": "newData.isNumber()"
+            },
+            "ndoors": {
+              ".validate": "newData.isNumber()"
+            },
+            "tampered": {
+              ".validate": "newData.isBoolean()"
+            },
+            "updated": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    },
+    "escaperooms-lessen": {
+      "$les": {
+        ".read": "auth != null",
+        ".write": "auth != null && (!data.exists() || data.child('owner').val() === auth.uid)",
+        ".validate": "newData.hasChildren(['room','owner']) && newData.child('owner').val() === auth.uid && newData.child('room').isString()"
+      }
+    },
+    "sessies": {
+      "$room": {
+        "$les": {
+          ".read": "auth != null",
+          ".write": "auth != null && (!data.exists() || data.child('owner').val() === auth.uid)",
+          ".validate": "newData.hasChildren(['owner', 'state', 'duration']) && newData.child('owner').val() === auth.uid",
+          "owner": {
+            ".validate": "newData.isString()"
+          },
+          "state": {
+            ".validate": "newData.val() === 'lobby' || newData.val() === 'running' || newData.val() === 'ended'"
+          },
+          "duration": {
+            ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 7200000"
+          },
+          "created": {
+            ".validate": "newData.isNumber()"
+          },
+          "startAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "endAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "beklimming": {
+      "$les": {
+        "meta": {
+          ".read": "auth != null",
+          ".write": "auth != null && (!data.exists() || data.child('owner').val() === auth.uid)",
+          ".validate": "newData.child('owner').val() === auth.uid && newData.hasChildren(['set','modus','duur','status'])"
+        },
+        "spelers": {
+          ".read": "auth != null",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('beklimming').child($les).child('meta').exists()",
+            ".validate": "newData.hasChildren(['naam','score']) && newData.child('naam').isString() && newData.child('naam').val().length <= 30 && newData.child('score').isNumber() && newData.child('score').val() >= -3000 && newData.child('score').val() <= 10000"
+          }
+        },
+        "cmd": {
+          ".read": "auth != null",
+          "$uid": {
+            ".write": "auth != null && root.child('beklimming').child($les).child('meta').child('owner').val() === auth.uid"
+          }
+        }
+      }
+    },
+    "oefenen": {
+      "codes": {
+        "$code": {
+          ".read": "auth != null",
+          ".write": "auth != null && $code.matches(/^[A-Z0-9]{6}$/) && (!data.exists() || !newData.exists())",
+          ".validate": "newData.hasChildren(['klas','gemaakt'])"
+        }
+      },
+      "voortgang": {
+        "$code": {
+          ".read": "auth != null && root.child('oefenen').child('codes').child($code).exists()",
+          ".write": "auth != null && root.child('oefenen').child('codes').child($code).exists()"
+        }
+      },
+      "docent": {
+        "$sleutel": {
+          ".read": "auth != null && $sleutel.length === 64",
+          ".write": "auth != null && $sleutel.length === 64"
+        }
+      }
+    }
+  }
+}
