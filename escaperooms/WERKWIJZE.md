@@ -1,7 +1,7 @@
 # Werkwijze escape rooms
 
 Afspraken voor elke nieuwe escape room. Keuzes en het waarom: zie `../KEUZES.md`. Mappen en algemene techniek: zie `../STRUCTUUR.md`.
-*(Bijgewerkt 6 dec 2026 voor de nieuwe mappenstructuur. Het docentwachtwoord staat in LEESMIJ op OneDrive.)*
+*(Bijgewerkt 6 dec 2026 voor de nieuwe mappenstructuur en tijd + paragrafen op het introductiescherm. Het docentwachtwoord staat in LEESMIJ op OneDrive.)*
 
 ## Opleveren
 
@@ -16,14 +16,17 @@ Per escape room:
 ## Een nieuwe escape room toevoegen aan de site
 
 1. Kopieer een bestaande escape room in `escaperooms/` als basis (bouw altijd voort op de versie in de GitHub-map: die bevat de koppeling met `live.js` en `docentmodus.js`).
-2. Zet in de `<head>`: `<script src="../gedeeld/firebase-config.js"></script>`
+2. Zet in de `<head>`: `<script src="../gedeeld/firebase-config.js"></script>` en `<script src="../gedeeld/onderdelen.js"></script>`
 3. Onderaan, na het hoofdscript:
    ```html
    <script src="../gedeeld/docentmodus.js"></script>
    <script>window.ER_ROOM='<id>'</script>
    <script type="module" src="live.js"></script>
    ```
-4. Voeg één regel toe in `gedeeld/onderdelen.js → escaperooms` (id, naam, niveau, onderwerp, icoon, **duur in seconden**). De startpagina, de docent-bekijkmodus en de keuzelijst in het docentendashboard nemen hem dan automatisch over.
+4. Voeg één regel toe in `gedeeld/onderdelen.js → escaperooms` (id, naam, niveau, onderwerp, icoon, **duur in seconden**, **paragrafen**). De startpagina, de docent-bekijkmodus en de keuzelijst in het docentendashboard nemen hem dan automatisch over.
+   - `paragrafen`: lijst met de Polaris-paragrafen die in de room terugkomen, met titel zoals in `oefenen/vragen/` (bijv. `'§8.1 Energieomzettingen'`).
+   - `live.js` zet **geplande tijd** (uit `duur`) en **paragrafen** automatisch bovenaan het introductiescherm (`#ovStart`). Niet zelf in de HTML zetten. Laad daarvoor in de `<head>` ook `<script src="../gedeeld/onderdelen.js"></script>`.
+   - Noemt het verhaal in de HTML de speeltijd ("Jullie hebben 40 minuten")? Laat die gelijk lopen met `duur`.
 5. Testen (zie onder) → Sjoerd publiceert met GitHub Desktop.
 
 ## Wat de escape room zelf moet leveren (koppeling met live.js en docentmodus.js)

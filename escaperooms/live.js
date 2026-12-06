@@ -41,6 +41,25 @@ css.textContent = `
 #lv-end .lv-new{margin-top:2.2em;background:transparent;border:1px solid #ffffff44;color:#ffffffaa;border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer}
 `;
 document.head.appendChild(css);
+
+// ---------- introductiescherm: geplande tijd + paragrafen (uit gedeeld/onderdelen.js) ----------
+(() => {
+  const r = (window.ONDERDELEN?.escaperooms || []).find(x => x.id === ROOM);
+  const box = document.querySelector('#ovStart .box');
+  if (!r || !box || document.getElementById('lv-info')) return;
+  const st = document.createElement('style');
+  st.textContent = `#lv-info{margin:10px 0 14px;padding:10px 14px;border-radius:10px;border-left:4px solid var(--yel,#ffcf00);background:color-mix(in srgb,currentColor 7%,transparent);font-size:.95em;line-height:1.45}
+#lv-info div{margin:2px 0}#lv-info b{font-weight:700}`;
+  document.head.appendChild(st);
+  const min = Math.round((r.duur || 0) / 60);
+  const par = (r.paragrafen || []).join(' · ');
+  const d = document.createElement('div');
+  d.id = 'lv-info';
+  d.innerHTML = (min ? `<div>⏱️ <b>Geplande tijd:</b> ${min} minuten</div>` : '') +
+                (par ? `<div>📖 <b>Paragrafen:</b> ${par}</div>` : '');
+  const h = box.querySelector('h2');
+  h ? h.after(d) : box.prepend(d);
+})();
 const el = (html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; };
 const dot = el('<div id="lv-dot">● verbinden…</div>');
 const wait = el('<div class="lv-ov" id="lv-wait"><div><h2>✅ Ingelogd</h2><div class="lv-team" id="lv-wteam"></div><div id="lv-wbody"><div class="lv-spin"></div><p>Wachten tot de docent de escape room start…</p><p id="lv-wn"></p></div></div></div>');

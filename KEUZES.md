@@ -29,6 +29,7 @@ Hoe je iets bouwt staat in de handleidingen per onderdeel (zie onderaan). Privé
 - **Hoeveelheid werk (bijgesteld 2 dec):** Lab Lockdown was in de helft van de tijd klaar → vanaf nu **1,5 × zoveel werk** (ca. 16–17 opdrachten in 40 min). Lab Lockdown zelf blijft zoals hij is.
 - **BiNaS opzoeken (standaard):** gegevens die in BiNaS staan zoeken leerlingen zelf op; noem alleen de tabel. Reken daar extra tijd voor (Roodverschuiving: 10 opdrachten met opzoeken in 25 min was te krap). Let op: tabel 25A geeft atoommassa's **inclusief elektronen**.
 - **Opbouw:** kamers per paragraaf, daarna een eindopdracht die gegevens uit de kamers combineert. Opdrachten die op elkaar voortbouwen **onder elkaar** als Stap 1, 2, … (niet naast elkaar).
+- **Introductiescherm** toont de geplande tijd en de Polaris-paragrafen die in de room terugkomen (6 dec 2026; gegevens in `gedeeld/onderdelen.js`).
 - Optioneel een **introductievideo** (~40 s, gemaakt met een andere AI-tool).
 - Per escape room een **docentenblad (Word)** op OneDrive, en het overzicht *Docenteninformatie escape rooms.docx* moet **altijd actueel** blijven.
 
