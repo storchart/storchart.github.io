@@ -31,12 +31,15 @@ let uid;
 try{uid=(await signInAnonymously(getAuth(app))).user.uid;log(true,'Inloggen gelukt')}
 catch(e){fail('Inloggen mislukt ('+e.code+')');throw e}
 try{
-  const db=getDatabase(app),r=ref(db,`escaperooms/_test/NETTEST/${uid}`),v=Date.now();
-  await Promise.race([set(r,{team:'nettest',score:0,start:v}),new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),10000))]);
+  // Test schrijven + teruglezen + opruimen op een plek die de Firebase-regels toestaan
+  const db=getDatabase(app),r=ref(db,`beklimming/_nettest_${uid}/meta`),v=Date.now();
+  const tijd=(p)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),10000))]);
+  await tijd(set(r,{owner:uid,set:'nettest',modus:'test',duur:1,status:'test',t:v}));
   log(true,'Score versturen gelukt');
-  const s=await get(r);
-  if(s.val()?.start!==v)throw new Error('teruglezen klopt niet');
+  const s=await tijd(get(r));
+  if(s.val()?.t!==v)throw new Error('teruglezen klopt niet');
   log(true,'Score teruglezen gelukt');
+  await set(r,null).catch(()=>{});
   document.getElementById('big').textContent='✅';
   document.getElementById('txt').textContent='Alles werkt op dit netwerk!';
 }catch(e){fail('Database mislukt ('+(e.code||e.message)+')')}

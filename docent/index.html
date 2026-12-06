@@ -116,9 +116,7 @@
 <div class="bar">
   <label>Escape room
     <select id="room">
-      <option value="lab-lockdown">☢️ HAVO H5 – Ioniserende straling: Lab Lockdown</option>
-      <option value="vrije-val">🎢 VWO H8 – Arbeid en energie: De Vrije Val</option>
-      <option value="roodverschuiving">🔭 VWO H14 – Astrofysica: Roodverschuiving</option>
+      <!-- gevuld vanuit gedeeld/onderdelen.js -->
     </select>
   </label>
   <label>Lescode
@@ -219,6 +217,7 @@ onValue(ref(db,'.info/serverTimeOffset'),s=>{offset=s.val()||0});
 /* ═════════ ESCAPE ROOMS ═════════ */
 /* speeltijd per escape room (seconden) – vul aan bij een nieuwe escape room */
 const ROOMS=Object.fromEntries(window.ONDERDELEN.escaperooms.map(r=>[r.id,{dur:r.duur,naam:r.naam}]));
+window.ONDERDELEN.escaperooms.filter(r=>r.actief!==false).forEach(r=>document.getElementById('room').insertAdjacentHTML('beforeend',`<option value="${r.id}">${r.icoon} ${r.niveau.replace(' · Hoofdstuk ',' H')} – ${r.onderwerp}: ${r.naam}</option>`));
 let erRoom=null,erLes=null,sess=null,teams={},prev={},erRefs=[],podShownFor=null,ending=false;
 const sRef=()=>ref(db,`sessies/${erRoom}/${erLes}`);
 const owner=()=>sess&&uid&&sess.owner===uid;
