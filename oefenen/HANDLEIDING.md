@@ -1,0 +1,154 @@
+# Handleiding: nieuw hoofdstuk toevoegen aan Individueel oefenen
+
+Lees dit bij de start van een nieuwe thread over Individueel oefenen. Keuzes en het waarom: zie `../KEUZES.md`. Mappen en algemene techniek: zie `../STRUCTUUR.md`.
+*(Bijgewerkt 6 dec 2026 voor de nieuwe mappenstructuur: `oefenen.html` → `oefenen/index.html`, `oefenen-docent.html` → `oefenen/docent.html`, `oefenen-vragen/` → `oefenen/vragen/`.)*
+
+Volledig afgewerkte voorbeelden: VWO 5 H8 (Energie), VWO 5 H9 (Elektrische velden), VWO 6 H14 (Astrofysica), HAVO 4 H2 (Elektriciteit), HAVO 4 H3 (Kracht en beweging) en HAVO 4 H5 (Radioactiviteit).
+
+## 1. Wat het is
+
+Leerlingen loggen in op `storchart.github.io/oefenen/` met een persoonlijke code van 6 tekens (bijv. K7Q-3MX) en oefenen in hun eigen tempo. De voortgang staat in Firebase, zodat ze later (ook op een ander apparaat) verder kunnen.
+Menu na inloggen: niveau (HAVO / VWO) → hoofdstuk of Algemene vaardigheden → paragraaf → set.
+De docent volgt alles in `oefenen/docent.html` (eigen wachtwoord): per klas, per leerling, per set, over dagen en weken. De keuzelijst "Paragraaf" groepeert zichzelf per niveau/hoofdstuk (afgeleid uit de sleutel).
+De site kijkt alles zelf na: meerkeuze, tweetrapsvragen (antwoord + reden) en rekenvragen (getal + eenheid uit 4 + significante cijfers).
+
+## 2. Bestanden en bronnen
+
+| Wat | Waar (GitHub-map) |
+|---|---|
+| Leerlingpagina met de engine | `oefenen/index.html` |
+| Docentendashboard | `oefenen/docent.html` |
+| Vragenbestanden | `oefenen/vragen/*.js` |
+| Firebase-instellingen | `gedeeld/firebase-config.js` (niet kopiëren) |
+
+`beklimming/vragen/` hoort bij De Beklimming (ander spel), niet bij Individueel oefenen.
+
+Bronnen voor de inhoud (OneDrive `Claude/Boeken/Documenten Polaris/`):
+- vwo 5: `V5/PDF - Boek/Hfdst 0X - ….pdf`, uitwerkingen in `V5/Antwoorden/`
+- vwo 6: `V6/PDF - Boek/Hfdst 1X - ….pdf`, uitwerkingen in `V6/Uitwerkingen/`, werkbladen in `V6/Werkbladen/`
+- havo: `H4/PDF - Boek/H4 - Polaris Hfdst X - ….pdf`, uitwerkingen in `H4/Uitwerkingen/`, toetsen in `H4/Toetsen/Hfdst. X/`
+
+De boek-pdf's zijn gescande pagina's: render als afbeelding (pdftoppm, ±100–110 dpi). De uitwerkingen-pdf heeft wel tekst. Een recursieve lijst van de hele Polaris-map is te groot: filter (bijv. op V6).
+
+Firebase-paden: `oefenen/codes/<CODE>`, `oefenen/voortgang/<CODE>`, `oefenen/docent/<sha256-sleutel>`. **Een nieuw hoofdstuk vraagt geen wijziging van de Firebase-regels.**
+
+## 3. Didactische opzet per paragraaf (vastgesteld met Sjoerd)
+
+Vier sets, in deze volgorde:
+
+1. **Theorie** (`id: 'theorie'`): 12–24 meerkeuzevragen die letterlijk uit de tekst te halen zijn (formules, eenheden, begrippen, symbolen). 3 fout binnen de laatste 5 → 4 minuten pauze met verwijzing naar de boekpagina's (staat in Firebase; herladen helpt niet).
+2. **Rekenen – basis** (`id: 'basis'`): 5–10 sjablonen met willekeurige waarden: één formule invullen of omschrijven, zonder extra denkstap, wel omrekenen (g→kg, km/h→m/s, cm→m …).
+3. **Leg uit** (`id: 'uitleg'`): 9–20 vragen: mix van tweetrapsvragen (alleen goed als antwoord én reden kloppen) en "wat gebeurt er als…"-vragen. Foute opties zijn echte misconcepties, met feedback per optie.
+4. **Rekenen – gevorderd** (`id: 'gevorderd'`): 5–12 sjablonen met meerdere denkstappen, diagrammen (SVG) en tabellen.
+
+Stof die alleen in de opgaven staat en niet in de theorietekst: **kort aan Sjoerd voorleggen.**
+
+**Stofkeuzes van Sjoerd per hoofdstuk:**
+- V6 H14: magnitudes weglaten; levensloop van sterren alleen in Leg uit en Rekenen – gevorderd (niet in de theorieset).
+- H4 H2: energie per seconde (ΔE = UIt, geen vermogen), regelbare weerstand als spanningsdeler en weerstand bij 0 V via raaklijn erin; geleidbaarheid eruit; capaciteit in Ah/mAh én coulomb.
+- H4 H3: havo-niveau zonder goniometrie; krachten samenstellen/ontbinden via constructie of Pythagoras bij loodrechte krachten.
+- H4 H5: altijd een geheel aantal halveringstijden/-diktes; A = 0,693·N/t½ alleen in gevorderd §5.4 (formule in de vraag); kernreacties (neutronvangst, splijting, fusie) alleen in Leg uit/gevorderd §5.2; dracht wel, geigerteller niet.
+
+**Regels die de engine al afhandelt:**
+- 5 op rij goed → set beheerst, volgende set gaat open (binnen een paragraaf). Alle paragrafen zelf zijn meteen open.
+- Rekenvraag fout → uitwerking (Gegeven/Gevraagd/Berekening/Antwoord) + een vergelijkbare vraag met andere getallen.
+- Gevorderde vraag 2× achter elkaar fout → eerst een tussenstap (basissjabloon uit `steun`), daarna weer een vergelijkbare lastige vraag.
+- Foute vragen komen na 3 andere vragen terug; op een nieuwe dag eerst 3 herhaalvragen uit beheerste sets (2+ fout → "herhaling nodig").
+- Nakijken: aantal significante cijfers wordt gegeven, marge 2 % (per sjabloon aan te passen met `marge`, bijv. 0,05–0,12 bij aflezen/hokjes tellen), eenheid kiezen uit 4 (precies één met de juiste dimensie).
+
+**Heel hoofdstuk = toets** (`type: 'toets'`): per paragraaf 1 leg-uitvraag + 1 gevorderde vraag, plus 4 gecombineerde opgaven; geen feedback tijdens de toets, aan het eind score per paragraaf + alle uitwerkingen.
+
+**Algemene vaardigheden** (`alleOpen: true`) zijn hoofdstuk-onafhankelijk en hoeven niet opnieuw:
+- vwo: `vaardigheden.js` (sleutel `vaardigheden`), 8 sets incl. rechte lijn maken en goniometrie (sos-cas-toa).
+- havo: `vaardigheden-havo.js` (sleutel `vaardigheden-havo`), 7 sets: formules omschrijven en eenheden bepalen, eenheden omrekenen, oppervlakte en raaklijn, verbanden herkennen, vectoren en krachten tekenen (krachtenschaal, kop-staart, parallellogram, ontbinden op rooster; **géén sos-cas-toa**), significantie. **Geen "rechte lijn maken".**
+
+## 4. Formaat van een vragenbestand
+
+Eén bestand per paragraaf: `oefenen/vragen/v5-h9-1.js` (sleutel `'v5h9-1'`), `oefenen/vragen/v6-h14-1.js` (`'v6h14-1'`), `oefenen/vragen/h4-h3-1.js` (`'h4h3-1'`). De sleutel bepaalt ook de groep in het dashboard (`h4h3…` → "HAVO 4 · H3"). Kopieer een bestaand bestand als voorbeeld.
+
+```js
+window.OEFENSETS = window.OEFENSETS || {};
+(function () {
+window.OEFENSETS['h4h3-1'] = {           // sleutel: zonder punten
+  titel: '§3.1 Eigenschappen van krachten',
+  boek: 'Polaris havo 4, §3.1 (blz. 76–77)',   // komt in de pauzemelding
+  sets: [
+    { id: 'theorie', naam: 'Theorie', ic: '📖', info: '…', items: [
+      { id: 't01', v: 'Vraag?', o: ['goed', 'fout1', 'fout2', 'fout3'], a: 0,
+        fb: [null, 'waarom fout1 niet', …], uitleg: '…' } ]},
+    { id: 'basis', naam: 'Rekenen – basis', ic: '🧮', info: '…', templates: [ … ]},
+    { id: 'uitleg', naam: 'Leg uit', ic: '💡', info: '…', items: [
+      { id: 'u01', type: 'twee', v: 'Situatie.<br><b>Vraag?</b>',
+        o1: ['Ja', 'Nee'], a1: 0, o2: ['goede reden', 'misconceptie', …], a2: 0,
+        fb1: [...], fb2: [null, 'waarom deze reden niet', …], uitleg: '…' } ]},
+    { id: 'gevorderd', naam: 'Rekenen – gevorderd', ic: '🏔️', info: '…', templates: [ … ]}
+  ]
+};
+})();
+```
+
+Het goede antwoord staat altijd op index 0 (`a: 0`); de engine schudt de opties. HTML mag (`<i>m</i>`, `E<sub>k</sub>`, `m s⁻¹`, `10⁶`). Ids uniek binnen een paragraaf.
+
+**Rekensjabloon**
+```js
+{ id: 'b-ek', titel: 'E<sub>k</sub> berekenen', steun: ['b-…'],   // steun alleen bij gevorderd
+  gen(H) {
+    const m = H.n(50, 90, 2), v = H.n(3.0, 8.0, 2);   // {v: waarde, s: sign. cijfers, t: tekst "3,4"}
+    const E = 0.5 * m.v * v.v * v.v, sig = Math.min(m.s, v.s);
+    return {
+      tekst: `… ${m.t} kg … ${v.t} m s⁻¹.<br>Bereken …`,
+      fig: H.svgGrafiek({...}),          // optioneel
+      antw: E,                           // ALTIJD in SI-grondeenheid
+      dim: 'E',                          // E m L v C F P t V a Q pct hoek rho temp I H, of '-'
+      sig,                               // gevraagd aantal significante cijfers
+      eenheid: 'kJ',                     // juiste eenheid in het menu (mag niet-SI: leerling rekent om)
+      marge: 0.02,                       // optioneel
+      uitleg: H.uitw(['gegeven 1', 'gegeven 2'], 'gevraagd', ['stap 1', 'stap 2'])
+    }; } }
+```
+
+**Tips uit H4 H3:** bij optellen/aftrekken van hele newtons: sig = aantal cijfers van het gehele getal (`sigInt` in `h4-h3-2.js`) en `marge: 0.01`. Een sjabloon mag zichzelf opnieuw aanroepen bij ongelukkige getallen (`if (R < 5) return this.gen(H);`). Coëfficiënten zoals f = 0,40 tonen met `H.f(f, 2)`.
+
+**Tips uit H4 H2 (elektriciteit):** `h4-h2-1.js` definieert `window.H4H2` (laad als eerste van H2): `schema(net, {bron, onder})` tekent een kring; `net = {t:'ser'|'par', e:[…]}` met componenten `{t:'R', l:'25 Ω', n:'R₁'}`, ntc, ldr, reg, L, A, V, draad. Verder `sym(…)`, `ser(...)`, `par(...)`, `labels(svg, o, [[x, y, 'P', kleur]])`. Elektrische dimensies: Ia, R, rhoE, A2, U, lading ook in Ah/mAh, tC, lux. Let op: `I` is al intensiteit (W m⁻²). Onbekende weerstand terugrekenen uit een afgeronde stroom: rond de gegeven stroom af (`H.n(I, I, 2)`), reken daarmee het modelantwoord uit en kies alleen gevallen waarin de onbekende tak ≥ 25 % van het totaal is. Veelvoorkomende valkuilen (1/R<sub>tot</sub> niet omkeren, serie- i.p.v. parallelformule, kabel met twee aders, voorschakelweerstand met bronspanning) staan als `valk` in de sjablonen.
+
+**Tips uit H4 H5 (radioactiviteit):** `h4-h5-1.js` definieert `window.H4H5` (laad als eerste van H5): `nuc(A, Z, X)`, `iso('U-238')`, `dochter`, `vgl`/`vglFout`, `opties`/`getalOpties`, `kromme(H, {y0, xh, x, y, raak})`, `TS`, `g(x)`. Aantallen als `dim: '-'`; samenstelling en vervalvergelijkingen als gegenereerde meerkeuzevraag (`mc: true`). Bij 2 significante cijfers kan het afgeronde antwoord > 2 % afwijken (1,05 → 1,1): de engine keurt ook het afgeronde modelantwoord goed, dus de test moet dat ook doen.
+
+**Tips uit V6 H14:** `H.f` toont pas vanaf 10⁵ als a·10ⁿ; voor temperaturen staat lokaal `sci(x, s)`. Logaritmes (HR-diagram) als `dim: '-'` met marge 0,003–0,004. Lokale diagramfuncties: `planck(T, lmax)`, `hr(ster)` in `v6-h14-4.js`. Kernreacties met atoommassa's: elektronencorrectie in het sjabloon zelf (`REACTIES` in `v6-h14-1.js`).
+
+**Hulpfuncties H** (in `oefenen/index.html`): `H.n(min,max,sig)`, `H.r`, `H.int`, `H.kies`, `H.f(x,sig)` (Nederlandse notatie), `H.uitw(...)`, en diagrammen: `H.svgGrafiek({x, y, lijnen, vul, raak, punten})` (y-as begint altijd bij 0; kies roosterstappen zo dat af te lezen waarden op een lijn vallen), `H.svgStaaf`, `H.svgStuiter`, `H.svgHelling`, `H.svgBungee` (H8). Havo-bestanden: lokale `rooster(nx, ny, pijlen, schaaltekst)`. Tabellen: `<table class="tab">` in `fig`.
+
+**Valkuilen:** een sjabloon kan `valk: [[waarde in SI, 'tekst'], …]` teruggeven; komt een fout antwoord binnen 2 % daarvan, dan krijgt de leerling die tekst. Algemene valkuilen (machten van 10, factor 2/4/3,6/π, tijd, kelvin) herkent de engine zelf. De 💡-hint bij gevorderd komt uit `H.uitw(...)`: houd gegeven/gevraagd/eerste stap netjes.
+Extra: `sigZelf: true` (leerling bepaalt zelf de significante cijfers, met `sigUitleg`); een sjabloon kan ook `{ mc: true, v, fig, o: ['goed', …], uitleg }` teruggeven.
+
+**Eenheden** (object `EH` in `oefenen/index.html`): J kJ MJ mJ kWh eV keV MeV · kg g mg u · m cm mm km nm pm µm AE lichtjaar pc Mpc R☉ · m s⁻¹ km h⁻¹ km s⁻¹ · N m⁻¹ kN m⁻¹ · % · N kN mN · W kW MW · s min h ms dag jaar · L m³ · ° · m s⁻² · kg m⁻³ · C mC µC · V kV · N C⁻¹ · K · W m⁻² kW m⁻² · s⁻¹ km s⁻¹ Mpc⁻¹ · Bq kBq MBq GBq · µg ng … Nieuwe eenheid nodig? Toevoegen aan `EH` (dimensie + factor naar SI), aan `STANDAARD` en eventueel `AFLEID`.
+
+**Toetsbestand:** kopieer `v5-h8-toets.js`, `v6-h14-toets.js` of `h4-h3-toets.js`: `type: 'toets'`, `delen: [{ par: 'h4h3-1', uit: { uitleg: 1, gevorderd: 1 } }, …]`, `nCombi: 4`, `combi: [ …sjablonen over meerdere paragrafen… ]`.
+
+## 5. Stappenplan nieuw hoofdstuk
+
+1. **Mappen koppelen:** de GitHub-map (werkversie) en voor de bronnen OneDrive `Claude/Boeken/Documenten Polaris/`.
+2. **Stof lezen:** theoriepagina's per paragraaf (render als afbeelding), voorbeelden, "Heb je het leerdoel bereikt?" (begrippenlijst), opgaven en uitwerkingen. Onduidelijkheden over de stof kort aan Sjoerd voorleggen.
+3. **Vragenbestanden schrijven** in `oefenen/vragen/` (per paragraaf + toetsbestand). Constanten/stookwaarden e.d. in de vraag zelf vermelden (Binas-edities verschillen).
+4. **Engine koppelen in `oefenen/index.html`:**
+   - `<script src="vragen/….js"></script>` toevoegen;
+   - in `NIVEAUS` bij het juiste niveau een item toevoegen aan `hoofdstukken`: `{id:'h4h4', titel:'HAVO 4 · Hoofdstuk 4', naam:'…', ic:'…', k:'#kleur', blokken:[{sleutel:'h4h4-1', titel:'§4.1', sub:'…', ic:'…', k:'#kleur'}, …, {sleutel:'h4h4-toets', titel:'Heel hoofdstuk 4', …}]}`.
+5. **Dashboard:** dezelfde `<script src="vragen/….js">`-regels toevoegen in `oefenen/docent.html` (de keuzelijst "Paragraaf" vult zichzelf, pas na inloggen).
+6. **Testen** (in de cloudomgeving, zonder echte Firebase):
+   - **Node-test:** elk sjabloon ~400× genereren; controleren dat het antwoord eindig is, de juiste eenheid precies één keer in het menu staat, `{{ANTW}}` in de uitleg staat, geen undefined/NaN, het goed afgeronde antwoord wordt goedgekeurd (ook significante cijfers) en 10 % ernaast wordt afgekeurd (behalve bij bewust ruime marges). Hulpfuncties uit `oefenen/index.html` (van `const esc=` tot `function toast()`) draaien met een indirecte `(0,eval)(…)`.
+   - **Playwright** met nagebootste Firebase (nep `firebase-app.js`, `firebase-auth.js`, `firebase-database.js` op localStorage via een route op www.gstatic.com; pagina's via `python3 -m http.server` vanuit de **hoofdmap** van de site, zodat `../gedeeld/` werkt): code in de nep-db, inloggen, niveau kiezen, alle sets van alle paragrafen maken (antwoorden via `window.__oefenen.q`), fout-pad (vergelijkbare vraag, tussenstap), pauze, toets, vaardigheden; geen pageerrors; screenshots van diagrammen bekijken.
+   - Testhaak: `window.__oefenen` geeft `H, fmt, EH, S, q`. Het script is een module: zet in een **testkopie** vóór `window.__oefenen=` een extra haak, bijv. `window.__t={openPar,toonPar,toonMenu,start:(k,st)=>{PK=k;M={set:st,gezien:[]};volgende()}};`. Sluit vóór elke nieuwe set een openstaande melding (`#melding.aan`). Gebruik per testrun een nieuwe poort.
+7. **Opleveren:** bestanden in de GitHub-map; zeg welke bestanden veranderd zijn. Sjoerd doet zelf Commit + Push in GitHub Desktop; daarna in de browser Cmd+Shift+R.
+
+## 5b. Leerlinghulp en dashboard (sinds 4 dec 2026)
+
+Doel van de site: vooral leerlingen met een achterstand of die moeite hebben met natuurkunde. Daarom: Stoppen-overzicht en "Vorige keer", "Ga verder", Mijn overzicht, leespauze (geen slot), hints, valkuil-feedback, snel-klik-melding, foute vraag melden, misvattingen per klas, bijspijkerplan per leerling. (Meer details in LEESMIJ op OneDrive, `Website/Dashboard docent/`.)
+Data die de docent schrijft (opdracht, uit) en meldingen staan in `voortgang/<code>` maar **niet** in `S`; `bewaar()` gebruikt daarom `update()`.
+
+## 6. Werkafspraken met Sjoerd
+
+- Nederlands, kort en zakelijk. **"MAAK AF"** = direct uitvoeren zonder verdere vragen.
+- Sjoerd beslist over didactische keuzes; vormgeving en techniek mag Claude zelf invullen.
+- Vóór het bouwen onduidelijkheden kort voorleggen; daarna in één keer bouwen, testen en in de map zetten.
+- **"Vergelijkbare vraag"**, nooit "dezelfde vraag".
+- **Nooit "examenniveau" of "examen"** in teksten voor leerlingen of het dashboard (bloktitels, toetsinleiding, combiNaam, sjabloontitels). Voor de toets: sub *Toets: gemengde vragen over het hele hoofdstuk*, combiNaam *'Gecombineerde opgaven'*.
+- Mappen duidelijk benoemen naar wat erin zit.

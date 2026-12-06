@@ -100,7 +100,7 @@ tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
 <header class="band">
   <div><h1>Roodverschuiving</h1><p>Escape room VWO 6 · H14 Astrofysica · §14.1 en 14.2 · team <span id="tn">–</span></p></div>
   <div class="meters">
-    <div class="meter" id="mt"><b id="clock">25:00</b><span>resterende tijd</span></div>
+    <div class="meter" id="mt"><b id="clock">30:00</b><span>resterende tijd</span></div>
     <div class="meter"><b id="hl">3</b><span>hints over</span></div>
     <div class="meter"><b id="pts">0</b><span id="ptsl">punten</span></div>
   </div>
@@ -122,7 +122,7 @@ tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
     <li>Zijn beide instrumenten gekalibreerd, dan gaat de koepel open voor de laatste opdrachten over ZX-7.</li>
     <li>Een fout antwoord blokkeert die opdracht 20 seconden.</li>
     <li>Jullie hebben 3 hints. Elke hint kost 1 minuut.</li>
-    <li>Punten: 50 per opgeloste opdracht, +25 als die in één keer goed is, tot 100 punten als je geen hints gebruikt (−25 per hint) en 5 punten per minuut dat je binnen de 25 minuten klaar bent. Je score staat rechtsboven en loopt langzaam af zolang de klok loopt.</li>
+    <li>Punten: 50 per opgeloste opdracht, +25 als die in één keer goed is, tot 100 punten als je geen hints gebruikt (−25 per hint) en 5 punten per minuut dat je binnen de 30 minuten klaar bent. Je score staat rechtsboven en loopt langzaam af zolang de klok loopt.</li>
     <li>Werk op papier mee: formule, invullen, uitkomst. <b>Je hebt BiNaS nodig:</b> constanten, atoommassa’s en gegevens van sterren zoek je daar zelf op.</li>
   </ul>
   <div class="ans"><label for="team">Teamnaam</label><input type="text" id="team" maxlength="30" style="width:14em"><button class="btn go" id="startb" type="button">Inloggen</button></div>
@@ -154,7 +154,7 @@ tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
 
 <script>
 {
-const KEY='escape-roodverschuiving-v1', LIMIT=1500, PEN=60, MAXH=3, COOL=20000, MAXPTS=975;
+const KEY='escape-roodverschuiving-v1', LIMIT=1800, PEN=60, MAXH=3, COOL=20000, MAXPTS=1000;
 const A=JSON.parse(atob("==QfdJDMuADLw4CMwgTNbpjImJCLdNDMuADL14CO5IzW6ISMmJCLdRDMuADLw4CMwADMwADM3czMbpjIkJjIs01Mw4CMsMjL1gzW6IyYyICLdJDMuADLw4CMwAjNbpjIiJjIs0FMsIDLwwSMbpjIhJjIs0lMw4CMsMTOyslOiQWMiwSXzAjLwwCMuADMwADMwADMwADM4YTMbpjIjFjIs0lMw4CMsQzNy4yNbpjIiFjIs0lIPJCLiokIsIiSiwiIPJyW6ISYxIye".split('').reverse().join('')));
 const ROOMS=[
  {t:'Fusiemonitor',p:'§14.1',intro:'<b>§14.1 Energie van sterren.</b> De fusiemonitor volgt de kernreacties en de spectra van de ster <b>Sirius A</b>, de helderste ster aan de nachthemel. Kalibreer hem met de vier opdrachten hieronder. Alle gegevens zoek je zelf op in BiNaS.',geg:'<b>Zoek zelf op in BiNaS:</b> atoommassa’s in tabel 25A (let op: dat zijn de massa’s van de <b>neutrale atomen</b>, dus inclusief elektronen) · massa van het elektron en de atomaire massa-eenheid (in kg en MeV) in tabel 7B · c en k<sub>W</sub> in tabel 7A · gegevens van sterren in tabel 32B en 32C'},
@@ -272,7 +272,7 @@ function updPts(){
   if(S.end){$('fteam').textContent=S.team;$('fpts').textContent=sc.total;$('fcode').textContent=codeFor(S.team,sc.total);$('ftime').textContent=new Date(S.end).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});$('ftamp').hidden=!S.tampered}
 }
 function tick(){updPts();
-  if(!S.start){$('clock').textContent='25:00';return}
+  if(!S.start){$('clock').textContent='30:00';return}
   const used=((S.end||Date.now())-S.start)/1000+S.pen,left=LIMIT-used;
   $('clock').textContent=fmt(left);$('mt').classList.toggle('late',left<180);
   $('mt').querySelector('span').textContent=left<0?'overtijd':'resterende tijd';

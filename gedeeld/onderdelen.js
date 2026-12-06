@@ -27,7 +27,7 @@ window.ONDERDELEN = {
   escaperooms: [
     { id: 'lab-lockdown',     naam: 'Lab Lockdown',     niveau: 'HAVO · Hoofdstuk 5',  onderwerp: 'Ioniserende straling', icoon: '☢️', duur: 2400, actief: true },
     { id: 'vrije-val',        naam: 'De Vrije Val',     niveau: 'VWO · Hoofdstuk 8',   onderwerp: 'Arbeid en energie',    icoon: '🎢', duur: 2400, actief: true },
-    { id: 'roodverschuiving', naam: 'Roodverschuiving', niveau: 'VWO · Hoofdstuk 14',  onderwerp: 'Astrofysica',          icoon: '🔭', duur: 1500, actief: true }
+    { id: 'roodverschuiving', naam: 'Roodverschuiving', niveau: 'VWO · Hoofdstuk 14',  onderwerp: 'Astrofysica',          icoon: '🔭', duur: 1800, actief: true }
   ],
 
   // De Beklimming: id = bestandsnaam in beklimming/vragen/

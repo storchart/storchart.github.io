@@ -1,0 +1,72 @@
+# Keuzes en wensen – storchart.github.io
+
+Bewuste keuzes van Sjoerd en wensen die nog openstaan. **Lees dit vóór je iets verandert:** wat hier staat is geen toeval maar een besluit. Wil je ervan afwijken, leg het dan eerst aan Sjoerd voor.
+Hoe je iets bouwt staat in de handleidingen per onderdeel (zie onderaan). Privénotities staan in `_prive/` (niet op GitHub).
+
+*Samengesteld op 6 dec 2026 uit de projecten Escape Room, Individueel oefenen en Bergbeklimmen.*
+
+---
+
+## Algemeen
+
+- **Doelgroep en doel.** Lesmateriaal natuurkunde voor H4, V5 en V6 (Walburg College).
+- **Drie onderdelen, meer volgen:** Escape rooms, De Beklimming, Individueel oefenen.
+- **Escape rooms en De Beklimming alleen in de les**, altijd met een lescode uit het docentendashboard. Leerlingen kunnen ze nooit alleen spelen. Individueel oefenen is wél zelfstandig (persoonlijke code).
+- **Labels op de site:** niveau, hoofdstuk en onderwerp, bijv. *"HAVO · Hoofdstuk 5 – Ioniserende straling: Lab Lockdown"*. Achter de tegel "De Beklimming" heet een set naar de stof (*"VWO · Hoofdstuk 8 – Arbeid en energie"*), niet nog eens "Beklimming".
+- **Eén docentwachtwoord voor alles** (escape rooms, Beklimming, Oefenen-bekijkmodus), alleen in te voeren **op de leerlingsite** (startpagina › Docent). Geen aparte docentensite. In de code staat alleen de SHA-256-hash (`gedeeld/docentmodus.js`). Uitzondering: het dashboard van Individueel oefenen heeft bewust een eigen wachtwoord (daarmee worden de leerlingnamen versleuteld).
+- **Docent-bekijkmodus** (`?docent=1`): alles open, alle antwoorden zichtbaar, geen klok, niets opgeslagen of verstuurd. Elk nieuw onderdeel moet dit ondersteunen.
+- **Openbaar vs. privé (6 dec 2026).** De repository is openbaar. **Leerlinggegevens mogen nooit openbaar worden** (AVG): geen namen, codes met voortgang of andere leerlingdata in deze map. Antwoorden en het docentwachtwoord van het oefenmateriaal zijn géén groot probleem: het is oefenmateriaal, geen toetsen. Netjes houden mag (docentenbladen en Docenteninformatie escape rooms.docx staan op OneDrive: `Claude/Aangemaakte documenten Claude/Website/`), maar het is geen harde eis.
+- **Geen dubbele kopieën:** de GitHub-map is de enige werkversie van de websitebestanden (besloten 5 dec 2026).
+- **Publiceren:** Claude zet bestanden in de map; Sjoerd doet zelf Commit + Push in GitHub Desktop. Claude pusht niet. Gewijzigde `firebase-regels.json` plakt Sjoerd zelf in de Firebase-console.
+- **Mappen per onderdeel** (6 dec 2026); oude adressen in de hoofdmap blijven als doorverwijzing bestaan.
+- **Inhoud** komt uit Polaris (OneDrive `Claude/Boeken/Documenten Polaris/`) en BiNaS 7e editie.
+
+## Escape rooms
+
+- **Live sessie:** alle teams loggen eerst in (teamnaam + lescode) en wachten; de docent start de klok voor iedereen tegelijk. Tijd op → toegang dicht, eindscherm met eindscore en **bemoedigende woorden**. Dashboard toont daarna een **podium** (nr. 1 bovenaan met confetti, nr. 2 en 3 in de spotlights).
+- **Score om groepen te vergelijken:** sneller, minder hints en minder fouten = meer punten. 50 per opdracht, +25 als in één keer goed, 100 − 25 per hint, 5 per minuut over (alleen bij ontsnappen).
+- **Lesuur van 50 min:** 40 min op de klok, 4 hints (+2 min per hint), fout antwoord = 20 s blokkade. Kortere variant: 5 min intro + 30 min spelen, ca. 10 opdrachten, 3 hints van +1 min.
+- **Hoeveelheid werk (bijgesteld 2 dec):** Lab Lockdown was in de helft van de tijd klaar → vanaf nu **1,5 × zoveel werk** (ca. 16–17 opdrachten in 40 min). Lab Lockdown zelf blijft zoals hij is.
+- **BiNaS opzoeken (standaard):** gegevens die in BiNaS staan zoeken leerlingen zelf op; noem alleen de tabel. Reken daar extra tijd voor (Roodverschuiving: 10 opdrachten met opzoeken in 25 min was te krap). Let op: tabel 25A geeft atoommassa's **inclusief elektronen**.
+- **Opbouw:** kamers per paragraaf, daarna een eindopdracht die gegevens uit de kamers combineert. Opdrachten die op elkaar voortbouwen **onder elkaar** als Stap 1, 2, … (niet naast elkaar).
+- Optioneel een **introductievideo** (~40 s, gemaakt met een andere AI-tool).
+- Per escape room een **docentenblad (Word)** op OneDrive, en het overzicht *Docenteninformatie escape rooms.docx* moet **altijd actueel** blijven.
+
+## De Beklimming
+
+- Klassikaal oefenspel voor in de les, 30 min standaard, vijf kampen (Basiskamp → Top) met oplopende punten; **strafpunten** bij fout.
+- Volgend niveau na **3 goed op rij**; vraagtypen o.a. meerkeuze, rekenen en "bepaal"-vragen (aflezen uit diagram).
+- Speelvorm teams (één laptop per team) of solo; de docent volgt alles live in het dashboard.
+
+## Individueel oefenen
+
+- **Hoofddoel: leerlingen met een achterstand of die moeite hebben met natuurkunde.** Goede/gemiddelde leerlingen hebben genoeg aan les en boek. Alle keuzes (hulp, pauzes, feedback) volgen hieruit.
+- Leerling logt in met een **persoonlijke code**, komt later terug en gaat verder waar hij was. Docent volgt **over dagen en weken** (niet per minuut).
+- **De site kijkt alles zelf na; nog geen open vragen.** Open "leg uit"-vragen komen er met **zelf nakijken** (zie wensen).
+- Na inloggen **niveaukeuze HAVO/VWO**; elke leerling ziet al het oefenmateriaal; **alle paragrafen zijn meteen open**.
+- **Per paragraaf vier sets:** Theorie · Rekenen – basis · Leg uit (meerkeuze/tweetraps) · Rekenen – gevorderd. **5 op rij goed** → aanmoedigen naar de volgende set.
+- **Theorie: 3 fout → 4 minuten pauze** om het boek te bestuderen.
+- **Rekenvraag fout** → uitwerking + een **"vergelijkbare vraag"** (nooit "dezelfde vraag") met andere getallen. Significante cijfers worden gegeven, marge 2 %, eenheid kiezen uit 4 wisselende opties.
+- **"Heel hoofdstuk" = toets:** vaste gemengde reeks, aan het eind overzicht per paragraaf.
+- **Nooit "examenniveau" of "examen"** in teksten voor leerlingen of in het dashboard.
+- **Algemene vaardigheden** als aparte sets; havo-versie zonder sos-cas-toa en zonder "rechte lijn maken".
+- **Dashboard:** alle VWO- en HAVO-leerlingen erin, nooit-actieve leerlingen verbergen, klas verwijderen kan, **actieve minuten per dag** per leerling (echt bezig, niet alleen laptop open).
+- **Stoppen-knop** met overzicht: tijd vandaag en recente dagen, waar de leerling gegroeid is, waar hij op moet letten, en aanmoediging om terug te komen.
+- **Stofkeuzes per hoofdstuk:** zie `oefenen/HANDLEIDING.md` (bijv. H14 zonder magnitudes; H5 alleen hele halveringstijden, geen geigerteller).
+
+---
+
+## Openstaande wensen en punten
+
+| Onderdeel | Wat | Stand |
+|---|---|---|
+| Escape rooms | Roodverschuiving: Dopplerspectrograaf-opdrachten als **Stap 1–4 onder elkaar** zetten (i.p.v. naast elkaar). | Nog niet gedaan. (Speeltijd 30 min en max. 1000 punten zijn op 6 dec 2026 doorgevoerd.) |
+| Oefenen | **Open "leg uit"-vragen met zelf nakijken:** leerling schrijft eerst zelf een uitleg, ziet dan het modelantwoord met 2–3 punten waaraan het moet voldoen, vinkt zelf aan welke hij had, daarna een vergelijkbare meerkeuzevraag als controle. Optioneel: docent leest steekproefsgewijs mee in het dashboard. (Afgevallen: nakijken door AI vanwege AVG/kosten/foute feedback; alles zelf nakijken als docent vanwege tijd.) | Voorkeur van Sjoerd; nog niet gebouwd. Eerst kiezen voor welke sets/paragrafen. |
+| Alle | AVG / beveiliging: verbeterpunten voor docentendashboard en De Beklimming. | **Geparkeerd** door Sjoerd (6 dec 2026); niet zelf oppakken. Notities in `_prive/AVG-en-beveiliging.md`. |
+| Oefenen | Meer hoofdstukken toevoegen (volgens `oefenen/HANDLEIDING.md`). | Doorlopend. |
+
+## Handleidingen per onderdeel
+
+- `STRUCTUUR.md`: mappen en technische afspraken voor de hele site
+- `escaperooms/WERKWIJZE.md`: een nieuwe escape room maken
+- `oefenen/HANDLEIDING.md`: een nieuw hoofdstuk toevoegen aan Individueel oefenen

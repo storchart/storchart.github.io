@@ -3,6 +3,13 @@
 Website met lesmateriaal natuurkunde (Walburg College, H4–V6), gehost op GitHub Pages.
 Backend: Firebase Realtime Database, project `storchart-escaperoom` (Europa), anoniem inloggen.
 
+## Lees ook
+
+- `KEUZES.md`: bewuste keuzes van Sjoerd en openstaande wensen (**lees dit vóór je iets verandert**)
+- `escaperooms/WERKWIJZE.md`: een nieuwe escape room maken
+- `oefenen/HANDLEIDING.md`: een nieuw hoofdstuk toevoegen aan Individueel oefenen
+- `_prive/`: privénotities; staat in `.gitignore`, komt nooit online
+
 ## Mappen
 
 ```
@@ -27,6 +34,8 @@ docent/
 _sjabloon/                ← startpunt voor een nieuw onderdeel (niet online: map begint met _)
 firebase-regels.json      ← beveiligingsregels; na wijziging handmatig in Firebase-console plakken
 *.html in de hoofdmap     ← alleen doorverwijzingen vanaf oude adressen (mogen na dit schooljaar weg)
+_prive/                   ← privénotities, alleen lokaal (in .gitignore)
+verwijderen/              ← overbodige bestanden; Sjoerd gooit deze map zelf weg (in .gitignore)
 ```
 
 ## Afspraken
@@ -40,7 +49,7 @@ firebase-regels.json      ← beveiligingsregels; na wijziging handmatig in Fire
    - `beklimming/{les}/meta|spelers|cmd`
    - `oefenen/codes|voortgang|docent` (langdurige leerlingvoortgang — niet verplaatsen!)
    - nieuw onderdeel: `{onderdeel}/{les}/spelers/{uid}` + eigen blok in `firebase-regels.json`
-6. **Geen leerlingnamen in Firebase**, alleen teamnamen en codes (namen versleuteld).
+6. **Openbare repository:** leerlinggegevens (namen, codes met voortgang) mogen **nooit** openbaar worden. Antwoorden van oefenmateriaal zijn geen groot probleem (geen toetsen). Privénotities in `_prive/`.
 7. **Ids niet hernoemen** (escape room-id's, set-id's, Firebase-paden): daar hangen opgeslagen data en lopende lessen aan.
 8. Nederlands in alle teksten; donkere huisstijl (`#0d1117` achtergrond, kaarten `#161b22`).
 
