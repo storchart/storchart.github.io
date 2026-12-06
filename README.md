@@ -2,12 +2,18 @@
 
 Lesmateriaal natuurkunde (Walburg College): escape rooms, De Beklimming en Individueel oefenen.
 
-| Onderdeel | Bestanden |
+| Onderdeel | Map |
 |---|---|
-| Startpagina en docentendashboard | `index.html`, `docent.html`, `nettest.html` |
-| Escape rooms | `lab-lockdown.html`, `vrije-val.html`, `roodverschuiving.html`, `live.js` |
-| De Beklimming | `beklimming.html`, `beklimming-vragen/` |
-| Individueel oefenen | `oefenen.html`, `oefenen-docent.html`, `oefenen-vragen/` |
-| Firebase | `firebase-regels.json` (regels voor de Realtime Database) |
+| Startpagina | `index.html` |
+| Gedeelde code (onderdelenlijst, Firebase, docentmodus) | `gedeeld/` |
+| Escape rooms | `escaperooms/` |
+| De Beklimming | `beklimming/` |
+| Individueel oefenen | `oefenen/` |
+| Docentendashboard en netwerktest | `docent/` |
+| Sjabloon voor een nieuw onderdeel | `_sjabloon/` |
+| Firebase-regels | `firebase-regels.json` |
+
+Iets toevoegen of verbergen op de startpagina: pas alleen `gedeeld/onderdelen.js` aan.
+Alle afspraken en stappenplannen: zie [`STRUCTUUR.md`](STRUCTUUR.md).
 
 Scores en voortgang staan in Firebase (project `storchart-escaperoom`, Europa). Er worden alleen teamnamen en leerlingcodes opgeslagen; leerlingnamen zijn versleuteld.

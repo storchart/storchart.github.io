@@ -1,0 +1,54 @@
+# Structuur van storchart.github.io
+
+Website met lesmateriaal natuurkunde (Walburg College, H4–V6), gehost op GitHub Pages.
+Backend: Firebase Realtime Database, project `storchart-escaperoom` (Europa), anoniem inloggen.
+
+## Mappen
+
+```
+index.html                ← startpagina; kaarten komen uit gedeeld/onderdelen.js
+gedeeld/
+  onderdelen.js           ← HET lijstje van alle onderdelen, escape rooms en Beklimming-sets
+  firebase-config.js      ← Firebase-instellingen + bibliotheekversie, op één plek
+  docentmodus.js          ← docentwachtwoord + bekijkmodus (?docent=1) voor alle onderdelen
+escaperooms/
+  live.js                 ← gedeelde live-sessie (lescode, klok, scorebord) voor alle escape rooms
+  lab-lockdown.html, vrije-val.html, roodverschuiving.html
+beklimming/
+  index.html              ← het spel
+  vragen/<set>.js         ← één bestand per vragenset
+oefenen/
+  index.html              ← leerlingkant (persoonlijke code)
+  docent.html             ← docentdashboard oefenen (eigen wachtwoord)
+  vragen/<paragraaf>.js
+docent/
+  index.html              ← docentendashboard escape rooms + Beklimming
+  nettest.html            ← test of Firebase werkt op het schoolnetwerk
+_sjabloon/                ← startpunt voor een nieuw onderdeel (niet online: map begint met _)
+firebase-regels.json      ← beveiligingsregels; na wijziging handmatig in Firebase-console plakken
+*.html in de hoofdmap     ← alleen doorverwijzingen vanaf oude adressen (mogen na dit schooljaar weg)
+```
+
+## Afspraken
+
+1. **Elk onderdeel heeft een eigen map.** Paden binnen een onderdeel zijn relatief (`vragen/…`), naar gedeelde code via `../gedeeld/…`, terug naar de start via `../`.
+2. **Firebase-config nooit kopiëren.** Laad in de `<head>`: `<script src="../gedeeld/firebase-config.js"></script>` en gebruik `window.FIREBASE_CONFIG` en `window.FIREBASE_V`.
+3. **Lijsten staan alleen in `gedeeld/onderdelen.js`.** Startpagina, docent-bekijkmodus en docentendashboard lezen daaruit. Niet opnieuw hardcoderen in een pagina.
+4. **Docent-bekijkmodus:** elke pagina ondersteunt `?docent=1` → niets opslaan, geen klok, antwoorden zichtbaar. Laad `../gedeeld/docentmodus.js` als laatste script.
+5. **Firebase-data per onderdeel onder een eigen hoofdtak** met de onderdeel-id als naam:
+   - `escaperooms/{room}/{les}/{uid}`, `sessies/{room}/{les}`, `escaperooms-lessen/{les}`
+   - `beklimming/{les}/meta|spelers|cmd`
+   - `oefenen/codes|voortgang|docent` (langdurige leerlingvoortgang — niet verplaatsen!)
+   - nieuw onderdeel: `{onderdeel}/{les}/spelers/{uid}` + eigen blok in `firebase-regels.json`
+6. **Geen leerlingnamen in Firebase**, alleen teamnamen en codes (namen versleuteld).
+7. **Ids niet hernoemen** (escape room-id's, set-id's, Firebase-paden): daar hangen opgeslagen data en lopende lessen aan.
+8. Nederlands in alle teksten; donkere huisstijl (`#0d1117` achtergrond, kaarten `#161b22`).
+
+## Een nieuw onderdeel toevoegen
+
+| Wat | Stappen |
+|---|---|
+| Nieuwe escape room | HTML in `escaperooms/` (kopie van een bestaande, met `window.ER_ROOM='<id>'`) + regel in `onderdelen.js → escaperooms` |
+| Nieuwe Beklimming-set | `beklimming/vragen/<id>.js` + regel in `onderdelen.js → beklimming.sets` |
+| Nieuwe oefenparagraaf | `oefenen/vragen/<id>.js` + `<script src>` in `oefenen/index.html` én `oefenen/docent.html` |
+| Heel nieuw onderdeel | kopieer `_sjabloon/` naar `<id>/`, zet `ONDERDEEL='<id>'`, blok in `onderdelen.js → onderdelen`, en (als het opslaat) regels in `firebase-regels.json` + Firebase-console |

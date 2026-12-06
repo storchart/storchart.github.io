@@ -12,16 +12,8 @@ const ROOM = window.ER_ROOM;
 const PREVIEW = new URLSearchParams(location.search).has('docent');   // docent-bekijkmodus: geen sessie, niets versturen
 window.__LIVE_PENDING = !PREVIEW;
 
-const firebaseConfig = {
-  apiKey: "AIzaSyCP__1Mag1cH57nPImSxWqF13LkhhODkZk",
-  authDomain: "storchart-escaperoom.firebaseapp.com",
-  databaseURL: "https://storchart-escaperoom-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "storchart-escaperoom",
-  storageBucket: "storchart-escaperoom.firebasestorage.app",
-  messagingSenderId: "761490812454",
-  appId: "1:761490812454:web:c63a53ab6ae34dfd6980e7"
-};
-const V = 'https://www.gstatic.com/firebasejs/10.12.2/';
+const firebaseConfig = window.FIREBASE_CONFIG;
+const V = window.FIREBASE_V;
 
 // ---------- opmaak ----------
 const css = document.createElement('style');

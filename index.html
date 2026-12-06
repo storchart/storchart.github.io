@@ -36,19 +36,14 @@
 </head>
 <body>
 
+  <!-- De kaarten hieronder worden gevuld vanuit gedeeld/onderdelen.js.
+       Iets toevoegen of verbergen? Pas alleen dat bestand aan. -->
+
   <!-- ═════ HOOFDMENU ═════ -->
   <div class="view" id="home">
     <h1>🎮 Natuurkunde spellen</h1>
     <p>Waar wil je mee aan de slag?</p>
-    <a class="kaart" href="#escaperooms" style="--k:#3fb950">
-      <span class="ic">🔒</span><div><h2>Escape rooms</h2><p>Los de opdrachten op en ontsnap met je team</p></div>
-    </a>
-    <a class="kaart" href="#beklimming" style="--k:#e3b341">
-      <span class="ic">🏔️</span><div><h2>De Beklimming</h2><p>Klim langs vijf kampen en scoor zoveel mogelijk punten</p></div>
-    </a>
-    <a class="kaart" href="oefenen.html" style="--k:#58a6ff">
-      <span class="ic">🎯</span><div><h2>Individueel oefenen</h2><p>Oefen in je eigen tempo met je persoonlijke code</p></div>
-    </a>
+    <div id="homeKaarten" style="display:contents"></div>
     <a class="docentlink" href="#docent">🔑 Docent</a>
   </div>
 
@@ -57,19 +52,11 @@
     <a class="terug" href="#">← terug</a>
     <h1>🔒 Escape rooms</h1>
     <p>Kies je escape room. Je hebt de lescode van je docent nodig.</p>
-    <a class="kaart" href="lab-lockdown.html">
-      <span class="ic">☢️</span><div><h2>HAVO · Hoofdstuk 5</h2><p>Ioniserende straling: <b>Lab Lockdown</b></p></div>
-    </a>
-    <a class="kaart" href="vrije-val.html">
-      <span class="ic">🎢</span><div><h2>VWO · Hoofdstuk 8</h2><p>Arbeid en energie: <b>De Vrije Val</b></p></div>
-    </a>
-    <a class="kaart" href="roodverschuiving.html">
-      <span class="ic">🔭</span><div><h2>VWO · Hoofdstuk 14</h2><p>Astrofysica: <b>Roodverschuiving</b></p></div>
-    </a>
+    <div id="erKaarten" style="display:contents"></div>
     <a class="docentlink" href="#docent">🔑 Docent: bekijken met antwoorden</a>
   </div>
 
-  <!-- ═════ DOCENT: BEKIJKMODUS ESCAPE ROOMS ═════ -->
+  <!-- ═════ DOCENT: BEKIJKMODUS ═════ -->
   <div class="view" id="docent">
     <a class="terug" href="#">← terug</a>
     <h1>🔑 Docent</h1>
@@ -82,6 +69,7 @@
     <div id="dlijst" hidden>
       <p>Bekijkmodus: er loopt geen klok, er wordt niets opgeslagen en niets naar het scorebord of de voortgang van leerlingen gestuurd.</p>
       <div id="dkaarten" style="display:flex;flex-direction:column;gap:1rem"></div>
+      <a class="kaart" href="docent/" style="--k:#8b5cf6"><span class="ic">📊</span><div><h2>Docentendashboard</h2><p>Lessen starten en teams live volgen</p></div></a>
       <button class="uit" id="duit" type="button">Uitloggen</button>
     </div>
   </div>
@@ -91,25 +79,35 @@
     <a class="terug" href="#">← terug</a>
     <h1>🏔️ De Beklimming</h1>
     <p>Je speelt De Beklimming in de les, met de lescode van je docent.</p>
-    <a class="kaart" href="beklimming.html" style="--k:#e3b341">
+    <a class="kaart" href="beklimming/" style="--k:#e3b341">
       <span class="ic">🔑</span><div><h2>Meedoen met lescode</h2><p>In de les, samen met de klas</p></div>
     </a>
     <a class="docentlink" href="#docent">🔑 Docent: bekijken met antwoorden</a>
   </div>
 
+<script src="gedeeld/onderdelen.js"></script>
 <script>
+const O=window.ONDERDELEN;
+const kaart=(href,ic,titel,tekst,kleur)=>`<a class="kaart" href="${href}"${kleur?` style="--k:${kleur}"`:''}><span class="ic">${ic}</span><div><h2>${titel}</h2><p>${tekst}</p></div></a>`;
+document.getElementById('homeKaarten').innerHTML=O.onderdelen.filter(o=>o.actief!==false)
+  .map(o=>kaart(o.link,o.icoon,o.titel,o.tekst,o.kleur)).join('');
+document.getElementById('erKaarten').innerHTML=O.escaperooms.filter(r=>r.actief!==false)
+  .map(r=>kaart(`escaperooms/${r.id}.html`,r.icoon,r.niveau,`${r.onderwerp}: <b>${r.naam}</b>`)).join('');
+
 function toon(){const id=(location.hash||'#home').slice(1);const v=document.getElementById(id)||document.getElementById('home');
   document.querySelectorAll('.view').forEach(x=>x.classList.toggle('aan',x===v));window.scrollTo(0,0)}
 addEventListener('hashchange',toon);toon();
 
-/* docent: bekijkmodus escape rooms (wachtwoord gecontroleerd met docentmodus.js) */
+/* docent: bekijkmodus (wachtwoord gecontroleerd met gedeeld/docentmodus.js) */
 const dLijst=()=>{
   document.getElementById('dpw').hidden=true;document.getElementById('dlijst').hidden=false;
-  const kaart=(href,ic,titel,tekst)=>`<a class="kaart" href="${href}?docent=1" style="--k:#8b5cf6"><span class="ic">${ic}</span><div><h2>${titel}</h2><p>${tekst}</p></div></a>`;
-  document.getElementById('dkaarten').innerHTML='<div class="kop">🔒 Escape rooms</div>'+[...document.querySelectorAll('#escaperooms a.kaart')].map(a=>{
-    const k=a.cloneNode(true);k.href=a.getAttribute('href')+'?docent=1';k.style.setProperty('--k','#8b5cf6');return k.outerHTML}).join('')
-    +'<div class="kop">🏔️ De Beklimming</div>'+kaart('beklimming.html','🏔️','Alle vragensets','Alle vragen per kamp, met antwoord, hint en uitleg')
-    +'<div class="kop">🎯 Individueel oefenen</div>'+kaart('oefenen.html','🎯','Alle paragrafen en toetsen','Zonder leerlingcode; bij elke vraag het antwoord');
+  const p='#8b5cf6',kop=t=>`<div class="kop">${t}</div>`;
+  let h=kop('🔒 Escape rooms')+O.escaperooms.map(r=>kaart(`escaperooms/${r.id}.html?docent=1`,r.icoon,r.niveau+(r.actief===false?' <span class="label">verborgen</span>':''),`${r.onderwerp}: <b>${r.naam}</b>`,p)).join('');
+  h+=kop('🏔️ De Beklimming')+kaart('beklimming/?docent=1','🏔️','Alle vragensets','Alle vragen per kamp, met antwoord, hint en uitleg',p);
+  O.onderdelen.filter(o=>o.docent&&!o.link.startsWith('#')).forEach(o=>{
+    const sep=o.link.includes('?')?'&':'?';
+    h+=kop(`${o.icoon} ${o.titel}`)+kaart(o.link+sep+'docent=1',o.icoon,o.docent.titel,o.docent.tekst,p)});
+  document.getElementById('dkaarten').innerHTML=h;
 };
 const dCheck=async()=>{
   const t=sessionStorage.getItem('er-docent');
@@ -125,7 +123,7 @@ document.getElementById('dpwin').onkeydown=e=>{if(e.key==='Enter')document.getEl
 document.getElementById('duit').onclick=()=>{sessionStorage.removeItem('er-docent');dCheck()};
 addEventListener('hashchange',()=>{if(location.hash==='#docent')dCheck()});
 </script>
-<script src="docentmodus.js"></script>
+<script src="gedeeld/docentmodus.js"></script>
 <script>if(location.hash==='#docent')setTimeout(dCheck,0)</script>
 </body>
 </html>

@@ -8,6 +8,8 @@
 // Gebruik: <script src="docentmodus.js"></script> na het hoofdscript.
 // (Het docentdashboard van Individueel oefenen heeft bewust een eigen wachtwoord.)
 // =====================================================================
+// Startpagina vinden vanuit elke map: dit script staat in gedeeld/, de startpagina één map hoger.
+const __DM_HOME = new URL('../#docent', document.currentScript.src).href;
 (async () => {
   const HASH = 'ad962351e09a84ab3420ffb05ef4403b03c7f913c0d269a47bc7cd2a3ad2ce56';
   const sha = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((x) => x.toString(16).padStart(2, '0')).join('');
@@ -60,7 +62,7 @@
     o.id = 'dm-pw';
     o.innerHTML = `<div class="box"><h2 style="margin:0">🔑 Docent</h2><p style="color:#9da7b3;margin:.5em 0 0">Wachtwoord voor de bekijkmodus</p>
       <input type="password" id="dm-in" autocomplete="current-password"><button id="dm-go" type="button">Openen</button><p class="fout" id="dm-f"></p>
-      <p style="margin:.8em 0 0"><a href="index.html#docent" style="color:#9da7b3">Terug naar de startpagina</a></p></div>`;
+      <p style="margin:.8em 0 0"><a href="${__DM_HOME}" style="color:#9da7b3">Terug naar de startpagina</a></p></div>`;
     document.body.appendChild(o);
     const go = async () => {
       const v = document.getElementById('dm-in').value;
@@ -79,7 +81,7 @@
     const bar = document.createElement('div');
     bar.id = 'dm-bar';
     bar.innerHTML = `<span>👁 Docent · bekijkmodus — ${naam}; niets wordt opgeslagen of verstuurd</span>
-      <span class="dm-acts"><button id="dm-all" type="button">Alle antwoorden tonen</button>${SOORT === 'escape' ? '<button id="dm-reset" type="button">↺ Opnieuw</button>' : ''}<a href="index.html#docent">✕ Sluiten</a></span>`;
+      <span class="dm-acts"><button id="dm-all" type="button">Alle antwoorden tonen</button>${SOORT === 'escape' ? '<button id="dm-reset" type="button">↺ Opnieuw</button>' : ''}<a href="${__DM_HOME}">✕ Sluiten</a></span>`;
     document.body.appendChild(bar);
     let all = false;
     const knop = (open) => open ? '🙈 Verberg antwoord' : '👁 Toon antwoord';

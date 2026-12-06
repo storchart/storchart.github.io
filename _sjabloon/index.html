@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIEUW ONDERDEEL – Storchart</title>
+<!--
+  SJABLOON VOOR EEN NIEUW ONDERDEEL
+  1. Kopieer deze map naar een nieuwe map met de naam van je onderdeel (bijv. quiz-h9/)
+     (mappen die met _ beginnen publiceert GitHub Pages niet; dit sjabloon is dus niet online)
+  2. Zet ONDERDEEL hieronder op die naam
+  3. Zet het onderdeel in gedeeld/onderdelen.js
+  4. Slaat het iets op in Firebase? Voeg dan een blok voor ONDERDEEL toe aan firebase-regels.json
+     en plak die regels in de Firebase-console (Realtime Database → Regels)
+  Zie STRUCTUUR.md voor de afspraken.
+-->
+<script src="../gedeeld/firebase-config.js"></script>
+<script src="../gedeeld/onderdelen.js"></script>
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--mut:#9da7b3;--acc:#58a6ff}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--txt);font-family:system-ui,sans-serif;padding:1.5rem}
+  .w{max-width:720px;margin:0 auto}
+  a.terug{color:var(--mut);text-decoration:none}
+  .kaart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem;margin:1rem 0}
+  input,button{font:inherit;padding:.6rem .8rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--txt)}
+  button{background:var(--acc);color:#0d1117;font-weight:700;border:0;cursor:pointer}
+  #status{position:fixed;left:10px;bottom:10px;font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="w">
+  <a class="terug" href="../">← startpagina</a>
+  <h1>🆕 Nieuw onderdeel</h1>
+
+  <div class="kaart" id="inlog">
+    <p>Vul je teamnaam en de lescode van het bord in.</p>
+    <input id="team" placeholder="teamnaam" maxlength="30">
+    <input id="les" placeholder="lescode" maxlength="12">
+    <button id="go" type="button">Meedoen</button>
+    <p id="fout" style="color:#f85149"></p>
+  </div>
+
+  <div class="kaart" id="spel" hidden>
+    <!-- HIER KOMT HET SPEL -->
+    <p>Score: <b id="score">0</b></p>
+    <button id="punt" type="button">+10 (voorbeeld)</button>
+  </div>
+</div>
+<div id="status">● verbinden…</div>
+
+<script type="module">
+const ONDERDEEL = 'nieuw-onderdeel';             // ← mapnaam én naam in Firebase
+const PREVIEW = new URLSearchParams(location.search).has('docent');
+const $ = id => document.getElementById(id);
+
+/* ── Firebase (gedeelde instellingen uit gedeeld/firebase-config.js) ── */
+let api = null, db = null, uid = null;
+if (!PREVIEW) try {
+  const V = window.FIREBASE_V;
+  const [A, Au, D] = await Promise.all([import(V + 'firebase-app.js'), import(V + 'firebase-auth.js'), import(V + 'firebase-database.js')]);
+  const app = A.initializeApp(window.FIREBASE_CONFIG);
+  uid = (await Au.signInAnonymously(Au.getAuth(app))).user.uid;
+  api = D; db = D.getDatabase(app);
+  $('status').textContent = '● live verbonden';
+} catch (e) { console.warn(e); $('status').textContent = '● offline'; }
+else $('status').textContent = '👁 docent · bekijkmodus (niets wordt opgeslagen)';
+
+/* ── Afspraak: alles van dit onderdeel staat onder  ONDERDEEL/{lescode}/spelers/{uid} ── */
+let S = { team: '', les: '', score: 0 };
+const opslaan = () => {
+  if (PREVIEW || !db || !S.les) return;
+  api.update(api.ref(db, `${ONDERDEEL}/${S.les}/spelers/${uid}`), { naam: S.team, score: S.score, bijgewerkt: api.serverTimestamp() })
+    .catch(e => console.warn('Opslaan mislukt', e));
+};
+
+$('go').onclick = () => {
+  S.team = $('team').value.trim(); S.les = $('les').value.trim().toUpperCase();
+  if (!S.team || !S.les) { $('fout').textContent = 'Vul teamnaam en lescode in.'; return; }
+  $('inlog').hidden = true; $('spel').hidden = false; opslaan();
+};
+$('punt').onclick = () => { S.score += 10; $('score').textContent = S.score; opslaan(); };
+if (PREVIEW) { $('inlog').hidden = true; $('spel').hidden = false; }
+</script>
+</body>
+</html>

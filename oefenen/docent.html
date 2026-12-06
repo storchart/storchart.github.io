@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Dashboard – individueel oefenen</title>
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--card2:#1c2330;--line:#30363d;--txt:#e6edf3;--mut:#8b949e;--grn:#3fb950;--org:#d29922;--red:#f85149;--blu:#58a6ff;--pur:#bc8cff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,sans-serif;padding:24px}
+  h1{margin:0 0 4px;font-size:2rem}
+  h2{margin:0 0 10px;font-size:1.3rem}
+  .sub{color:var(--mut);margin:0 0 16px}
+  a{color:var(--blu)}
+  .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+  .vink span{display:flex;align-items:center;gap:6px;color:var(--txt);padding:8px 0;cursor:pointer}.vink input{width:auto;margin:0}
+  label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--mut)}
+  label.rij{flex-direction:row;align-items:center;gap:6px}
+  select,input,textarea{font:inherit;font-size:1.05rem;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--txt)}
+  textarea{width:100%;min-height:150px}
+  button{font:inherit;padding:9px 16px;border-radius:8px;border:0;background:var(--grn);color:#04120a;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.35;cursor:not-allowed}
+  button.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+  button.red{background:var(--red);color:#fff}
+  button.klein{padding:5px 10px;font-size:.85rem}
+  .status{margin-left:auto;font-size:.9rem;color:var(--mut)}
+  .kaart{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+  #inlog .kaart{max-width:440px;margin:8vh auto}
+  table{width:100%;border-collapse:collapse;font-size:1.02rem}
+  th{text-align:left;color:var(--mut);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  tbody tr{cursor:pointer}
+  tbody tr:hover td{background:#ffffff08}
+  tr.sel td{background:#58a6ff14}
+  .chip{display:inline-flex;align-items:center;gap:4px;font-size:.82rem;padding:3px 9px;border-radius:99px;font-weight:700;white-space:nowrap}
+  .c-niet{background:#30363d;color:var(--mut)}
+  .c-bezig{background:#d2992233;color:var(--org)}
+  .c-klaar{background:#3fb95033;color:var(--grn)}
+  .c-herh{background:#f8514933;color:var(--red)}
+  .c-dicht{background:transparent;color:#484f58}
+  .gf{font-size:.75rem;color:var(--mut);font-weight:400}
+  .oud{color:var(--org)}
+  .empty{color:var(--mut);text-align:center;padding:34px}
+  .twee{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:900px){.twee{grid-template-columns:1fr}}
+  .dagen{display:flex;align-items:flex-end;gap:3px;height:110px;margin:8px 0 4px;border-bottom:1px solid var(--line)}
+  .dagen div{flex:1;display:flex;flex-direction:column-reverse;min-width:6px}
+  .dagen i{display:block}
+  .dagen .g{background:var(--grn)}.dagen .f{background:var(--red)}
+  .leg{font-size:.8rem;color:var(--mut);display:flex;justify-content:space-between}
+  [hidden]{display:none!important}
+  .feed{list-style:none;margin:8px 0 0;padding:0}
+  .feed li{border-left:3px solid var(--line);padding:6px 0 8px 12px;margin-left:4px;font-size:.92rem}
+  .feed li.s{border-color:var(--blu)}.feed li.t{border-color:#e3b341}.feed li.m{border-color:var(--org)}.feed li.d{border-color:var(--line)}
+  .feed .wn{color:var(--mut);font-size:.8rem}
+  .pchip{display:inline-block;font-size:.75rem;background:#58a6ff22;color:var(--blu);border-radius:6px;padding:1px 6px;margin:1px 2px 1px 0;white-space:nowrap}
+  .meldlijst{display:flex;flex-direction:column;gap:10px;margin:8px 0 16px}
+  .meldk{border:1px solid #d2992288;background:#d2992212;border-radius:10px;padding:10px 12px;font-size:.92rem}
+  .meldk .vr{margin:4px 0;color:var(--txt)}
+  .meldk .kn{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .planchk{columns:2;font-size:.92rem;max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px}
+  .planchk label{display:block;break-inside:avoid;margin:2px 0}.planchk b{display:block;margin-top:6px;color:var(--mut);font-size:.8rem}
+  ol.lastig{margin:6px 0 0;padding-left:1.3em}
+  ol.lastig li{margin-bottom:6px}
+  ol.lastig small{color:var(--mut)}
+  .tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+  .tabs a{background:var(--card);color:var(--txt);border:1px solid var(--line);padding:9px 16px;border-radius:8px;text-decoration:none}
+  .tabs a.aan{background:var(--blu);color:#03122a;border-color:var(--blu);font-weight:700}
+  .melding{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+  .melding.aan{display:flex}
+  .melding .kaart{max-width:560px;width:100%}
+  .hint{color:var(--mut);font-size:.85rem}
+  .code{font-family:ui-monospace,monospace;letter-spacing:.05em}
+  @media print{
+    body{background:#fff;color:#000;padding:0}
+    body>*:not(#print){display:none!important}
+    #print{display:grid!important;grid-template-columns:1fr 1fr;gap:0}
+    .strook{border:1px dashed #999;padding:14px 16px;break-inside:avoid;font-size:14px}
+    .strook b{font-size:24px;font-family:monospace;letter-spacing:.1em}
+  }
+  #print{display:none}
+</style>
+<script src="../gedeeld/firebase-config.js"></script>
+</head>
+<body>
+<div class="tabs"><a href="../docent/#er">🔒 Escape rooms</a><a href="../docent/#bk">🏔️ De Beklimming</a><a class="aan" href="docent.html">🎯 Individueel oefenen</a></div>
+
+<!-- ═════ INLOGGEN ═════ -->
+<section id="inlog">
+  <div class="kaart">
+    <h1>🎯 Individueel oefenen</h1>
+    <p class="sub">Docentwachtwoord. Hiermee worden je klassen en (versleuteld) de namen van je leerlingen opgehaald.</p>
+    <input id="inPw" type="password" style="width:100%" autocomplete="current-password" placeholder="wachtwoord">
+    <label class="rij" style="margin:10px 0"><input type="checkbox" id="inOnthoud"> Onthoud op dit apparaat</label>
+    <button id="btnInlog" style="width:100%">Inloggen</button>
+    <p class="hint" id="inlogInfo"></p>
+  </div>
+</section>
+
+<!-- ═════ DASHBOARD ═════ -->
+<section id="dash" hidden>
+  <h1>🎯 Individueel oefenen</h1>
+  <p class="sub">Leerlingen loggen in op <b>storchart.github.io/oefenen.html</b> met hun eigen code.</p>
+  <div class="bar">
+    <label>Klas <select id="selKlas"></select></label>
+    <label>Paragraaf <select id="selPar"></select></label>
+    <label id="lblPeriode" hidden>Periode <select id="selPeriode"><option value="1">vandaag</option><option value="7" selected>afgelopen 7 dagen</option><option value="30">afgelopen 30 dagen</option></select></label>
+    <label class="vink"><span><input type="checkbox" id="chkActief"> Verberg leerlingen die nog nooit actief waren</span></label>
+    <button class="ghost" id="btnNieuweKlas">+ Nieuwe klas</button>
+    <button class="ghost" id="btnCodes" disabled>+ Leerlingen / codes</button>
+    <button class="ghost" id="btnPrint" disabled>🖨 Codes printen</button>
+    <button class="ghost" id="btnCsv" disabled>⬇ Overzicht (CSV)</button>
+    <button class="ghost" id="btnKlasWeg" disabled>🗑 Klas verwijderen</button>
+    <span class="status" id="st">● verbinden…</span>
+    <button class="ghost klein" id="btnUit">Uitloggen</button>
+  </div>
+  <div class="kaart" style="padding:8px 8px 4px">
+    <table>
+      <thead id="thd"></thead>
+      <tbody id="tb"><tr><td class="empty">Maak eerst een klas aan.</td></tr></tbody>
+    </table>
+  </div>
+  <div class="twee">
+    <div class="kaart" id="detail"><h2>Leerling</h2><p class="hint">Klik op een leerling in de tabel voor details.</p></div>
+    <div class="kaart" id="klasinfo"><h2>Klas</h2><p class="hint">–</p></div>
+  </div>
+</section>
+
+<div class="melding" id="ml"><div class="kaart" id="mlInhoud"></div></div>
+<div id="print"></div>
+
+<!-- vragensets (voor de namen van vragen en sets) -->
+<script src="vragen/v5-h8-1.js"></script>
+<script src="vragen/v5-h8-2.js"></script>
+<script src="vragen/v5-h8-3.js"></script>
+<script src="vragen/v5-h8-4.js"></script>
+<script src="vragen/v5-h8-5.js"></script>
+<script src="vragen/v5-h8-toets.js"></script>
+<script src="vragen/v5-h9-1.js"></script>
+<script src="vragen/v5-h9-2.js"></script>
+<script src="vragen/v5-h9-3.js"></script>
+<script src="vragen/v5-h9-4.js"></script>
+<script src="vragen/v5-h9-toets.js"></script>
+<script src="vragen/v6-h14-1.js"></script>
+<script src="vragen/v6-h14-2.js"></script>
+<script src="vragen/v6-h14-3.js"></script>
+<script src="vragen/v6-h14-4.js"></script>
+<script src="vragen/v6-h14-toets.js"></script>
+<script src="vragen/vaardigheden.js"></script>
+<script src="vragen/h4-h2-1.js"></script>
+<script src="vragen/h4-h2-2.js"></script>
+<script src="vragen/h4-h2-3.js"></script>
+<script src="vragen/h4-h2-4.js"></script>
+<script src="vragen/h4-h2-5.js"></script>
+<script src="vragen/h4-h2-toets.js"></script>
+<script src="vragen/h4-h3-1.js"></script>
+<script src="vragen/h4-h3-2.js"></script>
+<script src="vragen/h4-h3-3.js"></script>
+<script src="vragen/h4-h3-4.js"></script>
+<script src="vragen/h4-h3-5.js"></script>
+<script src="vragen/h4-h3-toets.js"></script>
+<script src="vragen/h4-h5-1.js"></script>
+<script src="vragen/h4-h5-2.js"></script>
+<script src="vragen/h4-h5-3.js"></script>
+<script src="vragen/h4-h5-4.js"></script>
+<script src="vragen/h4-h5-5.js"></script>
+<script src="vragen/h4-h5-toets.js"></script>
+<script src="vragen/vaardigheden-havo.js"></script>
+
+<script type="module">
+const firebaseConfig=window.FIREBASE_CONFIG;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=s=>String(s||'').replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+const fmtCode=c=>c.slice(0,3)+'-'+c.slice(3);
+const dagKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function geleden(ts){if(!ts)return '–';const d=Math.floor((new Date().setHours(0,0,0,0)-new Date(ts).setHours(0,0,0,0))/864e5);
+  const tijd=new Date(ts).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
+  return d<=0?'vandaag '+tijd:d===1?'gisteren':d<7?d+' dagen geleden':new Date(ts).toLocaleDateString('nl-NL',{day:'numeric',month:'short'})}
+function melding(html){$('mlInhoud').innerHTML=html;$('ml').classList.add('aan')}
+function sluit(){$('ml').classList.remove('aan')}
+
+/* ── Firebase ── */
+const V=window.FIREBASE_V;
+const [{initializeApp},{getAuth,signInAnonymously},D]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-database.js')]);
+const {getDatabase,ref,onValue,off,set,get,update,remove}=D;
+const app=initializeApp(firebaseConfig);let db=null;
+try{await signInAnonymously(getAuth(app));db=getDatabase(app);$('st').textContent='● online';$('st').style.color='var(--grn)'}
+catch(e){$('st').textContent='● geen verbinding: '+e.code;$('st').style.color='var(--red)';$('inlogInfo').textContent='Geen verbinding met Firebase ('+e.code+').'}
+
+/* ── wachtwoord → sleutel (pad) en AES-sleutel (namen) ── */
+let SL=null,AES=null;
+const enc=new TextEncoder();
+const hex=buf=>[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function sleutels(pw){
+  const sl=hex(await crypto.subtle.digest('SHA-256',enc.encode('storchart-oefenen|'+pw)));
+  const basis=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
+  const aes=await crypto.subtle.deriveKey({name:'PBKDF2',salt:enc.encode('storchart-oefenen-namen'),iterations:150000,hash:'SHA-256'},basis,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  return {sl,aes};
+}
+async function versleutel(t){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},AES,enc.encode(t));const u=new Uint8Array(12+ct.byteLength);u.set(iv);u.set(new Uint8Array(ct),12);return b64(u)}
+async function ontsleutel(s){try{const u=unb64(s);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},AES,u.slice(12));return new TextDecoder().decode(pt)}catch(e){return '(?)'}}
+
+/* ── inloggen ── */
+async function inloggen(pw,stil){
+  if(!db)return;if(!pw||pw.length<6){$('inlogInfo').textContent='Kies een wachtwoord van minstens 6 tekens.';return}
+  $('btnInlog').disabled=true;$('inlogInfo').textContent='Bezig…';
+  const k=await sleutels(pw);
+  const bestaat=(await get(ref(db,'oefenen/docent/'+k.sl+'/aangemaakt'))).exists();
+  if(!bestaat&&!stil){
+    $('btnInlog').disabled=false;$('inlogInfo').textContent='';
+    melding(`<h2>Nieuw wachtwoord?</h2><p>Onder dit wachtwoord staan nog geen klassen. Is dit de eerste keer, dan maak ik een nieuwe omgeving aan.</p><p class="hint">Typfout? Dan kom je in een lege omgeving terecht. Klik dan op Annuleren en probeer het opnieuw. Vergeet dit wachtwoord niet: zonder wachtwoord kun je de klassen en namen niet meer terugvinden.</p><div style="display:flex;gap:10px;margin-top:12px"><button id="mlJa">Nieuwe omgeving maken</button><button class="ghost" id="mlNee">Annuleren</button></div>`);
+    $('mlNee').onclick=sluit;$('mlJa').onclick=async()=>{sluit();await set(ref(db,'oefenen/docent/'+k.sl+'/aangemaakt'),Date.now());start(k,pw)};return;
+  }
+  if(!bestaat){localStorage.removeItem('oefenen-docent:pw');$('btnInlog').disabled=false;$('inlogInfo').textContent='';return}
+  start(k,pw);
+}
+function start(k,pw){
+  SL=k.sl;AES=k.aes;$('btnInlog').disabled=false;
+  if($('inOnthoud').checked||localStorage.getItem('oefenen-docent:pw'))localStorage.setItem('oefenen-docent:pw',pw);
+  $('inlog').hidden=true;$('dash').hidden=false;luisterKlassen();
+}
+$('btnInlog').onclick=()=>inloggen($('inPw').value);
+$('inPw').addEventListener('keydown',e=>{if(e.key==='Enter')inloggen($('inPw').value)});
+$('btnUit').onclick=()=>{localStorage.removeItem('oefenen-docent:pw');location.reload()};
+const ont=localStorage.getItem('oefenen-docent:pw');if(ont&&db){$('inOnthoud').checked=true;inloggen(ont,true)}
+
+/* ── paragrafen ── */
+const PARS=Object.keys(window.OEFENSETS||{});
+/* gegroepeerd per niveau/hoofdstuk, afgeleid uit de sleutel (v5h8-1 → VWO 5 · H8, h4h3-2 → HAVO 4 · H3) */
+const groepVan=k=>{if(k==='vaardigheden')return 'VWO · Algemeen';if(k==='vaardigheden-havo')return 'HAVO · Algemeen';
+  const m=k.match(/^([hv])(\d)h(\d+)/);return m?`${m[1]==='h'?'HAVO':'VWO'} ${m[2]} · H${m[3]}`:'Overig'};
+const GROEPEN={};PARS.forEach(k=>(GROEPEN[groepVan(k)]=GROEPEN[groepVan(k)]||[]).push(k));
+Object.keys(GROEPEN).sort((x,y)=>(x.startsWith('HAVO')?0:1)-(y.startsWith('HAVO')?0:1)||x.localeCompare(y)).forEach(gn=>
+  $('selPar').insertAdjacentHTML('beforeend',`<optgroup label="${esc(gn)}">${GROEPEN[gn].map(k=>`<option value="${k}">${esc(OEFENSETS[k].titel)}</option>`).join('')}</optgroup>`));
+$('selPar').insertAdjacentHTML('afterbegin','<option value="__act">📋 Activiteit (alle paragrafen)</option>');
+$('selPar').value=localStorage.getItem('oefenen-docent:par')==='__act'?'__act':$('selPar').value;
+$('selPar').onchange=()=>{localStorage.setItem('oefenen-docent:par',$('selPar').value);teken()};
+$('selPeriode').onchange=teken;
+
+/* ── klassen ── */
+let KLASSEN={},NAMEN={},DATA={},luisteraars=[],SEL=null,UITD={},MELDTEL={};
+const alleCodes=()=>Object.values(KLASSEN).flatMap(k=>Object.keys(k.codes||{}));
+/* gekozen klas, of '*' = alle klassen */
+const alleKlassen=()=>$('selKlas').value==='*';
+const klasCodes=()=>{const id=$('selKlas').value;if(!id)return {};if(id==='*')return Object.assign({},...Object.values(KLASSEN).map(k=>k.codes||{}));return (KLASSEN[id]&&KLASSEN[id].codes)||{}};
+const klasNaam=()=>alleKlassen()?'Alle klassen':(KLASSEN[$('selKlas').value]||{}).naam||'';
+const klasVan=c=>Object.keys(KLASSEN).find(id=>(KLASSEN[id].codes||{})[c]);
+function knoppenKlas(){const a=alleKlassen(),geen=!Object.keys(KLASSEN).length;['btnCodes','btnKlasWeg'].forEach(b=>{$(b).disabled=geen||a;$(b).title=a?'Kies eerst één klas':''})}
+function luisterKlassen(){
+  onValue(ref(db,'oefenen/docent/'+SL+'/uit'),s=>{UITD=s.val()||{};teken()});
+  onValue(ref(db,'oefenen/docent/'+SL+'/klassen'),async s=>{
+    KLASSEN=s.val()||{};const sel=$('selKlas'),oud=sel.value||localStorage.getItem('oefenen-docent:klas');sel.innerHTML='';
+    const ids=Object.keys(KLASSEN).sort((a,b)=>KLASSEN[a].naam.localeCompare(KLASSEN[b].naam,'nl',{numeric:true}));
+    ids.forEach(id=>sel.insertAdjacentHTML('beforeend',`<option value="${id}">${esc(KLASSEN[id].naam)} (${Object.keys(KLASSEN[id].codes||{}).length})</option>`));
+    if(ids.length>1)sel.insertAdjacentHTML('beforeend',`<option value="*">★ Alle klassen (${alleCodes().length})</option>`);
+    if(ids.includes(oud)||(oud==='*'&&ids.length>1))sel.value=oud;
+    // namen ontsleutelen
+    for(const id of ids)for(const [c,v] of Object.entries(KLASSEN[id].codes||{}))if(v&&v.n&&NAMEN[c]===undefined)NAMEN[c]=await ontsleutel(v.n);
+    ['btnCodes','btnPrint','btnCsv','btnKlasWeg'].forEach(b=>$(b).disabled=!ids.length);knoppenKlas();
+    kiesKlas();telMeldingen(ids);
+  });
+}
+/* open meldingen per klas tellen (ook van klassen die niet geselecteerd zijn) */
+async function telMeldingen(ids){
+  for(const id of ids){let n=0;for(const c of Object.keys(KLASSEN[id].codes||{})){try{const m=(await get(ref(db,'oefenen/voortgang/'+c+'/meldingen'))).val()||{};n+=Object.values(m).filter(x=>x&&!x.afg).length}catch(e){}}
+    MELDTEL[id]=n;const o=[...$('selKlas').options].find(o=>o.value===id);if(o)o.textContent=`${KLASSEN[id].naam} (${Object.keys(KLASSEN[id].codes||{}).length})${n?` ⚠️ ${n}`:''}`}
+}
+$('selKlas').onchange=()=>{localStorage.setItem('oefenen-docent:klas',$('selKlas').value);SEL=null;knoppenKlas();kiesKlas()};
+function kiesKlas(){
+  luisteraars.forEach(r=>off(r));luisteraars=[];DATA={};
+  const id=$('selKlas').value;if(!id){teken();return}
+  Object.keys(klasCodes()).forEach(c=>{const r=ref(db,'oefenen/voortgang/'+c);luisteraars.push(r);onValue(r,s=>{DATA[c]=s.val();teken()})});
+  teken();
+}
+$('btnNieuweKlas').onclick=()=>{
+  melding(`<h2>Nieuwe klas</h2><label>Naam van de klas<input id="mlKlas" placeholder="bijv. 5V2 2026-2027"></label><div style="display:flex;gap:10px;margin-top:14px"><button id="mlOk">Aanmaken</button><button class="ghost" id="mlNee">Annuleren</button></div>`);
+  $('mlKlas').focus();$('mlNee').onclick=sluit;
+  $('mlOk').onclick=async()=>{const n=$('mlKlas').value.trim();if(!n)return;const id='k'+Date.now().toString(36);
+    await set(ref(db,'oefenen/docent/'+SL+'/klassen/'+id),{naam:n,gemaakt:Date.now()});localStorage.setItem('oefenen-docent:klas',id);sluit()};
+};
+
+/* ── klas verwijderen ── */
+$('btnKlasWeg').onclick=()=>{
+  const id=$('selKlas').value;if(!id)return;const k=KLASSEN[id],codes=Object.keys(k.codes||{});
+  melding(`<h2>Klas ${esc(k.naam)} verwijderen?</h2>
+    <p>De klas en de codes van alle <b>${codes.length}</b> leerlingen worden verwijderd, met al hun voortgang. Deze leerlingen kunnen daarna niet meer inloggen. Dit kan niet ongedaan worden gemaakt.</p>
+    <p class="hint">Wil je de resultaten bewaren? Download dan eerst het overzicht (CSV).</p>
+    <label>Typ ter bevestiging de naam van de klas: <b>${esc(k.naam)}</b><input id="mlBevestig" autocomplete="off"></label>
+    <div style="display:flex;gap:10px;margin-top:14px"><button id="mlOk" disabled>Definitief verwijderen</button><button class="ghost" id="mlNee">Annuleren</button></div><p class="hint" id="mlInfo"></p>`);
+  $('mlNee').onclick=sluit;$('mlBevestig').focus();
+  $('mlBevestig').oninput=()=>$('mlOk').disabled=$('mlBevestig').value.trim()!==k.naam;
+  $('mlOk').onclick=async()=>{
+    $('mlOk').disabled=true;$('mlNee').disabled=true;
+    try{
+      luisteraars.forEach(r=>off(r));luisteraars=[];
+      for(let i=0;i<codes.length;i++){const c=codes[i];$('mlInfo').textContent=`Leerling ${i+1} van ${codes.length}…`;
+        await remove(ref(db,'oefenen/voortgang/'+c));await remove(ref(db,'oefenen/codes/'+c));delete NAMEN[c]}
+      await remove(ref(db,'oefenen/docent/'+SL+'/klassen/'+id));
+      localStorage.removeItem('oefenen-docent:klas');SEL=null;sluit();
+    }catch(e){console.warn(e);$('mlInfo').textContent='Er ging iets mis ('+(e.code||e.message)+'). Probeer het opnieuw.';$('mlNee').disabled=false}
+  };
+};
+
+/* ── codes aanmaken ── */
+const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const nieuweCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>ABC[b%ABC.length]).join('');
+$('btnCodes').onclick=()=>{
+  const id=$('selKlas').value;
+  melding(`<h2>Leerlingen toevoegen aan ${esc(KLASSEN[id].naam)}</h2>
+    <p class="hint">Eén naam per regel (plakken uit Magister mag). Iedere leerling krijgt een eigen code. De namen worden versleuteld opgeslagen: alleen met jouw wachtwoord zijn ze leesbaar. Liever geen namen? Vul dan alleen een aantal in.</p>
+    <textarea id="mlNamen" placeholder="Anna de Vries&#10;Bram Jansen&#10;…"></textarea>
+    <label style="margin-top:8px">…of alleen een aantal codes (zonder namen)<input id="mlAantal" type="number" min="1" max="60" style="width:7em"></label>
+    <div style="display:flex;gap:10px;margin-top:14px"><button id="mlOk">Codes maken</button><button class="ghost" id="mlNee">Annuleren</button></div><p class="hint" id="mlInfo"></p>`);
+  $('mlNee').onclick=sluit;
+  $('mlOk').onclick=async()=>{
+    let namen=$('mlNamen').value.split('\n').map(s=>s.trim()).filter(Boolean);
+    if(!namen.length){const n=parseInt($('mlAantal').value,10);if(!(n>0))return;namen=Array.from({length:Math.min(n,60)},()=>'')}
+    $('mlOk').disabled=true;const upd={};
+    for(let i=0;i<namen.length;i++){
+      $('mlInfo').textContent=`Code ${i+1} van ${namen.length}…`;
+      let c;for(let t=0;t<10;t++){c=nieuweCode();try{await set(ref(db,'oefenen/codes/'+c),{klas:KLASSEN[id].naam,gemaakt:Date.now()});break}catch(e){c=null}}
+      if(!c){$('mlInfo').textContent='Er ging iets mis bij het aanmaken. Staan de Firebase-regels goed?';$('mlOk').disabled=false;return}
+      upd[c]={t:Date.now()};if(namen[i]){upd[c].n=await versleutel(namen[i]);NAMEN[c]=namen[i]}
+    }
+    await update(ref(db,'oefenen/docent/'+SL+'/klassen/'+id+'/codes'),upd);
+    if(Object.keys(UITD).length)await update(ref(db,'oefenen/voortgang'),Object.fromEntries(Object.keys(upd).map(c=>[c+'/uit',UITD])));sluit();
+  };
+};
+
+/* ── tabel ── */
+function setStatus(x){
+  if(!x||!(x.g+x.f))return x&&x.open?['c-niet','–']:['c-dicht','🔒'];
+  if(x.herh)return ['c-herh','↻ herhalen'];
+  if(x.klaar)return ['c-klaar','✓ beheerst'];
+  return ['c-bezig',`bezig · beste reeks ${x.best||0}`];
+}
+function rijen(){
+  const id=$('selKlas').value;if(!id)return [];
+  return Object.keys(klasCodes()).map(c=>({c,naam:NAMEN[c]||'',kl:(KLASSEN[klasVan(c)]||{}).naam||'',S:DATA[c]})).sort((a,b)=>(a.naam||'~').localeCompare(b.naam||'~','nl')||a.c.localeCompare(b.c));
+}
+/* nooit actief = nog geen vraag beantwoord en nog geen actieve tijd */
+const ooitActief=r=>!!(r.S&&(r.S.laatst||Object.keys(r.S.dagen||{}).length||Object.values(r.S.tijd||{}).some(x=>x&&x.a>0)));
+$('chkActief').checked=localStorage.getItem('oefenen-docent:verberg')==='1';
+$('chkActief').onchange=()=>{localStorage.setItem('oefenen-docent:verberg',$('chkActief').checked?'1':'0');teken()};
+function zichtbaar(R){return $('chkActief').checked?R.filter(ooitActief):R}
+function verborgenRij(R,V,kol){const n=R.length-V.length;return n?`<tr><td colspan="${kol}" class="hint" style="padding:8px">${n} leerling${n>1?'en':''} die nog nooit actief ${n>1?'waren':'was'} verborgen.</td></tr>`:''}
+function teken(){
+  const pk=$('selPar').value,def=OEFENSETS[pk];
+  $('lblPeriode').hidden=pk!=='__act';
+  if(pk==='__act')return tekenActiviteit();
+  if(def.type==='toets')return tekenToets(pk,def);
+  $('thd').innerHTML=`<tr><th>Leerling</th><th>Code</th>${def.sets.map((s,i)=>`<th>${s.ic} ${i+1}. ${esc(s.naam)}</th>`).join('')}<th class="n">Goed</th><th class="n">Fout</th><th class="n">Dagen</th><th class="n" title="Actieve minuten in de afgelopen 7 dagen">Actief 7 d</th><th class="n">Pauzes</th><th>Laatst actief</th></tr>`;
+  const R=rijen(),V=zichtbaar(R);
+  if(!R.length){$('tb').innerHTML=`<tr><td colspan="${def.sets.length+8}" class="empty">${$('selKlas').value?'Nog geen leerlingen. Klik op “+ Leerlingen / codes”.':'Maak eerst een klas aan.'}</td></tr>`;tekenKlas();return}
+  $('tb').innerHTML=V.map(r=>{
+    const P=r.S&&r.S.par&&r.S.par[pk];let g=0,f=0;
+    const cellen=def.sets.map(s=>{const x=P&&P.sets&&P.sets[s.id];if(x){g+=x.g||0;f+=x.f||0}const [kl,t]=setStatus(x);return `<td><span class="chip ${kl}">${t}</span>${x&&(x.g+x.f)?`<div class="gf">${x.g} ✓ · ${x.f} ✗</div>`:''}</td>`}).join('');
+    const dagen=r.S&&r.S.dagen?Object.keys(r.S.dagen).length:0,oud=r.S&&r.S.laatst&&Date.now()-r.S.laatst>7*864e5;
+    const pauze=r.S&&r.S.pauzeTot>Date.now()?' ⏸':'';
+    return `<tr data-c="${r.c}" class="${SEL===r.c?'sel':''}"><td>${esc(r.naam)||'<span class="hint">(geen naam)</span>'}${alleKlassen()?` <span class="hint">${esc(r.kl)}</span>`:''}${planChip(r.S)}${snelChip(r.S)}</td><td class="code">${fmtCode(r.c)}</td>${cellen}<td class="n">${g}</td><td class="n">${f}</td><td class="n">${dagen}</td><td class="n">${minuten(actief7(r.S))} min</td><td class="n">${(r.S&&r.S.pauzes)||0}${pauze}</td><td class="${oud?'oud':''}">${r.S?geleden(r.S.laatst):'<span class="hint">nooit</span>'}</td></tr>`}).join('')+verborgenRij(R,V,def.sets.length+8);
+  [...$('tb').querySelectorAll('tr[data-c]')].forEach(tr=>tr.onclick=()=>{SEL=tr.dataset.c;teken()});
+  tekenDetail();tekenKlas();
+}
+function vindItem(k,id){const D=OEFENSETS[k];if(!D)return null;const lijst=D.type==='toets'?(D.combi||[]):D.sets.flatMap(s=>(s.items||[]).concat(s.templates||[]));return lijst.find(i=>i.id===id)||null}
+const itemNaam=(k,id)=>{const it=vindItem(k,id);return it?strip(it.titel||it.v).slice(0,140):id};
+function planVoortgang(S){const O=S&&S.opdracht;if(!O||!O.pars)return null;let k=0,n=0;O.pars.forEach(p=>{const D=OEFENSETS[p];if(!D||!D.sets)return;D.sets.forEach(st=>{n++;if(S.par&&S.par[p]&&S.par[p].sets&&S.par[p].sets[st.id]&&S.par[p].sets[st.id].klaar)k++})});return {k,n,O}}
+function planChip(S){const v=planVoortgang(S);return v?` <span class="chip ${v.k===v.n?'c-klaar':'c-bezig'}" title="Bijspijkerplan">📌 ${v.k}/${v.n}</span>`:''}
+function snel7(S){let s=0,n=0,h=0;for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);const x=((S&&S.dagen)||{})[dagKey(d)];if(x){s+=x.s||0;n+=(x.g||0)+(x.f||0);h+=x.h||0}}return {s,n,h}}
+function snelChip(S){const v=snel7(S);return v.n>=10&&v.s/v.n>=0.3?` <span class="chip c-herh" title="Klikt vaak heel snel een antwoord aan (afgelopen 7 dagen)">⚡ ${Math.round(v.s/v.n*100)}%</span>`:''}
+function sessieBlok(S){
+  const L=(S.sessies||[]).slice(-6).reverse(),v=snel7(S);
+  let h=`<p style="margin:14px 0 4px"><b>Laatste keren</b> <span class="hint">(een keer = van inloggen tot stoppen; ⏹ = netjes gestopt)</span></p>`;
+  h+=L.length?`<table style="font-size:.92rem"><tr><th>Wanneer</th><th class="n">Actief</th><th class="n">Vragen</th><th class="n">Goed</th><th class="n">Hersteld</th><th class="n">Hints</th><th class="n">Snel</th></tr>${L.map(x=>`<tr><td>${new Date(x.start).toLocaleString('nl-NL',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}${x.gestopt?' ⏹':''}</td><td class="n">${minuten(x.a)} min</td><td class="n">${x.g+x.f}</td><td class="n">${x.g+x.f?Math.round(x.g/(x.g+x.f)*100)+'%':'–'}</td><td class="n">${(x.herst||[]).length}</td><td class="n">${x.hints||0}</td><td class="n">${x.snel||0}</td></tr>`).join('')}</table>`:'<p class="hint">Nog geen afgeronde keren.</p>';
+  if(v.n)h+=`<p class="hint" style="margin-top:6px">Afgelopen 7 dagen: ${v.h} keer een hint gebruikt · ${v.s} van de ${v.n} antwoorden heel snel aangeklikt${v.n>=10&&v.s/v.n>=0.3?' <b style="color:var(--red)">(vaak: mogelijk gokken)</b>':''}.</p>`;
+  return h;
+}
+function planBlok(S){
+  const v=planVoortgang(S);if(!v)return '';const O=v.O;
+  return `<div style="border:2px solid var(--org);border-radius:10px;padding:10px 12px;margin:12px 0"><b>📌 Bijspijkerplan</b>${O.tot?` · vóór ${new Date(O.tot+'T12:00').toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})}`:''} · <b>${v.k}/${v.n}</b> sets beheerst
+    ${O.tekst?`<div class="hint" style="margin-top:4px">“${esc(O.tekst)}”</div>`:''}<div style="margin-top:6px;font-size:.92rem">${O.pars.filter(p=>OEFENSETS[p]).map(p=>{const D=OEFENSETS[p];const k=D.sets.filter(st=>S.par&&S.par[p]&&S.par[p].sets&&S.par[p].sets[st.id]&&S.par[p].sets[st.id].klaar).length;return `${k===D.sets.length?'✅':'▫️'} ${esc(D.titel)} <span class="hint">${k}/${D.sets.length}</span>`}).join('<br>')}</div></div>`;
+}
+function vraagTitel(def,qid){for(const s of def.sets){const it=(s.items||s.templates).find(i=>i.id===qid);if(it)return {set:s,t:strip(it.titel||it.v)}}return {set:null,t:qid}}
+/* actieve tijd per dag (S.tijd, bijgehouden door oefenen.html) */
+const minuten=sec=>Math.round((sec||0)/60);
+function actief7(S){if(!S||!S.tijd)return 0;let t=0;for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);t+=((S.tijd[dagKey(d)]||{}).a)||0}return t}
+function tijdBlok(S){
+  const T=S.tijd||{},D=S.dagen||{},rijen=[];let ta=0,to=0,ta7=0,to7=0;
+  Object.values(T).forEach(x=>{ta+=x.a||0;to+=x.o||0});
+  for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()-i);const k=dagKey(d),x=T[k]||{},v=D[k]||{g:0,f:0};
+    if(i<7){ta7+=x.a||0;to7+=x.o||0}
+    if((x.a||0)+(x.o||0)+v.g+v.f>0)rijen.push(`<tr><td>${i===0?'vandaag':i===1?'gisteren':d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})}</td><td class="n"><b>${minuten(x.a)}</b></td><td class="n">${minuten(x.o)}</td><td class="n">${v.g+v.f}</td><td class="n">${v.g+v.f?Math.round(v.g/(v.g+v.f)*100)+'%':'–'}</td></tr>`)}
+  let h=`<p style="margin:14px 0 4px"><b>Tijd</b> <span class="hint">(actief = er wordt geklikt of getypt; een stilte van meer dan 5 minuten telt niet mee)</span></p>`;
+  if(!Object.keys(T).length)return h+'<p class="hint">Nog geen tijd gemeten (wordt bijgehouden sinds december 2026).</p>';
+  h+=`<p>Afgelopen 7 dagen: <b>${minuten(ta7)} min actief</b> van ${minuten(to7)} min open${to7?` (${Math.round(ta7/to7*100)}%)`:''} · totaal ${minuten(ta)} min actief</p>`;
+  h+=rijen.length?`<table style="font-size:.95rem"><tr><th>Dag</th><th class="n">Actief (min)</th><th class="n">Open (min)</th><th class="n">Vragen</th><th class="n">Goed</th></tr>${rijen.join('')}</table>`:'<p class="hint">Geen activiteit in de afgelopen 14 dagen.</p>';
+  return h;
+}
+function dagGrafiek(dagen,n){
+  const nu=new Date();let max=1;const r=[];
+  for(let i=n-1;i>=0;i--){const d=new Date(nu);d.setDate(d.getDate()-i);const x=(dagen||{})[dagKey(d)]||{g:0,f:0};max=Math.max(max,x.g+x.f);r.push(x)}
+  return `<div class="dagen">${r.map(x=>`<div title="${x.g} goed, ${x.f} fout"><i class="g" style="height:${x.g/max*100}px"></i><i class="f" style="height:${x.f/max*100}px"></i></div>`).join('')}</div><div class="leg"><span>${n} dagen geleden</span><span>vandaag</span></div>`;
+}
+function tekenDetail(){
+  if($('selPar').value==='__act')return;
+  if(OEFENSETS[$('selPar').value].type==='toets')return tekenToetsDetail();
+  const el=$('detail');if(!SEL||!klasCodes()[SEL]){el.innerHTML='<h2>Leerling</h2><p class="hint">Klik op een leerling in de tabel voor details.</p>';return}
+  const pk=$('selPar').value,def=OEFENSETS[pk],S=DATA[SEL],P=S&&S.par&&S.par[pk];
+  let h=`<h2>${esc(NAMEN[SEL]||'(geen naam)')} <span class="code hint">${fmtCode(SEL)}</span></h2>`;
+  if(!S){el.innerHTML=h+'<p class="hint">Heeft nog niet ingelogd.</p>'+knoppen();koppel();return}
+  h+=`<p class="hint">Laatst actief: ${geleden(S.laatst)} · ${Object.keys(S.dagen||{}).length} dagen geoefend${S.pauzeTot>Date.now()?' · <b style="color:var(--org)">nu in pauze</b>':''}</p>`;
+  h+=planBlok(S)+overAllesBlok(SEL)+`<p style="margin:14px 0 6px;font-size:1.05rem"><b>${esc(def.titel)}</b></p>`;
+  if(P){h+='<table style="margin-top:12px;font-size:.95rem"><tr><th>Set</th><th>Status</th><th class="n">✓</th><th class="n">✗</th><th class="n">Nu op rij</th><th class="n">Beste reeks</th></tr>'+def.sets.map(s=>{const x=(P.sets||{})[s.id]||{};const [kl,t]=setStatus(x);return `<tr><td>${s.ic} ${esc(s.naam)}</td><td><span class="chip ${kl}">${t}</span></td><td class="n">${x.g||0}</td><td class="n">${x.f||0}</td><td class="n">${x.streak||0}</td><td class="n">${x.best||0}</td></tr>`}).join('')+'</table>';
+    const lastig=Object.entries(P.vragen||{}).filter(([,v])=>v.f>0).sort((a,b)=>b[1].f-a[1].f||(a[1].g-b[1].g)).slice(0,6);
+    if(lastig.length)h+='<p style="margin:14px 0 0"><b>Vaakst fout</b></p><ol class="lastig">'+lastig.map(([q,v])=>{const t=vraagTitel(def,q);return `<li>${esc(t.t)}<br><small>${t.set?t.set.naam:''} · ${v.f}× fout, ${v.g}× goed</small></li>`}).join('')+'</ol>';
+  }else h+='<p class="hint">Nog niet begonnen aan deze paragraaf.</p>';
+  h+='<p style="margin:16px 0 4px"><b>Activiteit, laatste 28 dagen</b></p>'+dagGrafiek(S.dagen,28)+tijdBlok(S)+sessieBlok(S);
+  el.innerHTML=h+knoppen();koppel();koppelOverAlles(el);
+  function knoppen(){return `<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="klein" id="dPlan">📌 Bijspijkerplan</button><button class="ghost klein" id="dNaam">Naam wijzigen</button><button class="ghost klein" id="dWis">Voortgang wissen</button><button class="ghost klein" id="dDel" style="color:var(--red)">Code verwijderen</button></div>`}
+  function koppel(){
+    const c=SEL,kid=klasVan(c);
+    $('dPlan').onclick=()=>planDialoog(c);
+    $('dNaam').onclick=async()=>{const n=prompt('Naam voor '+fmtCode(c),NAMEN[c]||'');if(n===null)return;NAMEN[c]=n.trim();await update(ref(db,`oefenen/docent/${SL}/klassen/${kid}/codes/${c}`),{n:n.trim()?await versleutel(n.trim()):null});teken()};
+    $('dWis').onclick=async()=>{if(!confirm(`Alle voortgang van ${NAMEN[c]||fmtCode(c)} wissen? Dit kan niet ongedaan worden gemaakt.`))return;await remove(ref(db,'oefenen/voortgang/'+c));if(Object.keys(UITD).length)await set(ref(db,'oefenen/voortgang/'+c+'/uit'),UITD)};
+    $('dDel').onclick=async()=>{if(!confirm(`Code ${fmtCode(c)} (${NAMEN[c]||'geen naam'}) en alle voortgang verwijderen? De leerling kan daarna niet meer inloggen.`))return;
+      await remove(ref(db,'oefenen/voortgang/'+c));await remove(ref(db,`oefenen/docent/${SL}/klassen/${kid}/codes/${c}`));await remove(ref(db,'oefenen/codes/'+c));SEL=null};
+  }
+}
+/* ── bijspijkerplan per leerling: voortgang/<code>/opdracht = {pars:[…], tot:'JJJJ-MM-DD', tekst, t} ── */
+function planDialoog(c){
+  const O=(DATA[c]&&DATA[c].opdracht)||{},gekozen=new Set(O.pars||[]);
+  const tot=O.tot||(()=>{const d=new Date();d.setDate(d.getDate()+7);return dagKey(d)})();
+  const groepen=Object.keys(GROEPEN).sort((x,y)=>(x.startsWith('HAVO')?0:1)-(y.startsWith('HAVO')?0:1)||x.localeCompare(y));
+  melding(`<h2>📌 Bijspijkerplan voor ${esc(NAMEN[c]||fmtCode(c))}</h2>
+    <p class="hint">De leerling ziet dit plan bovenaan na het inloggen, met per paragraaf hoeveel sets al beheerst zijn. Doel: alle sets van de gekozen paragrafen beheersen.</p>
+    <div class="planchk">${groepen.map(g=>`<b>${esc(g)}</b>`+GROEPEN[g].filter(k=>OEFENSETS[k].type!=='toets').map(k=>`<label><input type="checkbox" value="${k}" ${gekozen.has(k)?'checked':''}> ${esc(OEFENSETS[k].titel)}</label>`).join('')).join('')}</div>
+    <label style="margin-top:10px;display:block">Klaar vóór <input type="date" id="plTot" value="${tot}"></label>
+    <label style="margin-top:8px;display:block">Bericht voor de leerling (mag leeg)<input id="plTekst" maxlength="200" style="width:100%" value="${esc(O.tekst||'')}" placeholder="bijv. Oefen dit vóór de toets van vrijdag"></label>
+    <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button id="plOk">Opslaan</button>${O.pars?'<button class="ghost" id="plWeg" style="color:var(--red)">Plan verwijderen</button>':''}<button class="ghost" id="mlNee">Annuleren</button></div>`);
+  $('mlNee').onclick=sluit;
+  $('plOk').onclick=async()=>{const pars=[...$('mlInhoud').querySelectorAll('.planchk input:checked')].map(i=>i.value);if(!pars.length)return alert('Kies minstens één paragraaf.');
+    await set(ref(db,'oefenen/voortgang/'+c+'/opdracht'),{pars,tot:$('plTot').value||'',tekst:$('plTekst').value.trim(),t:Date.now()});sluit()};
+  if($('plWeg'))$('plWeg').onclick=async()=>{await remove(ref(db,'oefenen/voortgang/'+c+'/opdracht'));sluit()};
+}
+
+/* ── meldingen van leerlingen en uitgezette vragen ── */
+function meldingenBlok(){
+  const L=[];rijen().forEach(r=>Object.entries((r.S&&r.S.meldingen)||{}).forEach(([id,m])=>{if(m&&!m.afg)L.push({c:r.c,id,m,naam:r.naam})}));
+  L.sort((a,b)=>b.m.t-a.m.t);
+  let h='';
+  if(L.length)h+=`<p style="margin:0"><b>⚠️ Meldingen van leerlingen (${L.length})</b></p><div class="meldlijst">${L.slice(0,12).map(x=>{const m=x.m,uit=UITD[m.k]&&UITD[m.k][m.id];
+    return `<div class="meldk"><b>${esc(x.naam||fmtCode(x.c))}</b> <span class="hint">· ${esc(OEFENSETS[m.k]?OEFENSETS[m.k].titel:m.k)} · ${esc(itemNaam(m.k,m.id))} · ${new Date(m.t).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span>
+      <div class="vr">${esc(m.tekst).slice(0,260)}${(m.tekst||'').length>260?'…':''}</div>
+      <div class="hint">Antwoord leerling: <b>${esc(m.antw)||'–'}</b> · volgens de site: <b>${esc(m.goed)||'–'}</b></div>
+      ${m.opm?`<div style="margin-top:4px">💬 “${esc(m.opm)}”</div>`:''}
+      <div class="kn"><button class="klein" data-afg="${x.c}|${x.id}">✓ Afgehandeld</button>${uit?`<button class="ghost klein" data-aan="${esc(m.k)}|${esc(m.id)}">Weer aanzetten</button>`:`<button class="ghost klein" data-uit="${esc(m.k)}|${esc(m.id)}" style="color:var(--red)">🚫 Vraag uitzetten</button>`}</div></div>`}).join('')}</div>`;
+  const U=Object.entries(UITD).flatMap(([k,m])=>Object.keys(m||{}).map(id=>({k,id})));
+  if(U.length)h+=`<details style="margin:0 0 14px"><summary class="hint">🚫 Uitgezette vragen (${U.length}) – leerlingen krijgen deze niet meer</summary><ul style="font-size:.9rem">${U.map(u=>`<li>${esc(OEFENSETS[u.k]?OEFENSETS[u.k].titel:u.k)} · ${esc(itemNaam(u.k,u.id))} <button class="ghost klein" data-aan="${esc(u.k)}|${esc(u.id)}">Weer aanzetten</button></li>`).join('')}</ul></details>`;
+  return h;
+}
+async function zetUit(k,id,uit){
+  const nieuw=JSON.parse(JSON.stringify(UITD||{}));nieuw[k]=nieuw[k]||{};if(uit)nieuw[k][id]=true;else delete nieuw[k][id];if(!Object.keys(nieuw[k]).length)delete nieuw[k];
+  await set(ref(db,'oefenen/docent/'+SL+'/uit'),Object.keys(nieuw).length?nieuw:null);
+  const codes=alleCodes();if(codes.length)await update(ref(db,'oefenen/voortgang'),Object.fromEntries(codes.map(c=>[c+'/uit',Object.keys(nieuw).length?nieuw:null])));
+}
+function koppelMeldingen(el){
+  el.querySelectorAll('[data-afg]').forEach(b=>b.onclick=async e=>{e.stopPropagation();const [c,id]=b.dataset.afg.split('|');await set(ref(db,'oefenen/voortgang/'+c+'/meldingen/'+id+'/afg'),Date.now());telMeldingen([$('selKlas').value])});
+  el.querySelectorAll('[data-uit]').forEach(b=>b.onclick=async()=>{const [k,id]=b.dataset.uit.split('|');if(!confirm(`Deze vraag uitzetten voor álle leerlingen?\n\n${itemNaam(k,id)}`))return;b.disabled=true;await zetUit(k,id,true)});
+  el.querySelectorAll('[data-aan]').forEach(b=>b.onclick=async()=>{const [k,id]=b.dataset.aan.split('|');b.disabled=true;await zetUit(k,id,false)});
+}
+
+/* ── misvattingen: welke foute keuzes kiezen leerlingen het vaakst? (P.mis[vraag][optie]) ── */
+function misBlok(pk,def,R){
+  const tel={},gemaakt={};
+  R.forEach(r=>{const P=r.S&&r.S.par&&r.S.par[pk];if(!P)return;Object.entries(P.vragen||{}).forEach(([q,v])=>{if(v.g+v.f)gemaakt[q]=(gemaakt[q]||0)+1});
+    Object.entries(P.mis||{}).forEach(([q,m])=>Object.keys(m||{}).forEach(o=>{const k=q+'|'+o;tel[k]=(tel[k]||0)+1}))});
+  const min=R.length>=6?2:1;
+  const top=Object.entries(tel).filter(([,n])=>n>=min).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  if(!top.length)return '';
+  return '<p style="margin:14px 0 0"><b>Meest gekozen foute ideeën</b> <span class="hint">(meerkeuze en leg uit)</span></p><ol class="lastig">'+top.map(([k,n])=>{
+    const [q,o]=k.split('|'),it=vindItem(pk,q);if(!it)return '';const i=+o.slice(1),lijst=o[0]==='a'?it.o1:o[0]==='r'?it.o2:it.o,optie=lijst&&lijst[i]!=null?strip(lijst[i]):'?';
+    const g=gemaakt[q]||n;return `<li><b>“${esc(optie)}”</b>${o[0]==='r'?' <span class="hint">(als reden)</span>':''}<br><small>${esc(strip(it.v).slice(0,110))} · ${n} van ${g} leerling${g>1?'en':''} (${Math.round(n/g*100)}%)</small></li>`}).join('')+'</ol>';
+}
+function tekenKlas(){
+  if($('selPar').value==='__act')return;
+  if(OEFENSETS[$('selPar').value].type==='toets')return tekenToetsKlas();
+  const el=$('klasinfo'),pk=$('selPar').value,def=OEFENSETS[pk],R=rijen();
+  if(!R.length){el.innerHTML='<h2>Klas</h2><p class="hint">–</p>';return}
+  const begonnen=R.filter(r=>r.S&&r.S.par&&r.S.par[pk]).length;
+  const perSet=def.sets.map(s=>R.filter(r=>r.S&&r.S.par&&r.S.par[pk]&&r.S.par[pk].sets&&r.S.par[pk].sets[s.id]&&r.S.par[pk].sets[s.id].klaar).length);
+  const week=R.filter(r=>r.S&&r.S.laatst&&Date.now()-r.S.laatst<7*864e5).length;
+  const tot={};R.forEach(r=>{const P=r.S&&r.S.par&&r.S.par[pk];if(!P)return;Object.entries(P.vragen||{}).forEach(([q,v])=>{const t=tot[q]=tot[q]||{g:0,f:0,n:0};t.g+=v.g;t.f+=v.f;if(v.f)t.n++})});
+  const lastig=Object.entries(tot).filter(([,v])=>v.g+v.f>=3).sort((a,b)=>b[1].f/(b[1].g+b[1].f)-a[1].f/(a[1].g+a[1].f)).slice(0,6);
+  const nu=new Date(),dagen={};R.forEach(r=>Object.entries((r.S&&r.S.dagen)||{}).forEach(([d,x])=>{const t=dagen[d]=dagen[d]||{g:0,f:0};t.g+=x.g;t.f+=x.f}));
+  el.innerHTML=`<h2>${esc(klasNaam())}</h2>${meldingenBlok()}
+    <p>${begonnen} van ${R.length} leerlingen begonnen aan ${esc(def.titel)} · ${week} actief in de afgelopen 7 dagen</p>
+    <table style="font-size:.95rem">${def.sets.map((s,i)=>`<tr><td>${s.ic} ${esc(s.naam)}</td><td class="n"><b>${perSet[i]}</b> / ${R.length} beheerst</td></tr>`).join('')}</table>
+    <p style="margin:14px 0 0"><b>Activiteit klas, laatste 28 dagen</b></p>${dagGrafiek(dagen,28)}
+    ${lastig.length?'<p style="margin:14px 0 0"><b>Lastigste vragen in deze klas</b></p><ol class="lastig">'+lastig.map(([q,v])=>{const t=vraagTitel(def,q);return `<li>${esc(t.t)}<br><small>${t.set?t.set.naam:''} · ${Math.round(v.f/(v.g+v.f)*100)}% fout · ${v.n} leerling(en)</small></li>`}).join('')+'</ol>':''}${misBlok(pk,def,R)}`;
+  koppelMeldingen(el);
+}
+
+
+/* ── ACTIVITEIT: alles van alle leerlingen in één overzicht (vandaag / 7 / 30 dagen) ──
+   Bronnen per leerling: S.sessies + S.ses (sessies), S.tijd (minuten per dag), S.dagen (vragen per dag),
+   S.toetsen (toetspogingen), S.meldingen, en P.vragen[..].l (laatst beantwoord, ook van vóór de sessies). */
+const SETKORT={theorie:'theorie',basis:'basis',uitleg:'leg uit',gevorderd:'gevorderd'};
+const parKort=k=>{const t=(OEFENSETS[k]||{}).titel||k;return t.startsWith('§')?t.split(' ')[0]:t.replace('Algemene vaardigheden','Vaardigheden')};
+const setKort=key=>{const [k,sid]=key.split('|');const st=OEFENSETS[k]&&OEFENSETS[k].sets&&OEFENSETS[k].sets.find(x=>x.id===sid);return parKort(k)+' '+(SETKORT[sid]||(st?st.naam:sid))};
+function periodeStart(){const n=+$('selPeriode').value||7,d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(n-1));return d.getTime()}
+function dagenIn(start){const r=[];const d=new Date(start);while(d.getTime()<=Date.now()){r.push(dagKey(d));d.setDate(d.getDate()+1)}return r}
+const tijdstip=t=>new Date(t).toLocaleString('nl-NL',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const uurMin=t=>new Date(t).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
+function activiteitVan(r,start){
+  const S=r.S||{},dagen=dagenIn(start),a={min:0,g:0,f:0,h:0,s:0,pars:new Set(),klaar:[],toets:[],meld:0,sessies:[],laatst:S.laatst||0};
+  dagen.forEach(d=>{const t=(S.tijd||{})[d]||{},x=(S.dagen||{})[d]||{};a.min+=t.a||0;a.g+=x.g||0;a.f+=x.f||0;a.h+=x.h||0;a.s+=x.s||0});
+  Object.entries(S.par||{}).forEach(([k,P])=>{if(Object.values(P.vragen||{}).some(v=>v&&v.l>=start))a.pars.add(k)});
+  const ses=(S.sessies||[]).filter(x=>x&&x.start>=start||x&&x.eind>=start).concat(S.ses&&S.ses.t>=start?[Object.assign({},S.ses,{lopend:true})]:[]);
+  ses.forEach(x=>{a.sessies.push(x);(x.klaar||[]).forEach(k=>a.klaar.push(k));Object.keys(x.sets||{}).forEach(k=>a.pars.add(k.split('|')[0]))});
+  Object.entries(S.toetsen||{}).forEach(([k,L])=>(L||[]).forEach(x=>{if(x.t>=start){a.toets.push(Object.assign({k},x));a.pars.add(k)}}));
+  a.meld=Object.values(S.meldingen||{}).filter(m=>m&&m.t>=start).length;
+  return a;
+}
+function feedVan(r,a,start){
+  const naam=`<b>${esc(r.naam||fmtCode(r.c))}</b>${alleKlassen()?` <span class="hint">${esc(r.kl)}</span>`:''}`,L=[];
+  a.sessies.forEach(x=>{const n=x.g+x.f,sets=Object.keys(x.sets||{});
+    L.push({t:x.start,kl:'s',h:`${naam} <span class="wn">· ${tijdstip(x.start)}${x.lopend?' · <b style="color:var(--grn)">nu bezig</b>':x.eind?'–'+uurMin(x.eind):''}${x.gestopt?' · ⏹ gestopt':''}</span><br>
+      ${Math.round((x.a||0)/60)} min actief · ${n} vragen${n?` · ${Math.round(x.g/n*100)}% goed`:''}${(x.herst||[]).length?` · 🔁 ${x.herst.length} hersteld`:''}${x.hints?` · 💡 ${x.hints}`:''}${x.snel?` · ⚡ ${x.snel} snel`:''}
+      ${sets.length?'<br>'+sets.map(k=>`<span class="pchip">${esc(setKort(k))} ${x.sets[k].g}✓ ${x.sets[k].f}✗</span>`).join(''):''}${(x.klaar||[]).length?`<br>✅ beheerst: ${x.klaar.map(k=>esc(setKort(k))).join(', ')}`:''}`})});
+  a.toets.forEach(x=>L.push({t:x.t,kl:'t',h:`${naam} <span class="wn">· ${tijdstip(x.t)}</span><br>📚 ${esc((OEFENSETS[x.k]||{}).titel||x.k)}: <b>${x.g}/${x.n}</b> (${pct(x.g,x.n)}%)`}));
+  Object.values(r.S&&r.S.meldingen||{}).filter(m=>m&&m.t>=start).forEach(m=>L.push({t:m.t,kl:'m',h:`${naam} <span class="wn">· ${tijdstip(m.t)}</span><br>⚠️ meldde een vraag: ${esc(itemNaam(m.k,m.id))}${m.afg?' <span class="hint">(afgehandeld)</span>':''}`}));
+  // dagen met vragen maar zonder sessie (van vóór de sessie-registratie)
+  const sesDagen=new Set(a.sessies.map(x=>dagKey(new Date(x.start))));
+  dagenIn(start).forEach(d=>{const x=((r.S||{}).dagen||{})[d];if(x&&x.g+x.f&&!sesDagen.has(d)){const t=((r.S||{}).tijd||{})[d]||{};
+    L.push({t:new Date(d+'T12:00').getTime(),kl:'d',h:`${naam} <span class="wn">· ${new Date(d+'T12:00').toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})} (hele dag)</span><br>${x.g+x.f} vragen · ${pct(x.g,x.g+x.f)}% goed${t.a?` · ${Math.round(t.a/60)} min actief`:''}`})}});
+  return L;
+}
+/* ── 'Over alles': wat deed deze leerling de afgelopen 30 dagen, over alle hoofdstukken heen ── */
+function overAllesBlok(c){
+  const r={c,naam:NAMEN[c]||'',kl:(KLASSEN[klasVan(c)]||{}).naam||'',S:DATA[c]};if(!r.S)return '';
+  const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-29);const start=d.getTime(),a=activiteitVan(r,start),n=a.g+a.f;
+  const week=activiteitVan(r,periodeStartN(7));
+  const pars=Object.entries(r.S.par||{}).map(([k,P])=>{const D=OEFENSETS[k];if(!D||!D.sets)return null;let g=0,f=0,l=0;Object.values(P.vragen||{}).forEach(v=>{g+=v.g||0;f+=v.f||0;l=Math.max(l,v.l||0)});
+    const kl=D.sets.filter(st=>P.sets&&P.sets[st.id]&&P.sets[st.id].klaar).length,herh=D.sets.filter(st=>P.sets&&P.sets[st.id]&&P.sets[st.id].herh).length;return g+f?{k,g,f,l,kl,n:D.sets.length,herh}:null}).filter(Boolean).sort((x,y)=>y.l-x.l);
+  const toetsen=Object.entries(r.S.toetsen||{}).map(([k,L])=>({k,L:L||[]})).filter(x=>x.L.length);
+  const f=feedVan(r,a,start).sort((p,q)=>q.t-p.t);
+  return `<div style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0 14px;background:#ffffff05">
+    <b>📋 Over alles</b> <span class="hint">(alle hoofdstukken)</span>
+    <p style="margin:6px 0">Afgelopen 7 dagen: <b>${minuten(week.min)} min</b> actief · ${week.g+week.f} vragen${week.g+week.f?` (${pct(week.g,week.g+week.f)}% goed)`:''}<br>Afgelopen 30 dagen: <b>${minuten(a.min)} min</b> · ${n} vragen${n?` (${pct(a.g,n)}% goed)`:''} · ${a.klaar.length} ${a.klaar.length===1?'set':'sets'} nieuw beheerst</p>
+    ${pars.length?`<table style="font-size:.9rem;margin-top:4px"><tr><th>Paragraaf</th><th>Beheerst</th><th class="n">✓</th><th class="n">✗</th><th>Laatst</th></tr>${pars.map(x=>`<tr><td>${esc(OEFENSETS[x.k].titel)}</td><td><span class="chip ${x.kl===x.n?'c-klaar':x.herh?'c-herh':x.kl?'c-bezig':'c-niet'}">${x.kl}/${x.n}${x.herh?' · ↻':''}</span></td><td class="n">${x.g}</td><td class="n">${x.f}</td><td>${geleden(x.l)}</td></tr>`).join('')}</table>`:'<p class="hint">Nog nergens aan gewerkt.</p>'}
+    ${toetsen.length?`<p style="margin:8px 0 2px"><b>Toetsen</b></p>${toetsen.map(x=>{const L=x.L[x.L.length-1];return `${esc(OEFENSETS[x.k]?OEFENSETS[x.k].titel:x.k)}: ${x.L.length}× · laatste ${pctChip(pct(L.g,L.n))} · beste ${pctChip(Math.max(...x.L.map(y=>pct(y.g,y.n))))}`}).join('<br>')}`:''}
+    <details style="margin-top:8px"${f.length?' open':''}><summary><b>Tijdlijn</b> <span class="hint">(30 dagen, nieuwste eerst)</span></summary>${f.length?`<ul class="feed">${f.slice(0,8).map(y=>`<li class="${y.kl}">${y.h}</li>`).join('')}</ul>${f.length>8?`<button class="ghost klein" data-heel="${c}">Toon alles (${f.length}) →</button>`:''}`:'<p class="hint">Geen activiteit in de afgelopen 30 dagen.</p>'}</details>
+  </div>`;
+}
+function periodeStartN(n){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(n-1));return d.getTime()}
+function koppelOverAlles(el){el.querySelectorAll('[data-heel]').forEach(b=>b.onclick=()=>{SEL=b.dataset.heel;$('selPar').value='__act';$('selPeriode').value='30';localStorage.setItem('oefenen-docent:par','__act');teken()})}
+function tekenActiviteit(){
+  const start=periodeStart(),R=rijen(),V=zichtbaar(R),pn={1:'vandaag',7:'de afgelopen 7 dagen',30:'de afgelopen 30 dagen'}[$('selPeriode').value];
+  $('thd').innerHTML=`<tr><th>Leerling</th><th class="n">Actief</th><th class="n">Vragen</th><th class="n">Goed</th><th>Waaraan gewerkt</th><th>Nieuw beheerst</th><th>Toetsen</th><th class="n" title="hints gebruikt">💡</th><th class="n" title="heel snel aangeklikt">⚡</th><th class="n" title="meldingen">⚠️</th><th>Laatst actief</th></tr>`;
+  if(!R.length){$('tb').innerHTML=`<tr><td colspan="11" class="empty">${$('selKlas').value?'Nog geen leerlingen.':'Maak eerst een klas aan.'}</td></tr>`;$('detail').innerHTML='<h2>Leerling</h2>';$('klasinfo').innerHTML='<h2>Klas</h2>';return}
+  const A=V.map(r=>({r,a:activiteitVan(r,start)}));
+  const actief=A.filter(x=>x.a.min>=30||x.a.g+x.a.f>0||x.a.toets.length).sort((x,y)=>y.a.min-x.a.min||(y.a.g+y.a.f)-(x.a.g+x.a.f));
+  const stil=A.filter(x=>!actief.includes(x));
+  $('tb').innerHTML=actief.map(({r,a})=>{const n=a.g+a.f,L=a.toets[a.toets.length-1];
+    return `<tr data-c="${r.c}" class="${SEL===r.c?'sel':''}"><td>${esc(r.naam)||'<span class="hint">(geen naam)</span>'}${alleKlassen()?` <span class="hint">${esc(r.kl)}</span>`:''}${planChip(r.S)}</td>
+      <td class="n"><b>${minuten(a.min)}</b> min</td><td class="n">${n}</td><td class="n">${n?pctChip(pct(a.g,n)):'–'}</td>
+      <td>${[...a.pars].map(k=>`<span class="pchip">${esc(parKort(k))}</span>`).join('')||'<span class="hint">–</span>'}</td>
+      <td>${a.klaar.length?a.klaar.map(k=>`<span class="chip c-klaar">${esc(setKort(k))}</span>`).join(' '):'<span class="hint">–</span>'}</td>
+      <td>${a.toets.length?`${a.toets.length}× · laatste ${pctChip(pct(L.g,L.n))}`:'<span class="hint">–</span>'}</td>
+      <td class="n">${a.h||''}</td><td class="n">${a.s?(n>=10&&a.s/n>=0.3?`<b style="color:var(--red)">${a.s}</b>`:a.s):''}</td><td class="n">${a.meld||''}</td><td>${geleden(a.laatst)}</td></tr>`}).join('')
+    +(stil.length?`<tr><td colspan="11" style="padding:10px 8px"><span class="hint">Niet actief ${pn} (${stil.length}):</span> ${stil.map(({r})=>`<span class="chip c-niet" data-stil="${r.c}" style="cursor:pointer">${esc(r.naam||fmtCode(r.c))}${alleKlassen()?' · '+esc(r.kl):''}</span>`).join(' ')}</td></tr>`:'')
+    +verborgenRij(R,V,11);
+  [...$('tb').querySelectorAll('tr[data-c]')].forEach(tr=>tr.onclick=()=>{SEL=tr.dataset.c;teken()});
+  [...$('tb').querySelectorAll('[data-stil]')].forEach(c=>c.onclick=e=>{e.stopPropagation();SEL=c.dataset.stil;teken()});
+  // tijdlijn van iedereen
+  const feed=A.flatMap(({r,a})=>feedVan(r,a,start)).sort((x,y)=>y.t-x.t);
+  const tot=A.reduce((t,{a})=>({min:t.min+a.min,n:t.n+a.g+a.f,g:t.g+a.g,k:t.k+a.klaar.length}),{min:0,n:0,g:0,k:0});
+  $('klasinfo').innerHTML=`<h2>${esc(klasNaam())} · ${pn}</h2>${meldingenBlok()}
+    <p><b>${actief.length}</b> van ${V.length} leerlingen actief · samen <b>${minuten(tot.min)} min</b> · ${tot.n} vragen${tot.n?` (${pct(tot.g,tot.n)}% goed)`:''} · ${tot.k} ${tot.k===1?'set':'sets'} nieuw beheerst</p>
+    <p style="margin:12px 0 0"><b>Tijdlijn</b> <span class="hint">(nieuwste eerst)</span></p>
+    ${feed.length?`<ul class="feed">${feed.slice(0,120).map(x=>`<li class="${x.kl}">${x.h}</li>`).join('')}</ul>${feed.length>120?`<p class="hint">… en nog ${feed.length-120} oudere acties.</p>`:''}`:'<p class="hint">Geen activiteit in deze periode.</p>'}`;
+  koppelMeldingen($('klasinfo'));
+  // detail: één leerling
+  const el=$('detail'),x=A.find(y=>y.r.c===SEL);
+  if(!x){el.innerHTML='<h2>Leerling</h2><p class="hint">Klik op een leerling voor zijn of haar tijdlijn.</p>';return}
+  const f=feedVan(x.r,x.a,start).sort((p,q)=>q.t-p.t);
+  el.innerHTML=`<h2>${esc(x.r.naam||'(geen naam)')} <span class="code hint">${fmtCode(x.r.c)}</span></h2>${planBlok(x.r.S||{})}
+    <p>${pn[0].toUpperCase()+pn.slice(1)}: <b>${minuten(x.a.min)} min</b> actief · ${x.a.g+x.a.f} vragen${x.a.g+x.a.f?` (${pct(x.a.g,x.a.g+x.a.f)}% goed)`:''}</p>
+    ${f.length?`<ul class="feed">${f.map(y=>`<li class="${y.kl}">${y.h}</li>`).join('')}</ul>`:'<p class="hint">Geen activiteit in deze periode.</p>'}
+    ${x.r.S?tijdBlok(x.r.S):''}
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="klein" id="dPlan">📌 Bijspijkerplan</button></div>`;
+  $('dPlan').onclick=()=>planDialoog(x.r.c);
+}
+
+/* ── toets-weergave ── */
+const pct=(g,n)=>n?Math.round(g/n*100):0;
+const pctChip=p=>p==null?'<span class="chip c-niet">–</span>':`<span class="chip ${p>=80?'c-klaar':p>=55?'c-bezig':'c-herh'}">${p}%</span>`;
+function toetsDelen(def){return def.delen.map(d=>({k:d.par,naam:OEFENSETS[d.par].titel.split(' ')[0]})).concat([{k:'combi',naam:'Gecomb.'}])}
+function tekenToets(pk,def){
+  const delen=toetsDelen(def);
+  $('thd').innerHTML=`<tr><th>Leerling</th><th>Code</th><th class="n">Pogingen</th><th>Laatste</th><th>Beste</th>${delen.map(d=>`<th>${esc(d.naam)}</th>`).join('')}<th>Laatst gemaakt</th></tr>`;
+  const R=rijen(),V=zichtbaar(R);
+  if(!R.length){$('tb').innerHTML=`<tr><td colspan="${delen.length+6}" class="empty">Nog geen leerlingen.</td></tr>`;tekenToetsKlas();return}
+  $('tb').innerHTML=V.map(r=>{const T=(r.S&&r.S.toetsen&&r.S.toetsen[pk])||[];const L=T[T.length-1];
+    const beste=T.length?Math.max(...T.map(x=>pct(x.g,x.n))):null;
+    return `<tr data-c="${r.c}" class="${SEL===r.c?'sel':''}"><td>${esc(r.naam)||'<span class="hint">(geen naam)</span>'}</td><td class="code">${fmtCode(r.c)}</td><td class="n">${T.length}</td><td>${L?pctChip(pct(L.g,L.n))+` <span class="gf">${L.g}/${L.n}</span>`:pctChip(null)}</td><td>${pctChip(beste)}</td>${delen.map(d=>`<td>${L&&L.per&&L.per[d.k]?pctChip(pct(L.per[d.k].g,L.per[d.k].n)):pctChip(null)}</td>`).join('')}<td>${L?geleden(L.t):'<span class="hint">nooit</span>'}</td></tr>`}).join('')+verborgenRij(R,V,delen.length+6);
+  [...$('tb').querySelectorAll('tr[data-c]')].forEach(tr=>tr.onclick=()=>{SEL=tr.dataset.c;teken()});
+  tekenToetsDetail();tekenToetsKlas();
+}
+function tekenToetsDetail(){
+  const el=$('detail'),pk=$('selPar').value,def=OEFENSETS[pk];
+  if(!SEL||!klasCodes()[SEL]){el.innerHTML='<h2>Leerling</h2><p class="hint">Klik op een leerling in de tabel voor details.</p>';return}
+  const T=((DATA[SEL]||{}).toetsen||{})[pk]||[],delen=toetsDelen(def);
+  let h=`<h2>${esc(NAMEN[SEL]||'(geen naam)')} <span class="code hint">${fmtCode(SEL)}</span></h2>`;
+  h+=overAllesBlok(SEL)+`<p style="margin:14px 0 6px;font-size:1.05rem"><b>${esc(def.titel)}</b></p>`;
+  if(!T.length){el.innerHTML=h+'<p class="hint">Heeft deze toets nog niet gemaakt.</p>';koppelOverAlles(el);return}
+  h+=`<table style="font-size:.92rem"><tr><th>Datum</th><th>Score</th>${delen.map(d=>`<th>${esc(d.naam)}</th>`).join('')}</tr>`+T.slice().reverse().map(x=>`<tr><td>${new Date(x.t).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td><td>${pctChip(pct(x.g,x.n))} <span class="gf">${x.g}/${x.n}</span></td>${delen.map(d=>`<td>${x.per&&x.per[d.k]?`<span class="gf">${x.per[d.k].g}/${x.per[d.k].n}</span>`:'–'}</td>`).join('')}</tr>`).join('')+'</table>';
+  el.innerHTML=h;koppelOverAlles(el);
+}
+function tekenToetsKlas(){
+  const el=$('klasinfo'),pk=$('selPar').value,def=OEFENSETS[pk],R=rijen(),delen=toetsDelen(def);
+  if(!R.length){el.innerHTML='<h2>Klas</h2><p class="hint">–</p>';return}
+  const L=R.map(r=>{const T=(r.S&&r.S.toetsen&&r.S.toetsen[pk])||[];return T[T.length-1]}).filter(Boolean);
+  const som={};L.forEach(x=>Object.entries(x.per||{}).forEach(([k,v])=>{const t=som[k]=som[k]||{g:0,n:0};t.g+=v.g;t.n+=v.n}));
+  const tot=L.reduce((a,x)=>({g:a.g+x.g,n:a.n+x.n}),{g:0,n:0});
+  el.innerHTML=`<h2>${esc(klasNaam())}</h2>${meldingenBlok()}<p>${L.length} van ${R.length} leerlingen hebben de toets gemaakt${L.length?` · gemiddeld (laatste poging) ${pct(tot.g,tot.n)}%`:''}</p>
+    ${L.length?`<table style="font-size:.95rem">${delen.map(d=>`<tr><td>${esc(d.k==='combi'?'Gecombineerde opgaven':OEFENSETS[d.k].titel)}</td><td class="n">${som[d.k]?pctChip(pct(som[d.k].g,som[d.k].n)):pctChip(null)}</td></tr>`).join('')}</table><p class="hint">Gemiddeld percentage goed per onderdeel, laatste poging per leerling.</p>`:''}`;
+  koppelMeldingen(el);
+}
+
+/* ── printen en exporteren ── */
+$('btnPrint').onclick=()=>{
+  $('print').innerHTML=rijen().map(r=>`<div class="strook">${esc(r.naam)||'&nbsp;'} · ${esc(r.kl)}<br>Ga naar <u>storchart.github.io/oefenen.html</u><br>Jouw code: <b>${fmtCode(r.c)}</b></div>`).join('');
+  print();
+};
+$('btnCsv').onclick=()=>{
+  const pk=$('selPar').value,def=OEFENSETS[pk];
+  if(pk==='__act'){const start=periodeStart(),kop=['naam','klas','code','actieve min','vragen','% goed','paragrafen','nieuw beheerst','toetsen','hints','snel','meldingen','laatst actief'];
+    const regels=rijen().map(r=>{const a=activiteitVan(r,start),n=a.g+a.f;return [r.naam,r.kl,fmtCode(r.c),minuten(a.min),n,n?pct(a.g,n):'',[...a.pars].map(parKort).join(' '),a.klaar.map(setKort).join(', '),a.toets.length,a.h,a.s,a.meld,r.S&&r.S.laatst?new Date(r.S.laatst).toLocaleString('nl-NL'):'']});
+    const csv='\ufeff'+[kop,...regels].map(rr=>rr.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='activiteit-'+klasNaam().replace(/[^\w-]+/g,'_')+'-'+$('selPeriode').value+'d.csv';a.click();return}
+  if(def.type==='toets'){const delen=toetsDelen(def);const kop=['naam','code','pogingen','laatste %','beste %',...delen.map(d=>d.naam+' %'),'laatst gemaakt'];
+    const regels=rijen().map(r=>{const T=(r.S&&r.S.toetsen&&r.S.toetsen[pk])||[];const L=T[T.length-1];return [r.naam,fmtCode(r.c),T.length,L?pct(L.g,L.n):'',T.length?Math.max(...T.map(x=>pct(x.g,x.n))):'',...delen.map(d=>L&&L.per&&L.per[d.k]?pct(L.per[d.k].g,L.per[d.k].n):''),L?new Date(L.t).toLocaleString('nl-NL'):'']});
+    const csv='\ufeff'+[kop,...regels].map(rr=>rr.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='toets-'+klasNaam().replace(/[^\w-]+/g,'_')+'.csv';a.click();return}
+  const kop=['naam','code',...def.sets.flatMap(s=>[s.naam+' status',s.naam+' goed',s.naam+' fout']),'dagen geoefend','actieve min (7 d)','actieve min (totaal)','pauzes','laatst actief'];
+  const regels=rijen().map(r=>{const P=r.S&&r.S.par&&r.S.par[pk];
+    return [r.naam,fmtCode(r.c),...def.sets.flatMap(s=>{const x=P&&P.sets&&P.sets[s.id];return [setStatus(x)[1],x?x.g:0,x?x.f:0]}),r.S?Object.keys(r.S.dagen||{}).length:0,minuten(actief7(r.S)),minuten(Object.values((r.S&&r.S.tijd)||{}).reduce((t,x)=>t+(x.a||0),0)),r.S?r.S.pauzes||0:0,r.S&&r.S.laatst?new Date(r.S.laatst).toLocaleString('nl-NL'):'']});
+  const csv='﻿'+[kop,...regels].map(rr=>rr.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='oefenen-'+klasNaam().replace(/[^\w-]+/g,'_')+'.csv';a.click();
+};
+setInterval(()=>{if(!$('dash').hidden)teken()},60000);
+</script>
+</body>
+</html>
