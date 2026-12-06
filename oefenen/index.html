@@ -475,6 +475,8 @@ async function login(code,stil){
       const r=await fb.get(fb.ref(db,'oefenen/voortgang/'+code));remote=r.val();
     }catch(e){console.warn(e);$('btnLogin').disabled=false;$('loginFout').textContent='Geen verbinding met de server. Probeer het opnieuw.';if(stil)toon('login');return}
   }else if(!lokaal){$('btnLogin').disabled=false;$('loginFout').textContent='Geen verbinding met de server. Probeer het later opnieuw.';return}
+  // docent heeft de voortgang gewist (tijdstempel 'gewist'): een oudere lokale kopie niet terugzetten
+  if(lokaal&&remote&&remote.gewist&&lokaal.gewist!==remote.gewist){lokaal=null;try{localStorage.removeItem('oefenen:'+code)}catch(e){}}
   OPDRACHT=remote&&remote.opdracht||null;UIT=remote&&remote.uit||{};
   CODE=code;S=normaliseer((lokaal&&(!remote||(lokaal.laatst||0)>(remote.laatst||0)))?lokaal:remote);
   luisterExtern();
@@ -489,6 +491,18 @@ function luisterExtern(){
   afmelden.forEach(f=>{try{f()}catch(e){}});afmelden=[];if(!db||!fb.onValue)return;
   afmelden.push(fb.onValue(fb.ref(db,'oefenen/voortgang/'+CODE+'/opdracht'),x=>{OPDRACHT=x.val();if($('menu').classList.contains('aan'))tekenMenuExtra()}));
   afmelden.push(fb.onValue(fb.ref(db,'oefenen/voortgang/'+CODE+'/uit'),x=>{UIT=x.val()||{}}));
+  afmelden.push(fb.onValue(fb.ref(db,'oefenen/voortgang/'+CODE+'/gewist'),x=>{const g=x.val();if(g&&S&&S.gewist!==g)voortgangGewist(g)}));
+}
+/* Docent wist de voortgang terwijl de pagina openstaat: alles lokaal leegmaken en ook eventuele
+   tussentijds teruggeschreven velden in Firebase weghalen (opdracht/uit/meldingen blijven staan). */
+function voortgangGewist(g){
+  clearTimeout(bewaarT);clearTimeout(tijdT);tijdT=null;clearInterval(toonPauze.t);
+  const oud=S||{},c=CODE;S=normaliseer({gewist:g});M=null;PK=null;laatsteActie=0;
+  try{localStorage.setItem('oefenen:'+c,JSON.stringify(S))}catch(e){}
+  const upd={};Object.keys(oud).forEach(k=>{if(!EXTERN.includes(k))upd[k]=null});Object.assign(upd,S);
+  if(db)fb.update(fb.ref(db,'oefenen/voortgang/'+c),upd).catch(e=>console.warn(e));
+  toonMenu();
+  melding('🔄','Je begint opnieuw','Je docent heeft je voortgang gewist. Je code blijft hetzelfde.',[['Oké']]);
 }
 $('btnLogin').onclick=()=>login($('inCode').value);
 $('inCode').addEventListener('keydown',e=>{if(e.key==='Enter')login($('inCode').value)});

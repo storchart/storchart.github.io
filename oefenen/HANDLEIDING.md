@@ -143,6 +143,7 @@ Extra: `sigZelf: true` (leerling bepaalt zelf de significante cijfers, met `sigU
 
 Doel van de site: vooral leerlingen met een achterstand of die moeite hebben met natuurkunde. Daarom: Stoppen-overzicht en "Vorige keer", "Ga verder", Mijn overzicht, leespauze (geen slot), hints, valkuil-feedback, snel-klik-melding, foute vraag melden, misvattingen per klas, bijspijkerplan per leerling. (Meer details in LEESMIJ op OneDrive, `Website/Dashboard docent/`.)
 Data die de docent schrijft (opdracht, uit) en meldingen staan in `voortgang/<code>` maar **niet** in `S`; `bewaar()` gebruikt daarom `update()`.
+**Voortgang wissen (per leerling, 6 dec 2026):** het dashboard doet géén `remove()`, maar overschrijft `voortgang/<code>` met `{gewist: tijdstempel}` plus de bestaande `opdracht`, `meldingen` en `uit`. De leerlingpagina gooit bij inloggen een lokale kopie weg als `gewist` afwijkt, en luistert live naar `gewist` (pagina open → alles leeg, melding "Je begint opnieuw"). Zonder dat tijdstempel zou de lokale kopie op de laptop van de leerling de oude voortgang terugzetten. Wissen per klas (codes behouden) bestaat bewust niet.
 
 ## 6. Werkafspraken met Sjoerd
 

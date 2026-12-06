@@ -51,7 +51,7 @@ Hoe je iets bouwt staat in de handleidingen per onderdeel (zie onderaan). Privé
 - **"Heel hoofdstuk" = toets:** vaste gemengde reeks, aan het eind overzicht per paragraaf.
 - **Nooit "examenniveau" of "examen"** in teksten voor leerlingen of in het dashboard.
 - **Algemene vaardigheden** als aparte sets; havo-versie zonder sos-cas-toa en zonder "rechte lijn maken".
-- **Dashboard:** alle VWO- en HAVO-leerlingen erin, nooit-actieve leerlingen verbergen, klas verwijderen kan, **actieve minuten per dag** per leerling (echt bezig, niet alleen laptop open).
+- **Dashboard:** alle VWO- en HAVO-leerlingen erin, nooit-actieve leerlingen verbergen, klas verwijderen kan, voortgang wissen kan **alleen per leerling** (code, bijspijkerplan, meldingen en uitgezette sets blijven; besloten 6 dec 2026), **actieve minuten per dag** per leerling (echt bezig, niet alleen laptop open).
 - **Stoppen-knop** met overzicht: tijd vandaag en recente dagen, waar de leerling gegroeid is, waar hij op moet letten, en aanmoediging om terug te komen.
 - **Stofkeuzes per hoofdstuk:** zie `oefenen/HANDLEIDING.md` (bijv. H14 zonder magnitudes; H5 alleen hele halveringstijden, geen geigerteller).
 

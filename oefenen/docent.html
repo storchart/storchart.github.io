@@ -412,7 +412,7 @@ function tekenDetail(){
   const pk=$('selPar').value,def=OEFENSETS[pk],S=DATA[SEL],P=S&&S.par&&S.par[pk];
   let h=`<h2>${esc(NAMEN[SEL]||'(geen naam)')} <span class="code hint">${fmtCode(SEL)}</span></h2>`;
   if(!S){el.innerHTML=h+'<p class="hint">Heeft nog niet ingelogd.</p>'+knoppen();koppel();return}
-  h+=`<p class="hint">Laatst actief: ${geleden(S.laatst)} · ${Object.keys(S.dagen||{}).length} dagen geoefend${S.pauzeTot>Date.now()?' · <b style="color:var(--org)">nu in pauze</b>':''}</p>`;
+  h+=`<p class="hint">Laatst actief: ${geleden(S.laatst)} · ${Object.keys(S.dagen||{}).length} dagen geoefend${S.gewist?' · voortgang gewist '+geleden(S.gewist):''}${S.pauzeTot>Date.now()?' · <b style="color:var(--org)">nu in pauze</b>':''}</p>`;
   h+=planBlok(S)+overAllesBlok(SEL)+`<p style="margin:14px 0 6px;font-size:1.05rem"><b>${esc(def.titel)}</b></p>`;
   if(P){h+='<table style="margin-top:12px;font-size:.95rem"><tr><th>Set</th><th>Status</th><th class="n">✓</th><th class="n">✗</th><th class="n">Nu op rij</th><th class="n">Beste reeks</th></tr>'+def.sets.map(s=>{const x=(P.sets||{})[s.id]||{};const [kl,t]=setStatus(x);return `<tr><td>${s.ic} ${esc(s.naam)}</td><td><span class="chip ${kl}">${t}</span></td><td class="n">${x.g||0}</td><td class="n">${x.f||0}</td><td class="n">${x.streak||0}</td><td class="n">${x.best||0}</td></tr>`}).join('')+'</table>';
     const lastig=Object.entries(P.vragen||{}).filter(([,v])=>v.f>0).sort((a,b)=>b[1].f-a[1].f||(a[1].g-b[1].g)).slice(0,6);
@@ -425,7 +425,21 @@ function tekenDetail(){
     const c=SEL,kid=klasVan(c);
     $('dPlan').onclick=()=>planDialoog(c);
     $('dNaam').onclick=async()=>{const n=prompt('Naam voor '+fmtCode(c),NAMEN[c]||'');if(n===null)return;NAMEN[c]=n.trim();await update(ref(db,`oefenen/docent/${SL}/klassen/${kid}/codes/${c}`),{n:n.trim()?await versleutel(n.trim()):null});teken()};
-    $('dWis').onclick=async()=>{if(!confirm(`Alle voortgang van ${NAMEN[c]||fmtCode(c)} wissen? Dit kan niet ongedaan worden gemaakt.`))return;await remove(ref(db,'oefenen/voortgang/'+c));if(Object.keys(UITD).length)await set(ref(db,'oefenen/voortgang/'+c+'/uit'),UITD)};
+    $('dWis').onclick=()=>{
+      melding(`<h2>Voortgang wissen?</h2>
+        <p>Alle voortgang van <b>${esc(NAMEN[c]||'(geen naam)')}</b> (code <b>${fmtCode(c)}</b>) wordt gewist: sets, scores, toetsen, tijd en activiteit. De code blijft geldig; de leerling begint opnieuw, ook op een apparaat waar de leerling nog ingelogd is.</p>
+        <p class="hint">Het bijspijkerplan, meldingen en uitgezette sets blijven staan. Dit kan niet ongedaan worden gemaakt.</p>
+        <div style="display:flex;gap:10px;margin-top:14px"><button id="mlOk" style="background:var(--red);border-color:var(--red);color:#fff">Voortgang wissen</button><button class="ghost" id="mlNee">Annuleren</button></div><p class="hint" id="mlInfo"></p>`);
+      $('mlNee').onclick=sluit;
+      $('mlOk').onclick=async()=>{$('mlOk').disabled=true;$('mlNee').disabled=true;
+        try{
+          /* geen remove(): de tijdstempel 'gewist' zorgt dat de leerlingpagina een oude lokale kopie weggooit */
+          const oud=(await get(ref(db,'oefenen/voortgang/'+c))).val()||{},nieuw={gewist:Date.now()};
+          ['opdracht','meldingen','uit'].forEach(k=>{if(oud[k]!=null)nieuw[k]=oud[k]});
+          if(!nieuw.uit&&Object.keys(UITD).length)nieuw.uit=UITD;
+          await set(ref(db,'oefenen/voortgang/'+c),nieuw);sluit();
+        }catch(e){console.warn(e);$('mlInfo').textContent='Er ging iets mis ('+(e.code||e.message)+'). Probeer het opnieuw.';$('mlNee').disabled=false}
+      }};
     $('dDel').onclick=async()=>{if(!confirm(`Code ${fmtCode(c)} (${NAMEN[c]||'geen naam'}) en alle voortgang verwijderen? De leerling kan daarna niet meer inloggen.`))return;
       await remove(ref(db,'oefenen/voortgang/'+c));await remove(ref(db,`oefenen/docent/${SL}/klassen/${kid}/codes/${c}`));await remove(ref(db,'oefenen/codes/'+c));SEL=null};
   }
