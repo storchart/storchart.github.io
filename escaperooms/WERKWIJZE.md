@@ -78,6 +78,7 @@ Per escape room:
 | H4 | H5 Radioactiviteit §5.1–5.5 | Lab Lockdown | `lab-lockdown` | 40 min | Klaar in de helft van de tijd; blijft zo |
 | V5 | H8 Energie §8.1–8.3 | De Vrije Val | `vrije-val` | 40 min | |
 | V6 | H14 Astrofysica §14.1–14.2 | Roodverschuiving | `roodverschuiving` | 30 min (max. 1000 punten) | Eerst 25 min: met 10 opdrachten en BiNaS was niemand op tijd klaar; op 6 dec 2026 naar 30 min |
+| V5 | H8 Energie §8.1–8.5, nadruk §8.4–8.5 | Black-out | `black-out` | 30 min, 11 opdrachten, 3 hints van +1 min (max. 1075 punten) | Nieuw (6 dec 2026); BiNaS tabel 28B (stookwaarden) |
 
 ## Vervallen (niet terugbrengen)
 

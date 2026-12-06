@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escape room Black-out</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VWO 5 · H8 Energie · nadruk §8.4 Vermogen en §8.5 Rendement en chemische energie
+   Verhaal: storm, het windpark valt stil; het team zit vast op transformatorplatform W-5.
+   Drie systemen herstarten (turbinehal, vermogensregeling, rendementsmeter), daarna de herstart. */
+:root{color-scheme:dark;--bg:#0d1117;--ink:#e6edf3;--mute:#9aa7b4;--night:#07131f;--red:#ff6b6b;--steel:#58a6ff;--yel:#f2cc60;--ok:#3fb950;--panel:#161b22;--line:#30363d;--volt:#39c5bb}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Audiowide,Figtree,sans-serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(26px,4.4vw,44px)}
+h2{font-size:clamp(20px,2.6vw,28px)}
+h3{font-size:18px}
+.band{padding:clamp(16px,2.4vw,28px) max(4vw,16px)}
+header.band{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;background:linear-gradient(90deg,#07131f,#0f2a3a 60%,#1e6f6a);color:#fff;border-bottom:3px solid var(--yel)}
+header p{margin:6px 0 0;font-weight:600;opacity:.92}
+.meters{display:flex;gap:12px;flex-wrap:wrap}
+.meter{background:rgba(255,255,255,.1);border-radius:10px;padding:6px 14px;text-align:right}
+.meter b{display:block;font:400 clamp(26px,4vw,38px)/1.1 Audiowide,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter span{font-size:13px;font-weight:600}
+.meter.late b{color:var(--yel)}
+.sky{background:var(--night);border-bottom:6px solid var(--volt)}
+.sky svg{display:block;width:100%;height:clamp(170px,26vw,280px)}
+.sky text{font:700 15px Figtree,sans-serif;fill:#fff;paint-order:stroke;stroke:#07131f;stroke-width:5px}
+.mk{cursor:pointer}
+.mk circle{stroke:#fff;stroke-width:4}
+.rot{transform-box:fill-box;transform-origin:center;animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding-top:18px;padding-bottom:0}
+.tab{font:700 16px Figtree,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:flex;gap:8px;align-items:center}
+.tab[aria-selected=true]{border-color:var(--volt);background:var(--volt);color:#07131f}
+.tab .dot{width:12px;height:12px;border-radius:50%;background:var(--yel);flex:none}
+.tab.done .dot{background:var(--ok)}
+.tab:disabled{opacity:.5;cursor:not-allowed}
+.intro{max-width:76ch;color:var(--mute);margin:0}
+.intro b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:16px;align-items:start}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:18px}
+.card.wide{grid-column:1/-1;max-width:860px}
+.card.solved{border-color:var(--ok)}
+.card h3{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.card h3 small{font:700 13px Figtree,sans-serif;color:var(--mute);white-space:nowrap}
+.card.solved h3 small{color:var(--ok)}
+.card p{margin:10px 0}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.ans label{font-weight:700}
+input,select{font:16px Figtree,sans-serif;min-height:44px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=text]{width:9em}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.btn{font:800 16px Figtree,sans-serif;min-height:44px;padding:8px 18px;border:0;border-radius:8px;background:var(--steel);color:#07131f;cursor:pointer}
+.btn.go{background:var(--yel);color:#07131f}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.rows{display:grid;gap:8px;margin-top:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.tog{display:flex;gap:6px}
+.tog button{font:800 16px Figtree,sans-serif;min-width:44px;min-height:44px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tog button[aria-pressed=true]{background:var(--volt);color:#07131f;border-color:var(--volt)}
+.msg{font-weight:700;min-height:1.5em;margin:8px 0 0}
+.msg.bad{color:var(--red)}
+.msg.good{color:var(--ok)}
+.hint{margin-top:10px;padding:10px 12px;border-left:4px solid var(--yel);background:var(--bg);border-radius:6px}
+.hb{margin-top:10px;font:600 14px Figtree,sans-serif;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;min-height:36px;padding:0}
+.hb:disabled{opacity:.5;cursor:not-allowed}
+.stap{display:inline-block;font:800 13px Figtree,sans-serif;background:var(--volt);color:#07131f;border-radius:6px;padding:1px 8px;margin-right:8px;vertical-align:middle}
+.fig svg{width:100%;max-width:560px;height:auto;display:block}
+.fig text{font:600 12px Figtree,sans-serif;fill:var(--ink)}
+.data{font-size:15px;color:var(--mute);margin:0}
+.gegevens{margin-top:14px;padding:10px 14px;border:2px dashed var(--line);border-radius:10px;font-size:15px;max-width:76ch}
+footer.band{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);margin-top:24px}
+.ov{position:fixed;inset:0;background:rgba(3,8,14,.82);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.ov.on{display:flex}
+.box{background:var(--panel);color:var(--ink);border-radius:16px;max-width:660px;width:100%;max-height:92%;overflow:auto;padding:clamp(18px,3vw,32px);border-top:10px solid var(--yel)}
+.box p{margin:12px 0}
+.box ul{padding-left:20px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.big{font:400 clamp(40px,8vw,64px)/1 Audiowide,sans-serif;color:var(--yel);margin:8px 0}
+.big small{font:700 18px Figtree,sans-serif;color:var(--mute)}
+tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
+@media(max-width:600px){.row{grid-template-columns:1fr}.meter{padding:4px 10px}}
+.final{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:#010409;color:#fff;padding:10px max(4vw,16px);font-size:16px}
+.final b{white-space:nowrap}
+.fbtn{font:700 15px Figtree,sans-serif;min-height:40px;padding:6px 14px;border-radius:8px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.tamp{color:#ff6b6b}
+.code{font:700 22px ui-monospace,Menlo,monospace;letter-spacing:.08em}
+.blink{animation:bl 1.2s infinite alternate}
+@keyframes bl{from{opacity:.25}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script src="../gedeeld/firebase-config.js"></script>
+<script src="../gedeeld/onderdelen.js"></script>
+</head>
+<body>
+<header class="band">
+  <div><h1>Black-out</h1><p>Escape room VWO 5 · H8 Energie · §8.1–8.5, nadruk op §8.4 en 8.5 · team <span id="tn">–</span></p></div>
+  <div class="meters">
+    <div class="meter" id="mt"><b id="clock">30:00</b><span>resterende tijd</span></div>
+    <div class="meter"><b id="hl">3</b><span>hints over</span></div>
+    <div class="meter"><b id="pts">0</b><span id="ptsl">punten</span></div>
+  </div>
+</header>
+<div class="final" id="final" hidden><span>Eindscore team <b id="fteam"></b>: <b id="fpts"></b> punten · controlecode <b id="fcode"></b> · klaar om <b id="ftime"></b><b id="ftamp" class="tamp" hidden> · LET OP: opgeslagen gegevens zijn aangepast</b></span><button type="button" class="fbtn" id="fshow">Eindscherm tonen</button></div>
+
+<div class="sky"><svg id="sky" viewBox="0 0 1000 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Windpark op zee met drie stilstaande turbines en een transformatorplatform"></svg></div>
+
+<nav class="band tabs" id="tabs" role="tablist"></nav>
+<main class="band" id="room"></main>
+
+<footer class="band"><span>Komma of punt mag; machten als 1,2e4 of 1,2·10^4. Typ alleen het getal, in de gevraagde eenheid. Gebruik g = 9,81 m/s².</span><span><button class="hb" id="tbtn" type="button">Docent</button></span></footer>
+
+<div class="ov" id="ovStart"><div class="box">
+  <h2>Windpark Noordzee, 21:47 uur</h2>
+  <p>Jullie zijn met een onderhoudsploeg op transformatorplatform <b>W-5</b>, 40 km uit de kust. Een zware storm legt het hele windpark stil: <b>black-out</b>. Het noodsysteem vergrendelt het platform en geeft de terugweg pas vrij als drie systemen opnieuw zijn opgestart. Daarna volgt de herstart van het park. Jullie hebben <b>30 minuten</b>.</p>
+  <ul>
+    <li>Drie systemen: de turbinehal (§8.1–8.3), de vermogensregeling (§8.4) en de rendementsmeter (§8.5). De volgorde kiezen jullie zelf.</li>
+    <li>Staan alle drie weer aan, dan gaat de herstart open: één laatste opdracht die gegevens uit de systemen combineert.</li>
+    <li>Een fout antwoord blokkeert die opdracht 20 seconden.</li>
+    <li>Jullie hebben 3 hints. Elke hint kost 1 minuut.</li>
+    <li>Punten: 50 per opgeloste opdracht, +25 als die in één keer goed is, tot 100 punten als je geen hints gebruikt (−25 per hint) en 5 punten per minuut dat je binnen de 30 minuten klaar bent. Je score staat rechtsboven en loopt langzaam af zolang de klok loopt.</li>
+    <li>Werk op papier mee: formule, invullen, uitkomst. <b>Je hebt BiNaS nodig:</b> stookwaarden zoek je zelf op.</li>
+  </ul>
+  <div class="ans"><label for="team">Teamnaam</label><input type="text" id="team" maxlength="30" style="width:14em"><button class="btn go" id="startb" type="button">Inloggen</button></div>
+  <div class="ans"><label for="lescode"><b>Lescode</b></label><input type="text" id="lescode" maxlength="20" autocomplete="off" style="width:10em;text-transform:uppercase" placeholder="van je docent"></div>
+  <p class="msg bad" id="smsg"></p>
+</div></div>
+
+<div class="ov" id="ovEnd"><div class="box">
+  <h2>De stroom is terug!</h2>
+  <p>Team <b id="et"></b> heeft het windpark opnieuw opgestart. De helikopter is onderweg.</p>
+  <div class="big" id="epts"></div>
+  <p id="esum"></p>
+  <p>Controlecode: <b class="code" id="ecode"></b> · klaar om <b id="eclock"></b></p>
+  <p class="msg bad" id="etamp" hidden>Let op: de opgeslagen gegevens op dit apparaat zijn aangepast. Deze score is niet betrouwbaar.</p>
+  <h3>Puntentelling</h3>
+  <table><thead><tr><th>Onderdeel</th><th>Berekening</th><th>Punten</th></tr></thead><tbody id="escore"></tbody></table>
+  <h3 style="margin-top:18px">Per opdracht</h3>
+  <table><thead><tr><th>Opdracht</th><th>Fout</th><th>Hint</th><th>Punten</th></tr></thead><tbody id="etab"></tbody></table>
+  <p class="data">Dit scherm komt steeds terug; je score blijft bewaard. Laat dit scherm aan je docent zien. Bespreek daarna de opdracht met de meeste foute pogingen.</p>
+  <button class="btn ghost" id="eclose" type="button">Sluiten</button>
+</div></div>
+
+<div class="ov" id="ovT"><div class="box">
+  <h2>Docent</h2>
+  <div id="tlock" class="ans"><label for="pin">Wachtwoord</label><input type="password" id="pin" autocomplete="off"><button class="btn" id="pinb" type="button">Open</button></div>
+  <div id="tbody" hidden></div>
+  <div class="ans"><button class="btn ghost" id="tclose" type="button">Sluiten</button></div>
+</div></div>
+
+<script>
+{
+const KEY='escape-black-out-v1', LIMIT=1800, PEN=60, MAXH=3, COOL=20000, NR=3;
+const A=JSON.parse(atob("==QfdNDMuADLy4iNzEzW6IiZiwSXzAjLwwiNwYzW6ICZzICLdJDMuADL14COzslOiM2MiwSXzAjLwwSNw4SMyslOiI2MiwSXwwyMsEDLyslOiE2MiwSXyAjLwwSMy4yNbpjIkJjIs01Mw4CMsQjLyMzW6IyYyICLdJDMuADLxcjL5slOiImMiwSXyAjLwwCO4QTMbpjIhJjIs01Mw4CMsIjL0MTMbpjIiFjIs0lIPJCLiokIsIyTiwiIKJyW6ISYxIye".split('').reverse().join('')));
+const ROOMS=[
+ {t:'Turbinehal',p:'§8.1–8.3',intro:'<b>§8.1–8.3 Energie en arbeid.</b> De turbinehal van de getijdencentrale naast het platform staat stil. Herstart hem met de twee opdrachten hieronder.',geg:'Gebruik g = 9,81 m s<sup>−2</sup>.'},
+ {t:'Vermogensregeling',p:'§8.4',intro:'<b>§8.4 Vermogen.</b> De vermogensregeling verdeelt de stroom van de turbines over het platform. Ze start pas weer als jullie de vier opdrachten hieronder goed hebben.',geg:'P = E/t = W/t · P = F·v · 1 kWh = 3,6·10<sup>6</sup> J'},
+ {t:'Rendementsmeter',p:'§8.5',intro:'<b>§8.5 Rendement en chemische energie.</b> Zonder wind draait het platform op de noodvoorziening: een dieselgenerator en een waterstofopslag met brandstofcel. De rendementsmeter moet opnieuw worden ingesteld.',geg:'<b>Zoek zelf op in BiNaS:</b> stookwaarden in tabel 28B.'},
+ {t:'Herstart',p:'§8.1–8.5',intro:'<b>Alles samen.</b> Het park kan weer opstarten, maar eerst moeten twee monteurs met de onderhoudslift naar de gondel van turbine 3 om de rem te ontgrendelen. Er is nog geen wind: de lift draait op de brandstofcel van de noodvoorziening.',geg:'<b>Gebruik</b> de gegevens van de onderhoudslift uit de <b>vermogensregeling</b> en het rendement van de brandstofcel uit de <b>rendementsmeter</b>. Stookwaarde: BiNaS tabel 28B.'}];
+const P=[
+ {id:'1a',r:0,ty:'jo',t:'Juist of onjuist?',q:'De turbinehal accepteert alleen de juiste combinatie.',rows:['Een kracht die loodrecht op de verplaatsing staat, verricht geen arbeid.','Bij elke energieomzetting gaat een deel van de energie verloren: het verdwijnt.','De oppervlakte onder een (F,s)-diagram is gelijk aan de arbeid van die kracht.','Als een turbine afremt, verricht de remkracht positieve arbeid op de turbine.'],h:'Twee stellingen zijn juist. Energie verdwijnt nooit: ze wordt omgezet, vaak in warmte. Arbeid is negatief als de kracht tegen de beweging in werkt.'},
+ {id:'1b',r:0,ty:'num',t:'Valpijp',q:'In de valpijp van de centrale valt een hoeveelheid water van <b>1,20 ton</b> over een hoogte van <b>85 m</b> naar beneden. Onderaan, vlak voor de turbine, is de snelheid van het water <b>38 m/s</b>. Bereken hoeveel warmte er door wrijving is ontstaan.',u:'kJ',l:'Q =',h:'Bovenaan heeft het water zwaarte-energie mgh (begin­snelheid 0). Onderaan is er kinetische energie ½mv². Het verschil is warmte. Massa in kg, antwoord in kJ.'},
+ {id:'2a',r:1,ty:'num',t:'Weekproductie',q:'Een turbine leverde vorige week <b>0,25 GWh</b> elektrische energie. Bereken het gemiddelde vermogen van de turbine in die week.',u:'kW',l:'P =',h:'0,25 GWh = 0,25·10<sup>6</sup> kWh. Een week heeft 7 × 24 = 168 uur. P = E/t met E in kWh en t in h geeft P in kW.'},
+ {id:'2b',r:1,ty:'num',t:'Onderhoudslift',q:'De onderhoudslift in de mast brengt een liftkooi met twee monteurs en gereedschap omhoog. De totale massa is <b>550 kg</b>. De lift gaat met een constante snelheid van <b>1,8 m/s</b> omhoog. Wrijving mag je verwaarlozen. Bereken het vermogen dat de liftmotor levert.',u:'kW',l:'P =',h:'Constante snelheid: de liftkracht is gelijk aan de zwaartekracht, F = mg. Daarna P = F·v. Antwoord in kW.'},
+ {id:'2c',r:1,ty:'num',fig:1,t:'Stormgrafiek',q:'Het diagram toont het vermogen van één turbine tijdens de storm, voordat hij werd stilgezet. Bepaal hoeveel elektrische energie de turbine in deze 6 uur heeft geleverd.',u:'GJ',l:'E =',h:'De energie is de oppervlakte onder het (P,t)-diagram. Met P in MW en t in h krijg je MWh. Reken om: 1 MWh = 3,6·10<sup>9</sup> J; 1 GJ = 10<sup>9</sup> J.'},
+ {id:'2d',r:1,ty:'num',t:'Reddingsboot',q:'De elektrische reddingsboot van het platform heeft een motor die maximaal <b>45 kW</b> aan de schroef levert. Voor de weerstandskracht van het water op de boot geldt F<sub>w</sub> = k·v<sup>2</sup> met k = <b>120 N s<sup>2</sup> m<sup>−2</sup></b>. Bereken de maximale snelheid van de boot.',u:'m/s',l:'v<sub>max</sub> =',h:'Bij de maximale snelheid is de motorkracht gelijk aan de weerstandskracht. Dan geldt P = F<sub>w</sub>·v = k·v<sup>2</sup>·v = k·v<sup>3</sup>. Neem de derdemachtswortel.'},
+ {id:'3a',r:2,ty:'sel',opts:['bewegingsenergie','elektrische energie','warmte','stralingsenergie (licht)'],t:'Nuttige energie',q:'Kies bij elk apparaat op het platform welke energievorm de <b>nuttige</b> energie is.',rows:['De cv-ketel in de verblijfsruimte','De generator in de gondel van een turbine','Een ledlamp in de controlekamer','De elektromotor van de reddingsboot'],h:'Vraag je af waarvóór je het apparaat gebruikt. Een generator zet bewegingsenergie om in …'},
+ {id:'3b',r:2,ty:'num',t:'Dieselgenerator',q:'De nood-dieselgenerator levert een elektrisch vermogen van <b>80 kW</b>. Het rendement is <b>38%</b>. Bereken hoeveel liter gasolie (diesel) de generator per uur verbruikt.',u:'L',l:'V =',h:'Nuttige energie in 1 uur: E = P·t met t = 3600 s. Toegevoerde energie: E<sub>in</sub> = E<sub>nuttig</sub>/η. Volume: V = E<sub>in</sub>/r<sub>v</sub> met r<sub>v</sub> van gasolie uit tabel 28B (in J m<sup>−3</sup>). 1 m<sup>3</sup> = 1000 L.'},
+ {id:'3c',r:2,ty:'num',wide:1,stap:1,t:'Waterstofketen',q:'Bij harde wind maakt het platform met overtollige windstroom waterstof (elektrolyse, rendement <b>70%</b>). Bij windstilte zet een brandstofcel de waterstof weer om in elektrische energie (rendement <b>55%</b>). Bereken het totale rendement van deze opslag: van windstroom naar windstroom.',u:'%',l:'η<sub>totaal</sub> =',h:'Bij twee omzettingen na elkaar vermenigvuldig je de rendementen: η = η<sub>1</sub>·η<sub>2</sub>.'},
+ {id:'3d',r:2,ty:'num',wide:1,stap:2,t:'Waterstofvoorraad',q:'De brandstofcel moet <b>1,0 MWh</b> elektrische energie leveren. Bereken hoeveel m<sup>3</sup> waterstof de brandstofcel daarvoor verbruikt. Ga uit van de stookwaarde bij T = 273 K en standaarddruk.',u:'m³',l:'V =',h:'1,0 MWh = 3,6·10<sup>9</sup> J is de nuttige energie. E<sub>in</sub> = E<sub>nuttig</sub>/0,55. V = E<sub>in</sub>/r<sub>v</sub> met r<sub>v</sub> van waterstof uit tabel 28B (in J m<sup>−3</sup>).'},
+ {id:'f',r:3,ty:'num',wide:1,t:'Naar de gondel',q:'De lift uit de vermogensregeling brengt de monteurs <b>120 m</b> omhoog naar de gondel, met dezelfde massa en snelheid als daar. De elektromotor van de lift heeft een rendement van <b>80%</b>. De stroom komt uit de brandstofcel uit de rendementsmeter. Bereken hoeveel liter waterstof de brandstofcel voor deze ene liftrit verbruikt.',u:'L',l:'V =',h:'Nuttige energie van de lift: P·t met t = 120/1,8 s (of direct mgh). Terugrekenen: eerst door 0,80 (motor), dan door 0,55 (brandstofcel). Dan V = E/r<sub>v</sub> met tabel 28B. Antwoord in liter.'}];
+
+let S={};
+const fresh=()=>({team:'',start:0,end:0,pen:0,hints:0,solved:{},wrong:{},hint:{},cool:{},room:0,inp:{}});
+const hsh=s=>{let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36).toUpperCase().padStart(7,'0').slice(-6)};
+const sig=x=>hsh(KEY+JSON.stringify([x.team,x.start,x.end,x.pen,x.hints,x.solved,x.wrong,x.hint]));
+const codeFor=(team,total)=>hsh(KEY+'|'+String(team).trim().toLowerCase()+'|'+total);
+const save=()=>{if(window.__PREVIEW)return;try{if(!S.tampered)S.sig=sig(S);localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const AKEY=KEY+'-archief';
+const getArch=()=>{try{return JSON.parse(localStorage.getItem(AKEY)||'[]')}catch(e){return []}};
+const toArch=()=>{try{const a=getArch(),t=score().total;a.push({team:S.team,total:t,code:codeFor(S.team,t),end:S.end,tamp:!!S.tampered});localStorage.setItem(AKEY,JSON.stringify(a))}catch(e){}};
+const load=()=>{try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.solved){if(x.start&&x.sig!==sig(x))x.tampered=true;return x}}catch(e){}return null};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const roomDone=r=>P.filter(p=>p.r===r).every(p=>S.solved[p.id]);
+const allDone=()=>[0,1,2].every(roomDone);
+const MAXPTS=P.length*75+100+LIMIT/60*5;
+
+function parseNum(s){
+  s=String(s).trim().replace(/\s+/g,'').replace(/−/g,'-').replace(/[a-zA-Z%³/]+$/,'').replace(/,/g,'.');
+  s=s.replace(/[·×x*]10\^?(-?\d+)$/i,'e$1');
+  if(!/^-?\d*\.?\d+(e-?\d+)?$/i.test(s))return NaN;
+  return Number(s);
+}
+
+let rnd=11;const R=()=>(rnd=(rnd*16807)%2147483647)/2147483647;
+const STARS=Array.from({length:60},()=>[R()*1000,R()*120,R()*1.3+.3]);
+function turbine(x,base,h,on){
+  const hx=x,hy=base-h;
+  const blade=a=>`<path d="M0,0 L-4,-6 L0,-58 L4,-6 Z" fill="#dfe6ee" transform="rotate(${a})"/>`;
+  return `<rect x="${x-3}" y="${hy}" width="6" height="${h}" fill="#cfd8e2"/><rect x="${x-7}" y="${hy-5}" width="16" height="10" rx="3" fill="#dfe6ee"/>
+   <g transform="translate(${hx},${hy})"><g class="${on?'rot':''}">${blade(0)}${blade(120)}${blade(240)}<circle r="5" fill="#fff"/></g></g>`;
+}
+function drawSky(){
+  const sv=$('sky'),fin=!!S.end,open=allDone();
+  const mks=[[150,118,'§8.1–8.3 Turbinehal',0],[400,118,'§8.4 Vermogensregeling',1],[650,118,'§8.5 Rendementsmeter',2],[880,108,'Herstart',3]];
+  sv.innerHTML=`<defs><linearGradient id="hz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030912"/><stop offset="1" stop-color="#0f2a3a"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3446"/><stop offset="1" stop-color="#051520"/></linearGradient></defs>
+   <rect width="1000" height="260" fill="url(#hz)"/>
+   ${STARS.map(([x,y,r])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" opacity=".6"/>`).join('')}
+   ${fin?'':'<path d="M720,0 L700,60 L716,60 L690,120 L740,48 L722,48 L745,0 Z" fill="#f2cc60" opacity=".55" class="blink"/>'}
+   <rect y="190" width="1000" height="70" fill="url(#sea)"/>
+   <path d="M0,194 q25,-6 50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0" stroke="#1e6f6a" stroke-width="2" fill="none"/>
+   ${turbine(150,194,120,roomDone(0)||fin)}${turbine(400,194,140,roomDone(1)||fin)}${turbine(650,194,120,roomDone(2)||fin)}
+   <rect x="820" y="160" width="120" height="34" fill="#3a4a5c"/><rect x="830" y="194" width="8" height="30" fill="#3a4a5c"/><rect x="922" y="194" width="8" height="30" fill="#3a4a5c"/>
+   ${[0,1,2,3,4].map(k=>`<rect x="${832+k*21}" y="168" width="12" height="9" fill="${fin?'#f2cc60':open?'#58a6ff':'#1b2632'}"/>`).join('')}
+   <text x="880" y="188" text-anchor="middle" style="font-size:12px">W-5</text>
+   ${mks.map(([x,y,l,r])=>{const d=r===3?fin:roomDone(r),lock=r===3&&!open;return `<g class="mk" data-r="${r}" tabindex="0" role="button" aria-label="${l}"><circle cx="${x}" cy="${y}" r="20" fill="${d?'var(--ok)':lock?'#6a7597':'var(--yel)'}"/>
+     ${d?`<path d="M${x-8},${y} l6,6 l11,-12" stroke="#fff" stroke-width="4" fill="none"/>`:`<rect x="${x-7}" y="${y-2}" width="14" height="11" rx="2" fill="#07131f"/><path d="M${x-4},${y-2} v-4 a4,4 0 0 1 8,0 v4" stroke="#07131f" stroke-width="2.5" fill="none"/>`}
+     <text x="${x}" y="${y+40}" text-anchor="middle">${l}</text></g>`}).join('')}`;
+  sv.querySelectorAll('.mk').forEach(g=>{const go=()=>{const r=+g.dataset.r;if(r===3&&!allDone()&&!window.__PREVIEW)return;S.room=r;save();render()};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')go()}});
+}
+
+function graph(){
+  const X=t=>60+t*62,Y=p=>240-p*80;
+  const pts=[[0,0],[2,2],[5,2],[6,0]];
+  let g='';
+  for(let t=0;t<=7;t++)g+=`<line x1="${X(t)}" y1="${Y(0)}" x2="${X(t)}" y2="${Y(2.5)}" stroke="var(--line)"/><text x="${X(t)}" y="${Y(0)+18}" text-anchor="middle">${t}</text>`;
+  for(let k=0;k<=5;k++){const p=k*0.5;g+=`<line x1="${X(0)}" y1="${Y(p)}" x2="${X(7)}" y2="${Y(p)}" stroke="var(--line)"/><text x="${X(0)-6}" y="${Y(p)+4}" text-anchor="end">${String(p).replace('.',',')}</text>`}
+  return `<div class="fig"><svg viewBox="0 0 560 280" role="img" aria-label="Vermogen van de turbine tegen de tijd: van 0 tot 2,0 MW in 2 uur, 3 uur constant 2,0 MW, daarna in 1 uur terug naar 0">${g}
+   <line x1="${X(0)}" y1="${Y(0)}" x2="${X(7)}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="2"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(2.5)}" stroke="var(--ink)" stroke-width="2"/>
+   <polyline points="${pts.map(([t,p])=>X(t)+','+Y(p)).join(' ')}" fill="none" stroke="var(--yel)" stroke-width="3"/>
+   <text x="${X(7)}" y="${Y(0)+34}" text-anchor="end">t (h)</text><text x="${X(0)+6}" y="${Y(2.5)-8}">P (MW)</text></svg></div>`;
+}
+
+function card(p){
+  const sol=!!S.solved[p.id],v=S.inp[p.id]||{};
+  let body='';
+  if(p.ty==='num')body=`<div class="ans"><label for="i${p.id}">${p.l}</label><input type="text" inputmode="decimal" id="i${p.id}" value="${esc(v.x||'')}" ${sol?'disabled':''}><span>${p.u}</span></div>`;
+  if(p.ty==='sel')body=`<div class="rows">${p.rows.map((r,i)=>`<div class="row"><label for="s${p.id}${i}">${r}</label><select id="s${p.id}${i}" ${sol?'disabled':''}><option value="">kies…</option>${p.opts.map((e,j)=>`<option value="${j}" ${v[i]!==undefined&&v[i]!==''&&v[i]==j?'selected':''}>${e}</option>`).join('')}</select></div>`).join('')}</div>`;
+  if(p.ty==='jo')body=`<div class="rows">${p.rows.map((r,i)=>`<div class="row"><span>${i+1}. ${r}</span><div class="tog">${['J','O'].map(c=>`<button type="button" aria-pressed="${v[i]===c}" data-p="${p.id}" data-i="${i}" data-c="${c}" ${sol?'disabled':''}>${c}</button>`).join('')}</div></div>`).join('')}</div>`;
+  const hs=S.hint[p.id],hb=!sol&&!hs?`<button type="button" class="hb" data-h="${p.id}" ${S.hints>=MAXH?'disabled':''}>Hint gebruiken (kost 1 minuut)</button>`:'';
+  return `<article class="card ${p.wide?'wide':''} ${sol?'solved':''}"><h3><span>${p.stap?`<span class="stap">Stap ${p.stap}</span>`:''}${p.t}</span><small>${sol?'Hersteld':'Vergrendeld'}</small></h3><p>${p.q}</p>${p.fig?graph():''}${body}
+   ${sol?'':`<div class="ans"><button type="button" class="btn go" data-c="${p.id}">Controleer</button></div>`}
+   <p class="msg" id="m${p.id}" aria-live="polite"></p>${hs?`<div class="hint"><b>Hint:</b> ${p.h}</div>`:hb}</article>`;
+}
+
+function render(){setTimeout(updPts,0);
+  $('tn').textContent=S.team||'–';
+  $('hl').textContent=MAXH-S.hints;
+  const fin=window.__PREVIEW||allDone();
+  if(S.room===NR&&!fin)S.room=0;
+  $('tabs').innerHTML=ROOMS.map((r,i)=>`<button class="tab ${(i<NR?roomDone(i):S.end)?'done':''}" role="tab" aria-selected="${S.room===i}" data-t="${i}" ${i===NR&&!fin?'disabled':''}><span class="dot"></span>${r.t} <small>${r.p}</small></button>`).join('');
+  const Rm=ROOMS[S.room];
+  $('room').innerHTML=`<h2>${Rm.t}</h2><p class="intro">${Rm.intro}</p><div class="gegevens">${Rm.geg}</div><div class="grid">${P.filter(p=>p.r===S.room).map(card).join('')}</div>`;
+  drawSky();
+}
+
+function check(id){
+  const p=P.find(q=>q.id===id),m=$('m'+id),now=Date.now();
+  if(!S.start||S.locked)return;
+  if(!window.__PREVIEW&&S.cool[id]>now){m.className='msg bad';m.textContent=`Geblokkeerd, nog ${Math.ceil((S.cool[id]-now)/1000)} s.`;return}
+  let ok=false;const a=A[id],v=S.inp[id]||{};
+  if(p.ty==='num'){const x=parseNum(v.x||'');if(isNaN(x)){m.className='msg bad';m.textContent='Dit is geen getal. Typ alleen het getal, in '+p.u+'.';return}ok=Math.abs(Math.abs(x)-a[0])<=Math.abs(a[0])*a[1]}
+  else{if(p.rows.some((_,i)=>v[i]===undefined||v[i]==='')){m.className='msg bad';m.textContent='Vul eerst alles in.';return}ok=a.map(String).every((c,i)=>String(v[i])===c)}
+  if(ok){S.solved[id]=true;const r=p.r;
+    if(r===NR&&roomDone(NR)){S.end=Date.now();save();toArch();render();showEnd();return}
+    save();render();const mm=$('m'+id);if(mm){mm.className='msg good';mm.textContent=roomDone(r)?`${ROOMS[r].t} draait weer!`+(allDone()?' Alle systemen staan aan: ga naar de herstart.':''):'Correct!'}}
+  else{S.wrong[id]=(S.wrong[id]||0)+1;S.cool[id]=now+COOL;save();m.className='msg bad';m.textContent='Onjuist. Deze opdracht is 20 seconden geblokkeerd. Controleer je berekening.'}
+}
+
+function fmt(sec){const s=Math.abs(Math.round(sec));return (sec<0?'−':'')+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function updPts(){
+  const sc=score(),p=$('pts');if(!p)return;
+  p.textContent=S.start?sc.total:0;$('ptsl').textContent=S.end?'eindscore':'punten';
+  const f=$('final');f.hidden=!S.end;
+  if(S.end){$('fteam').textContent=S.team;$('fpts').textContent=sc.total;$('fcode').textContent=codeFor(S.team,sc.total);$('ftime').textContent=new Date(S.end).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});$('ftamp').hidden=!S.tampered}
+}
+function tick(){updPts();
+  if(!S.start){$('clock').textContent=fmt(LIMIT);return}
+  const used=((S.end||Date.now())-S.start)/1000+S.pen,left=LIMIT-used;
+  $('clock').textContent=fmt(left);$('mt').classList.toggle('late',left<180);
+  $('mt').querySelector('span').textContent=left<0?'overtijd':'resterende tijd';
+}
+function score(){
+  const solved=P.filter(p=>S.solved[p.id]),clean=solved.filter(p=>!S.wrong[p.id]);
+  const real=S.start?((S.end||(S.locked?S.start+LIMIT*1000:Date.now()))-S.start)/1000:null;
+  const tb=real===null||(!S.end&&S.locked)?0:Math.max(0,Math.floor((LIMIT-real)/12));
+  const hb=Math.max(0,100-25*S.hints);
+  const rows=[
+   ['Opgeloste opdrachten',`${solved.length} × 50`,solved.length*50],
+   ['In één keer goed',`${clean.length} × 25`,clean.length*25],
+   ['Hints',`100 − ${S.hints} × 25`,hb],
+   ['Tijdbonus',real===null?'nog niet gestart':`${fmt(Math.max(0,LIMIT-real))} min ${S.end?'over':'resterend (loopt af)'} × 5`,tb]];
+  return {rows,total:rows.reduce((s,r)=>s+r[2],0),real};
+}
+const scoreRows=sc=>sc.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('')+`<tr class="tot"><td>Totaal</td><td>max. ${MAXPTS}</td><td class="n">${sc.total}</td></tr>`;
+function showEnd(){
+  const sc=score(),used=sc.real+S.pen;
+  $('et').textContent=S.team;
+  $('epts').innerHTML=`${sc.total} <small>punten</small>`;
+  $('esum').textContent=`Speeltijd ${fmt(sc.real)} min, met ${S.hints} hint${S.hints===1?'':'s'} ${S.hints?`(+${S.hints} strafminu${S.hints===1?'ut':'ten'} op de klok) `:''}en ${Object.values(S.wrong).reduce((s,n)=>s+n,0)} foute poging(en). ${used<=LIMIT?'Binnen de 30 minuten!':'Net te laat, maar het park draait weer.'}`;
+  $('escore').innerHTML=scoreRows(sc);
+  $('ecode').textContent=codeFor(S.team,sc.total);$('eclock').textContent=new Date(S.end).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});$('etamp').hidden=!S.tampered;
+  $('etab').innerHTML=P.map(p=>`<tr><td>${p.id} ${p.t}</td><td class="n">${S.wrong[p.id]||0}</td><td>${S.hint[p.id]?'ja':''}</td><td class="n">${S.solved[p.id]?(S.wrong[p.id]?50:75):0}</td></tr>`).join('');
+  $('ovEnd').classList.add('on');
+}
+
+document.addEventListener('input',e=>{const t=e.target;if(t.id&&t.id[0]==='i'&&t.closest('.card')){const id=t.id.slice(1);S.inp[id]={x:t.value};save()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'&&t.id[0]==='s'){const id=t.id.slice(1,3),i=+t.id.slice(3);(S.inp[id]=S.inp[id]||{})[i]=t.value;save()}});
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.id&&t.id[0]==='i'&&t.closest('.card'))check(t.id.slice(1))});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t!==undefined){S.room=+b.dataset.t;save();render();return}
+  if(b.dataset.c&&b.dataset.p){const o=(S.inp[b.dataset.p]=S.inp[b.dataset.p]||{});o[b.dataset.i]=b.dataset.c;save();const keep=window.scrollY;render();window.scrollTo(0,keep);return}
+  if(b.dataset.c){check(b.dataset.c);return}
+  if(b.dataset.h){if(S.hints>=MAXH||S.locked)return;S.hints++;S.pen+=PEN;S.hint[b.dataset.h]=true;save();const keep=window.scrollY;render();window.scrollTo(0,keep);tick()}
+});
+$('startb').onclick=()=>{const n=$('team').value.trim();if(!n){$('smsg').textContent='Vul eerst een teamnaam in.';return}const lc=$('lescode').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');if(!lc){$('smsg').textContent='Vul de lescode in die je docent heeft gegeven.';return}if(!window.__LIVE){$('smsg').textContent=window.__LIVE_PENDING?'Nog geen verbinding met de server. Wacht een paar seconden en probeer het opnieuw.':'Geen verbinding met de server. Zonder geldige lescode van je docent kun je niet starten.';return}window.__LIVE.join(n,lc)};
+$('eclose').onclick=()=>$('ovEnd').classList.remove('on');
+$('fshow').onclick=showEnd;
+$('tbtn').onclick=()=>{$('ovT').classList.add('on');$('pin').focus()};
+$('tclose').onclick=()=>{$('ovT').classList.remove('on');$('tbody').hidden=true;$('tlock').hidden=false;$('pin').value=''};
+const show=id=>{const a=A[id],p=P.find(q=>q.id===id);if(p.ty==='num')return `${String(a[0]).replace('.',',')} ${p.u} (marge ${String(Math.round(a[1]*100))}%)`;if(p.ty==='sel')return a.map(j=>p.opts[j]).join('; ');return a.join(' ')};
+$('pinb').onclick=async()=>{
+  if(!(window.__pwOk&&await window.__pwOk($('pin').value))){$('pin').value='';return}
+  $('tbody').innerHTML=`<table><thead><tr><th>Opdracht</th><th>Antwoord</th></tr></thead><tbody>${P.map(p=>`<tr><td>${p.id} ${p.t}</td><td>${show(p.id)}</td></tr>`).join('')}</tbody></table>
+   <p class="data">Team: ${esc(S.team||'–')} · opgelost: ${Object.keys(S.solved).length}/${P.length} · hints: ${S.hints}</p>
+   <h3>${S.end?'Eindscore':'Tussenstand'}</h3>
+   <table><tbody>${scoreRows(score())}</tbody></table>
+   <h3 style="margin-top:16px">Eerdere eindscores op dit apparaat</h3>
+   ${(a=>a.length?`<table><thead><tr><th>Team</th><th>Punten</th><th>Code</th><th>Klaar</th></tr></thead><tbody>${a.map(r=>`<tr><td>${esc(r.team)}${r.tamp?' (aangepast!)':''}</td><td class="n">${r.total}</td><td>${r.code}</td><td>${new Date(r.end).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td></tr>`).join('')}</tbody></table>`:'<p class="data">Nog geen.</p>')(getArch())}
+   <h3 style="margin-top:16px">Controlecode nakijken</h3>
+   <div class="ans"><input type="text" id="vteam" placeholder="teamnaam" style="width:10em"><input type="text" id="vpts" placeholder="punten" inputmode="numeric" style="width:6em"><input type="text" id="vcode" placeholder="code" style="width:7em"><button class="btn ghost" id="vbtn" type="button">Check</button></div><p class="msg" id="vmsg"></p>
+   <div class="ans"><button class="btn go" id="reset" type="button">Wis voortgang op dit apparaat</button></div>`;
+  $('tlock').hidden=true;$('tbody').hidden=false;
+  $('vbtn').onclick=()=>{const ok=codeFor($('vteam').value,String(parseInt($('vpts').value,10)))===$('vcode').value.trim().toUpperCase();$('vmsg').className='msg '+(ok?'good':'bad');$('vmsg').textContent=ok?'Code klopt bij deze teamnaam en score.':'Code klopt NIET bij deze teamnaam en score.'};
+  $('reset').onclick=()=>{S=fresh();save();$('ovT').classList.remove('on');$('tbody').hidden=true;$('tlock').hidden=false;$('pin').value='';$('team').value='';$('ovEnd').classList.remove('on');$('ovStart').classList.add('on');render();tick()};
+};
+
+window.__ER=()=>{const sc=score();return{les:S.les||'',team:S.team,start:S.start||0,end:S.end||0,hints:S.hints||0,wrong:Object.values(S.wrong||{}).reduce((a,b)=>a+b,0),solved:Object.keys(S.solved||{}).length,total:P.length,doors:[0,1,2,3].filter(roomDone).length,ndoors:4,score:sc.total,tampered:!!S.tampered,pen:S.pen||0,limit:LIMIT,locked:S.locked||'',joined:!!S.joined}};
+window.__ERC={join:(t,l)=>{S.team=t;S.les=l;S.joined=true;save()},begin:t=>{if(S.start)return;S.start=t;save();$('ovStart').classList.remove('on');render();tick()},lock:r=>{if(S.locked)return;S.locked=r;S.lockedAt=Date.now();save();try{$('ovEnd').classList.remove('on')}catch(e){};render();tick()},reset:()=>{S=fresh();save();location.reload()},preview:()=>{S=fresh();S.team='Docent';S.start=Date.now();S.room=0;$('ovStart').classList.remove('on');try{$('ovEnd').classList.remove('on')}catch(e){};render();tick()}};
+window.__ERshow=id=>show(id);window.__ERq=id=>P.find(q=>q.id===id);
+
+const boot=()=>{S=load()||fresh();if(S.start&&!S.les)S=fresh();if(S.joined&&!S.start){render();tick();setInterval(tick,1000);return}render();tick();if(!S.start)$('ovStart').classList.add('on');if(S.tampered)save();if(S.end)showEnd();setInterval(tick,1000)};
+boot();
+}
+</script>
+<script src="../gedeeld/docentmodus.js"></script>
+<script>window.ER_ROOM='black-out'</script>
+<script type="module" src="live.js"></script>
+</body>
+</html>

@@ -32,7 +32,9 @@ window.ONDERDELEN = {
     { id: 'vrije-val',        naam: 'De Vrije Val',     niveau: 'VWO · Hoofdstuk 8',   onderwerp: 'Arbeid en energie',    icoon: '🎢', duur: 2400, actief: true,
       paragrafen: ['§8.1 Energieomzettingen', '§8.2 Arbeid en energieomzetting', '§8.3 De wet van arbeid en kinetische energie'] },
     { id: 'roodverschuiving', naam: 'Roodverschuiving', niveau: 'VWO · Hoofdstuk 14',  onderwerp: 'Astrofysica',          icoon: '🔭', duur: 1800, actief: true,
-      paragrafen: ['§14.1 Energie van sterren', '§14.2 Dopplereffect'] }
+      paragrafen: ['§14.1 Energie van sterren', '§14.2 Dopplereffect'] },
+    { id: 'black-out',        naam: 'Black-out',        niveau: 'VWO · Hoofdstuk 8',   onderwerp: 'Vermogen en rendement', icoon: '⚡', duur: 1800, actief: true,
+      paragrafen: ['§8.1 Energieomzettingen', '§8.2 Arbeid en energieomzetting', '§8.3 De wet van arbeid en kinetische energie', '§8.4 Vermogen', '§8.5 Rendement en chemische energie'] }
   ],
 
   // De Beklimming: id = bestandsnaam in beklimming/vragen/
