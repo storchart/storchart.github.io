@@ -20,7 +20,7 @@ gedeeld/
   docentmodus.js          ← docentwachtwoord + bekijkmodus (?docent=1) voor alle onderdelen
 escaperooms/
   live.js                 ← gedeelde live-sessie (lescode, klok, scorebord) voor alle escape rooms
-  lab-lockdown.html, vrije-val.html, roodverschuiving.html
+  lab-lockdown.html, vrije-val.html, roodverschuiving.html, black-out.html
 beklimming/
   index.html              ← het spel
   vragen/<set>.js         ← één bestand per vragenset
