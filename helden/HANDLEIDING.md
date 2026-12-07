@@ -3,7 +3,7 @@
 Snelquiz: portret → kies naam + ontdekking (4 opties elk), 60 seconden, reeksbonus.
 
 ## Bestanden
-- `index.html` – het spel: Vrij spelen (ranglijst), Klassenduel (lescode), docent-bekijkmodus (`?docent=1`: overzicht van alle helden + proefspelen zonder opslaan).
+- `index.html` – beginscherm met Oefenen (alle helden bekijken/overhoren), Spelen (ranglijst zonder naam; nieuwe nummer 1 → oorkonde), Klassenduel (lescode). Docent-bekijkmodus (`?docent=1`): ranglijst mét controlecodes, overzicht van alle helden, proefspelen zonder opslaan.
 - `helden.js` – de lijst met helden. Hier voeg je helden toe.
 - Klassenduel bedienen: `docent/` › tab **Ken je helden** (lescode maken, ronde starten/stoppen, nieuwe ronde, podium).
 
@@ -17,7 +17,7 @@ Snelquiz: portret → kies naam + ontdekking (4 opties elk), 60 seconden, reeksb
 50 per goede naam, 50 per goede ontdekking. Beide goed: reeks +1 en bonus 25 × (reeks − 1), max. 100. Fout: reeks naar 0. Maximum in Firebase-regels: 5000.
 
 ## Firebase
-- `helden/ranglijst/{uid}`: naam (bijnaam), klas, score, goed, datum. Alleen beste score per apparaat. Ongepaste bijnaam: verwijder het item in de Firebase-console.
+- `helden/scores/{id}`: score, goed, datum, uid (anoniem). Elke gespeelde ronde, geen naam. Controlecode op de oorkonde = laatste 6 tekens van {id}. Een item kan niet worden overschreven.
 - `helden/lessen/{les}/meta`: owner, status (wacht/loopt/klaar), duur (s), ronde, startAt.
 - `helden/lessen/{les}/spelers/{uid}`: naam, score, goed, fout, reeks, ronde, klaar.
 - In een klassenduel krijgt iedereen dezelfde volgorde (willekeur met zaadje lescode + ronde).

@@ -58,8 +58,9 @@ Hoe je iets bouwt staat in de handleidingen per onderdeel (zie onderaan). Privé
 ## Ken je helden
 
 - **Snelquiz (gekozen 6 dec 2026):** portret tonen, leerling kiest de naam én de ontdekking uit telkens 4 opties. 60 seconden. 50 punten per goed onderdeel; beide goed = reeks, met reeksbonus 25/50/75/100.
-- **Twee speelvormen:** *Vrij spelen* (zelfstandig, beste score per apparaat op een openbare top 20) en *Klassenduel* (docent maakt lescode in het dashboard, start rondes; iedereen krijgt dezelfde portretten; podium na afloop).
-- **Ranglijst openbaar, dus alleen een bijnaam** (max. 16 tekens) en optioneel een klas. Geen echte namen. Ongepaste bijnamen verwijdert Sjoerd in de Firebase-console (`helden/ranglijst`).
+- **Drie onderdelen op het beginscherm (7 dec 2026):** *Oefenen* (rustig alle helden bekijken: portret, naam, ontdekking; antwoorden verbergen om jezelf te overhoren), *Spelen* (zelfstandig, zonder naam) en *Klassenduel* (docent maakt lescode in het dashboard, start rondes; iedereen krijgt dezelfde portretten; bijnaam; podium na afloop).
+- **Ranglijst op het beginscherm: alleen punten, aantal goed en datum, géén naam** (7 dec 2026). Elke gespeelde ronde telt mee; top 20.
+- **Winnen = nieuwe nummer 1 van de ranglijst:** groot in beeld, met een oorkonde (PNG) om te downloaden. De naam typt de leerling alleen op de oorkonde (niet opgeslagen). Oorkonde laten zien aan de docent = eervolle plek in de klas. Controle: de docent vergelijkt de controlecode op de oorkonde met de ranglijst in de docent-bekijkmodus (codes alleen daar zichtbaar).
 - **Eén set van 23 helden** (incl. Curie, Meitner, Noether en Huygens, Lorentz, Kamerlingh Onnes). Ontdekkingen staan op de knoppen zonder de naam weg te geven (dus niet "wet van Ohm"). Per held is de eenheid al vastgelegd voor een eventuele moeilijke set.
 - **Portretten** van Wikimedia Commons (publiek domein), rechtstreeks gelinkt (niet in de repository).
 - Na een fout antwoord: juiste naam + ontdekking + één zin uitleg; aan het eind een lijstje "Deze helden ken je nog niet goed".

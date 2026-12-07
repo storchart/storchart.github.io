@@ -30,7 +30,7 @@ oefenen/
   docent.html             ← docentdashboard oefenen (eigen wachtwoord)
   vragen/<paragraaf>.js
 helden/
-  index.html              ← Ken je helden: snelquiz (vrij spelen + ranglijst, klassenduel, docentoverzicht)
+  index.html              ← Ken je helden: oefenen, snelquiz met ranglijst + oorkonde, klassenduel, docentoverzicht
   helden.js               ← de lijst met helden (portret, naam, ontdekking)
   HANDLEIDING.md          ← helden toevoegen, hoe het spel werkt
 docent/
@@ -53,7 +53,7 @@ verwijderen/              ← overbodige bestanden; Sjoerd gooit deze map zelf w
    - `escaperooms/{room}/{les}/{uid}`, `sessies/{room}/{les}`, `escaperooms-lessen/{les}`
    - `beklimming/{les}/meta|spelers|cmd`
    - `oefenen/codes|voortgang|docent` (langdurige leerlingvoortgang — niet verplaatsen!)
-   - `helden/ranglijst/{uid}` (beste score per apparaat, alleen bijnaam + klas) en `helden/lessen/{les}/meta|spelers`
+   - `helden/scores/{id}` (ranglijst: score + datum, geen naam) en `helden/lessen/{les}/meta|spelers`
    - nieuw onderdeel: `{onderdeel}/{les}/spelers/{uid}` + eigen blok in `firebase-regels.json`
 6. **Openbare repository:** leerlinggegevens (namen, codes met voortgang) mogen **nooit** openbaar worden. Antwoorden van oefenmateriaal zijn geen groot probleem (geen toetsen). Privénotities in `_prive/`.
 7. **Ids niet hernoemen** (escape room-id's, set-id's, Firebase-paden): daar hangen opgeslagen data en lopende lessen aan.

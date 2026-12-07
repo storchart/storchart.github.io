@@ -87,6 +87,21 @@
   .dm-held p{margin:.4rem 0 0;font-size:.92rem}
   .dm-held .o{color:var(--acc);font-weight:700}
   #pw{max-width:360px;margin:12vh auto;text-align:center}
+  .drie{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  @media(max-width:800px){.drie{grid-template-columns:1fr}}
+  .drie .kaart{margin:0;display:flex;flex-direction:column}
+  .drie .kaart .knop{margin-top:auto}
+  .dm-held.dicht .ant{filter:blur(7px);user-select:none}
+  .dm-held.dicht{cursor:pointer}
+  .schakel{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin:0 0 1rem}
+  #winnaar{position:fixed;inset:0;z-index:45;display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 20%,#3a2a05 0%,#05070d 70%);padding:1rem}
+  #winnaar.on{display:flex}
+  #winnaar .box{max-width:560px;width:100%;text-align:center}
+  #winnaar .trofee{font-size:clamp(80px,16vw,150px);line-height:1;animation:bob 2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-12px) scale(1.06)}}
+  #winnaar h2{font-size:clamp(30px,6vw,56px);margin:.2em 0;color:#ffd75e;text-shadow:0 0 30px #ffd75e88}
+  #winnaar .pt{font-size:clamp(22px,4vw,34px);font-weight:800}
+  #winnaar input{max-width:340px;text-align:center;font-size:1.1rem;margin-top:.4rem}
   #status{position:fixed;left:10px;bottom:10px;font-size:12px;color:var(--mut)}
   .bron{font-size:.75rem;color:var(--mut);margin-top:2rem}
   .bron a{color:var(--mut)}
@@ -99,19 +114,21 @@
 
   <!-- ════ START ════ -->
   <div id="start" hidden>
-    <p class="sub">Je ziet een portret. Kies wie het is én waar deze natuurkundige bekend om is. Je hebt 60 seconden. Goede antwoorden achter elkaar leveren een reeksbonus op.</p>
-    <div class="rij">
+    <p class="sub">Herken de helden van de natuurkunde: wie is het en waar is hij of zij bekend om?</p>
+    <div class="drie">
       <div class="kaart">
-        <h2>🎮 Vrij spelen</h2>
-        <p class="klein">Speel zo vaak je wilt. Je beste score komt op de ranglijst. Gebruik een bijnaam, niet je echte naam.</p>
-        <label for="bijnaam">Bijnaam</label><input id="bijnaam" maxlength="16" autocomplete="off" placeholder="bijv. Kwantumkat">
-        <label for="klas">Klas (mag leeg blijven)</label><input id="klas" class="code" maxlength="6" autocomplete="off" placeholder="bijv. 5V2">
+        <h2>📚 Oefenen</h2>
+        <p class="klein">Bekijk rustig alle helden: portret, naam en waar ze bekend om zijn. Je kunt de antwoorden ook verbergen en jezelf overhoren.</p>
+        <button class="knop ghost" id="naarOefen" type="button">Helden bekijken</button>
+      </div>
+      <div class="kaart">
+        <h2>🎮 Spelen</h2>
+        <p class="klein">Kies bij elk portret de naam en de ontdekking. Je hebt 60 seconden. Goede antwoorden achter elkaar geven een reeksbonus. Haal je de hoogste score ooit, dan win je een oorkonde!</p>
         <button class="knop" id="solo" type="button">Speel 60 seconden</button>
-        <p class="fout" id="soloFout"></p>
       </div>
       <div class="kaart">
         <h2>⚔️ Klassenduel</h2>
-        <p class="klein">Je docent start een ronde en de hele klas speelt tegelijk. Iedereen krijgt dezelfde portretten; de ranglijst staat op het bord.</p>
+        <p class="klein">Je docent start een ronde en de hele klas speelt tegelijk.</p>
         <label for="duelNaam">Bijnaam</label><input id="duelNaam" maxlength="16" autocomplete="off" placeholder="bijv. Kwantumkat">
         <label for="les">Lescode van het bord</label><input id="les" class="code" maxlength="20" autocomplete="off" placeholder="bijv. KPR-0712">
         <button class="knop" id="duel" type="button">Meedoen</button>
@@ -122,6 +139,16 @@
       <h2>🏆 Ranglijst – top 20</h2>
       <div id="ranglijst"><p class="klein">Laden…</p></div>
     </div>
+  </div>
+
+  <!-- ════ OEFENEN ════ -->
+  <div id="oefen" hidden>
+    <div class="schakel">
+      <button class="ghost" id="oefenTerug" type="button">← Terug</button>
+      <button class="ghost" id="oefenDicht" type="button">🙈 Antwoorden verbergen</button>
+      <span class="klein" id="oefenUitleg">Klik op een kaart om het antwoord te zien.</span>
+    </div>
+    <div class="dm-grid" id="oefenGrid"></div>
   </div>
 
   <!-- ════ WACHTEN (klassenduel) ════ -->
@@ -176,12 +203,26 @@
   </div>
   <div id="dm" hidden>
     <p class="sub">Alle helden met portret, naam en ontdekking. Met <b>Proefspelen</b> speel je een ronde zonder dat er iets wordt opgeslagen. Het live klassenduel start je in het <a href="../docent/#kh">docentendashboard</a>.</p>
+    <div class="kaart"><h2>🏆 Ranglijst met controlecodes</h2><p class="klein">Laat een leerling een oorkonde zien? Vergelijk de controlecode, score en datum op de oorkonde met deze lijst. Alleen hier (docent) zijn de codes zichtbaar.</p><div id="dmRang"><p class="klein">Laden…</p></div></div>
     <div class="dm-grid" id="dmGrid"></div>
   </div>
 
   <p class="bron">Portretten: Wikimedia Commons (publiek domein / vrij gebruik); klik in het docentoverzicht op een portret voor de bron.</p>
 </div>
 <div id="aftel"></div>
+<div id="winnaar"><div class="box">
+  <div class="trofee">🏆</div>
+  <h2>Nieuwe nummer 1!</h2>
+  <div class="pt" id="wScore"></div>
+  <p class="klein" style="font-size:1rem">Niemand heeft ooit meer punten gehaald. Download je oorkonde en laat hem aan je docent zien: dat levert je een eervolle plek in de klas op.</p>
+  <input id="wNaamIn" maxlength="40" autocomplete="off" placeholder="Je naam voor op de oorkonde">
+  <p class="klein">Je naam komt alleen op de oorkonde en wordt niet opgeslagen.</p>
+  <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap">
+    <button id="wDownload" type="button">⬇ Download oorkonde</button>
+    <button id="wSluit" class="ghost" type="button">Sluiten</button>
+  </div>
+</div></div>
+<canvas id="oorkonde" width="1754" height="1240" hidden></canvas>
 <div id="status">● verbinden…</div>
 
 <script src="../gedeeld/docentmodus.js"></script>
@@ -193,7 +234,7 @@ const H = window.HELDEN;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const schoon = s => s.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
-const toon = id => ['start', 'wacht', 'spel', 'eind', 'pw', 'dm'].forEach(x => $(x).hidden = x !== id);
+const toon = id => ['start', 'oefen', 'wacht', 'spel', 'eind', 'pw', 'dm'].forEach(x => $(x).hidden = x !== id);
 const bewaar = (k, v) => { try { localStorage.setItem('helden-' + k, v) } catch (e) {} };
 const lees = k => { try { return localStorage.getItem('helden-' + k) || '' } catch (e) { return '' } };
 
@@ -205,30 +246,46 @@ const schud = (arr, r) => { const a = arr.slice(); for (let i = a.length - 1; i 
 /* ── Firebase ── */
 let api = null, db = null, uid = null, offset = 0;
 const nu = () => Date.now() + offset;
-if (!PREVIEW) try {
+try {
   const V = window.FIREBASE_V;
   const [A, Au, D] = await Promise.all([import(V + 'firebase-app.js'), import(V + 'firebase-auth.js'), import(V + 'firebase-database.js')]);
   const app = A.initializeApp(window.FIREBASE_CONFIG);
   uid = (await Au.signInAnonymously(Au.getAuth(app))).user.uid;
   api = D; db = D.getDatabase(app);
   D.onValue(D.ref(db, '.info/serverTimeOffset'), s => { offset = s.val() || 0 });
-  D.onValue(D.ref(db, '.info/connected'), s => { $('status').textContent = s.val() ? '● live verbonden' : '● geen verbinding' });
-} catch (e) { console.warn(e); $('status').textContent = '● offline: vrij spelen kan, de ranglijst niet'; }
-else $('status').textContent = '👁 docent · bekijkmodus (niets wordt opgeslagen)';
+  D.onValue(D.ref(db, '.info/connected'), s => { $('status').textContent = PREVIEW ? '👁 docent · bekijkmodus (niets wordt opgeslagen)' : s.val() ? '● live verbonden' : '● geen verbinding' });
+} catch (e) { console.warn(e); $('status').textContent = '● offline: spelen kan, de ranglijst niet'; }
 const R = p => api.ref(db, `${ONDERDEEL}/${p}`);
 
-/* ── ranglijst (beste score per apparaat) ── */
-let mijnBeste = 0;
-function ranglijstVolgen() {
-  if (!db) { $('ranglijst').innerHTML = '<p class="klein">Geen verbinding met de ranglijst.</p>'; return }
-  api.onValue(api.query(R('ranglijst'), api.orderByChild('score'), api.limitToLast(20)), s => {
-    const L = []; s.forEach(c => { L.push({ id: c.key, ...c.val() }) }); L.reverse();
-    $('ranglijst').innerHTML = L.length ? `<table><thead><tr><th>#</th><th>Bijnaam</th><th>Klas</th><th class="n">Goed</th><th class="n">Score</th></tr></thead><tbody>${L.map((x, i) =>
-      `<tr class="${x.id === uid ? 'ik' : ''}"><td class="med">${['🥇', '🥈', '🥉'][i] || i + 1}</td><td>${esc(x.naam)}</td><td>${esc(x.klas || '')}</td><td class="n">${x.goed ?? ''}</td><td class="n"><b>${x.score}</b></td></tr>`).join('')}</tbody></table>`
-      : '<p class="klein">Nog niemand op de ranglijst. Wees de eerste!</p>';
-  }, e => { $('ranglijst').innerHTML = `<p class="klein">Ranglijst niet beschikbaar (${esc(e.code || e.message)}).</p>` });
-  api.get(R('ranglijst/' + uid)).then(s => { mijnBeste = s.val()?.score || 0 }).catch(() => {});
+/* ── ranglijst: helden/scores/{id} = elke gespeelde ronde, zonder naam ── */
+let topLijst = [];
+const datum = t => t ? new Date(t).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+const codeVan = k => k.slice(-6).toUpperCase().replace(/[^A-Z0-9]/g, 'X');
+function ranglijstVolgen(doel, metCode) {
+  if (!db) { $(doel).innerHTML = '<p class="klein">Geen verbinding met de ranglijst.</p>'; return }
+  api.onValue(api.query(R('scores'), api.orderByChild('score'), api.limitToLast(20)), s => {
+    const L = []; s.forEach(c => { L.push({ id: c.key, ...c.val() }) }); L.reverse(); topLijst = L;
+    $(doel).innerHTML = L.length ? `<table><thead><tr><th>#</th><th class="n">Punten</th><th class="n">Helden goed</th><th>Datum</th>${metCode ? '<th>Code</th>' : ''}</tr></thead><tbody>${L.map((x, i) =>
+      `<tr class="${x.id === laatsteId ? 'ik' : ''}"><td class="med">${['🥇', '🥈', '🥉'][i] || i + 1}</td><td class="n"><b>${x.score}</b></td><td class="n">${x.goed ?? ''}</td><td>${datum(x.datum)}</td>${metCode ? `<td><code>${codeVan(x.id)}</code></td>` : ''}</tr>`).join('')}</tbody></table>`
+      : '<p class="klein">Nog geen scores. Wees de eerste!</p>';
+  }, e => { $(doel).innerHTML = `<p class="klein">Ranglijst niet beschikbaar (${esc(e.code || e.message)}).</p>` });
 }
+let laatsteId = null;
+
+/* ── heldenkaarten (oefenen en docentoverzicht) ── */
+function heldenKaarten(el, lijst = H, dicht = false) {
+  el.innerHTML = lijst.map(h => `<div class="dm-held${dicht ? ' dicht' : ''}"><img src="${heldFoto(h, 360)}" alt="Portret" loading="lazy"><div><div class="ant"><h3>${esc(h.naam)}</h3><span class="j">${esc(h.jaren)}</span><p class="o">${esc(h.ontdekking)}</p><p>${esc(h.uitleg)}</p>${h.eenheid ? `<p class="klein">Naar hem/haar genoemd: ${esc(h.eenheid)}</p>` : ''}</div><p class="klein"><a href="${heldBron(h)}" target="_blank" rel="noopener">Portret</a>: ${esc(h.maker)}</p></div></div>`).join('');
+  el.querySelectorAll('.dm-held').forEach(k => k.onclick = e => { if (e.target.tagName !== 'A') k.classList.remove('dicht') });
+}
+let oefenDicht = false;
+function oefenTeken() {
+  heldenKaarten($('oefenGrid'), oefenDicht ? schud(H, Math.random) : H, oefenDicht);
+  $('oefenDicht').textContent = oefenDicht ? '👁 Alles tonen' : '🙈 Antwoorden verbergen (jezelf overhoren)';
+  $('oefenUitleg').hidden = !oefenDicht;
+}
+$('naarOefen').onclick = () => { oefenDicht = false; oefenTeken(); toon('oefen'); scrollTo(0, 0) };
+$('oefenTerug').onclick = () => toon('start');
+$('oefenDicht').onclick = () => { oefenDicht = !oefenDicht; oefenTeken() };
 
 /* ── het spel ── */
 let G = null, klok = null;
@@ -292,6 +349,7 @@ function einde() {
   $('eKop').textContent = G.modus === 'duel' ? 'Tijd is om! Kijk op het bord voor de uitslag.' : G.modus === 'proef' ? 'Proefronde (niet opgeslagen)' : 'Tijd is om!';
   $('opnieuw').hidden = G.modus === 'duel'; $('naarStart').hidden = G.modus === 'duel';
   $('eRang').textContent = '';
+  $('opnieuw').textContent = 'Nog een keer';
   const gemist = [...G.gemist.values()];
   $('eLeerKaart').hidden = !gemist.length;
   $('eLeer').innerHTML = gemist.map(h => `<div class="held"><img src="${heldFoto(h, 120)}" alt=""><div><b>${esc(h.naam)}</b><span>${esc(h.ontdekking)}</span></div></div>`).join('');
@@ -300,23 +358,53 @@ function einde() {
 }
 async function opslaanSolo() {
   if (!db) { $('eRang').textContent = 'Geen verbinding: deze score komt niet op de ranglijst.'; return }
-  if (G.score <= mijnBeste) { $('eRang').textContent = `Je beste score blijft ${mijnBeste}.`; return }
+  if (G.score <= 0) return;
+  const top = topLijst[0]?.score || 0, plek = topLijst.filter(x => x.score >= G.score).length + 1;
   try {
-    await api.set(R('ranglijst/' + uid), { naam: S.naam, klas: S.klas, score: G.score, goed: G.goed, datum: api.serverTimestamp() });
-    $('eRang').textContent = mijnBeste ? `Nieuw persoonlijk record! (was ${mijnBeste})` : 'Je staat op de ranglijst!';
-    mijnBeste = G.score;
+    const r = api.push(R('scores'));
+    await api.set(r, { score: G.score, goed: G.goed, datum: api.serverTimestamp(), uid });
+    laatsteId = r.key;
+    $('eRang').textContent = plek <= 20 ? `Je staat op plek ${plek} van de ranglijst!` : 'Net niet in de top 20. Probeer het nog eens!';
+    if (G.score > top) winnaar(G.score, G.goed, Date.now(), codeVan(r.key));
   } catch (e) { console.warn(e); $('eRang').textContent = 'Opslaan op de ranglijst is mislukt.' }
 }
 
-/* ── vrij spelen ── */
-const S = { naam: '', klas: '', les: '' };
-$('bijnaam').value = $('duelNaam').value = lees('naam'); $('klas').value = lees('klas'); $('les').value = lees('les');
-$('solo').onclick = () => {
-  S.naam = schoon($('bijnaam').value); S.klas = $('klas').value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
-  if (!S.naam) { $('soloFout').textContent = 'Vul een bijnaam in.'; return }
-  bewaar('naam', S.naam); bewaar('klas', S.klas); $('soloFout').textContent = '';
-  aftellen(3, () => nieuwSpel('solo', nu() + DUUR * 1000));
+/* ── nieuwe nummer 1: groot in beeld + oorkonde ── */
+let W = null;
+function winnaar(score, goed, t, code) {
+  W = { score, goed, t, code };
+  $('wScore').textContent = score + ' punten'; $('wNaamIn').value = '';
+  $('winnaar').classList.add('on'); setTimeout(() => $('wNaamIn').focus(), 300);
+}
+$('wSluit').onclick = () => $('winnaar').classList.remove('on');
+$('wDownload').onclick = () => {
+  const naam = $('wNaamIn').value.replace(/\s+/g, ' ').trim();
+  if (!naam) { $('wNaamIn').focus(); $('wNaamIn').placeholder = 'Vul eerst je naam in'; return }
+  const c = $('oorkonde'), x = c.getContext('2d'), Wd = c.width, Hd = c.height;
+  x.fillStyle = '#0d1117'; x.fillRect(0, 0, Wd, Hd);
+  const g = x.createRadialGradient(Wd / 2, Hd * .25, 50, Wd / 2, Hd * .25, Wd * .7); g.addColorStop(0, '#3a2a05'); g.addColorStop(1, '#0d1117');
+  x.fillStyle = g; x.fillRect(0, 0, Wd, Hd);
+  x.strokeStyle = '#d9a91a'; x.lineWidth = 14; x.strokeRect(50, 50, Wd - 100, Hd - 100);
+  x.strokeStyle = '#ffd75e66'; x.lineWidth = 3; x.strokeRect(85, 85, Wd - 170, Hd - 170);
+  x.textAlign = 'center'; x.fillStyle = '#ffd75e';
+  x.font = '160px serif'; x.fillText('🏆', Wd / 2, 300);
+  x.font = 'bold 120px Georgia, serif'; x.fillText('Oorkonde', Wd / 2, 450);
+  x.fillStyle = '#e6edf3'; x.font = '44px system-ui, sans-serif'; x.fillText('Ken je helden · natuurkunde', Wd / 2, 530);
+  x.fillStyle = '#9da7b3'; x.font = 'italic 46px Georgia, serif'; x.fillText('uitgereikt aan', Wd / 2, 640);
+  x.fillStyle = '#ffffff'; let f = 110; do { x.font = `bold ${f}px Georgia, serif`; f -= 6 } while (x.measureText(naam).width > Wd - 300 && f > 40);
+  x.fillText(naam, Wd / 2, 770);
+  x.fillStyle = '#e6edf3'; x.font = '50px system-ui, sans-serif';
+  x.fillText(`Nummer 1 van de ranglijst met ${W.score} punten`, Wd / 2, 890);
+  x.fillStyle = '#9da7b3'; x.font = '38px system-ui, sans-serif';
+  x.fillText(`${W.goed} helden helemaal goed · ${new Date(W.t).toLocaleString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })}`, Wd / 2, 960);
+  x.fillText(`Controlecode ${W.code} · storchart.github.io/helden`, Wd / 2, 1110);
+  const a = document.createElement('a'); a.download = `oorkonde-ken-je-helden-${W.score}.png`; a.href = c.toDataURL('image/png'); a.click();
 };
+
+/* ── vrij spelen ── */
+const S = { naam: '', les: '' };
+$('duelNaam').value = lees('naam'); $('les').value = lees('les');
+$('solo').onclick = () => aftellen(3, () => nieuwSpel('solo', nu() + DUUR * 1000));
 $('opnieuw').onclick = () => G?.modus === 'proef' ? aftellen(3, () => nieuwSpel('proef', nu() + DUUR * 1000)) : $('solo').onclick();
 $('naarStart').onclick = () => PREVIEW ? toon('dm') : toon('start');
 function aftellen(n, klaar) {
@@ -373,7 +461,8 @@ async function docentStart() {
   const bar = document.createElement('div'); bar.id = 'dm-bar';
   bar.innerHTML = `<span>👁 Docent · bekijkmodus — alle helden met antwoord; niets wordt opgeslagen</span><span style="display:flex;gap:8px"><button id="dmProef" type="button">▶ Proefspelen</button><button id="dmLijst" type="button">Overzicht</button><a href="../#docent">✕ Sluiten</a></span>`;
   document.body.appendChild(bar);
-  $('dmGrid').innerHTML = H.map(h => `<div class="dm-held"><a href="${heldBron(h)}" target="_blank" rel="noopener" title="Bron: ${esc(h.maker)}"><img src="${heldFoto(h, 360)}" alt="${esc(h.naam)}" loading="lazy"></a><div><h3>${esc(h.naam)}</h3><span class="j">${esc(h.jaren)}</span><p class="o">${esc(h.ontdekking)}</p><p>${esc(h.uitleg)}</p>${h.eenheid ? `<p class="klein">Naar hem/haar genoemd: ${esc(h.eenheid)}</p>` : ''}<p class="klein">Portret: ${esc(h.maker)}</p></div></div>`).join('');
+  heldenKaarten($('dmGrid'));
+  ranglijstVolgen('dmRang', true);
   $('dmProef').onclick = () => aftellen(3, () => nieuwSpel('proef', nu() + DUUR * 1000));
   $('dmLijst').onclick = () => { if (G) { G.klaar = true; clearInterval(klok) } toon('dm') };
   toon('dm');
@@ -386,7 +475,7 @@ if (PREVIEW) {
     const go = async () => { const v = $('pwIn').value; if (await window.__pwOk(v)) { sessionStorage.setItem('er-docent', v); docentStart() } else { $('pwFout').textContent = 'Onjuist wachtwoord.'; $('pwIn').value = '' } };
     $('pwGo').onclick = go; $('pwIn').onkeydown = e => { if (e.key === 'Enter') go() };
   }
-} else { toon('start'); ranglijstVolgen() }
+} else { toon('start'); ranglijstVolgen('ranglijst', false) }
 </script>
 </body>
 </html>
