@@ -129,6 +129,61 @@
           ".write": "auth != null && $sleutel.length === 64"
         }
       }
+    },
+    "helden": {
+      "ranglijst": {
+        ".read": "auth != null",
+        ".indexOn": [
+          "score"
+        ],
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['naam','score','datum'])",
+          "naam": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 16"
+          },
+          "klas": {
+            ".validate": "newData.isString() && newData.val().length <= 6"
+          },
+          "score": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5000"
+          },
+          "goed": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+          },
+          "datum": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "lessen": {
+        "$les": {
+          "meta": {
+            ".read": "auth != null",
+            ".write": "auth != null && (!data.exists() || data.child('owner').val() === auth.uid)",
+            ".validate": "newData.hasChildren(['owner','status','duur','ronde']) && newData.child('owner').val() === auth.uid",
+            "status": {
+              ".validate": "newData.val() === 'wacht' || newData.val() === 'loopt' || newData.val() === 'klaar'"
+            },
+            "duur": {
+              ".validate": "newData.isNumber() && newData.val() >= 30 && newData.val() <= 300"
+            },
+            "ronde": {
+              ".validate": "newData.isNumber() && newData.val() >= 1"
+            }
+          },
+          "spelers": {
+            ".read": "auth != null",
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid && root.child('helden').child('lessen').child($les).child('meta').exists()",
+              ".validate": "newData.hasChildren(['naam','score','ronde']) && newData.child('naam').isString() && newData.child('naam').val().length > 0 && newData.child('naam').val().length <= 16 && newData.child('score').isNumber() && newData.child('score').val() >= 0 && newData.child('score').val() <= 5000"
+            }
+          }
+        }
+      }
     }
   }
 }

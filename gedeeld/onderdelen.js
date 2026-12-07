@@ -20,7 +20,11 @@ window.ONDERDELEN = {
     { id: 'oefenen', titel: 'Individueel oefenen', icoon: '🎯', kleur: '#58a6ff', actief: true,
       tekst: 'Oefen in je eigen tempo met je persoonlijke code',
       link: 'oefenen/',
-      docent: { titel: 'Alle paragrafen en toetsen', tekst: 'Zonder leerlingcode; bij elke vraag het antwoord' } }
+      docent: { titel: 'Alle paragrafen en toetsen', tekst: 'Zonder leerlingcode; bij elke vraag het antwoord' } },
+    { id: 'helden', titel: 'Ken je helden', icoon: '🦸', kleur: '#f778ba', actief: true,
+      tekst: 'Herken natuurkundigen en hun ontdekkingen en kom op de ranglijst',
+      link: 'helden/',
+      docent: { titel: 'Alle helden en proefspelen', tekst: 'Portret, naam en ontdekking; klassenduel start je in het dashboard' } }
   ],
 
   // Escape rooms: id = bestandsnaam in escaperooms/ én de naam in Firebase (niet wijzigen!)

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ken je helden – Storchart</title>
+<script src="../gedeeld/firebase-config.js"></script>
+<script src="../gedeeld/onderdelen.js"></script>
+<script src="helden.js"></script>
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--card2:#1c2330;--line:#30363d;--txt:#e6edf3;--mut:#9da7b3;--acc:#f778ba;--grn:#3fb950;--red:#f85149;--org:#d29922;--blu:#58a6ff}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--txt);font-family:system-ui,sans-serif;padding:1.2rem}
+  .w{max-width:900px;margin:0 auto}
+  a{color:var(--blu)}
+  a.terug{color:var(--mut);text-decoration:none}
+  h1{margin:.4rem 0 .2rem}
+  .sub{color:var(--mut);margin:0 0 1rem}
+  .kaart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;margin:1rem 0}
+  .kaart h2{margin:0 0 .4rem;font-size:1.25rem}
+  .rij{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media(max-width:700px){.rij{grid-template-columns:1fr}}
+  .rij .kaart{margin:0}
+  label{display:block;font-size:.85rem;color:var(--mut);margin:.6rem 0 .2rem}
+  input,button{font:inherit;padding:.6rem .8rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--txt)}
+  input{width:100%}
+  input.code{text-transform:uppercase}
+  button{background:var(--acc);color:#0d1117;font-weight:700;border:0;cursor:pointer}
+  button.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  .knop{margin-top:.9rem;width:100%;font-size:1.05rem}
+  .fout{color:var(--red);min-height:1.2em;margin:.5rem 0 0;font-size:.95rem}
+  .klein{font-size:.85rem;color:var(--mut)}
+  /* ranglijst */
+  table{width:100%;border-collapse:collapse}
+  td,th{padding:.45rem .5rem;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--mut);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  tr.ik td{background:#f778ba22}
+  .med{width:2.2em;font-weight:800}
+  /* spel */
+  #spel .balk{display:flex;gap:.8rem;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem 1rem}
+  .meter small{display:block;color:var(--mut);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em}
+  .meter b{font-size:1.6rem;font-variant-numeric:tabular-nums}
+  #tijd.laag{color:var(--red)}
+  .tijdlijn{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:.5rem 0 0}
+  .tijdlijn i{display:block;height:100%;background:var(--acc);transition:width .2s linear}
+  .vraag{display:grid;grid-template-columns:minmax(180px,280px) 1fr;gap:1.2rem;margin-top:1rem;align-items:start}
+  @media(max-width:700px){.vraag{grid-template-columns:1fr}}
+  .portret{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem;text-align:center}
+  .portret img{width:100%;max-height:340px;object-fit:contain;border-radius:8px;background:#0b0e13;display:block}
+  @media(max-width:700px){.portret img{max-height:220px}}
+  .groep h3{margin:.2rem 0 .4rem;font-size:1rem;color:var(--mut)}
+  .opties{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1rem}
+  @media(max-width:500px){.opties{grid-template-columns:1fr}}
+  .opt{background:var(--card2);color:var(--txt);border:2px solid var(--line);text-align:left;font-weight:600;min-height:3.2em;line-height:1.25}
+  .opt:hover:not(:disabled){border-color:var(--acc)}
+  .opt.kies{border-color:var(--acc);background:#f778ba22}
+  .opt.goed{border-color:var(--grn);background:#3fb95033}
+  .opt.mis{border-color:var(--red);background:#f8514933}
+  .opt:disabled{opacity:1;cursor:default}
+  #feedback{min-height:2.6em;font-size:1.05rem;font-weight:600}
+  #feedback.g{color:var(--grn)}#feedback.r{color:var(--red)}
+  #feedback small{display:block;font-weight:400;color:var(--mut);margin-top:.2em}
+  .reeks{color:var(--org)}
+  /* aftellen en wachten */
+  #aftel{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:#05070df0;font-size:clamp(80px,18vw,200px);font-weight:900;color:var(--acc)}
+  #aftel.on{display:flex}
+  .groot{font-size:2.6rem;font-weight:800;color:var(--acc)}
+  .puls{animation:p 1.6s ease-in-out infinite}@keyframes p{50%{opacity:.45}}
+  /* eind */
+  .score-groot{font-size:3.4rem;font-weight:900;color:var(--acc);line-height:1}
+  .leer{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.6rem;margin-top:.6rem}
+  .held{display:flex;gap:.7rem;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:.5rem;align-items:center}
+  .held img{width:56px;height:70px;object-fit:cover;border-radius:6px;background:#0b0e13;flex:none}
+  .held b{display:block}
+  .held span{font-size:.88rem;color:var(--mut)}
+  /* docent */
+  #dm-bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:8px max(3vw,12px);background:#6d28d9;color:#fff;font:600 15px system-ui,sans-serif;box-shadow:0 2px 10px #0006}
+  #dm-bar button,#dm-bar a{font:600 14px system-ui,sans-serif;background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:8px;padding:6px 12px;cursor:pointer;text-decoration:none}
+  body.dm{padding-top:64px}
+  .dm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.8rem}
+  .dm-held{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .dm-held img{width:100%;height:240px;object-fit:contain;background:#0b0e13;display:block}
+  .dm-held div{padding:.7rem .8rem}
+  .dm-held h3{margin:0}.dm-held .j{color:var(--mut);font-size:.85rem}
+  .dm-held p{margin:.4rem 0 0;font-size:.92rem}
+  .dm-held .o{color:var(--acc);font-weight:700}
+  #pw{max-width:360px;margin:12vh auto;text-align:center}
+  #status{position:fixed;left:10px;bottom:10px;font-size:12px;color:var(--mut)}
+  .bron{font-size:.75rem;color:var(--mut);margin-top:2rem}
+  .bron a{color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="w">
+  <a class="terug" href="../">← startpagina</a>
+  <h1>🦸 Ken je helden</h1>
+
+  <!-- ════ START ════ -->
+  <div id="start" hidden>
+    <p class="sub">Je ziet een portret. Kies wie het is én waar deze natuurkundige bekend om is. Je hebt 60 seconden. Goede antwoorden achter elkaar leveren een reeksbonus op.</p>
+    <div class="rij">
+      <div class="kaart">
+        <h2>🎮 Vrij spelen</h2>
+        <p class="klein">Speel zo vaak je wilt. Je beste score komt op de ranglijst. Gebruik een bijnaam, niet je echte naam.</p>
+        <label for="bijnaam">Bijnaam</label><input id="bijnaam" maxlength="16" autocomplete="off" placeholder="bijv. Kwantumkat">
+        <label for="klas">Klas (mag leeg blijven)</label><input id="klas" class="code" maxlength="6" autocomplete="off" placeholder="bijv. 5V2">
+        <button class="knop" id="solo" type="button">Speel 60 seconden</button>
+        <p class="fout" id="soloFout"></p>
+      </div>
+      <div class="kaart">
+        <h2>⚔️ Klassenduel</h2>
+        <p class="klein">Je docent start een ronde en de hele klas speelt tegelijk. Iedereen krijgt dezelfde portretten; de ranglijst staat op het bord.</p>
+        <label for="duelNaam">Bijnaam</label><input id="duelNaam" maxlength="16" autocomplete="off" placeholder="bijv. Kwantumkat">
+        <label for="les">Lescode van het bord</label><input id="les" class="code" maxlength="20" autocomplete="off" placeholder="bijv. KPR-0712">
+        <button class="knop" id="duel" type="button">Meedoen</button>
+        <p class="fout" id="duelFout"></p>
+      </div>
+    </div>
+    <div class="kaart">
+      <h2>🏆 Ranglijst – top 20</h2>
+      <div id="ranglijst"><p class="klein">Laden…</p></div>
+    </div>
+  </div>
+
+  <!-- ════ WACHTEN (klassenduel) ════ -->
+  <div id="wacht" class="kaart" hidden style="text-align:center">
+    <p class="klein">Lescode <b id="wLes"></b> · je speelt als <b id="wNaam"></b></p>
+    <p class="groot puls" id="wTekst">Wachten op de docent…</p>
+    <p class="klein" id="wSub">De ronde begint voor iedereen tegelijk.</p>
+  </div>
+
+  <!-- ════ SPEL ════ -->
+  <div id="spel" hidden>
+    <div class="balk">
+      <div class="meter"><small>Tijd</small><b id="tijd">60</b></div>
+      <div class="meter"><small>Reeks</small><b id="reeks" class="reeks">0</b></div>
+      <div class="meter" style="text-align:right"><small>Score</small><b id="score">0</b></div>
+    </div>
+    <div class="tijdlijn"><i id="balkje" style="width:100%"></i></div>
+    <div class="vraag">
+      <div class="portret"><img id="foto" alt="Portret van een natuurkundige"></div>
+      <div>
+        <div class="groep"><h3>Wie is dit?</h3><div class="opties" id="optNaam"></div></div>
+        <div class="groep"><h3>Waar is deze natuurkundige bekend om?</h3><div class="opties" id="optOnt"></div></div>
+        <div id="feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ EIND ════ -->
+  <div id="eind" hidden>
+    <div class="kaart" style="text-align:center">
+      <p class="klein" id="eKop">Tijd is om!</p>
+      <div class="score-groot" id="eScore">0</div>
+      <p id="eStats" style="margin:.4rem 0 0"></p>
+      <p id="eWoorden" style="font-size:1.15rem;font-weight:600;margin:.8rem 0 0"></p>
+      <p id="eRang" class="klein"></p>
+      <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem">
+        <button id="opnieuw" type="button">Nog een keer</button>
+        <button id="naarStart" class="ghost" type="button">Naar het begin</button>
+      </div>
+    </div>
+    <div class="kaart" id="eLeerKaart" hidden>
+      <h2>📚 Deze helden ken je nog niet goed</h2>
+      <div class="leer" id="eLeer"></div>
+    </div>
+  </div>
+
+  <!-- ════ DOCENT ════ -->
+  <div id="pw" class="kaart" hidden>
+    <h2>🔑 Docent</h2><p class="klein">Wachtwoord voor de bekijkmodus</p>
+    <input type="password" id="pwIn" autocomplete="current-password"><button class="knop" id="pwGo" type="button">Openen</button>
+    <p class="fout" id="pwFout"></p>
+  </div>
+  <div id="dm" hidden>
+    <p class="sub">Alle helden met portret, naam en ontdekking. Met <b>Proefspelen</b> speel je een ronde zonder dat er iets wordt opgeslagen. Het live klassenduel start je in het <a href="../docent/#kh">docentendashboard</a>.</p>
+    <div class="dm-grid" id="dmGrid"></div>
+  </div>
+
+  <p class="bron">Portretten: Wikimedia Commons (publiek domein / vrij gebruik); klik in het docentoverzicht op een portret voor de bron.</p>
+</div>
+<div id="aftel"></div>
+<div id="status">● verbinden…</div>
+
+<script src="../gedeeld/docentmodus.js"></script>
+<script type="module">
+const ONDERDEEL = 'helden';                      // mapnaam én naam in Firebase
+const DUUR = 60;                                 // seconden bij vrij spelen
+const PREVIEW = new URLSearchParams(location.search).has('docent');
+const H = window.HELDEN;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const schoon = s => s.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 16);
+const toon = id => ['start', 'wacht', 'spel', 'eind', 'pw', 'dm'].forEach(x => $(x).hidden = x !== id);
+const bewaar = (k, v) => { try { localStorage.setItem('helden-' + k, v) } catch (e) {} };
+const lees = k => { try { return localStorage.getItem('helden-' + k) || '' } catch (e) { return '' } };
+
+/* ── willekeur met zaadje: in een klassenduel krijgt iedereen dezelfde volgorde ── */
+const rngVan = str => { let h = 1779033703 ^ str.length; for (let i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19 }
+  let a = h >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } };
+const schud = (arr, r) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a };
+
+/* ── Firebase ── */
+let api = null, db = null, uid = null, offset = 0;
+const nu = () => Date.now() + offset;
+if (!PREVIEW) try {
+  const V = window.FIREBASE_V;
+  const [A, Au, D] = await Promise.all([import(V + 'firebase-app.js'), import(V + 'firebase-auth.js'), import(V + 'firebase-database.js')]);
+  const app = A.initializeApp(window.FIREBASE_CONFIG);
+  uid = (await Au.signInAnonymously(Au.getAuth(app))).user.uid;
+  api = D; db = D.getDatabase(app);
+  D.onValue(D.ref(db, '.info/serverTimeOffset'), s => { offset = s.val() || 0 });
+  D.onValue(D.ref(db, '.info/connected'), s => { $('status').textContent = s.val() ? '● live verbonden' : '● geen verbinding' });
+} catch (e) { console.warn(e); $('status').textContent = '● offline: vrij spelen kan, de ranglijst niet'; }
+else $('status').textContent = '👁 docent · bekijkmodus (niets wordt opgeslagen)';
+const R = p => api.ref(db, `${ONDERDEEL}/${p}`);
+
+/* ── ranglijst (beste score per apparaat) ── */
+let mijnBeste = 0;
+function ranglijstVolgen() {
+  if (!db) { $('ranglijst').innerHTML = '<p class="klein">Geen verbinding met de ranglijst.</p>'; return }
+  api.onValue(api.query(R('ranglijst'), api.orderByChild('score'), api.limitToLast(20)), s => {
+    const L = []; s.forEach(c => { L.push({ id: c.key, ...c.val() }) }); L.reverse();
+    $('ranglijst').innerHTML = L.length ? `<table><thead><tr><th>#</th><th>Bijnaam</th><th>Klas</th><th class="n">Goed</th><th class="n">Score</th></tr></thead><tbody>${L.map((x, i) =>
+      `<tr class="${x.id === uid ? 'ik' : ''}"><td class="med">${['🥇', '🥈', '🥉'][i] || i + 1}</td><td>${esc(x.naam)}</td><td>${esc(x.klas || '')}</td><td class="n">${x.goed ?? ''}</td><td class="n"><b>${x.score}</b></td></tr>`).join('')}</tbody></table>`
+      : '<p class="klein">Nog niemand op de ranglijst. Wees de eerste!</p>';
+  }, e => { $('ranglijst').innerHTML = `<p class="klein">Ranglijst niet beschikbaar (${esc(e.code || e.message)}).</p>` });
+  api.get(R('ranglijst/' + uid)).then(s => { mijnBeste = s.val()?.score || 0 }).catch(() => {});
+}
+
+/* ── het spel ── */
+let G = null, klok = null;
+function nieuwSpel(modus, eindTijd, zaad) {
+  const r = rngVan(zaad || String(Math.random()));
+  G = { modus, eind: eindTijd, totaal: Math.max(1, (eindTijd - nu()) / 1000), r, rij: schud(H, r), i: 0, score: 0, goed: 0, fout: 0, reeks: 0, besteReeks: 0, gemist: new Map(), keuze: {}, bezig: false, klaar: false };
+  $('score').textContent = 0; $('reeks').textContent = 0; toon('spel');
+  volgende();
+  clearInterval(klok); klok = setInterval(tik, 200); tik();
+}
+function tik() {
+  if (!G || G.klaar) return;
+  const rest = Math.max(0, (G.eind - nu()) / 1000);
+  $('tijd').textContent = Math.ceil(rest); $('tijd').classList.toggle('laag', rest <= 10);
+  $('balkje').style.width = Math.min(100, rest / G.totaal * 100) + '%';
+  if (rest <= 0) einde();
+}
+function volgende() {
+  if (G.i >= G.rij.length) { G.rij = schud(H, G.r); G.i = 0 }
+  const h = G.rij[G.i++], ander = schud(H.filter(x => x !== h), G.r);
+  G.held = h; G.keuze = {}; G.bezig = false;
+  $('foto').src = heldFoto(h, 400);
+  const knoppen = (lijst, soort, veld) => lijst.map(x => `<button class="opt" type="button" data-s="${soort}" data-id="${x.id}">${esc(x[veld])}</button>`).join('');
+  $('optNaam').innerHTML = knoppen(schud([h, ...ander.slice(0, 3)], G.r), 'n', 'naam');
+  $('optOnt').innerHTML = knoppen(schud([h, ...ander.slice(3, 6)], G.r), 'o', 'ontdekking');
+  $('feedback').className = ''; $('feedback').innerHTML = '&nbsp;';
+  document.querySelectorAll('.opt').forEach(b => b.onclick = () => kies(b));
+  /* volgende portret alvast laden */
+  const vk = G.rij[G.i]; if (vk) new Image().src = heldFoto(vk, 400);
+}
+function kies(b) {
+  if (!G || G.bezig || G.klaar) return;
+  document.querySelectorAll(`.opt[data-s="${b.dataset.s}"]`).forEach(x => x.classList.toggle('kies', x === b));
+  G.keuze[b.dataset.s] = b.dataset.id;
+  if (G.keuze.n && G.keuze.o) controleer();
+}
+function controleer() {
+  G.bezig = true;
+  const h = G.held, nGoed = G.keuze.n === h.id, oGoed = G.keuze.o === h.id;
+  document.querySelectorAll('.opt').forEach(x => { x.disabled = true; x.classList.remove('kies');
+    if (x.dataset.id === h.id) x.classList.add('goed'); else if (G.keuze[x.dataset.s] === x.dataset.id) x.classList.add('mis') });
+  let punten = (nGoed ? 50 : 0) + (oGoed ? 50 : 0), bonus = 0;
+  if (nGoed && oGoed) { G.goed++; G.reeks++; G.besteReeks = Math.max(G.besteReeks, G.reeks); bonus = 25 * Math.min(G.reeks - 1, 4) }
+  else { G.fout++; G.reeks = 0; G.gemist.set(h.id, h) }
+  G.score += punten + bonus;
+  $('score').textContent = G.score; $('reeks').textContent = G.reeks;
+  const fb = $('feedback');
+  if (nGoed && oGoed) { fb.className = 'g'; fb.innerHTML = `✓ Goed! +${punten}${bonus ? ` <span class="reeks">+${bonus} reeksbonus 🔥</span>` : ''}` }
+  else { fb.className = 'r'; fb.innerHTML = `✗ ${punten ? `Half goed, +${punten}. ` : ''}Dit is <b>${esc(h.naam)}</b>: ${esc(h.ontdekking)}.<small>${esc(h.uitleg)}</small>` }
+  opslaanDuel();
+  setTimeout(() => { if (G && !G.klaar) volgende() }, nGoed && oGoed ? 700 : 2200);
+}
+function einde() {
+  if (!G || G.klaar) return;
+  G.klaar = true; clearInterval(klok);
+  opslaanDuel(true);
+  $('eScore').textContent = G.score;
+  $('eStats').innerHTML = `${G.goed} helden helemaal goed · langste reeks ${G.besteReeks}`;
+  const w = G.score >= 1500 ? 'Fenomenaal! Jij kent je helden echt. 🌟' : G.score >= 900 ? 'Sterk gedaan! Nog even en je kent ze allemaal. 💪' : G.score >= 400 ? 'Goed bezig! Elke ronde onthoud je er meer. 👍' : 'Mooi begin! Bekijk de helden hieronder en probeer het nog eens. 🙂';
+  $('eWoorden').textContent = w;
+  $('eKop').textContent = G.modus === 'duel' ? 'Tijd is om! Kijk op het bord voor de uitslag.' : G.modus === 'proef' ? 'Proefronde (niet opgeslagen)' : 'Tijd is om!';
+  $('opnieuw').hidden = G.modus === 'duel'; $('naarStart').hidden = G.modus === 'duel';
+  $('eRang').textContent = '';
+  const gemist = [...G.gemist.values()];
+  $('eLeerKaart').hidden = !gemist.length;
+  $('eLeer').innerHTML = gemist.map(h => `<div class="held"><img src="${heldFoto(h, 120)}" alt=""><div><b>${esc(h.naam)}</b><span>${esc(h.ontdekking)}</span></div></div>`).join('');
+  toon('eind');
+  if (G.modus === 'solo') opslaanSolo();
+}
+async function opslaanSolo() {
+  if (!db) { $('eRang').textContent = 'Geen verbinding: deze score komt niet op de ranglijst.'; return }
+  if (G.score <= mijnBeste) { $('eRang').textContent = `Je beste score blijft ${mijnBeste}.`; return }
+  try {
+    await api.set(R('ranglijst/' + uid), { naam: S.naam, klas: S.klas, score: G.score, goed: G.goed, datum: api.serverTimestamp() });
+    $('eRang').textContent = mijnBeste ? `Nieuw persoonlijk record! (was ${mijnBeste})` : 'Je staat op de ranglijst!';
+    mijnBeste = G.score;
+  } catch (e) { console.warn(e); $('eRang').textContent = 'Opslaan op de ranglijst is mislukt.' }
+}
+
+/* ── vrij spelen ── */
+const S = { naam: '', klas: '', les: '' };
+$('bijnaam').value = $('duelNaam').value = lees('naam'); $('klas').value = lees('klas'); $('les').value = lees('les');
+$('solo').onclick = () => {
+  S.naam = schoon($('bijnaam').value); S.klas = $('klas').value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+  if (!S.naam) { $('soloFout').textContent = 'Vul een bijnaam in.'; return }
+  bewaar('naam', S.naam); bewaar('klas', S.klas); $('soloFout').textContent = '';
+  aftellen(3, () => nieuwSpel('solo', nu() + DUUR * 1000));
+};
+$('opnieuw').onclick = () => G?.modus === 'proef' ? aftellen(3, () => nieuwSpel('proef', nu() + DUUR * 1000)) : $('solo').onclick();
+$('naarStart').onclick = () => PREVIEW ? toon('dm') : toon('start');
+function aftellen(n, klaar) {
+  const a = $('aftel'); a.classList.add('on');
+  const stap = () => { if (n <= 0) { a.classList.remove('on'); klaar(); return } a.textContent = n--; setTimeout(stap, 1000) };
+  stap();
+}
+
+/* ── klassenduel: helden/lessen/{les}/meta en /spelers/{uid} ── */
+let meta = null, mijnRonde = 0;
+function opslaanDuel(laatste) {
+  if (!G || G.modus !== 'duel' || !db) return;
+  api.update(R(`lessen/${S.les}/spelers/${uid}`), { naam: S.naam, score: G.score, goed: G.goed, fout: G.fout, reeks: G.besteReeks, ronde: mijnRonde, klaar: !!laatste, bijgewerkt: api.serverTimestamp() }).catch(e => console.warn('Opslaan mislukt', e));
+}
+$('duel').onclick = async () => {
+  S.naam = schoon($('duelNaam').value); S.les = $('les').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+  if (!S.naam || !S.les) { $('duelFout').textContent = 'Vul je bijnaam en de lescode in.'; return }
+  if (!db) { $('duelFout').textContent = 'Geen verbinding met de server.'; return }
+  const m = (await api.get(R(`lessen/${S.les}/meta`)).catch(() => null))?.val();
+  if (!m) { $('duelFout').textContent = 'Deze lescode bestaat niet. Kijk nog eens op het bord.'; return }
+  bewaar('naam', S.naam); bewaar('les', S.les); $('duelFout').textContent = ''; $('duel').disabled = true;
+  $('wLes').textContent = S.les; $('wNaam').textContent = S.naam;
+  api.onValue(R(`lessen/${S.les}/meta`), s => { meta = s.val(); duelStand() });
+};
+async function aanmelden(ronde) {
+  mijnRonde = ronde;
+  await api.set(R(`lessen/${S.les}/spelers/${uid}`), { naam: S.naam, score: 0, goed: 0, fout: 0, reeks: 0, ronde, klaar: false, bijgewerkt: api.serverTimestamp() }).catch(e => console.warn(e));
+}
+let gespeeld = 0;
+async function duelStand() {
+  if (!meta) { toon('start'); $('duelFout').textContent = 'De lescode is verwijderd.'; return }
+  const ronde = meta.ronde || 1;
+  if (mijnRonde !== ronde) await aanmelden(ronde);
+  if (meta.status === 'loopt' && meta.startAt && gespeeld !== ronde) {
+    const eind = meta.startAt + (meta.duur || 60) * 1000;
+    if (nu() >= eind) { wachtScherm('Deze ronde is al voorbij.', 'Wacht op de volgende ronde.'); return }
+    gespeeld = ronde;
+    const start = () => nieuwSpel('duel', eind, S.les + '#' + ronde);
+    const wacht = meta.startAt - nu();
+    if (wacht > 0) { const a = $('aftel'); a.classList.add('on'); toon('wacht');
+      const t = setInterval(() => { const s = Math.ceil((meta.startAt - nu()) / 1000); if (s <= 0) { clearInterval(t); a.classList.remove('on'); start() } else a.textContent = s }, 100) }
+    else start();
+    return;
+  }
+  if (meta.status === 'klaar' && G && G.modus === 'duel' && !G.klaar) { einde(); return }
+  if (meta.status === 'wacht' && (!G || G.klaar || G.modus !== 'duel')) wachtScherm(ronde > 1 ? `Ronde ${ronde}: wachten op de docent…` : 'Wachten op de docent…', 'De ronde begint voor iedereen tegelijk.');
+  else if (meta.status === 'klaar' && $('eind').hidden) wachtScherm('De ronde is afgelopen.', 'Kijk op het bord voor de uitslag.');
+}
+function wachtScherm(t, s) { $('wTekst').textContent = t; $('wSub').textContent = s; toon('wacht') }
+
+/* ── docent-bekijkmodus ── */
+async function docentStart() {
+  document.body.classList.add('dm');
+  const bar = document.createElement('div'); bar.id = 'dm-bar';
+  bar.innerHTML = `<span>👁 Docent · bekijkmodus — alle helden met antwoord; niets wordt opgeslagen</span><span style="display:flex;gap:8px"><button id="dmProef" type="button">▶ Proefspelen</button><button id="dmLijst" type="button">Overzicht</button><a href="../#docent">✕ Sluiten</a></span>`;
+  document.body.appendChild(bar);
+  $('dmGrid').innerHTML = H.map(h => `<div class="dm-held"><a href="${heldBron(h)}" target="_blank" rel="noopener" title="Bron: ${esc(h.maker)}"><img src="${heldFoto(h, 360)}" alt="${esc(h.naam)}" loading="lazy"></a><div><h3>${esc(h.naam)}</h3><span class="j">${esc(h.jaren)}</span><p class="o">${esc(h.ontdekking)}</p><p>${esc(h.uitleg)}</p>${h.eenheid ? `<p class="klein">Naar hem/haar genoemd: ${esc(h.eenheid)}</p>` : ''}<p class="klein">Portret: ${esc(h.maker)}</p></div></div>`).join('');
+  $('dmProef').onclick = () => aftellen(3, () => nieuwSpel('proef', nu() + DUUR * 1000));
+  $('dmLijst').onclick = () => { if (G) { G.klaar = true; clearInterval(klok) } toon('dm') };
+  toon('dm');
+}
+if (PREVIEW) {
+  const tok = sessionStorage.getItem('er-docent');
+  if (tok && await window.__pwOk(tok)) docentStart();
+  else {
+    toon('pw'); setTimeout(() => $('pwIn').focus(), 50);
+    const go = async () => { const v = $('pwIn').value; if (await window.__pwOk(v)) { sessionStorage.setItem('er-docent', v); docentStart() } else { $('pwFout').textContent = 'Onjuist wachtwoord.'; $('pwIn').value = '' } };
+    $('pwGo').onclick = go; $('pwIn').onkeydown = e => { if (e.key === 'Enter') go() };
+  }
+} else { toon('start'); ranglijstVolgen() }
+</script>
+</body>
+</html>

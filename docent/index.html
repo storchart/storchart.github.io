@@ -108,7 +108,7 @@
 </head>
 <body>
 <h1>📡 Dashboard</h1>
-<div class="tabs"><button data-tab="er">🔒 Escape rooms</button><button data-tab="bk">🏔️ De Beklimming</button><a class="tablink" href="../oefenen/docent.html">🎯 Individueel oefenen</a></div>
+<div class="tabs"><button data-tab="er">🔒 Escape rooms</button><button data-tab="bk">🏔️ De Beklimming</button><button data-tab="kh">🦸 Ken je helden</button><a class="tablink" href="../oefenen/docent.html">🎯 Individueel oefenen</a></div>
 
 <!-- ════════ ESCAPE ROOMS ════════ -->
 <div class="sectie" id="tab-er">
@@ -175,6 +175,34 @@
 <p class="empty" id="bkLeeg">Maak een nieuwe lescode of volg een bestaande.</p>
 </div>
 
+<!-- ════════ KEN JE HELDEN ════════ -->
+<div class="sectie" id="tab-kh">
+<p class="sub">Live klassenduel: maak een lescode en zet die op het bord. Leerlingen openen <b>storchart.github.io/helden/</b>, kiezen <b>Klassenduel</b> en vullen een bijnaam en de lescode in. Jij start de ronde; iedereen krijgt dezelfde portretten. Met dezelfde lescode kun je meerdere rondes spelen.</p>
+<div class="bar">
+  <label>Tijd per ronde <select id="khDuur"><option value="60">60 seconden</option><option value="90">90 seconden</option><option value="120">2 minuten</option></select></label>
+  <button id="khNieuw">Nieuwe lescode maken</button>
+  <span style="width:1px;align-self:stretch;background:var(--line)"></span>
+  <label>Bestaande lescode <input id="khLes" class="code" maxlength="20" autocomplete="off"></label>
+  <button class="ghost" id="khVolg">Volgen</button>
+  <span class="status st">● verbinden…</span>
+</div>
+<div class="ctrl" id="khCtrl" hidden>
+  <div>Lescode<br><span id="khCode" class="code-groot"></span></div>
+  <div><span class="tag" id="khStatus"></span><div class="leden" id="khInfo" style="margin-top:6px"></div></div>
+  <div class="klok" id="khKlok">–</div>
+  <button id="khStart">▶ Start ronde</button>
+  <button class="red" id="khStop">■ Stop</button>
+  <button class="ghost" id="khRonde">↻ Nieuwe ronde</button>
+  <button id="khPod">🏆 Toon podium</button>
+  <span class="alleenkijken" id="khAlleen" hidden>Alleen meekijken: deze lescode is op een ander apparaat gemaakt.</span>
+</div>
+<table id="khTabel" hidden>
+  <thead><tr><th>#</th><th>Bijnaam</th><th class="n">Goed</th><th class="n">Fout</th><th class="n">Langste reeks</th><th class="n">Punten</th><th>Status</th></tr></thead>
+  <tbody id="khTb"></tbody>
+</table>
+<p class="empty" id="khLeeg">Maak een nieuwe lescode of volg een bestaande.</p>
+</div>
+
 <div id="splash"><div>⏰ De tijd is om!</div><small>Eindscores worden opgehaald…</small></div>
 <div id="pod">
   <canvas id="confetti"></canvas>
@@ -200,7 +228,7 @@ const maakCode=()=>{const d=new Date(),abc='ABCDEFGHJKLMNPQRSTUVWXYZ';
 function tab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('aan',b.dataset.tab===t));
   document.querySelectorAll('.sectie').forEach(s=>s.classList.toggle('aan',s.id==='tab-'+t));try{localStorage.setItem('docent-tab',t)}catch(e){}}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
-tab(['er','bk'].includes(location.hash.slice(1))?location.hash.slice(1):(()=>{try{return localStorage.getItem('docent-tab')||'er'}catch(e){return'er'}})());
+tab(['er','bk','kh'].includes(location.hash.slice(1))?location.hash.slice(1):(()=>{try{return localStorage.getItem('docent-tab')||'er'}catch(e){return'er'}})());
 
 /* firebase */
 const V=window.FIREBASE_V;
@@ -232,7 +260,7 @@ function follow(r,l){
   try{localStorage.setItem('docent-last',JSON.stringify({room:r,les:l}))}catch(e){}
   const a=sRef(),b=ref(db,`escaperooms/${r}/${l}`);erRefs=[a,b];
   onValue(a,x=>{sess=x.val();erUi();draw()});
-  onValue(b,x=>{teams=x.val()||{};draw();if($('pod').classList.contains('on'))podium(false)},e=>{$('tb').innerHTML=`<tr><td colspan="9" class="empty">Geen toegang: ${esc(e.message)}</td></tr>`});
+  onValue(b,x=>{teams=x.val()||{};draw();if($('pod').classList.contains('on')&&podSoort==='er')podium(false)},e=>{$('tb').innerHTML=`<tr><td colspan="9" class="empty">Geen toegang: ${esc(e.message)}</td></tr>`});
   erUi();draw();
 }
 async function nieuweLes(){
@@ -314,15 +342,16 @@ function draw(){
 }
 
 /* podium: nr 1 in het midden en het hoogst, met confetti; nr 2 en 3 in een zachtere spotlight */
-function podium(fresh){
-  podShownFor=erLes;
-  const l=ranked();
-  $('podsub').textContent=`${ROOMS[erRoom]?.naam||erRoom} · lescode ${erLes} · ${l.length} team${l.length===1?'':'s'}`;
+let podSoort='er';
+function podium(fresh,lijst,sub){
+  podSoort=lijst?'kh':'er';if(!lijst)podShownFor=erLes;
+  const l=lijst||ranked();
+  $('podsub').textContent=sub||`${ROOMS[erRoom]?.naam||erRoom} · lescode ${erLes} · ${l.length} team${l.length===1?'':'s'}`;
   const top=[l[1],l[0],l[2]],cls=['c2','c1','c3'],medal=['🥈','🥇','🥉'],nr=[2,1,3];
   const spot=i=>{const w=['34%','44%','34%'][i],left=['8%','28%','58%'][i],a=[.22,.42,.18][i];
     return `<div class="spot" style="left:${left};width:${w};height:100%;background:linear-gradient(180deg,rgba(255,250,220,${a}) 0%,rgba(255,250,220,${a*0.35}) 60%,transparent 100%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)"></div>`};
-  $('stage').innerHTML=[0,1,2].map(i=>top[i]?spot(i):'').join('')+top.map((t,i)=>t?`<div class="col ${cls[i]}"><div class="medal">${medal[i]}</div><div class="nm">${esc(t.team)}</div><div class="sc">${t.score||0} punten</div><div class="blokje">${nr[i]}</div></div>`:`<div class="col ${cls[i]}" style="visibility:hidden"><div class="blokje"></div></div>`).join('');
-  $('rest').innerHTML=l.slice(3).map((t,i)=>`<span><b>${i+4}.</b>${esc(t.team)} – ${t.score||0}</span>`).join('');
+  $('stage').innerHTML=[0,1,2].map(i=>top[i]?spot(i):'').join('')+top.map((t,i)=>t?`<div class="col ${cls[i]}"><div class="medal">${medal[i]}</div><div class="nm">${esc(t.team||t.naam)}</div><div class="sc">${t.score||0} punten</div><div class="blokje">${nr[i]}</div></div>`:`<div class="col ${cls[i]}" style="visibility:hidden"><div class="blokje"></div></div>`).join('');
+  $('rest').innerHTML=l.slice(3).map((t,i)=>`<span><b>${i+4}.</b>${esc(t.team||t.naam)} – ${t.score||0}</span>`).join('');
   $('pod').classList.add('on');
   const cols=[...document.querySelectorAll('#stage .col')];
   if(fresh){
@@ -444,6 +473,60 @@ function bkTekenActief(){
     const s=Math.max(0,(nu()-t)/1000);td.textContent=s<60?Math.floor(s)+' s':Math.floor(s/60)+' min';td.style.color=s>180?'var(--org)':''});
 }
 try{const l=localStorage.getItem('docent-bk-last');if(l)bkVolg(l)}catch(e){}
+
+/* ═════════ KEN JE HELDEN (helden/lessen/{les}/meta|spelers) ═════════ */
+let khLes=null,khMeta=null,khSpelers={},khRefs=[],khAuto=false;
+const khEig=()=>khMeta&&khMeta.owner===uid;
+const khM=()=>ref(db,`helden/lessen/${khLes}/meta`);
+async function khNieuw(){
+  if(!uid){alert('Niet ingelogd bij Firebase.');return}
+  const les=maakCode();
+  try{await set(ref(db,`helden/lessen/${les}/meta`),{owner:uid,status:'wacht',duur:+$('khDuur').value||60,ronde:1,gemaakt:serverTimestamp()});khVolg(les)}
+  catch(e){alert('Aanmaken mislukt: '+e.message+'\nStaan de nieuwe Firebase-regels (blok "helden") erin?')}
+}
+function khVolg(les){
+  khRefs.forEach(x=>off(x));khRefs=[];khLes=les;khMeta=null;khSpelers={};khAuto=false;
+  try{localStorage.setItem('docent-kh-last',les)}catch(e){}
+  $('khLes').value=les;$('khCode').textContent=les;$('khCtrl').hidden=false;
+  const a=khM(),b=ref(db,`helden/lessen/${les}/spelers`);khRefs=[a,b];
+  onValue(a,s=>{khMeta=s.val();khAuto=false;khTeken()});
+  onValue(b,s=>{khSpelers=s.val()||{};khTeken();if($('pod').classList.contains('on')&&podSoort==='kh')khPodium(false)});
+}
+const khEind=()=>khMeta&&khMeta.startAt?khMeta.startAt+(khMeta.duur||60)*1000:null;
+function khLijst(){const r=khMeta?.ronde||1;return Object.entries(khSpelers).map(([id,p])=>({id,...p})).filter(p=>(p.ronde||1)===r).sort((a,b)=>(b.score||0)-(a.score||0)||(b.goed||0)-(a.goed||0))}
+function khTeken(){
+  const m=khMeta;
+  if(!m){$('khStatus').className='tag warn';$('khStatus').textContent='lescode bestaat niet';$('khInfo').textContent='';['khStart','khStop','khRonde','khPod'].forEach(i=>$(i).disabled=true);$('khTabel').hidden=true;$('khLeeg').hidden=false;return}
+  const eig=khEig(),L=khLijst();
+  $('khAlleen').hidden=eig;
+  $('khStatus').className='tag '+(m.status==='loopt'?'busy':m.status==='klaar'?'done':'wait');
+  $('khStatus').textContent=m.status==='loopt'?'ronde loopt':m.status==='klaar'?'ronde afgelopen':'wacht op start';
+  $('khInfo').textContent=`Ronde ${m.ronde||1} · ${m.duur||60} s · ${L.length} speler${L.length===1?'':'s'}`;
+  $('khStart').disabled=!eig||m.status!=='wacht';$('khStop').disabled=!eig||m.status!=='loopt';$('khRonde').disabled=!eig||m.status!=='klaar';$('khPod').disabled=!L.length;
+  $('khTabel').hidden=!L.length;$('khLeeg').hidden=!!L.length;
+  $('khLeeg').innerHTML=`Wachten op leerlingen… Laat ze de lescode <b>${esc(khLes)}</b> invullen bij Ken je helden › Klassenduel.`;
+  $('khTb').innerHTML=L.map((p,i)=>`<tr class="${i===0&&p.score?'top':''}"><td class="rank">${i+1}</td><td>${esc(p.naam)}</td><td class="n">${p.goed||0}</td><td class="n">${p.fout||0}</td><td class="n">${p.reeks||0}</td><td class="n pts">${p.score||0}</td><td>${p.klaar?'<span class="tag done">klaar</span>':m.status==='loopt'?'<span class="tag busy">bezig</span>':'<span class="tag wait">klaar voor start</span>'}</td></tr>`).join('');
+  khKlok();
+}
+function khKlok(){
+  const m=khMeta;if(!m){$('khKlok').textContent='–';return}
+  if(m.status==='loopt'&&m.startAt){
+    const t=(m.startAt-nu())/1000;
+    if(t>0){$('khKlok').textContent='start '+Math.ceil(t);return}
+    const rest=(khEind()-nu())/1000;$('khKlok').textContent=fmt(Math.max(0,rest));
+    if(rest<-3&&khEig()&&!khAuto){khAuto=true;update(khM(),{status:'klaar'}).then(()=>setTimeout(()=>khPodium(true),1500)).catch(()=>{})}
+  }else $('khKlok').textContent=m.status==='klaar'?'0:00':fmt(m.duur||60);
+}
+setInterval(()=>{if(khMeta&&khMeta.status==='loopt')khKlok()},250);
+function khPodium(fresh){podium(fresh,khLijst(),`Ken je helden · lescode ${khLes} · ronde ${khMeta?.ronde||1}`)}
+$('khNieuw').onclick=khNieuw;
+$('khVolg').onclick=()=>{const l=clean($('khLes').value);if(l)khVolg(l)};
+$('khLes').onkeydown=e=>{if(e.key==='Enter')$('khVolg').click()};
+$('khStart').onclick=()=>update(khM(),{status:'loopt',startAt:Math.round(nu()+4000)}).catch(e=>alert('Starten mislukt: '+e.message));
+$('khStop').onclick=()=>{if(confirm('Ronde nu stoppen voor iedereen?'))update(khM(),{status:'klaar'}).then(()=>setTimeout(()=>khPodium(true),1500))};
+$('khRonde').onclick=()=>update(khM(),{status:'wacht',ronde:(khMeta.ronde||1)+1,startAt:null});
+$('khPod').onclick=()=>khPodium(true);
+try{const l=localStorage.getItem('docent-kh-last');if(l)khVolg(l)}catch(e){}
 </script>
 </body>
 </html>

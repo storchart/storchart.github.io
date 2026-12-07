@@ -8,6 +8,7 @@ Backend: Firebase Realtime Database, project `storchart-escaperoom` (Europa), an
 - `KEUZES.md`: bewuste keuzes van Sjoerd en openstaande wensen (**lees dit vóór je iets verandert**)
 - `escaperooms/WERKWIJZE.md`: een nieuwe escape room maken
 - `oefenen/HANDLEIDING.md`: een nieuw hoofdstuk toevoegen aan Individueel oefenen
+- `helden/HANDLEIDING.md`: Ken je helden (helden toevoegen)
 - `_prive/`: privénotities; staat in `.gitignore`, komt nooit online
 
 ## Mappen
@@ -28,8 +29,12 @@ oefenen/
   index.html              ← leerlingkant (persoonlijke code)
   docent.html             ← docentdashboard oefenen (eigen wachtwoord)
   vragen/<paragraaf>.js
+helden/
+  index.html              ← Ken je helden: snelquiz (vrij spelen + ranglijst, klassenduel, docentoverzicht)
+  helden.js               ← de lijst met helden (portret, naam, ontdekking)
+  HANDLEIDING.md          ← helden toevoegen, hoe het spel werkt
 docent/
-  index.html              ← docentendashboard escape rooms + Beklimming
+  index.html              ← docentendashboard escape rooms + Beklimming + klassenduel Ken je helden
   nettest.html            ← test of Firebase werkt op het schoolnetwerk
 _sjabloon/                ← startpunt voor een nieuw onderdeel (niet online: map begint met _)
 firebase-regels.json      ← beveiligingsregels; na wijziging handmatig in Firebase-console plakken
@@ -48,6 +53,7 @@ verwijderen/              ← overbodige bestanden; Sjoerd gooit deze map zelf w
    - `escaperooms/{room}/{les}/{uid}`, `sessies/{room}/{les}`, `escaperooms-lessen/{les}`
    - `beklimming/{les}/meta|spelers|cmd`
    - `oefenen/codes|voortgang|docent` (langdurige leerlingvoortgang — niet verplaatsen!)
+   - `helden/ranglijst/{uid}` (beste score per apparaat, alleen bijnaam + klas) en `helden/lessen/{les}/meta|spelers`
    - nieuw onderdeel: `{onderdeel}/{les}/spelers/{uid}` + eigen blok in `firebase-regels.json`
 6. **Openbare repository:** leerlinggegevens (namen, codes met voortgang) mogen **nooit** openbaar worden. Antwoorden van oefenmateriaal zijn geen groot probleem (geen toetsen). Privénotities in `_prive/`.
 7. **Ids niet hernoemen** (escape room-id's, set-id's, Firebase-paden): daar hangen opgeslagen data en lopende lessen aan.

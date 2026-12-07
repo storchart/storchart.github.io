@@ -10,7 +10,7 @@ Hoe je iets bouwt staat in de handleidingen per onderdeel (zie onderaan). Privé
 ## Algemeen
 
 - **Doelgroep en doel.** Lesmateriaal natuurkunde voor H4, V5 en V6 (Walburg College).
-- **Drie onderdelen, meer volgen:** Escape rooms, De Beklimming, Individueel oefenen.
+- **Vier onderdelen, meer volgen:** Escape rooms, De Beklimming, Individueel oefenen, Ken je helden (sinds 7 dec 2026).
 - **Escape rooms en De Beklimming alleen in de les**, altijd met een lescode uit het docentendashboard. Leerlingen kunnen ze nooit alleen spelen. Individueel oefenen is wél zelfstandig (persoonlijke code).
 - **Labels op de site:** niveau, hoofdstuk en onderwerp, bijv. *"HAVO · Hoofdstuk 5 – Ioniserende straling: Lab Lockdown"*. Achter de tegel "De Beklimming" heet een set naar de stof (*"VWO · Hoofdstuk 8 – Arbeid en energie"*), niet nog eens "Beklimming".
 - **Eén docentwachtwoord voor alles** (escape rooms, Beklimming, Oefenen-bekijkmodus), alleen in te voeren **op de leerlingsite** (startpagina › Docent). Geen aparte docentensite. In de code staat alleen de SHA-256-hash (`gedeeld/docentmodus.js`). Uitzondering: het dashboard van Individueel oefenen heeft bewust een eigen wachtwoord (daarmee worden de leerlingnamen versleuteld).
@@ -55,6 +55,15 @@ Hoe je iets bouwt staat in de handleidingen per onderdeel (zie onderaan). Privé
 - **Stoppen-knop** met overzicht: tijd vandaag en recente dagen, waar de leerling gegroeid is, waar hij op moet letten, en aanmoediging om terug te komen.
 - **Stofkeuzes per hoofdstuk:** zie `oefenen/HANDLEIDING.md` (bijv. H14 zonder magnitudes; H5 alleen hele halveringstijden, geen geigerteller).
 
+## Ken je helden
+
+- **Snelquiz (gekozen 6 dec 2026):** portret tonen, leerling kiest de naam én de ontdekking uit telkens 4 opties. 60 seconden. 50 punten per goed onderdeel; beide goed = reeks, met reeksbonus 25/50/75/100.
+- **Twee speelvormen:** *Vrij spelen* (zelfstandig, beste score per apparaat op een openbare top 20) en *Klassenduel* (docent maakt lescode in het dashboard, start rondes; iedereen krijgt dezelfde portretten; podium na afloop).
+- **Ranglijst openbaar, dus alleen een bijnaam** (max. 16 tekens) en optioneel een klas. Geen echte namen. Ongepaste bijnamen verwijdert Sjoerd in de Firebase-console (`helden/ranglijst`).
+- **Eén set van 23 helden** (incl. Curie, Meitner, Noether en Huygens, Lorentz, Kamerlingh Onnes). Ontdekkingen staan op de knoppen zonder de naam weg te geven (dus niet "wet van Ohm"). Per held is de eenheid al vastgelegd voor een eventuele moeilijke set.
+- **Portretten** van Wikimedia Commons (publiek domein), rechtstreeks gelinkt (niet in de repository).
+- Na een fout antwoord: juiste naam + ontdekking + één zin uitleg; aan het eind een lijstje "Deze helden ken je nog niet goed".
+
 ---
 
 ## Openstaande wensen en punten
@@ -64,6 +73,7 @@ Hoe je iets bouwt staat in de handleidingen per onderdeel (zie onderaan). Privé
 | Escape rooms | Roodverschuiving: Dopplerspectrograaf-opdrachten als **Stap 1–4 onder elkaar** zetten (i.p.v. naast elkaar). | Nog niet gedaan. (Speeltijd 30 min en max. 1000 punten zijn op 6 dec 2026 doorgevoerd.) |
 | Oefenen | **Open "leg uit"-vragen met zelf nakijken:** leerling schrijft eerst zelf een uitleg, ziet dan het modelantwoord met 2–3 punten waaraan het moet voldoen, vinkt zelf aan welke hij had, daarna een vergelijkbare meerkeuzevraag als controle. Optioneel: docent leest steekproefsgewijs mee in het dashboard. (Afgevallen: nakijken door AI vanwege AVG/kosten/foute feedback; alles zelf nakijken als docent vanwege tijd.) | Voorkeur van Sjoerd; nog niet gebouwd. Eerst kiezen voor welke sets/paragrafen. |
 | Alle | AVG / beveiliging: verbeterpunten voor docentendashboard en De Beklimming. | **Geparkeerd** door Sjoerd (6 dec 2026); niet zelf oppakken. Notities in `_prive/AVG-en-beveiliging.md`. |
+| Ken je helden | Moeilijke set (bijv. eenheid als extra vraag of hint), eventueel ranglijst per maand/klas. | Nog niet besloten. |
 | Oefenen | Meer hoofdstukken toevoegen (volgens `oefenen/HANDLEIDING.md`). | Doorlopend. |
 
 ## Handleidingen per onderdeel
@@ -71,3 +81,4 @@ Hoe je iets bouwt staat in de handleidingen per onderdeel (zie onderaan). Privé
 - `STRUCTUUR.md`: mappen en technische afspraken voor de hele site
 - `escaperooms/WERKWIJZE.md`: een nieuwe escape room maken
 - `oefenen/HANDLEIDING.md`: een nieuw hoofdstuk toevoegen aan Individueel oefenen
+- `helden/HANDLEIDING.md`: Ken je helden
