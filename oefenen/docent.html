@@ -96,12 +96,12 @@
 <script src="../gedeeld/firebase-config.js"></script>
 </head>
 <body>
-<div class="tabs"><a href="../docent/#er">🔒 Escape rooms</a><a href="../docent/#bk">🏔️ De Beklimming</a><a class="aan" href="docent.html">🎯 Individueel oefenen</a></div>
+<div class="tabs"><a href="../docent/#er">Escape rooms</a><a href="../docent/#bk">De Beklimming</a><a class="aan" href="docent.html">Individueel oefenen</a></div>
 
 <!-- ═════ INLOGGEN ═════ -->
 <section id="inlog">
   <div class="kaart">
-    <h1>🎯 Individueel oefenen</h1>
+    <h1>Individueel oefenen</h1>
     <p class="sub">Docentwachtwoord. Hiermee worden je klassen en (versleuteld) de namen van je leerlingen opgehaald.</p>
     <input id="inPw" type="password" style="width:100%" autocomplete="current-password" placeholder="wachtwoord">
     <label class="rij" style="margin:10px 0"><input type="checkbox" id="inOnthoud"> Onthoud op dit apparaat</label>
@@ -112,7 +112,7 @@
 
 <!-- ═════ DASHBOARD ═════ -->
 <section id="dash" hidden>
-  <h1>🎯 Individueel oefenen</h1>
+  <h1>Individueel oefenen</h1>
   <p class="sub">Leerlingen loggen in op <b>storchart.github.io/oefenen.html</b> met hun eigen code.</p>
   <div class="bar">
     <label>Klas <select id="selKlas"></select></label>
@@ -372,7 +372,7 @@ function teken(){
   $('lblPeriode').hidden=pk!=='__act';
   if(pk==='__act')return tekenActiviteit();
   if(def.type==='toets')return tekenToets(pk,def);
-  $('thd').innerHTML=`<tr><th>Leerling</th><th>Code</th>${def.sets.map((s,i)=>`<th>${s.ic} ${i+1}. ${esc(s.naam)}</th>`).join('')}<th class="n">Goed</th><th class="n">Fout</th><th class="n">Dagen</th><th class="n" title="Actieve minuten in de afgelopen 7 dagen">Actief 7 d</th><th class="n">Pauzes</th><th>Laatst actief</th></tr>`;
+  $('thd').innerHTML=`<tr><th>Leerling</th><th>Code</th>${def.sets.map((s,i)=>`<th>${i+1}. ${esc(s.naam)}</th>`).join('')}<th class="n">Goed</th><th class="n">Fout</th><th class="n">Dagen</th><th class="n" title="Actieve minuten in de afgelopen 7 dagen">Actief 7 d</th><th class="n">Pauzes</th><th>Laatst actief</th></tr>`;
   const R=rijen(),V=zichtbaar(R);
   if(!R.length){$('tb').innerHTML=`<tr><td colspan="${def.sets.length+8}" class="empty">${$('selKlas').value?'Nog geen leerlingen. Klik op “+ Leerlingen / codes”.':'Maak eerst een klas aan.'}</td></tr>`;tekenKlas();return}
   $('tb').innerHTML=V.map(r=>{
@@ -446,7 +446,7 @@ function tekenDetail(){
   if(!S){el.innerHTML=h+'<p class="hint">Heeft nog niet ingelogd.</p>'+knoppen();koppel();return}
   h+=`<p class="hint">Laatst actief: ${geleden(S.laatst)} · ${Object.keys(S.dagen||{}).length} dagen geoefend${S.gewist?' · voortgang gewist '+geleden(S.gewist):''}${S.pauzeTot>Date.now()?' · <b style="color:var(--org)">nu in pauze</b>':''}</p>`;
   h+=planBlok(S)+overAllesBlok(SEL)+`<p style="margin:14px 0 6px;font-size:1.05rem"><b>${esc(def.titel)}</b></p>`;
-  if(P){h+='<table style="margin-top:12px;font-size:.95rem"><tr><th>Set</th><th>Status</th><th class="n">✓</th><th class="n">✗</th><th class="n">Nu op rij</th><th class="n">Beste reeks</th></tr>'+def.sets.map(s=>{const x=(P.sets||{})[s.id]||{};const [kl,t]=setStatus(x);return `<tr><td>${s.ic} ${esc(s.naam)}</td><td><span class="chip ${kl}">${t}</span></td><td class="n">${x.g||0}</td><td class="n">${x.f||0}</td><td class="n">${x.streak||0}</td><td class="n">${x.best||0}</td></tr>`}).join('')+'</table>';
+  if(P){h+='<table style="margin-top:12px;font-size:.95rem"><tr><th>Set</th><th>Status</th><th class="n">✓</th><th class="n">✗</th><th class="n">Nu op rij</th><th class="n">Beste reeks</th></tr>'+def.sets.map(s=>{const x=(P.sets||{})[s.id]||{};const [kl,t]=setStatus(x);return `<tr><td>${esc(s.naam)}</td><td><span class="chip ${kl}">${t}</span></td><td class="n">${x.g||0}</td><td class="n">${x.f||0}</td><td class="n">${x.streak||0}</td><td class="n">${x.best||0}</td></tr>`}).join('')+'</table>';
     const lastig=Object.entries(P.vragen||{}).filter(([,v])=>v.f>0).sort((a,b)=>b[1].f-a[1].f||(a[1].g-b[1].g)).slice(0,6);
     if(lastig.length)h+='<p style="margin:14px 0 0"><b>Vaakst fout</b></p><ol class="lastig">'+lastig.map(([q,v])=>{const t=vraagTitel(def,q);return `<li>${esc(t.t)}<br><small>${t.set?t.set.naam:''} · ${v.f}× fout, ${v.g}× goed</small></li>`}).join('')+'</ol>';
   }else h+='<p class="hint">Nog niet begonnen aan deze paragraaf.</p>';
@@ -621,7 +621,7 @@ function tekenKlas(){
   const nu=new Date(),dagen={};R.forEach(r=>Object.entries((r.S&&r.S.dagen)||{}).forEach(([d,x])=>{const t=dagen[d]=dagen[d]||{g:0,f:0};t.g+=x.g;t.f+=x.f}));
   el.innerHTML=`<h2>${esc(klasNaam())}</h2>${meldingenBlok()}
     <p>${begonnen} van ${R.length} leerlingen begonnen aan ${esc(def.titel)} · ${week} actief in de afgelopen 7 dagen</p>
-    <table style="font-size:.95rem">${def.sets.map((s,i)=>`<tr><td>${s.ic} ${esc(s.naam)}</td><td class="n"><b>${perSet[i]}</b> / ${R.length} beheerst</td></tr>`).join('')}</table>
+    <table style="font-size:.95rem">${def.sets.map((s,i)=>`<tr><td>${esc(s.naam)}</td><td class="n"><b>${perSet[i]}</b> / ${R.length} beheerst</td></tr>`).join('')}</table>
     <p style="margin:14px 0 0"><b>Activiteit klas, laatste 28 dagen</b></p>${dagGrafiek(dagen,28)}
     ${lastig.length?'<p style="margin:14px 0 0"><b>Lastigste vragen in deze klas</b></p><ol class="lastig">'+lastig.map(([q,v])=>{const t=vraagTitel(def,q);return `<li>${esc(t.t)}<br><small>${t.set?t.set.naam:''} · ${Math.round(v.f/(v.g+v.f)*100)}% fout · ${v.n} leerling(en)</small></li>`}).join('')+'</ol>':''}${misBlok(pk,def,R)}`;
   koppelMeldingen(el);

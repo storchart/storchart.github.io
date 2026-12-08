@@ -32,7 +32,7 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
   .blok{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--card);border:2px solid var(--k,var(--line));border-radius:14px;padding:18px;color:var(--txt);font-weight:400;transition:transform .15s,box-shadow .15s}
   .blok:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 0 22px color-mix(in srgb,var(--k,#58a6ff) 35%,transparent)}
-  .blok .ic{font-size:2rem;line-height:1}
+  .blok .ic{display:none}
   .blok b{font-size:1.15rem;color:var(--k,var(--txt))}
   .blok small{color:var(--mut)}
   .blok:disabled{opacity:.45}
@@ -118,7 +118,7 @@
 </head>
 <body>
 <header>
-  <a class="logo" href="../">🎯 Individueel oefenen</a>
+  <a class="logo" href="../">Individueel oefenen</a>
   <div class="rechts" id="kopRechts" hidden>
     <span class="sync" id="sync"><i></i><span>verbinden…</span></span>
     <span>code <b id="kopCode"></b></span>
@@ -132,7 +132,7 @@
 <!-- ═════ INLOGGEN ═════ -->
 <section class="scherm" id="login">
   <div class="kaart">
-    <h1>🎯 Inloggen</h1>
+    <h1>Inloggen</h1>
     <p class="sub">Vul de code in die je van je docent hebt gekregen.</p>
     <input id="inCode" maxlength="9" autocomplete="off" spellcheck="false" placeholder="ABC-123">
     <button id="btnLogin" style="width:100%">Start</button>
@@ -143,7 +143,7 @@
 <!-- ═════ HOOFDSTUK-MENU ═════ -->
 <section class="scherm" id="menu">
   <button class="terug" id="menuTerug" hidden>← alle hoofdstukken</button>
-  <h1 id="menuTitel">🎯 Kies een hoofdstuk</h1>
+  <h1 id="menuTitel">Kies een hoofdstuk</h1>
   <p class="sub">Kies waar je mee wilt oefenen. Je voortgang wordt automatisch bewaard.</p>
   <div class="menuextra" id="menuExtra"></div>
   <div class="grid" id="blokken"></div>
@@ -612,7 +612,7 @@ function hkVoortgang(h){
   return !n?'<span class="label">binnenkort</span>':k===n?'<span class="label grn">✓ alles beheerst</span>':k?`<span class="label blu">${k} van ${n} sets beheerst</span>`:bezig?'<span class="label org">bezig</span>':'<span class="label">nog niet begonnen</span>';
 }
 function toonNiveaus(){
-  NIV=null;HK=null;$('menuTitel').textContent='🎯 Kies je niveau';$('menuTerug').hidden=true;
+  NIV=null;HK=null;$('menuTitel').textContent='Kies je niveau';$('menuTerug').hidden=true;
   tekenMenuExtra();
   const g=$('blokken');g.innerHTML='';
   NIVEAUS.forEach(n=>{const el=document.createElement('button');el.className='blok';el.style.setProperty('--k',n.k);
@@ -622,7 +622,7 @@ function toonNiveaus(){
 }
 function toonStart(){
   const n=niveau();if(!n)return toonNiveaus();
-  HK=null;$('menuTitel').textContent=`${n.ic} ${n.titel} – kies een hoofdstuk`;$('menuTerug').hidden=false;$('menuTerug').textContent='← kies een ander niveau';
+  HK=null;$('menuTitel').textContent=`${n.titel} – kies een hoofdstuk`;$('menuTerug').hidden=false;$('menuTerug').textContent='← kies een ander niveau';
   tekenMenuExtra();
   const g=$('blokken');g.innerHTML='';
   n.hoofdstukken.forEach(h=>{const el=document.createElement('button');el.className='blok';el.style.setProperty('--k',h.k);
@@ -634,7 +634,7 @@ function toonStart(){
 function toonMenu(){
   const n=niveau();if(!n)return toonNiveaus();
   const h=n.hoofdstukken.find(x=>x.id===HK);if(!h)return toonStart();
-  $('menuTitel').textContent=`${h.ic} ${h.titel} – ${h.naam}`;$('menuTerug').hidden=false;$('menuTerug').textContent='← alle hoofdstukken';
+  $('menuTitel').textContent=`${h.titel} – ${h.naam}`;$('menuTerug').hidden=false;$('menuTerug').textContent='← alle hoofdstukken';
   tekenMenuExtra();
   const g=$('blokken');g.innerHTML='';
   h.blokken.forEach(b=>g.appendChild(blokKnop(b)));
@@ -654,7 +654,7 @@ function parTelling(k){const D=OEFENSETS[k];if(!D||D.type==='toets')return {k:0,
 const datumKort=d=>new Date(d+(String(d).length===10?'T12:00':'')).toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'});
 
 /* ── 'Ga verder waar je gebleven was' en het bijspijkerplan bovenaan het menu ── */
-function plekTekst(){const p=S.plek;if(!p||!OEFENSETS[p.k]||OEFENSETS[p.k].type==='toets')return null;const st=OEFENSETS[p.k].sets.find(x=>x.id===p.set);return st?`${parNaam(p.k)} · ${st.ic} ${st.naam}`:null}
+function plekTekst(){const p=S.plek;if(!p||!OEFENSETS[p.k]||OEFENSETS[p.k].type==='toets')return null;const st=OEFENSETS[p.k].sets.find(x=>x.id===p.set);return st?`${parNaam(p.k)} · ${st.naam}`:null}
 function tekenMenuExtra(){
   const el=$('menuExtra');if(!el||!S)return;let h='';
   const O=OPDRACHT;
@@ -858,7 +858,7 @@ function volgende(){
 function tekenKop(){
   if(M&&M.toets)return;
   const st=setDef(M.huidigSet),x=S.par[PK].sets[st.id],n=opRij(PK);
-  $('vrSet').innerHTML=isGemengd(PK)?`<b>${OEFENSETS[PK].titel}</b>`:`${OEFENSETS[PK].titel} · <b>${st.ic} ${st.naam}</b>`;
+  $('vrSet').innerHTML=isGemengd(PK)?`<b>${OEFENSETS[PK].titel}</b>`:`${OEFENSETS[PK].titel} · <b>${st.naam}</b>`;
   $('vrStreak').innerHTML=M.opwarm?'':`op rij: `+Array.from({length:n},(_,j)=>`<span style="color:${j<Math.min(x.streak,n)?'var(--grn)':'var(--line)'}">●</span>`).join('');
 }
 function tekenVraag(banner){

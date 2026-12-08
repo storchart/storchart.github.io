@@ -19,6 +19,7 @@ Hoe je iets bouwt staat in de handleidingen per onderdeel (zie onderaan). Privé
 - **Geen dubbele kopieën:** de GitHub-map is de enige werkversie van de websitebestanden (besloten 5 dec 2026).
 - **Publiceren:** Claude zet bestanden in de map; Sjoerd doet zelf Commit + Push in GitHub Desktop. Claude pusht niet. Gewijzigde `firebase-regels.json` plakt Sjoerd zelf in de Firebase-console.
 - **Mappen per onderdeel** (6 dec 2026); oude adressen in de hoofdmap blijven als doorverwijzing bestaan.
+- **Opmaak (8 dec 2026):** op de voorpagina een grote afbeelding (kinderboek-schilderij: kind op boekenstapel op een wip tegen een rots, met krachtdiagrammen), kaarten 2 × 2 eronder. **Geen symbolen/emoji bij onderdelen**, niet op de startpagina, niet in titels, tabbladen of menukaarten (ook niet bij niveaus, hoofdstukken, paragrafen en sets in Oefenen). Het veld `icoon` in `onderdelen.js` en `ic` in Oefenen blijven staan maar worden niet meer getoond. Emoji binnen de spellen zelf (knoppen, meldingen) zijn nog niet aangepast.
 - **Inhoud** komt uit Polaris (OneDrive `Claude/Boeken/Documenten Polaris/`) en BiNaS 7e editie.
 
 ## Escape rooms
@@ -79,7 +80,7 @@ Hoe je iets bouwt staat in de handleidingen per onderdeel (zie onderaan). Privé
 | Escape rooms | Roodverschuiving: Dopplerspectrograaf-opdrachten als **Stap 1–4 onder elkaar** zetten (i.p.v. naast elkaar). | Nog niet gedaan. (Speeltijd 30 min en max. 1000 punten zijn op 6 dec 2026 doorgevoerd.) |
 | Oefenen | **Open "leg uit"-vragen met zelf nakijken:** leerling schrijft eerst zelf een uitleg, ziet dan het modelantwoord met 2–3 punten waaraan het moet voldoen, vinkt zelf aan welke hij had, daarna een vergelijkbare meerkeuzevraag als controle. Optioneel: docent leest steekproefsgewijs mee in het dashboard. (Afgevallen: nakijken door AI vanwege AVG/kosten/foute feedback; alles zelf nakijken als docent vanwege tijd.) | Voorkeur van Sjoerd; nog niet gebouwd. Eerst kiezen voor welke sets/paragrafen. |
 | Alle | AVG / beveiliging: verbeterpunten voor docentendashboard en De Beklimming. | **Geparkeerd** door Sjoerd (6 dec 2026); niet zelf oppakken. Notities in `_prive/AVG-en-beveiliging.md`. |
-| Alle | **Nieuwe opmaak zonder 'AI-uitstraling'** (minder emoji, eigen karakter). Museumstijl (donker, perkament, messing, schreefletter, zalen) is op 8 dec 2026 bekeken en **afgewezen**; Sjoerd zoekt zelf verder naar alternatieven. | Open, wacht op Sjoerd. |
+| Alle | **Nieuwe opmaak zonder 'AI-uitstraling'** (minder emoji, eigen karakter). Museumstijl (donker, perkament, messing, schreefletter, zalen) is op 8 dec 2026 bekeken en **afgewezen**; Sjoerd zoekt zelf verder naar alternatieven. 8 dec 2026: eerste stap gezet (voorpagina-afbeelding, symbolen bij onderdelen weg). | Bezig; verdere opmaak volgt van Sjoerd. |
 | Ken je helden | Moeilijke set (bijv. eenheid als extra vraag of hint), eventueel ranglijst per maand/klas. | Nog niet besloten. |
 | Oefenen | Meer hoofdstukken toevoegen (volgens `oefenen/HANDLEIDING.md`). | Doorlopend. |
 

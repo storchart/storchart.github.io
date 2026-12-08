@@ -107,8 +107,8 @@
 <script src="../gedeeld/onderdelen.js"></script>
 </head>
 <body>
-<h1>📡 Dashboard</h1>
-<div class="tabs"><button data-tab="er">🔒 Escape rooms</button><button data-tab="bk">🏔️ De Beklimming</button><button data-tab="kh">🦸 Ken je helden</button><a class="tablink" href="../oefenen/docent.html">🎯 Individueel oefenen</a></div>
+<h1>Dashboard</h1>
+<div class="tabs"><button data-tab="er">Escape rooms</button><button data-tab="bk">De Beklimming</button><button data-tab="kh">Ken je helden</button><a class="tablink" href="../oefenen/docent.html">Individueel oefenen</a></div>
 
 <!-- ════════ ESCAPE ROOMS ════════ -->
 <div class="sectie" id="tab-er">
@@ -245,7 +245,7 @@ onValue(ref(db,'.info/serverTimeOffset'),s=>{offset=s.val()||0});
 /* ═════════ ESCAPE ROOMS ═════════ */
 /* speeltijd per escape room (seconden) – vul aan bij een nieuwe escape room */
 const ROOMS=Object.fromEntries(window.ONDERDELEN.escaperooms.map(r=>[r.id,{dur:r.duur,naam:r.naam}]));
-window.ONDERDELEN.escaperooms.filter(r=>r.actief!==false).forEach(r=>document.getElementById('room').insertAdjacentHTML('beforeend',`<option value="${r.id}">${r.icoon} ${r.niveau.replace(' · Hoofdstuk ',' H')} – ${r.onderwerp}: ${r.naam}</option>`));
+window.ONDERDELEN.escaperooms.filter(r=>r.actief!==false).forEach(r=>document.getElementById('room').insertAdjacentHTML('beforeend',`<option value="${r.id}">${r.niveau.replace(' · Hoofdstuk ',' H')} – ${r.onderwerp}: ${r.naam}</option>`));
 let erRoom=null,erLes=null,sess=null,teams={},prev={},erRefs=[],podShownFor=null,ending=false;
 const sRef=()=>ref(db,`sessies/${erRoom}/${erLes}`);
 const owner=()=>sess&&uid&&sess.owner===uid;

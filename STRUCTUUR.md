@@ -15,6 +15,7 @@ Backend: Firebase Realtime Database, project `storchart-escaperoom` (Europa), an
 
 ```
 index.html                ← startpagina; kaarten komen uit gedeeld/onderdelen.js
+afbeeldingen/             ← afbeeldingen van de site zelf (voorpagina-800/1600.webp)
 gedeeld/
   onderdelen.js           ← HET lijstje van alle onderdelen, escape rooms en Beklimming-sets
   firebase-config.js      ← Firebase-instellingen + bibliotheekversie, op één plek
