@@ -51,16 +51,16 @@
     #dlijst{width:100%;display:flex;flex-direction:column;gap:1rem}
     #dpw[hidden],#dlijst[hidden]{display:none}
     /* knoppen lichtgrijs en half doorschijnend, geen felle kleuren (8 dec 2026) */
-    .kaart{background:rgba(226,229,236,.74);color:#1b2030;border-color:rgba(255,255,255,.85);box-shadow:0 4px 18px rgba(0,0,0,.3)}
+    .kaart{background:rgba(235,238,245,.2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;border-color:rgba(255,255,255,.7);box-shadow:0 4px 18px rgba(0,0,0,.25);text-shadow:0 1px 3px rgba(0,0,0,.75)}
     .kaart:hover{box-shadow:0 0 24px rgba(255,255,255,.45)}
-    .kaart h2{color:#1b2030}
-    .kaart p,.kaart p b{color:#2d3344;opacity:1}
-    .kaart::after{border-color:#1b2030}
-    .kaart .plaatje+div{border-left-color:rgba(27,32,48,.25)}
+    .kaart h2{color:#fff}
+    .kaart p,.kaart p b{color:#f3f3f7;opacity:1}
+    .kaart::after{border-color:#fff}
+    .kaart .plaatje+div{border-left-color:rgba(255,255,255,.45)}
     .kaart .plaatje{-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
-    .label{background:rgba(27,32,48,.15);color:#1b2030}
-    .docentlink,.uit{background:rgba(226,229,236,.74);color:#1b2030;border-color:rgba(255,255,255,.85)}
-    .docentlink:hover{color:#1b2030;border-color:#fff}
+    .label{background:rgba(0,0,0,.3);color:#fff}
+    .docentlink,.uit{background:rgba(235,238,245,.2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;border-color:rgba(255,255,255,.7);text-shadow:0 1px 3px rgba(0,0,0,.75)}
+    .docentlink:hover{color:#fff;border-color:#fff}
     /* voorpagina: kaarten in een raster van 2 x 2 */
     #home{max-width:1000px;padding-top:clamp(1rem,6vw,5rem)}
     #homeKaarten{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 1.6rem;width:100%}

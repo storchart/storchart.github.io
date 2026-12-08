@@ -125,21 +125,21 @@
   body.met-achtergrond p.sub,body.met-achtergrond .terug,body.met-achtergrond .vraagkop{color:#e6e2f0}
   .hkniv::after{content:" · "}
   /* lichtgrijze, half doorschijnende knoppen op alle schermen met achtergrond (geen felle kleuren) */
-  body.met-achtergrond .blok{background:rgba(226,229,236,.74);color:#1b2030;border-color:rgba(255,255,255,.85);box-shadow:0 4px 18px rgba(0,0,0,.3)}
-  body.met-achtergrond .blok small{color:#2d3344}
+  body.met-achtergrond .blok{background:rgba(235,238,245,.2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;border-color:rgba(255,255,255,.7);box-shadow:0 4px 18px rgba(0,0,0,.25);text-shadow:0 1px 3px rgba(0,0,0,.75)}
+  body.met-achtergrond .blok small{color:#f3f3f7}
   body.met-achtergrond .blok:hover:not(:disabled){box-shadow:0 0 22px rgba(255,255,255,.45)}
-  body.met-achtergrond .blok b{color:#1b2030}
-  body.met-achtergrond .verder,body.met-achtergrond .plan{background:rgba(226,229,236,.74);color:#1b2030;border-color:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
-  body.met-achtergrond .verder .hint,body.met-achtergrond .plan .hint,body.met-achtergrond .plan .hkop{color:#2d3344;text-shadow:none}
-  body.met-achtergrond .plan h3{color:#1b2030}
-  body.met-achtergrond .blok .label.blu{background:rgba(88,166,255,.28);color:#0b4592}
-  body.met-achtergrond .blok .label.grn{background:rgba(63,185,80,.3);color:#155f24}
-  body.met-achtergrond .blok .label.org{background:rgba(210,153,34,.3);color:#7a4f00}
-  body.met-achtergrond .blok .label.red{background:rgba(248,81,73,.28);color:#962018}
-  body.met-achtergrond .optie{background:rgba(226,229,236,.8);color:#1b2030;border-color:rgba(255,255,255,.7)}
-  body.met-achtergrond .optie.kies{background:rgba(205,225,250,.88);border-color:var(--blu)}
-  body.met-achtergrond .optie.goed{background:rgba(205,240,212,.9);border-color:var(--grn)}
-  body.met-achtergrond .optie.fout{background:rgba(250,210,208,.9);border-color:var(--red)}
+  body.met-achtergrond .blok b{color:#fff}
+  body.met-achtergrond .verder,body.met-achtergrond .plan{background:rgba(235,238,245,.2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;border-color:rgba(255,255,255,.7);text-shadow:0 1px 3px rgba(0,0,0,.75)}
+  body.met-achtergrond .verder .hint,body.met-achtergrond .plan .hint,body.met-achtergrond .plan .hkop{color:#f3f3f7}
+  body.met-achtergrond .plan h3{color:#fff}
+  body.met-achtergrond .blok .label.blu{background:rgba(88,166,255,.45);color:#fff}
+  body.met-achtergrond .blok .label.grn{background:rgba(63,185,80,.5);color:#fff}
+  body.met-achtergrond .blok .label.org{background:rgba(210,153,34,.55);color:#fff}
+  body.met-achtergrond .blok .label.red{background:rgba(248,81,73,.5);color:#fff}
+  body.met-achtergrond .optie{background:rgba(235,238,245,.2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;border-color:rgba(255,255,255,.6);text-shadow:0 1px 3px rgba(0,0,0,.75)}
+  body.met-achtergrond .optie.kies{background:rgba(88,166,255,.35);border-color:var(--blu)}
+  body.met-achtergrond .optie.goed{background:rgba(63,185,80,.35);border-color:var(--grn)}
+  body.met-achtergrond .optie.fout{background:rgba(248,81,73,.35);border-color:var(--red)}
   /* hoofdstukpagina in schilderstijl (eerst HAVO H2) */
   body[data-scherm=menu][data-hk=h4h2] main{max-width:1180px}
   body[data-scherm=menu][data-hk=h4h2] #menu{display:grid;grid-template-columns:1fr;justify-items:center;text-align:center}
@@ -153,7 +153,7 @@
   body[data-scherm=menu][data-hk=h4h2] .menuextra{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));width:100%;text-align:left}
   body[data-scherm=menu][data-hk=h4h2] .grid{grid-template-columns:repeat(3,1fr);width:100%;text-align:left}
   body[data-scherm=menu][data-hk=h4h2] .blok{position:relative;min-height:150px;justify-content:flex-start;border-radius:18px}
-  body[data-scherm=menu][data-hk=h4h2] .blok b{font-size:1.5rem;color:#1b2030}
+  body[data-scherm=menu][data-hk=h4h2] .blok b{font-size:1.5rem;color:#fff}
   body[data-scherm=menu][data-hk=h4h2] .blok small{font-size:1.08rem}
   body[data-scherm=menu][data-hk=h4h2] .blok.met-plaatje{padding-right:44%}
   body[data-scherm=menu][data-hk=h4h2] .blok.met-plaatje::after{content:"";position:absolute;right:10px;top:10px;bottom:10px;width:40%;background:var(--plaatje) center/contain no-repeat;
@@ -477,15 +477,16 @@ function melding(em,kop,tekst,knoppen){$('mlEm').textContent=em;$('mlKop').inner
 function toon(id){document.querySelectorAll('.scherm').forEach(s=>s.classList.toggle('aan',s.id===id));scrollTo(0,0);zetAchtergrond(id)}
 /* Achtergrond per hoofdstuk: hoofdstuk-id → ../afbeeldingen/oefenen-<naam>-1600.webp (en -900 voor kleine schermen) */
 // per hoofdstuk: menu = hoofdstukpagina, rest = paragrafen/sets/vragen (bestanden: ../afbeeldingen/oefenen-<naam>-1600/900.webp)
-const ACHTERGRONDEN={h4h2:{menu:'h4h2-hoofdstuk',rest:'elektriciteit'},h4h9:{menu:'elektriciteit',rest:'elektriciteit'}};
+const ACHTERGRONDEN={h4h2:{menu:'h4h2-hoofdstuk',rest:'elektriciteit'},h4h9:{menu:'energietransitie',rest:'energietransitie'},v6h14:{menu:'astrofysica',rest:'astrofysica'},h4h3:{menu:'kracht',rest:'kracht'},h4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h9:{menu:'velden',rest:'velden'},
+  'vaardigheden-havo':{rest:'vaardigheden'},vaardigheden:{rest:'vaardigheden'}}; // ook per losse sleutel (Algemene vaardigheden hoort bij geen hoofdstuk)
 // blokken met een geschilderde illustratie op de hoofdstukpagina (../afbeeldingen/blok-<sleutel>.webp)
 const BLOKPLAATJES=['h4h2-1','h4h2-2','h4h2-3','h4h2-4','h4h2-5','h4h2-gemengd','h4h2-toets'];
 function zetAchtergrond(id){
   let hk=null;
-  try{if(id!=='login')hk=id==='menu'?HK:(HK||(PK&&zoekBlok(PK).hk)||null)}catch(e){hk=null}
-  const A=hk&&ACHTERGRONDEN[hk],a=A&&(id==='menu'?A.menu:A.rest);
+  try{if(id!=='login')hk=id==='menu'?HK:(HK||(PK&&(ACHTERGRONDEN[PK]?PK:zoekBlok(PK).hk))||null)}catch(e){hk=null}
+  const A=hk&&ACHTERGRONDEN[hk],a=(A&&(id==='menu'?A.menu:A.rest))||'algemeen'; // algemeen = inloggen, niveau- en hoofdstukkeuze en alles zonder eigen achtergrond
   document.body.classList.toggle('met-achtergrond',!!a);
-  document.body.dataset.scherm=id;document.body.dataset.hk=a?hk:'';
+  document.body.dataset.scherm=id;document.body.dataset.hk=A?hk:'';
   if(a)document.body.style.setProperty('--achtergrond',`url(../afbeeldingen/oefenen-${a}-${innerWidth>900?1600:900}.webp)`);
 }
 
