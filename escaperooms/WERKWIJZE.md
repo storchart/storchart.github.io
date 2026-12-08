@@ -49,6 +49,7 @@ Per escape room:
 - Docent klikt Start → `running`, start = servertijd + 4 s (aftellen 3-2-1), alle klokken synchroon.
 - Tijd op (of eigen klok op door hint-strafminuten) of docent klikt Nu beëindigen → team afgesloten, eindscherm met eindscore en bemoedigende woorden. Geen tijdbonus als een team niet ontsnapt is.
 - Dashboard: "De tijd is om!" en na 5 s het podium (3 → 2 → 1, confetti voor nr. 1). Lescode daarna gesloten.
+- Volgende les op hetzelfde apparaat: na 20 min na afloop start de escape room vanzelf opnieuw met het startscherm. Ingelogd maar nooit gestart en de lescode is gesloten → ook direct terug naar het startscherm. Binnen die 20 min: knop *Nieuwe escape room starten op dit apparaat* (2× klikken) op het eindscherm.
 - Starten/stoppen alleen op het apparaat dat de lescode maakte. Herladen tijdens het spel kan; laatkomers mogen meedoen zolang de tijd loopt.
 - Firebase: teams schrijven naar `escaperooms/<room>/<les>/<uid>`, alleen de velden uit `firebase-regels.json` (score ≤ 2000), tot 2 minuten na het einde.
 
@@ -60,7 +61,7 @@ Per escape room:
 - **Opbouw:** kamers per paragraaf, daarna een eindopdracht die gegevens uit de kamers combineert. Opdrachten die op elkaar voortbouwen onder elkaar als Stap 1, 2, …
 - **Puntentelling:** 50 per opdracht, +25 als in één keer goed, 100 − 25 per hint, 5 per minuut binnen de tijd (echte speeltijd, alleen bij ontsnappen). Vermeld het juiste maximum in escape room, docentenblad en Word-overzicht.
 - **Live score** rechtsboven naast klok en hints (inclusief aflopende tijdbonus).
-- **Na afronden:** eindscherm blijft terugkomen, vaste balk met eindscore, controlecode (bij teamnaam + score), eindscore in archief op het apparaat, aangepaste opgeslagen gegevens worden gemarkeerd.
+- **Na afronden:** eindscherm blijft terugkomen (tot 20 min nadat de klok op 0 had moeten staan; daarna wist `live.js` de lokale stand en staat het startscherm met lescode weer klaar voor de volgende les, `NA_AFLOOP` in `live.js`; 8 dec 2026), vaste balk met eindscore, controlecode (bij teamnaam + score), eindscore in archief op het apparaat, aangepaste opgeslagen gegevens worden gemarkeerd.
 - **Docentpaneel** in elke escape room met het (gedeelde) docentwachtwoord: antwoorden, tussenstand, archief, controlecode nakijken, voortgang wissen.
 - **BiNaS (7e editie):** leerlingen zoeken gegevens zelf op, alleen de tabel noemen. Controleer waarden en tabelnummers in `Claude/BiNaS/Binas-7e-editie.pdf` (OneDrive, gescand). Tabel 25A = atoommassa's inclusief elektronen. Alleen gegevens die niet (nauwkeurig genoeg) in BiNaS staan zelf geven.
 - **Introductievideo** optioneel (~40 s MP4, ingebouwd in de HTML).

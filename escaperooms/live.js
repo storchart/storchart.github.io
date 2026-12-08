@@ -89,11 +89,22 @@ function showEnd() {
     <div class="lv-words">${words(s)}</div>
     <div class="lv-stats">${s.solved} van de ${s.total} opdrachten opgelost · ${s.hints} hint${s.hints === 1 ? '' : 's'} · ${s.wrong} foute poging${s.wrong === 1 ? '' : 'en'}</div>
     <div class="lv-bord">👀 Kijk naar het digibord voor de uitslag!</div>
-    <button class="lv-new" id="lv-new" type="button">Nieuw spel op dit apparaat</button>`;
+    <button class="lv-new" id="lv-new" type="button">Nieuwe escape room starten op dit apparaat</button>`;
   end.classList.add('on');
   const b = document.getElementById('lv-new');
   b.onclick = () => { if (b.dataset.sure) { window.__ERC.reset(); return } b.dataset.sure = 1; b.textContent = 'Zeker weten? Klik nogmaals'; };
 }
+
+// Oude ronde van een vorige les? Dan automatisch opnieuw beginnen (startscherm met lescode).
+// Het eindscherm blijft terugkomen tot NA_AFLOOP minuten nadat de klok op 0 had moeten staan;
+// daarna is het een nieuwe les en wordt de lokale stand gewist (scores staan al in Firebase).
+const NA_AFLOOP = 20;   // minuten
+function oudeRonde(s) {
+  if (!s.start) return false;
+  const eind = s.end || (s.start + (s.limit + s.pen) * 1000);
+  return Date.now() > eind + NA_AFLOOP * 60000;
+}
+if (!PREVIEW && window.__ER && oudeRonde(window.__ER())) { window.__ERC.reset(); await new Promise(() => {}); }
 
 // Al afgesloten (bijv. na herladen): eindscherm direct tonen, ook zonder internet.
 if (!PREVIEW && window.__ER && window.__ER().locked) showEnd();
@@ -161,6 +172,7 @@ function loop() {
   if (!sess) return;
   const t = now();
   const over = sess.state === 'ended' || (sess.endAt && t >= sess.endAt);
+  if (over && !s.start) { window.__ERC.reset(); return; }   // ingelogd maar nooit gestart: gewoon opnieuw beginnen
   if (over) { window.__ERC.lock(s.end ? 'klaar' : 'tijd'); showEnd(); push(); return; }
   if (sess.state === 'running' && sess.startAt) {
     if (!s.start) {

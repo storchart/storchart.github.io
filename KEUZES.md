@@ -24,6 +24,7 @@ Hoe je iets bouwt staat in de handleidingen per onderdeel (zie onderaan). Privé
 ## Escape rooms
 
 - **Live sessie:** alle teams loggen eerst in (teamnaam + lescode) en wachten; de docent start de klok voor iedereen tegelijk. Tijd op → toegang dicht, eindscherm met eindscore en **bemoedigende woorden**. Dashboard toont daarna een **podium** (nr. 1 bovenaan met confetti, nr. 2 en 3 in de spotlights).
+- **Eindscherm na afloop (8 dec 2026):** blijft tijdens de les terugkomen (ook na herladen), maar **20 minuten nadat de klok op 0 had moeten staan** begint het apparaat vanzelf opnieuw met het startscherm, zodat een volgende les niet blijft hangen op "De tijd is om!". Scores staan dan al in Firebase/dashboard.
 - **Score om groepen te vergelijken:** sneller, minder hints en minder fouten = meer punten. 50 per opdracht, +25 als in één keer goed, 100 − 25 per hint, 5 per minuut over (alleen bij ontsnappen).
 - **Lesuur van 50 min:** 40 min op de klok, 4 hints (+2 min per hint), fout antwoord = 20 s blokkade. Kortere variant: 5 min intro + 30 min spelen, ca. 10 opdrachten, 3 hints van +1 min.
 - **Hoeveelheid werk (bijgesteld 2 dec):** Lab Lockdown was in de helft van de tijd klaar → vanaf nu **1,5 × zoveel werk** (ca. 16–17 opdrachten in 40 min). Lab Lockdown zelf blijft zoals hij is.
