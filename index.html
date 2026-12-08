@@ -5,39 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Storchart – natuurkunde spellen</title>
   <style>
-    :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--mut:#9da7b3}
+    @font-face{font-family:Andika;font-weight:400;font-display:swap;src:url(gedeeld/lettertype/andika-400.woff2) format('woff2')}
+    @font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(gedeeld/lettertype/andika-700.woff2) format('woff2')}
+    :root{--lucht:#46567a;--glas:rgba(20,26,52,.78);--line:rgba(255,255,255,.28);--txt:#f3efe4;--mut:#d6d2e4;--goud:#f6dc9c}
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:var(--bg);color:var(--txt);font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;padding:2rem 1.2rem}
-    h1{font-size:2.2rem;margin:0;text-align:center}
+    html{background:var(--lucht)}
+    body{margin:0;min-height:100vh;color:var(--txt);font-family:Andika,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:1.2rem;padding:2.5rem 1.2rem 0;position:relative;isolation:isolate;overflow-x:hidden;
+      background:linear-gradient(#2c3456 0,#3e4b72 min(45vw,700px),var(--lucht) min(60vw,900px))}
+    /* geschilderde lucht (maan, Saturnus) bovenaan, landschap onderaan; zie afbeeldingen/ */
+    body::before{content:"";position:absolute;inset:0 0 auto 0;aspect-ratio:1199/540;background:url(afbeeldingen/lucht.webp) top center/100% auto no-repeat;
+      -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent);z-index:-1;pointer-events:none}
+    .landschap{align-self:stretch;margin:-6rem -1.2rem 0;margin-top:auto;height:clamp(200px,48vw,560px);background:url(afbeeldingen/landschap.webp) bottom center/cover no-repeat;
+      -webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%);pointer-events:none;flex-shrink:0}
+    h1{font-size:clamp(2rem,5.5vw,3.6rem);font-weight:700;margin:0;text-align:center;color:var(--goud);line-height:1.1;
+      text-shadow:0 2px 0 rgba(40,25,10,.45),0 0 28px rgba(246,200,120,.35)}
+    h1::after{content:"";display:block;width:70%;height:3px;margin:.45rem auto 0;border-radius:3px;background:linear-gradient(90deg,transparent,var(--goud),transparent)}
     p{color:var(--mut);margin:0}
-    .view{display:none;flex-direction:column;align-items:center;gap:1rem;width:100%;max-width:440px}
+    .ondertitel{font-size:clamp(1.1rem,2.6vw,1.45rem);color:var(--txt);text-shadow:0 1px 3px rgba(0,0,0,.5);margin-bottom:.6rem}
+    .view{display:none;flex-direction:column;align-items:center;gap:1rem;width:100%;max-width:480px;position:relative}
     .view.aan{display:flex}
-    .kaart{display:flex;gap:1rem;align-items:center;background:var(--card);border:2px solid var(--k,#2ea043);border-radius:14px;padding:1.2rem 1.4rem;text-decoration:none;color:inherit;width:100%;transition:transform .15s,box-shadow .15s;cursor:pointer;font:inherit;text-align:left}
-    .kaart:hover{transform:translateY(-3px);box-shadow:0 0 24px color-mix(in srgb,var(--k,#2ea043) 40%,transparent)}
-    .kaart h2{margin:0 0 .25rem;color:var(--k,#3fb950);font-size:1.3rem}
+    .kaart{--kl:color-mix(in srgb,var(--k,#3fb950) 70%,#fff);display:flex;gap:1rem;align-items:center;background:var(--glas);border:2px solid var(--kl);border-radius:18px;padding:1rem 1.2rem;text-decoration:none;color:inherit;width:100%;
+      transition:transform .15s,box-shadow .15s;cursor:pointer;font:inherit;text-align:left;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+      box-shadow:0 0 14px color-mix(in srgb,var(--k,#3fb950) 30%,transparent),inset 0 0 28px rgba(0,0,0,.25)}
+    .kaart:hover{transform:translateY(-3px);box-shadow:0 0 28px color-mix(in srgb,var(--k,#3fb950) 55%,transparent),inset 0 0 28px rgba(0,0,0,.25)}
+    .kaart::after{content:"";flex:0 0 auto;width:.6rem;height:.6rem;margin-left:auto;border:solid var(--kl);border-width:3px 3px 0 0;transform:rotate(45deg);border-radius:2px}
+    .kaart h2{margin:0 0 .25rem;color:var(--kl);font-size:1.35rem;font-weight:700}
+    .kaart p{color:var(--txt);opacity:.9}
+    .kaart .plaatje{flex:0 0 auto;width:132px;height:96px;object-fit:cover;border-radius:12px;
+      -webkit-mask-image:radial-gradient(ellipse at center,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse at center,#000 62%,transparent 100%)}
+    .kaart .plaatje+div{border-left:1px solid color-mix(in srgb,var(--kl) 55%,transparent);padding-left:1rem}
     .kaart.binnenkort{opacity:.5;cursor:default}
     .kaart.binnenkort:hover{transform:none;box-shadow:none}
-    .label{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:99px;background:#30363d;color:var(--mut);margin-left:.4rem;vertical-align:middle}
-    .terug{color:var(--mut);text-decoration:none;align-self:flex-start}
+    .label{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.15);color:var(--mut);margin-left:.4rem;vertical-align:middle}
+    .terug{color:var(--txt);text-decoration:none;align-self:flex-start;text-shadow:0 1px 4px rgba(0,0,0,.8)}
     .terug:hover{color:var(--txt)}
     .kaart p b{color:var(--txt)}
     .kop{font-size:.85rem;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;align-self:flex-start;margin-top:.4rem}
-    .docentlink{margin-top:1rem;font-size:.9rem;color:var(--mut);text-decoration:none;border:1px dashed var(--line);border-radius:10px;padding:.5rem .9rem}
-    .docentlink:hover{color:var(--txt);border-color:#8b5cf6}
-    #dpw{display:flex;flex-direction:column;gap:.6rem;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem}
-    #dpw input{font:inherit;font-size:1.1rem;padding:.6rem .8rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--txt)}
-    #dpw button,.uit{font:inherit;font-weight:700;padding:.6rem 1rem;border-radius:8px;border:0;background:#7c3aed;color:#fff;cursor:pointer}
-    .uit{background:transparent;border:1px solid var(--line);color:var(--mut);font-weight:500}
-    .fout{color:#f85149;min-height:1.2em}
+    .docentlink{margin-top:.6rem;font-size:1rem;color:var(--txt);text-decoration:none;background:var(--glas);border:1px solid var(--line);border-radius:99px;padding:.5rem 1.6rem;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+    .docentlink:hover{border-color:var(--goud);color:var(--goud)}
+    #dpw{display:flex;flex-direction:column;gap:.6rem;width:100%;background:var(--glas);border:1px solid var(--line);border-radius:18px;padding:1.2rem;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+    #dpw input{font:inherit;font-size:1.1rem;padding:.6rem .8rem;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--txt)}
+    #dpw button,.uit{font:inherit;font-weight:700;padding:.6rem 1rem;border-radius:10px;border:0;background:#7c3aed;color:#fff;cursor:pointer}
+    .uit{background:var(--glas);border:1px solid var(--line);color:var(--mut);font-weight:400}
+    .fout{color:#ff8a80;min-height:1.2em}
     #dlijst{width:100%;display:flex;flex-direction:column;gap:1rem}
     #dpw[hidden],#dlijst[hidden]{display:none}
-    /* voorpagina: brede kolom met afbeelding, kaarten in een raster */
-    #home{max-width:960px}
-    .held{width:100%;aspect-ratio:1672/941;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
-    .held img{display:block;width:100%;height:100%;object-fit:cover}
-    #homeKaarten{display:grid;grid-template-columns:1fr 1fr;gap:1rem;width:100%}
-    @media (max-width:700px){#homeKaarten{grid-template-columns:1fr}}
+    /* voorpagina: kaarten in een raster van 2 x 2 */
+    #home{max-width:1000px;padding-top:clamp(1rem,6vw,5rem)}
+    #homeKaarten{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 1.6rem;width:100%}
     #homeKaarten .kaart{height:100%}
+    @media (max-width:760px){#homeKaarten{grid-template-columns:1fr}.kaart .plaatje{width:92px;height:72px}}
   </style>
 </head>
 <body>
@@ -47,9 +64,8 @@
 
   <!-- ═════ HOOFDMENU ═════ -->
   <div class="view" id="home">
-    <div class="held"><img src="afbeeldingen/voorpagina-1600.webp" srcset="afbeeldingen/voorpagina-800.webp 800w, afbeeldingen/voorpagina-1600.webp 1600w" sizes="(max-width: 1000px) 100vw, 960px" width="1600" height="900" alt="Kind leest op een stapel boeken op een wip en tilt zo een enorme rots op; in de lucht krachtdiagrammen"></div>
     <h1>Natuurkunde spellen</h1>
-    <p>Waar wil je mee aan de slag?</p>
+    <p class="ondertitel">Waar wil je mee aan de slag?</p>
     <div id="homeKaarten"></div>
     <a class="docentlink" href="#docent">Docent</a>
   </div>
@@ -92,14 +108,16 @@
     <a class="docentlink" href="#docent">Docent: bekijken met antwoorden</a>
   </div>
 
+  <div class="landschap" aria-hidden="true"></div>
+
 <script src="gedeeld/onderdelen.js"></script>
 <script>
 const O=window.ONDERDELEN;
-const kaart=(href,ic,titel,tekst,kleur)=>`<a class="kaart" href="${href}"${kleur?` style="--k:${kleur}"`:''}><div><h2>${titel}</h2><p>${tekst}</p></div></a>`;
+const kaart=(href,plaatje,titel,tekst,kleur)=>`<a class="kaart" href="${href}"${kleur?` style="--k:${kleur}"`:''}>${plaatje?`<img class="plaatje" src="${plaatje}" alt="">`:''}<div><h2>${titel}</h2><p>${tekst}</p></div></a>`;
 document.getElementById('homeKaarten').innerHTML=O.onderdelen.filter(o=>o.actief!==false)
-  .map(o=>kaart(o.link,o.icoon,o.titel,o.tekst,o.kleur)).join('');
+  .map(o=>kaart(o.link,o.plaatje,o.titel,o.tekst,o.kleur)).join('');
 document.getElementById('erKaarten').innerHTML=O.escaperooms.filter(r=>r.actief!==false)
-  .map(r=>kaart(`escaperooms/${r.id}.html`,r.icoon,r.niveau,`${r.onderwerp}: <b>${r.naam}</b>`)).join('');
+  .map(r=>kaart(`escaperooms/${r.id}.html`,'',r.niveau,`${r.onderwerp}: <b>${r.naam}</b>`)).join('');
 
 function toon(){const id=(location.hash||'#home').slice(1);const v=document.getElementById(id)||document.getElementById('home');
   document.querySelectorAll('.view').forEach(x=>x.classList.toggle('aan',x===v));window.scrollTo(0,0)}
@@ -109,11 +127,11 @@ addEventListener('hashchange',toon);toon();
 const dLijst=()=>{
   document.getElementById('dpw').hidden=true;document.getElementById('dlijst').hidden=false;
   const p='#8b5cf6',kop=t=>`<div class="kop">${t}</div>`;
-  let h=kop('Escape rooms')+O.escaperooms.map(r=>kaart(`escaperooms/${r.id}.html?docent=1`,r.icoon,r.niveau+(r.actief===false?' <span class="label">verborgen</span>':''),`${r.onderwerp}: <b>${r.naam}</b>`,p)).join('');
+  let h=kop('Escape rooms')+O.escaperooms.map(r=>kaart(`escaperooms/${r.id}.html?docent=1`,'',r.niveau+(r.actief===false?' <span class="label">verborgen</span>':''),`${r.onderwerp}: <b>${r.naam}</b>`,p)).join('');
   h+=kop('De Beklimming')+kaart('beklimming/?docent=1','','Alle vragensets','Alle vragen per kamp, met antwoord, hint en uitleg',p);
   O.onderdelen.filter(o=>o.docent&&!o.link.startsWith('#')).forEach(o=>{
     const sep=o.link.includes('?')?'&':'?';
-    h+=kop(o.titel)+kaart(o.link+sep+'docent=1',o.icoon,o.docent.titel,o.docent.tekst,p)});
+    h+=kop(o.titel)+kaart(o.link+sep+'docent=1','',o.docent.titel,o.docent.tekst,p)});
   document.getElementById('dkaarten').innerHTML=h;
 };
 const dCheck=async()=>{

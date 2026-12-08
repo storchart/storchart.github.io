@@ -15,7 +15,9 @@ Backend: Firebase Realtime Database, project `storchart-escaperoom` (Europa), an
 
 ```
 index.html                ← startpagina; kaarten komen uit gedeeld/onderdelen.js
-afbeeldingen/             ← afbeeldingen van de site zelf (voorpagina-800/1600.webp)
+afbeeldingen/             ← afbeeldingen van de site zelf: lucht/landschap (startpagina), kaart-<id>.webp (illustratie per onderdeel),
+                            oefenen-<onderwerp>-1600/900.webp (achtergrond per hoofdstuk in Oefenen)
+gedeeld/lettertype/       ← Andika (woff2), lettertype van de startpagina; lokaal, dus geen Google Fonts (AVG)
 gedeeld/
   onderdelen.js           ← HET lijstje van alle onderdelen, escape rooms en Beklimming-sets
   firebase-config.js      ← Firebase-instellingen + bibliotheekversie, op één plek

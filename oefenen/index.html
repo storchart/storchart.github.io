@@ -113,6 +113,16 @@
   .vb .deel{margin-top:0}
   .meld{background:none;border:0;color:var(--mut);font-weight:400;font-size:.85rem;padding:4px 0;text-decoration:underline;margin-top:10px}
   #mlTekst textarea{width:100%;min-height:80px;margin-top:8px;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--txt)}
+  /* ═ Achtergrond per hoofdstuk (zie ACHTERGRONDEN onderaan), knoppen als glazen kaarten erover ═ */
+  body.met-achtergrond{isolation:isolate}
+  body.met-achtergrond::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--achtergrond) center/cover no-repeat}
+  body.met-achtergrond::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(10,14,32,.3),rgba(10,14,32,.6));pointer-events:none}
+  body.met-achtergrond header{background:rgba(13,17,35,.72);border-bottom-color:rgba(255,255,255,.15);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  body.met-achtergrond .blok,body.met-achtergrond .kaart{background:rgba(20,26,52,.82);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);box-shadow:0 0 14px color-mix(in srgb,var(--k,#58a6ff) 30%,transparent),inset 0 0 28px rgba(0,0,0,.25)}
+  body.met-achtergrond .blok{border-radius:18px;border-color:color-mix(in srgb,var(--k,#58a6ff) 70%,#fff)}
+  body.met-achtergrond .blok b{color:color-mix(in srgb,var(--k,#e6edf3) 70%,#fff)}
+  body.met-achtergrond h1,body.met-achtergrond p.sub,body.met-achtergrond .terug,body.met-achtergrond .vraagkop,body.met-achtergrond .hint{text-shadow:0 1px 4px rgba(0,0,0,.9)}
+  body.met-achtergrond p.sub,body.met-achtergrond .terug,body.met-achtergrond .vraagkop{color:#e6e2f0}
 </style>
 <script src="../gedeeld/firebase-config.js"></script>
 </head>
@@ -424,7 +434,16 @@ const H={
 function toast(t,kl){const e=$('toast');e.innerHTML=t;e.style.borderColor=kl||'var(--grn)';e.classList.add('aan');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('aan'),2800)}
 function melding(em,kop,tekst,knoppen){$('mlEm').textContent=em;$('mlKop').innerHTML=kop;$('mlTekst').innerHTML=tekst;const k=$('mlKnoppen');k.innerHTML='';
   knoppen.forEach(([t,f,kl])=>{const b=document.createElement('button');b.textContent=t;if(kl)b.className=kl;b.onclick=()=>{$('melding').classList.remove('aan');f&&f()};k.appendChild(b)});$('melding').classList.add('aan')}
-function toon(id){document.querySelectorAll('.scherm').forEach(s=>s.classList.toggle('aan',s.id===id));scrollTo(0,0)}
+function toon(id){document.querySelectorAll('.scherm').forEach(s=>s.classList.toggle('aan',s.id===id));scrollTo(0,0);zetAchtergrond(id)}
+/* Achtergrond per hoofdstuk: hoofdstuk-id → ../afbeeldingen/oefenen-<naam>-1600.webp (en -900 voor kleine schermen) */
+const ACHTERGRONDEN={h4h2:'elektriciteit',h4h9:'elektriciteit'};
+function zetAchtergrond(id){
+  let hk=null;
+  try{if(id!=='login')hk=id==='menu'?HK:(HK||(PK&&zoekBlok(PK).hk)||null)}catch(e){hk=null}
+  const a=hk&&ACHTERGRONDEN[hk];
+  document.body.classList.toggle('met-achtergrond',!!a);
+  if(a)document.body.style.setProperty('--achtergrond',`url(../afbeeldingen/oefenen-${a}-${innerWidth>900?1600:900}.webp)`);
+}
 
 /* ═══════════════════ FIREBASE ═══════════════════ */
 let db=null,fb={};

@@ -10,18 +10,23 @@
 window.ONDERDELEN = {
 
   // Kaarten op de startpagina, in deze volgorde
+  // plaatje = geschilderde illustratie op de kaart (afbeeldingen/kaart-<id>.webp); icoon wordt niet meer getoond
   onderdelen: [
     { id: 'escaperooms', titel: 'Escape rooms', icoon: '🔒', kleur: '#3fb950', actief: true,
+      plaatje: 'afbeeldingen/kaart-escaperooms.webp',
       tekst: 'Los de opdrachten op en ontsnap met je team',
       link: '#escaperooms' },               // #… = submenu op de startpagina
     { id: 'beklimming', titel: 'De Beklimming', icoon: '🏔️', kleur: '#e3b341', actief: true,
+      plaatje: 'afbeeldingen/kaart-beklimming.webp',
       tekst: 'Klim langs vijf kampen en scoor zoveel mogelijk punten',
       link: '#beklimming' },
     { id: 'oefenen', titel: 'Individueel oefenen', icoon: '🎯', kleur: '#58a6ff', actief: true,
+      plaatje: 'afbeeldingen/kaart-oefenen.webp',
       tekst: 'Oefen in je eigen tempo met je persoonlijke code',
       link: 'oefenen/',
       docent: { titel: 'Alle paragrafen en toetsen', tekst: 'Zonder leerlingcode; bij elke vraag het antwoord' } },
     { id: 'helden', titel: 'Ken je helden', icoon: '🦸', kleur: '#f778ba', actief: true,
+      plaatje: 'afbeeldingen/kaart-helden.webp',
       tekst: 'Herken natuurkundigen en hun ontdekkingen en kom op de ranglijst',
       link: 'helden/',
       docent: { titel: 'Alle helden en proefspelen', tekst: 'Portret, naam en ontdekking; klassenduel start je in het dashboard' } }

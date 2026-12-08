@@ -143,6 +143,7 @@ Extra: `sigZelf: true` (leerling bepaalt zelf de significante cijfers, met `sigU
 4. **Engine koppelen in `oefenen/index.html`:**
    - `<script src="vragen/….js"></script>` toevoegen;
    - in `NIVEAUS` bij het juiste niveau een item toevoegen aan `hoofdstukken`: `{id:'h4h4', titel:'HAVO 4 · Hoofdstuk 4', naam:'…', ic:'…', k:'#kleur', blokken:[{sleutel:'h4h4-1', titel:'§4.1', sub:'…', ic:'…', k:'#kleur'}, …, {sleutel:'h4h4-gemengd', titel:'Gemengd oefenen', …}, {sleutel:'h4h4-toets', titel:'Heel hoofdstuk 4', …}]}` (het blok Gemengd oefenen werkt alleen als er een toetsbestand is);
+   - optioneel een **achtergrondschilderij** voor het hoofdstuk: `afbeeldingen/oefenen-<onderwerp>-1600.webp` en `-900.webp` (webp, kwaliteit ~80) en een regel in `ACHTERGRONDEN` (direct onder `function toon`), bijv. `h4h2:'elektriciteit'`. Knoppen en vraagkaarten worden dan vanzelf glazen kaarten over de afbeelding;
    - `vragen/gemengd.js` blijft het **laatste** `<script>` (in `index.html` én `docent.html`): nieuwe `<script>`-regels dus daarboven zetten.
 5. **Dashboard:** dezelfde `<script src="vragen/….js">`-regels toevoegen in `oefenen/docent.html` (de keuzelijst "Paragraaf" vult zichzelf, pas na inloggen).
 6. **Testen** (in de cloudomgeving, zonder echte Firebase):
