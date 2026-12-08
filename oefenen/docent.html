@@ -168,6 +168,7 @@
 <script src="vragen/h4-h5-5.js"></script>
 <script src="vragen/h4-h5-toets.js"></script>
 <script src="vragen/vaardigheden-havo.js"></script>
+<script src="vragen/gemengd.js"></script><!-- altijd als laatste -->
 
 <script type="module">
 const firebaseConfig=window.FIREBASE_CONFIG;
@@ -336,7 +337,7 @@ $('btnCodes').onclick=()=>{
 function setStatus(x){
   if(!x||!(x.g+x.f))return x&&x.open?['c-niet','–']:['c-dicht','🔒'];
   if(x.herh)return ['c-herh','↻ herhalen'];
-  if(x.klaar)return ['c-klaar','✓ beheerst'];
+  if(x.klaar)return ['c-klaar',x.niv>=1?'✓ stevig beheerst':'✓ beheerst'];
   return ['c-bezig',`bezig · beste reeks ${x.best||0}`];
 }
 function rijen(){
@@ -543,7 +544,7 @@ function feedVan(r,a,start){
   const naam=`<b>${esc(r.naam||fmtCode(r.c))}</b>${alleKlassen()?` <span class="hint">${esc(r.kl)}</span>`:''}`,L=[];
   a.sessies.forEach(x=>{const n=x.g+x.f,sets=Object.keys(x.sets||{});
     L.push({t:x.start,kl:'s',h:`${naam} <span class="wn">· ${tijdstip(x.start)}${x.lopend?' · <b style="color:var(--grn)">nu bezig</b>':x.eind?'–'+uurMin(x.eind):''}${x.gestopt?' · ⏹ gestopt':''}</span><br>
-      ${Math.round((x.a||0)/60)} min actief · ${n} vragen${n?` · ${Math.round(x.g/n*100)}% goed`:''}${(x.herst||[]).length?` · 🔁 ${x.herst.length} hersteld`:''}${x.hints?` · 💡 ${x.hints}`:''}${x.snel?` · ⚡ ${x.snel} snel`:''}
+      ${Math.round((x.a||0)/60)} min actief · ${n} vragen${n?` · ${Math.round(x.g/n*100)}% goed`:''}${(x.herst||[]).length?` · 🔁 ${x.herst.length} hersteld`:''}${x.hints?` · 💡 ${x.hints}`:''}${x.vb?` · ${x.vb} voorbeeldsom${x.vb>1?'men':''} bekeken`:''}${x.snel?` · ⚡ ${x.snel} snel`:''}
       ${sets.length?'<br>'+sets.map(k=>`<span class="pchip">${esc(setKort(k))} ${x.sets[k].g}✓ ${x.sets[k].f}✗</span>`).join(''):''}${(x.klaar||[]).length?`<br>✅ beheerst: ${x.klaar.map(k=>esc(setKort(k))).join(', ')}`:''}`})});
   a.toets.forEach(x=>L.push({t:x.t,kl:'t',h:`${naam} <span class="wn">· ${tijdstip(x.t)}</span><br>📚 ${esc((OEFENSETS[x.k]||{}).titel||x.k)}: <b>${x.g}/${x.n}</b> (${pct(x.g,x.n)}%)`}));
   Object.values(r.S&&r.S.meldingen||{}).filter(m=>m&&m.t>=start).forEach(m=>L.push({t:m.t,kl:'m',h:`${naam} <span class="wn">· ${tijdstip(m.t)}</span><br>⚠️ meldde een vraag: ${esc(itemNaam(m.k,m.id))}${m.afg?' <span class="hint">(afgehandeld)</span>':''}`}));

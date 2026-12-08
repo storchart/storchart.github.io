@@ -29,6 +29,7 @@ oefenen/
   index.html              ← leerlingkant (persoonlijke code)
   docent.html             ← docentdashboard oefenen (eigen wachtwoord)
   vragen/<paragraaf>.js
+  vragen/gemengd.js       ← maakt per hoofdstuk automatisch 'Gemengd oefenen' (altijd als laatste laden)
 helden/
   index.html              ← Ken je helden: oefenen, snelquiz met ranglijst + oorkonde, klassenduel, docentoverzicht
   helden.js               ← de lijst met helden (portret, naam, ontdekking)
@@ -65,5 +66,5 @@ verwijderen/              ← overbodige bestanden; Sjoerd gooit deze map zelf w
 |---|---|
 | Nieuwe escape room | HTML in `escaperooms/` (kopie van een bestaande, met `window.ER_ROOM='<id>'`) + regel in `onderdelen.js → escaperooms` |
 | Nieuwe Beklimming-set | `beklimming/vragen/<id>.js` + regel in `onderdelen.js → beklimming.sets` |
-| Nieuwe oefenparagraaf | `oefenen/vragen/<id>.js` + `<script src>` in `oefenen/index.html` én `oefenen/docent.html` |
+| Nieuwe oefenparagraaf | `oefenen/vragen/<id>.js` + `<script src>` in `oefenen/index.html` én `oefenen/docent.html` (boven `gemengd.js`); nieuw hoofdstuk ook een blok `<hoofdstuk>-gemengd` in `NIVEAUS` |
 | Heel nieuw onderdeel | kopieer `_sjabloon/` naar `<id>/`, zet `ONDERDEEL='<id>'`, blok in `onderdelen.js → onderdelen`, en (als het opslaat) regels in `firebase-regels.json` + Firebase-console |
