@@ -3,7 +3,7 @@
 Lees dit bij de start van een nieuwe thread over Individueel oefenen. Keuzes en het waarom: zie `../KEUZES.md`. Mappen en algemene techniek: zie `../STRUCTUUR.md`.
 *(Bijgewerkt 6 dec 2026 voor de nieuwe mappenstructuur: `oefenen.html` → `oefenen/index.html`, `oefenen-docent.html` → `oefenen/docent.html`, `oefenen-vragen/` → `oefenen/vragen/`.)*
 
-Volledig afgewerkte voorbeelden: VWO 5 H8 (Energie), VWO 5 H9 (Elektrische velden), VWO 6 H14 (Astrofysica), HAVO 4 H2 (Elektriciteit), HAVO 4 H3 (Kracht en beweging) en HAVO 4 H5 (Radioactiviteit).
+Volledig afgewerkte voorbeelden: VWO 5 H8 (Energie), VWO 5 H9 (Elektrische velden), VWO 6 H14 (Astrofysica), HAVO 4 H2 (Elektriciteit), HAVO 4 H3 (Kracht en beweging), HAVO 4 H5 (Radioactiviteit) en HAVO 4 H9 (Elektriciteit 2).
 
 ## 1. Wat het is
 
@@ -27,6 +27,7 @@ Bronnen voor de inhoud (OneDrive `Claude/Boeken/Documenten Polaris/`):
 - vwo 5: `V5/PDF - Boek/Hfdst 0X - ….pdf`, uitwerkingen in `V5/Antwoorden/`
 - vwo 6: `V6/PDF - Boek/Hfdst 1X - ….pdf`, uitwerkingen in `V6/Uitwerkingen/`, werkbladen in `V6/Werkbladen/`
 - havo: `H4/PDF - Boek/H4 - Polaris Hfdst X - ….pdf`, uitwerkingen in `H4/Uitwerkingen/`, toetsen in `H4/Toetsen/Hfdst. X/`
+- havo H7–H11 staan in de map `H5/` (het H4-boek heeft alleen H1–H6): `H5/PDF - Boek/H5 - Polaris Hfdst 9 - Elektriciteit 2.pdf`, uitwerkingen `H5/Uitwerkingen/H5N Uitwerkingen H9 Elektriciteit.pdf`. Op de site staat H9 bij HAVO 4 (sleutel `h4h9`, gekozen door Sjoerd 8 dec 2026).
 
 De boek-pdf's zijn gescande pagina's: render als afbeelding (pdftoppm, ±100–110 dpi). De uitwerkingen-pdf heeft wel tekst. Een recursieve lijst van de hele Polaris-map is te groot: filter (bijv. op V6).
 
@@ -47,6 +48,7 @@ Stof die alleen in de opgaven staat en niet in de theorietekst: **kort aan Sjoer
 - V6 H14: magnitudes weglaten; levensloop van sterren alleen in Leg uit en Rekenen – gevorderd (niet in de theorieset).
 - H4 H2: energie per seconde (ΔE = UIt, geen vermogen), regelbare weerstand als spanningsdeler en weerstand bij 0 V via raaklijn erin; geleidbaarheid eruit; capaciteit in Ah/mAh én coulomb.
 - H4 H3: havo-niveau zonder goniometrie; krachten samenstellen/ontbinden via constructie of Pythagoras bij loodrechte krachten.
+- H4 H9 (Elektriciteit 2, 8 dec 2026): R<sub>tot</sub>-basissommen niet opnieuw (staan in H2 §2.4). §9.3 heeft geen formules in de theorie; rendement, R = ρl/A, kabelverlies (P = I²R) en energiedichtheid (tabel 9.17, waarden in de vraag) zitten wél in het rekenwerk; de windformule ½ρAv³ niet.
 - H4 H5: altijd een geheel aantal halveringstijden/-diktes; A = 0,693·N/t½ alleen in gevorderd §5.4 (formule in de vraag); kernreacties (neutronvangst, splijting, fusie) alleen in Leg uit/gevorderd §5.2; dracht wel, geigerteller niet.
 
 **Regels die de engine al afhandelt:**
@@ -59,7 +61,11 @@ Stof die alleen in de opgaven staat en niet in de theorietekst: **kort aan Sjoer
 - **Gemengd oefenen (sinds 8 dec 2026):** `vragen/gemengd.js` maakt voor elk hoofdstuk met een toetsbestand automatisch `'<hoofdstuk>-gemengd'` (bijv. `h4h3-gemengd`) met Theorie, Leg uit en Rekenen – gevorderd uit alle paragrafen; vraag-id `'<paragraaf>:<id>'`, `it.bron` wijst naar het origineel. Afwisselend theorie → uitleg → gevorderd en zo mogelijk niet twee keer na elkaar dezelfde paragraaf; 10 op rij (`OP_RIJ_GEMENGD`) → felicitatie. Een vraag die in de paragraaf is uitgezet, komt ook hier niet.
 - Nakijken: aantal significante cijfers wordt gegeven, marge 2 % (per sjabloon aan te passen met `marge`, bijv. 0,05–0,12 bij aflezen/hokjes tellen), eenheid kiezen uit 4 (precies één met de juiste dimensie).
 
-**Heel hoofdstuk = toets** (`type: 'toets'`): per paragraaf 1 leg-uitvraag + 1 gevorderde vraag, plus 4 gecombineerde opgaven; geen feedback tijdens de toets, aan het eind score per paragraaf + alle uitwerkingen.
+**Heel hoofdstuk = toets** (`type: 'toets'`, sinds 8 dec 2026 in punten): kandidaten zijn per paragraaf 1 leg-uitvraag + 1 gevorderde vraag (`delen`) en de gecombineerde opgaven (`combi`). De engine (`toetsSamenstellen`) kiest tot **± `REGELS.TOETS_PUNTEN` = 25 punten** (± 1): eerst één vraag per paragraaf, dan één gecombineerde, dan de tweede vraag per paragraaf, dan de overige gecombineerde. `nCombi` wordt niet meer gebruikt. Geen feedback tijdens de toets; aan het eind punten per paragraaf, de gebruikte tijd en alle uitwerkingen.
+- **Punten per vraag** (`toetsPunten`, zoals in de Polaris-correctievoorschriften): meerkeuze 1, tweetraps/leg uit 2, gegenereerde meerkeuze 2, rekenvraag = aantal regels onder *Berekening* in `H.uitw` + 1 (afronden), minimaal 2 en maximaal 5. Wijkt dat af van een echte toets, geef het sjabloon of de vraag dan zelf `punten: n` mee. Punten alleen bij een helemaal goed antwoord.
+- **Klok:** `REGELS.PUNTEN_PER_UUR = 25`; geplande tijd = punten × 60 / 25. Start bij *Start de toets*, alleen indicatie (bij 0 oranje + melding, doorwerken mag). Niet in de docent-bekijkmodus.
+- **Opslag:** `toetsen/<toets>[]` = `{t, g, n, per:{<par>:{g,n,p,pm}}, p, pm, sec, min}` (oude pogingen hebben alleen `g/n`; het dashboard toont dan percentages goed).
+- Intro in het toetsbestand: noem géén vast aantal vragen; de engine voegt de regel over punten en tijd zelf toe.
 
 **Algemene vaardigheden** (`alleOpen: true`) zijn hoofdstuk-onafhankelijk en hoeven niet opnieuw:
 - vwo: `vaardigheden.js` (sleutel `vaardigheden`), 8 sets incl. rechte lijn maken en goniometrie (sos-cas-toa).
@@ -116,6 +122,8 @@ Het goede antwoord staat altijd op index 0 (`a: 0`); de engine schudt de opties.
 
 **Tips uit H4 H5 (radioactiviteit):** `h4-h5-1.js` definieert `window.H4H5` (laad als eerste van H5): `nuc(A, Z, X)`, `iso('U-238')`, `dochter`, `vgl`/`vglFout`, `opties`/`getalOpties`, `kromme(H, {y0, xh, x, y, raak})`, `TS`, `g(x)`. Aantallen als `dim: '-'`; samenstelling en vervalvergelijkingen als gegenereerde meerkeuzevraag (`mc: true`). Bij 2 significante cijfers kan het afgeronde antwoord > 2 % afwijken (1,05 → 1,1): de engine keurt ook het afgeronde modelantwoord goed, dus de test moet dat ook doen.
 
+**Tips uit H4 H9 (elektriciteit 2):** gebruikt `window.H4H2.schema` (laad H2 vóór H9). Nieuwe eenheden: `Wh`, `mW` en dimensie `ed` (energiedichtheid: `MJ kg⁻¹`, `kJ kg⁻¹`, `kWh kg⁻¹`). Kosten in euro en aantallen als `dim: '-'`. Een gegenereerde meerkeuzevraag (`mc: true`) met eigen uitkomst in de uitwerking: vervang `{{ANTW}}` zelf (zie `g-zekering` in `h4-h9-2.js`).
+
 **Tips uit V6 H14:** `H.f` toont pas vanaf 10⁵ als a·10ⁿ; voor temperaturen staat lokaal `sci(x, s)`. Logaritmes (HR-diagram) als `dim: '-'` met marge 0,003–0,004. Lokale diagramfuncties: `planck(T, lmax)`, `hr(ster)` in `v6-h14-4.js`. Kernreacties met atoommassa's: elektronencorrectie in het sjabloon zelf (`REACTIES` in `v6-h14-1.js`).
 
 **Hulpfuncties H** (in `oefenen/index.html`): `H.n(min,max,sig)`, `H.r`, `H.int`, `H.kies`, `H.f(x,sig)` (Nederlandse notatie), `H.uitw(...)`, en diagrammen: `H.svgGrafiek({x, y, lijnen, vul, raak, punten})` (y-as begint altijd bij 0; kies roosterstappen zo dat af te lezen waarden op een lijn vallen), `H.svgStaaf`, `H.svgStuiter`, `H.svgHelling`, `H.svgBungee` (H8). Havo-bestanden: lokale `rooster(nx, ny, pijlen, schaaltekst)`. Tabellen: `<table class="tab">` in `fig`.
@@ -145,7 +153,8 @@ Extra: `sigZelf: true` (leerling bepaalt zelf de significante cijfers, met `sigU
 
 ## 5b. Leerlinghulp en dashboard (sinds 4 dec 2026)
 
-Doel van de site: vooral leerlingen met een achterstand of die moeite hebben met natuurkunde. Daarom: Stoppen-overzicht en "Vorige keer", "Ga verder", Mijn overzicht, leespauze (geen slot), hints, valkuil-feedback, snel-klik-melding, foute vraag melden, misvattingen per klas, bijspijkerplan per leerling. (Meer details in LEESMIJ op OneDrive, `Website/Dashboard docent/`.)
+Doel van de site: vooral leerlingen met een achterstand of die moeite hebben met natuurkunde. Daarom: Stoppen-overzicht en "Vorige keer", "Ga verder", Mijn overzicht, leespauze (geen slot), hints, valkuil-feedback, snel-klik-melding, foute vraag melden, misvattingen per klas, bijspijkerplan per leerling.
+**Bijspijkerplan (sinds 8 dec 2026):** geleid menu in `docent.html` (`planDialoog`): niveau → hoofdstuk (uit `GROEPEN`) → paragrafen/sets, Gemengd oefenen, oefentoets → voor wie (meerdere leerlingen tegelijk; knop *📌 Bijspijkerplan* in de balk of bij een leerling). Opslag `voortgang/<code>/opdracht = {pars:[…], sets:{<par>:[set-ids]} (alleen bij een deel van de sets), gemengd:[…], toets:[…], tot, tekst, t}`; oude plannen (alleen `pars`) werken nog. De leerlingpagina zet gekozen sets meteen open (`planSets` in `parStaat`) en toont het plan per hoofdstuk (`planItems`). Toets telt als gedaan als hij ná het opslaan van het plan gemaakt is. Nieuw hoofdstuk: niets extra's nodig. (Meer details in LEESMIJ op OneDrive, `Website/Dashboard docent/`.)
 Data die de docent schrijft (opdracht, uit) en meldingen staan in `voortgang/<code>` maar **niet** in `S`; `bewaar()` gebruikt daarom `update()`.
 **Voortgang wissen (per leerling, 6 dec 2026):** het dashboard doet géén `remove()`, maar overschrijft `voortgang/<code>` met `{gewist: tijdstempel}` plus de bestaande `opdracht`, `meldingen` en `uit`. De leerlingpagina gooit bij inloggen een lokale kopie weg als `gewist` afwijkt, en luistert live naar `gewist` (pagina open → alles leeg, melding "Je begint opnieuw"). Zonder dat tijdstempel zou de lokale kopie op de laptop van de leerling de oude voortgang terugzetten. Wissen per klas (codes behouden) bestaat bewust niet.
 

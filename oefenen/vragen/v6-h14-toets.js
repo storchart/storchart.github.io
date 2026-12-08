@@ -17,7 +17,7 @@ window.OEFENSETS['v6h14-toets'] = {
   type: 'toets',
   titel: 'Toets hoofdstuk 14 – Astrofysica',
   boek: 'Polaris vwo 6, hoofdstuk 14',
-  intro: 'Je krijgt <b>12 vragen</b>: van elke paragraaf een leg-uitvraag en een lastige rekenvraag, en daarna 4 gecombineerde opgaven over het hele hoofdstuk. Je ziet pas aan het eind wat goed en fout was, met per paragraaf je score en alle uitwerkingen. Houd je boek dicht en je rekenmachine en Binas bij de hand.',
+  intro: 'Je krijgt leg-uitvragen en lastige rekenvragen uit alle paragrafen, en daarna gecombineerde opgaven over het hele hoofdstuk. Je ziet pas aan het eind wat goed en fout was, met per paragraaf je score en alle uitwerkingen. Houd je boek dicht en je rekenmachine en Binas bij de hand.',
   delen: [
     { par: 'v6h14-1', uit: { uitleg: 1, gevorderd: 1 } },
     { par: 'v6h14-2', uit: { uitleg: 1, gevorderd: 1 } },

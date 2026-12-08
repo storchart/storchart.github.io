@@ -104,6 +104,8 @@
   .plan h3{margin:0 0 6px;color:var(--org)}
   .plan .rij{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
   .plan .rij button{font-size:.9rem;padding:6px 12px}
+  .plan .hkop{margin:10px 0 0;font-size:.85rem;color:var(--mut)}
+  .klok{margin-left:12px;font-size:.95rem!important;font-weight:700;font-variant-numeric:tabular-nums;color:var(--blu);white-space:nowrap}.klok.over{color:var(--org)}
   .verder{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:2px solid var(--grn);border-radius:14px;padding:12px 16px;background:#3fb95012}
   .hintbox{margin-top:10px;border:1px dashed var(--org);border-radius:10px;padding:10px 14px;font-size:1rem}
   .hintbox b{color:var(--org)}
@@ -224,6 +226,11 @@
 <script src="vragen/h4-h5-4.js"></script>
 <script src="vragen/h4-h5-5.js"></script>
 <script src="vragen/h4-h5-toets.js"></script>
+<script src="vragen/h4-h9-1.js"></script>
+<script src="vragen/h4-h9-2.js"></script>
+<script src="vragen/h4-h9-3.js"></script>
+<script src="vragen/h4-h9-4.js"></script>
+<script src="vragen/h4-h9-toets.js"></script>
 <script src="vragen/vaardigheden-havo.js"></script>
 <script src="vragen/gemengd.js"></script><!-- altijd als laatste: verzamelt de vragen per hoofdstuk -->
 
@@ -232,7 +239,9 @@
 const firebaseConfig=window.FIREBASE_CONFIG;
 const REGELS={
   OP_RIJ:5,            // zoveel achter elkaar goed → set beheerst, volgende set open
-  OP_RIJ_GEMENGD:10,   // gemengd oefenen: zoveel achter elkaar goed → felicitatie
+  OP_RIJ_GEMENGD:10,
+  TOETS_PUNTEN:25,     // oefentoets 'heel hoofdstuk': zoveel punten (± 1 punt), punten zoals in echte toetsen
+  PUNTEN_PER_UUR:25,   // tijdsindicatie van de toets: zoveel punten per uur (25 punten ≈ 60 min)   // gemengd oefenen: zoveel achter elkaar goed → felicitatie
   HERHAAL_NA:[1,7,21], // beheerste set komt terug na zoveel dagen (1e keer goed = 'stevig beheerst'), daarna niet meer
   HERHAAL_PER_SET:2,   // zoveel herhaalvragen per set
   HERHAAL_MAX_SETS:5,  // 'Herhaal vandaag': hooguit zoveel sets tegelijk (de rest blijft staan voor een volgende keer)
@@ -275,7 +284,14 @@ const NIVEAUS=[
       {sleutel:'h4h5-4',titel:'§5.4',sub:'Activiteit',ic:'📟',k:'#d29922'},
       {sleutel:'h4h5-5',titel:'§5.5',sub:'Doordringend vermogen en dracht',ic:'🧱',k:'#d29922'},
       {sleutel:'h4h5-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit alle paragrafen door elkaar',ic:'⇄',k:'#d29922'},
-      {sleutel:'h4h5-toets',titel:'Heel hoofdstuk 5',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]}
+      {sleutel:'h4h5-toets',titel:'Heel hoofdstuk 5',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]},
+    {id:'h4h9',titel:'HAVO 4 · Hoofdstuk 9',naam:'Elektriciteit 2',ic:'⚡',k:'#39c5cf',blokken:[
+      {sleutel:'h4h9-1',titel:'§9.1',sub:'Elektrisch vermogen',ic:'💡',k:'#39c5cf'},
+      {sleutel:'h4h9-2',titel:'§9.2',sub:'Elektriciteit in huis',ic:'🏠',k:'#39c5cf'},
+      {sleutel:'h4h9-3',titel:'§9.3',sub:'Opwekken en transport van elektriciteit',ic:'🏭',k:'#39c5cf'},
+      {sleutel:'h4h9-4',titel:'§9.4',sub:'Elektriciteit en de energietransitie',ic:'🌱',k:'#39c5cf'},
+      {sleutel:'h4h9-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit alle paragrafen door elkaar',ic:'⇄',k:'#39c5cf'},
+      {sleutel:'h4h9-toets',titel:'Heel hoofdstuk 9',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]}
   ],algemeen:[
     {sleutel:'vaardigheden-havo',titel:'Algemene vaardigheden',sub:'Formules, eenheden, omrekenen, diagrammen, verbanden, vectoren tekenen, significantie',ic:'🧰',k:'#bc8cff'}
   ]},
@@ -348,10 +364,12 @@ const EH={
   'Ω m':{d:'rhoE',f:1},'m²':{d:'A2',f:1},'mm²':{d:'A2',f:1e-6},'mV':{d:'U',f:1e-3},
   'Ah':{d:'Q',f:3600},'mAh':{d:'Q',f:3.6},'°C':{d:'tC',f:1},'lux':{d:'lux',f:1},
   /* havo 4 H5 radioactiviteit (Act = activiteit) */
-  'Bq':{d:'Act',f:1},'kBq':{d:'Act',f:1e3},'MBq':{d:'Act',f:1e6},'GBq':{d:'Act',f:1e9},'µg':{d:'m',f:1e-9},'ng':{d:'m',f:1e-12}
+  'Bq':{d:'Act',f:1},'kBq':{d:'Act',f:1e3},'MBq':{d:'Act',f:1e6},'GBq':{d:'Act',f:1e9},'µg':{d:'m',f:1e-9},'ng':{d:'m',f:1e-12},
+  /* havo H9 elektriciteit 2 (ed = energiedichtheid) */
+  'Wh':{d:'E',f:3600},'mW':{d:'P',f:1e-3},'MJ kg⁻¹':{d:'ed',f:1e6},'kJ kg⁻¹':{d:'ed',f:1e3},'kWh kg⁻¹':{d:'ed',f:3.6e6}
 };
-const STANDAARD={E:['J','kJ'],m:['kg','g'],L:['m','cm'],v:['m s⁻¹','km h⁻¹'],C:['N m⁻¹'],pct:['%'],F:['N'],P:['W','kW'],t:['s'],V:['m³','L'],hoek:['°'],a:['m s⁻²'],Q:['C','µC'],U:['V','kV'],Ev:['N C⁻¹','V m⁻¹'],sig:['C m⁻²'],f:['Hz'],temp:['K'],I:['W m⁻²'],H:['s⁻¹'],Ia:['A','mA'],R:['Ω','kΩ'],rhoE:['Ω m'],A2:['m²','mm²'],tC:['°C'],lux:['lux'],Act:['Bq','kBq']};
-const AFLEID=['J','kJ','kWh','kg','g','m','cm','m s⁻¹','km h⁻¹','N m⁻¹','N','W','kW','s','m s⁻²','%','L','V','kV','N C⁻¹','µC','nC','mN','eV','C m⁻²','K','W m⁻²','km s⁻¹','nm','jaar','A','mA','Ω','kΩ','Ω m','mm²','mAh','Bq','kBq'];
+const STANDAARD={E:['J','kJ'],m:['kg','g'],L:['m','cm'],v:['m s⁻¹','km h⁻¹'],C:['N m⁻¹'],pct:['%'],F:['N'],P:['W','kW'],t:['s'],V:['m³','L'],hoek:['°'],a:['m s⁻²'],Q:['C','µC'],U:['V','kV'],Ev:['N C⁻¹','V m⁻¹'],sig:['C m⁻²'],f:['Hz'],temp:['K'],I:['W m⁻²'],H:['s⁻¹'],Ia:['A','mA'],R:['Ω','kΩ'],rhoE:['Ω m'],A2:['m²','mm²'],tC:['°C'],lux:['lux'],Act:['Bq','kBq'],ed:['MJ kg⁻¹']};
+const AFLEID=['J','kJ','kWh','kg','g','m','cm','m s⁻¹','km h⁻¹','N m⁻¹','N','W','kW','s','m s⁻²','%','L','V','kV','N C⁻¹','µC','nC','mN','eV','C m⁻²','K','W m⁻²','km s⁻¹','nm','jaar','A','mA','Ω','kΩ','Ω m','mm²','mAh','Bq','kBq','MJ kg⁻¹'];
 function eenheidOpties(dim,goed){const andere=schud(AFLEID.filter(u=>EH[u].d!==dim)).slice(0,3);return schud([goed,...andere])}
 /* invoer lezen: 1,8 · 1.8e3 · 1,8·10^3 · 1,8*10^3 · 1,8 x 10^3 */
 function leesGetal(str){
@@ -434,10 +452,28 @@ const isUit=(k,id)=>!!(UIT&&UIT[k]&&UIT[k][id]);
 const isUitIt=(k,it)=>isUit(k,it.id)||!!(it.bron&&isUit(it.bron.k,it.bron.id));
 const isGemengd=k=>!!(OEFENSETS[k]&&OEFENSETS[k].type==='gemengd');
 const opRij=k=>isGemengd(k)?REGELS.OP_RIJ_GEMENGD:REGELS.OP_RIJ;
+/* ── bijspijkerplan van de docent (voortgang/<code>/opdracht) ──
+   {pars:[paragrafen], sets:{<paragraaf>:[set-ids]} (ontbreekt = alle sets), gemengd:[sleutels], toets:[sleutels], tot, tekst, t}
+   Sets uit het plan zijn voor deze leerling meteen open (ook als de vorige set nog niet beheerst is). */
+function planSets(k){const O=OPDRACHT,D=OEFENSETS[k];if(!O||!D||!D.sets||!(O.pars||[]).includes(k))return [];const s=O.sets&&O.sets[k];return D.sets.filter(st=>!s||s.includes(st.id)).map(st=>st.id)}
+const toetsGemaakt=(k,na)=>((S&&S.toetsen&&S.toetsen[k])||[]).some(x=>x.t>=(na||0));
+const toetsPct=x=>x.pm?Math.round(x.p/x.pm*100):Math.round(x.g/x.n*100);
+const toetsMin=()=>Math.round(REGELS.TOETS_PUNTEN*60/REGELS.PUNTEN_PER_UUR);
+function planItems(){
+  const O=OPDRACHT;if(!O)return [];const L=[];
+  (O.pars||[]).filter(k=>OEFENSETS[k]&&OEFENSETS[k].sets).forEach(k=>{const ids=planSets(k),P=parStaat(k),D=OEFENSETS[k];const kk=ids.filter(id=>P.sets[id].klaar).length;
+    const deel=ids.length<D.sets.length?' ('+D.sets.filter(st=>ids.includes(st.id)).map(st=>st.naam).join(', ')+')':'';
+    L.push({sl:k,naam:parNaam(k)+deel,tel:`${kk}/${ids.length}`,klaar:kk===ids.length})});
+  (O.gemengd||[]).filter(k=>OEFENSETS[k]).forEach(k=>{const x=parStaat(k).sets.gemengd;L.push({sl:k,naam:'⇄ Gemengd oefenen',tel:x.klaar?`${opRij(k)} op rij`:'',klaar:!!x.klaar})});
+  (O.toets||[]).filter(k=>OEFENSETS[k]).forEach(k=>{const af=toetsGemaakt(k,O.t);L.push({sl:k,naam:'📚 Oefentoets heel hoofdstuk',tel:af?'gemaakt':`± ${toetsMin()} min`,klaar:af})});
+  const hk=k=>k.split('-')[0];   // gegroepeerd per hoofdstuk, in volgorde van het menu
+  return L.map((x,i)=>Object.assign(x,{i})).sort((a,b)=>hk(a.sl).localeCompare(hk(b.sl),'nl',{numeric:true})||a.i-b.i);
+}
 function parStaat(k){
   const P=S.par[k]=S.par[k]||{};P.sets=P.sets||{};P.vragen=P.vragen||{};P.wacht=P.wacht||{};
   OEFENSETS[k].sets.forEach((st,i)=>{const x=P.sets[st.id]=P.sets[st.id]||{};
     x.g=x.g||0;x.f=x.f||0;x.streak=x.streak||0;x.best=x.best||0;x.recent=x.recent||'';x.klaar=!!x.klaar;x.herh=!!x.herh;x.open=x.open||i===0||!!OEFENSETS[k].alleOpen||!!window.__PREVIEW});
+  if(OPDRACHT)planSets(k).forEach(id=>{P.sets[id].open=true});
   return P;
 }
 
@@ -559,7 +595,7 @@ let NIV=null;     // gekozen niveau (null = niveaukeuze)
 let HK=null;      // gekozen hoofdstuk (null = lijst met hoofdstukken)
 const niveau=()=>NIVEAUS.find(n=>n.id===NIV);
 function blokLabel(b){
-  if(OEFENSETS[b.sleutel].type==='toets'){const T=((S.toetsen||{})[b.sleutel])||[];return T.length?`<span class="label blu">${T.length}× gemaakt · beste ${Math.max(...T.map(x=>Math.round(x.g/x.n*100)))}%</span>`:'<span class="label">nog niet gemaakt</span>'}
+  if(OEFENSETS[b.sleutel].type==='toets'){const T=((S.toetsen||{})[b.sleutel])||[];return T.length?`<span class="label blu">${T.length}× gemaakt · beste ${Math.max(...T.map(toetsPct))}%</span>`:`<span class="label">± ${REGELS.TOETS_PUNTEN} punten · ± ${toetsMin()} min</span>`}
   if(isGemengd(b.sleutel)){const x=parStaat(b.sleutel).sets.gemengd;return x.klaar?`<span class="label grn">✓ ${opRij(b.sleutel)} op rij gehaald</span>`:(x.g+x.f)?`<span class="label org">bezig · beste reeks ${x.best}</span>`:'<span class="label">nog niet begonnen</span>'}
   const P=parStaat(b.sleutel),sets=OEFENSETS[b.sleutel].sets,n=sets.length,k=sets.filter(s=>P.sets[s.id].klaar).length;
   if(k===n&&sets.every(s=>P.sets[s.id].niv>=1))return '<span class="label grn">✓ alles stevig beheerst</span>';
@@ -622,11 +658,15 @@ function plekTekst(){const p=S.plek;if(!p||!OEFENSETS[p.k]||OEFENSETS[p.k].type=
 function tekenMenuExtra(){
   const el=$('menuExtra');if(!el||!S)return;let h='';
   const O=OPDRACHT;
-  if(O&&O.pars&&O.pars.length){
-    const telling=O.pars.filter(k=>OEFENSETS[k]).map(k=>({sl:k,...parTelling(k)}));const af=telling.every(t=>t.n&&t.k===t.n);
+  const PL=planItems();
+  if(PL.length){
+    const af=PL.every(t=>t.klaar),hkNaam=k=>{const l=zoekBlok(k),n=NIVEAUS.find(x=>x.id===l.niv),h=n&&n.hoofdstukken.find(x=>x.id===l.hk);return h?`${h.titel} – ${h.naam}`:(n?n.titel+' · Algemeen':'')};
+    let vorig=null,rij='';
+    PL.forEach(t=>{const hk=t.sl.split('-')[0];if(hk!==vorig){if(vorig!==null)rij+='</div>';rij+=`<p class="hkop">${esc(hkNaam(t.sl))}</p><div class="rij">`;vorig=hk}
+      rij+=`<button class="${t.klaar?'':'ghost'}" data-plan="${t.sl}">${t.klaar?'✓ ':''}${esc(t.naam)}${t.tel?' · '+t.tel:''}</button>`});
     h+=`<div class="plan"><h3>📌 Je oefenplan van je docent</h3>${O.tekst?`<p style="margin:0 0 6px">${esc(O.tekst)}</p>`:''}
-      <p style="margin:0" class="hint">${af?'✓ Klaar! Alles uit je plan beheers je. Goed gedaan!':`Doel: alle sets beheersen${O.tot?` vóór <b>${datumKort(O.tot)}</b>`:''}.`}</p>
-      <div class="rij">${telling.map(t=>`<button class="${t.k===t.n?'':'ghost'}" data-plan="${t.sl}">${t.k===t.n?'✓ ':''}${esc(parNaam(t.sl))} · ${t.k}/${t.n}</button>`).join('')}</div></div>`;
+      <p style="margin:0" class="hint">${af?'✓ Klaar! Alles uit je plan heb je gedaan. Goed gedaan!':`Doel: alles uit je plan afronden${O.tot?` vóór <b>${datumKort(O.tot)}</b>`:''}. Werk van boven naar beneden.`}</p>
+      ${rij}</div></div>`;
   }
   const due=teHerhalen();
   if(due.length){const n=maakHerhaling(due).length,meer=due.length>REGELS.HERHAAL_MAX_SETS;
@@ -750,7 +790,7 @@ function toonPar(){
   def.sets.forEach((st,i)=>{const x=P.sets[st.id];const el=document.createElement('button');el.className='blok';el.style.setProperty('--k',['#58a6ff','#3fb950','#e3b341','#f0883e','#bc8cff','#39c5cf','#f778ba','#a5d6ff'][i%8]);el.disabled=!x.open;
     const label=!x.open?'<span class="label">🔒 op slot</span>':x.herh?'<span class="label red">↻ herhaling nodig</span>':x.klaar?(x.niv>=1?'<span class="label grn">✓ stevig beheerst</span>':`<span class="label grn">✓ beheerst · nog één keer herhalen${x.hd&&x.hd>vandaag()?' vanaf '+datumKort(x.hd):''}</span>`):(x.g+x.f)?'<span class="label org">bezig</span>':'<span class="label blu">open</span>';
     const dots=Array.from({length:opRij(k)},(_,j)=>`<i class="${j<Math.min(x.streak,opRij(k))?'v':''}"></i>`).join('');
-    el.innerHTML=`<span class="ic">${st.ic}</span><b>${i+1}. ${st.naam}</b><small>${st.info}</small>${label}${x.open?`<div class="stippen" title="op rij goed">${dots}</div><small>${x.g} goed · ${x.f} fout</small>`:''}`;
+    el.innerHTML=`<span class="ic">${st.ic}</span><b>${i+1}. ${st.naam}</b><small>${st.info}</small>${label}${planSets(k).includes(st.id)?' <span class="label org">📌 in je plan</span>':''}${x.open?`<div class="stippen" title="op rij goed">${dots}</div><small>${x.g} goed · ${x.f} fout</small>`:''}`;
     if(x.open)el.onclick=()=>{M={set:st.id,gezien:[]};volgende()};g.appendChild(el)});
   toon('par');
 }
@@ -1031,53 +1071,85 @@ function eindeOpwarmer(){
 
 /* ═══════════════════ TOETS ═══════════════════ */
 function terugNaarStd(){$('vrTerug').onclick=vrTerugStd}
+/* Punten per vraag zoals in echte toetsen (Polaris-correctievoorschriften): niet per denkstap, maar
+   meerkeuze 1 p, leg uit (tweetraps) of gegenereerde meerkeuze 2 p, rekenvraag: aantal rekenstappen + 1 (afronden), 2–5 p.
+   Een sjabloon of vraag mag zelf 'punten' meegeven. Punten krijg je alleen als het antwoord helemaal goed is. */
+function toetsPunten(q){
+  const eigen=q.punten||(q.it&&q.it.punten);if(eigen)return eigen;
+  if(q.soort==='twee')return 2;
+  if(q.soort==='mc')return q.it&&q.it.gen?2:1;
+  const m=String(q.uitleg||'').match(/<dt>Berekening:<\/dt><dd>([\s\S]*?)<\/dd>/);if(!m)return 3;
+  const n=m[1].split('<br>').map(x=>x.replace(/<[^>]+>/g,'').trim()).filter(x=>x&&!/^\(of /.test(x)).length;
+  return Math.max(2,Math.min(5,n+1));
+}
+/* Kies vragen tot ± REGELS.TOETS_PUNTEN punten: eerst één vraag per paragraaf, dan één gecombineerde opgave,
+   dan de tweede vraag per paragraaf, dan de overige gecombineerde opgaven. */
+function toetsSamenstellen(k){
+  const T=OEFENSETS[k],B=REGELS.TOETS_PUNTEN;
+  const perPar=T.delen.map(d=>{const P=OEFENSETS[d.par];if(!P)return [];const L=[];
+    Object.entries(d.uit).forEach(([sid,n])=>{const st=P.sets.find(s=>s.id===sid);if(!st)return;schud(lijstVan(st).filter(it=>!isUit(d.par,it.id))).slice(0,n).forEach(it=>L.push({par:d.par,st,it}))});
+    return schud(L)}).filter(L=>L.length);
+  const comb={id:'combi',naam:T.combiNaam||'Gecombineerd',templates:T.combi};
+  const combi=schud(T.combi.filter(it=>!isUit(k,it.id))).map(it=>({par:'combi',st:comb,it}));
+  const kand=[...perPar.map(L=>L[0]),...combi.slice(0,1),...perPar.flatMap(L=>L.slice(1)),...combi.slice(1)];
+  const rij=[];let som=0;
+  for(const r of kand){if(som>=B-1)break;r.q=maakVraag(r.st,r.it);r.q.st=r.st;r.q.par=r.par;r.p=toetsPunten(r.q);if(som+r.p<=B+1){rij.push(r);som+=r.p}}
+  return {rij:schud(rij.filter(r=>r.par!=='combi')).concat(rij.filter(r=>r.par==='combi')),pm:som};
+}
+let klokT=null;
+function tekenKlok(){
+  const el=$('tKlok');if(!M||!M.toets||!M.t0){clearInterval(klokT);klokT=null;return}if(!el)return;
+  const over=M.min*60-Math.floor((Date.now()-M.t0)/1000),a=Math.abs(over),t=`${Math.floor(a/60)}:${String(a%60).padStart(2,'0')}`;
+  el.className='klok'+(over<0?' over':'');el.textContent=over>=0?`⏱ nog ${t}`:`⏱ ${t} over de tijd`;
+  if(over<0&&!M.klokMeld){M.klokMeld=true;toast('De geplande tijd is om. Werk rustig verder: de klok is alleen een indicatie.','var(--org)')}
+}
 function toetsIntro(k){
   const T=OEFENSETS[k];PK=null;M=null;
   const eerdere=((S.toetsen||{})[k])||[];
   toon('vraag');$('vrSet').innerHTML=`<b>📚 ${T.titel}</b>`;$('vrStreak').innerHTML='';$('vrBanner').innerHTML='';
   $('vrKaart').innerHTML=`<h2>📚 ${T.titel}</h2><p>${T.intro}</p>
-    ${eerdere.length?`<p class="hint">Eerder gemaakt: ${eerdere.slice(-5).map(x=>Math.round(x.g/x.n*100)+'%').join(' · ')}</p>`:''}
+    <p>De toets is ongeveer <b>${REGELS.TOETS_PUNTEN} punten</b>, net als in een echte toets. Reken op ongeveer <b>${toetsMin()} minuten</b>. Zodra je start, loopt er een klok mee. Die is alleen een indicatie: als de tijd om is, mag je gewoon verder. Je krijgt de punten van een vraag als je antwoord helemaal goed is.</p>
+    ${eerdere.length?`<p class="hint">Eerder gemaakt: ${eerdere.slice(-5).map(x=>x.pm?`${x.p}/${x.pm} p`:toetsPct(x)+'%').join(' · ')}</p>`:''}
     <div class="acties"><button id="tStart">Start de toets →</button></div>`;
   $('vrTerug').onclick=()=>{M=null;terugNaarStd();toonMenu()};
   $('tStart').onclick=()=>{
-    const rij=[];
-    T.delen.forEach(d=>{const P=OEFENSETS[d.par];if(!P)return;
-      Object.entries(d.uit).forEach(([sid,n])=>{const st=P.sets.find(s=>s.id===sid);schud(lijstVan(st).filter(it=>!isUit(d.par,it.id))).slice(0,n).forEach(it=>rij.push({par:d.par,st,it}))})});
-    const comb={id:'combi',naam:T.combiNaam||'Gecombineerd',templates:T.combi};
-    const combi=schud(T.combi.filter(it=>!isUit(k,it.id))).slice(0,T.nCombi).map(it=>({par:'combi',st:comb,it}));
-    M={toets:k,rij:schud(rij).concat(combi),i:0,res:[]};
+    const z=toetsSamenstellen(k);
+    M={toets:k,rij:z.rij,pm:z.pm,min:Math.round(z.pm*60/REGELS.PUNTEN_PER_UUR),t0:window.__PREVIEW?0:Date.now(),i:0,res:[]};
+    clearInterval(klokT);if(M.t0)klokT=setInterval(tekenKlok,1000);
     toetsVraag();
   };
 }
 function toetsVraag(){
-  const T=OEFENSETS[M.toets],r=M.rij[M.i];M.q=maakVraag(r.st,r.it);M.q.st=r.st;M.q.par=r.par;M.huidigSet=r.st.id;
+  const T=OEFENSETS[M.toets],r=M.rij[M.i];M.q=r.q||maakVraag(r.st,r.it);M.q.st=r.st;M.q.par=r.par;M.q.p=r.p||toetsPunten(M.q);M.huidigSet=r.st.id;
   tekenVraag('');
-  $('vrSet').innerHTML=`<b>📚 ${T.titel}</b> · vraag ${M.i+1} van ${M.rij.length}`;
-  $('vrStreak').innerHTML=`<span class="hint">${r.par==='combi'?(T.combiNaam||'Gecombineerd'):OEFENSETS[r.par].titel}</span>`;
+  $('vrSet').innerHTML=`<b>📚 ${T.titel}</b> · vraag ${M.i+1} van ${M.rij.length}${M.t0?'<span class="klok" id="tKlok"></span>':''}`;tekenKlok();
+  $('vrStreak').innerHTML=`<span class="hint">${r.par==='combi'?(T.combiNaam||'Gecombineerd'):OEFENSETS[r.par].titel} · <b>${M.q.p} ${M.q.p===1?'punt':'punten'}</b></span>`;
   $('vrTerug').onclick=()=>melding('⚠️','Toets stoppen?','Je antwoorden tot nu toe worden niet bewaard.',[['Stoppen',()=>{M=null;terugNaarStd();toonMenu()},'ghost'],['Doorgaan',null]]);
 }
 function toetsNa(goed,html){
-  const q=M.q;M.res.push({par:q.par,goed,html,tekst:q.soort==='reken'?q.tekst:q.it.v,fig:q.fig||'',jij:laatsteAntw});
+  const q=M.q;M.res.push({par:q.par,goed,p:q.p,html,tekst:q.soort==='reken'?q.tekst:q.it.v,fig:q.fig||'',jij:laatsteAntw});
   M.i++;
   if(M.i<M.rij.length)return toetsVraag();
   toetsUitslag();
 }
 function toetsUitslag(){
-  const k=M.toets,T=OEFENSETS[k],per={};let g=0;
-  M.res.forEach(r=>{const p=per[r.par]=per[r.par]||{g:0,n:0};p.n++;if(r.goed){p.g++;g++}});
-  S.toetsen=S.toetsen||{};S.toetsen[k]=(S.toetsen[k]||[]).concat({t:Date.now(),g,n:M.res.length,per}).slice(-10);
+  const k=M.toets,T=OEFENSETS[k],per={};let g=0,pg=0,pm=0;
+  M.res.forEach(r=>{const x=per[r.par]=per[r.par]||{g:0,n:0,p:0,pm:0};x.n++;x.pm+=r.p;pm+=r.p;if(r.goed){x.g++;g++;x.p+=r.p;pg+=r.p}});
+  const sec=M.t0?Math.round((Date.now()-M.t0)/1000):0;clearInterval(klokT);klokT=null;
+  S.toetsen=S.toetsen||{};S.toetsen[k]=(S.toetsen[k]||[]).concat(Object.assign({t:Date.now(),g,n:M.res.length,per,p:pg,pm},sec?{sec,min:M.min}:{})).slice(-10);
   const d=vandaag(),dg=S.dagen[d]=S.dagen[d]||{g:0,f:0};dg.g+=g;dg.f+=M.res.length-g;bewaar();
   const naam=p=>p==='combi'?(T.combiNaam||'Gecombineerd'):OEFENSETS[p].titel;
-  const balk=p=>{const x=per[p],pc=Math.round(x.g/x.n*100),kl=pc>=80?'var(--grn)':pc>=50?'var(--org)':'var(--red)';
-    return `<tr><td style="padding:6px 8px 6px 0">${naam(p)}</td><td style="width:45%"><div style="background:var(--line);border-radius:6px;height:14px"><div style="width:${pc}%;background:${kl};height:14px;border-radius:6px"></div></div></td><td style="padding:0 10px;white-space:nowrap">${x.g} / ${x.n}</td><td>${pc<80&&p!=='combi'?`<button class="ghost" style="padding:4px 10px;font-size:.85rem" data-par="${p}">oefenen →</button>`:''}</td></tr>`};
+  const balk=p=>{const x=per[p],pc=Math.round(x.p/x.pm*100),kl=pc>=80?'var(--grn)':pc>=50?'var(--org)':'var(--red)';
+    return `<tr><td style="padding:6px 8px 6px 0">${naam(p)}</td><td style="width:45%"><div style="background:var(--line);border-radius:6px;height:14px"><div style="width:${pc}%;background:${kl};height:14px;border-radius:6px"></div></div></td><td style="padding:0 10px;white-space:nowrap">${x.p} / ${x.pm} p</td><td>${pc<80&&p!=='combi'?`<button class="ghost" style="padding:4px 10px;font-size:.85rem" data-par="${p}">oefenen →</button>`:''}</td></tr>`};
   const volgorde=T.delen.map(d=>d.par).filter(p=>per[p]).concat(per.combi?['combi']:[]);
-  const pc=Math.round(g/M.res.length*100);
+  const pc=Math.round(pg/pm*100),mm=Math.max(1,Math.round(sec/60));
+  const tijd=sec?`<p>⏱ Je deed er <b>${mm} minuten</b> over (indicatie ${M.min} min). ${sec<=M.min*60?'Netjes binnen de tijd!':mm<=M.min*1.25?'Iets langer dan gepland. Met oefenen gaat het vanzelf sneller.':'Dat is ruim langer dan gepland. Oefen vooral de onderdelen waar je lang over deed, dan gaat het de volgende keer sneller.'}</p>`:'';
   $('vrSet').innerHTML=`<b>📚 ${T.titel}</b> · uitslag`;$('vrStreak').innerHTML='';$('vrBanner').innerHTML='';
-  $('vrKaart').innerHTML=`<h2>${pc>=80?'🎉':pc>=55?'👍':'📕'} Je score: ${g} van ${M.res.length} goed (${pc}%)</h2>
-    <p class="sub">Per onderdeel. Onder de 80%? Oefen die paragraaf nog eens.</p>
+  $('vrKaart').innerHTML=`<h2>${pc>=80?'🎉':pc>=55?'👍':'📕'} Je score: ${pg} van ${pm} punten (${pc}%)</h2>
+    <p class="sub">${g} van de ${M.res.length} vragen goed. Per onderdeel hieronder. Onder de 80%? Oefen die paragraaf nog eens.</p>${tijd}
     <table style="width:100%;border-collapse:collapse">${volgorde.map(balk).join('')}</table>
     <h3 style="margin-top:22px">Alle vragen nakijken</h3>
-    ${M.res.map((r,i)=>`<details style="border-top:1px solid var(--line);padding:6px 0"><summary style="color:var(--txt)">${r.goed?'✅':'❌'} Vraag ${i+1} · <span class="hint">${naam(r.par)}</span></summary>
+    ${M.res.map((r,i)=>`<details style="border-top:1px solid var(--line);padding:6px 0"><summary style="color:var(--txt)">${r.goed?'✅':'❌'} Vraag ${i+1} · <span class="hint">${naam(r.par)} · ${r.goed?r.p:0}/${r.p} p</span></summary>
       <div style="margin:8px 0">${r.tekst}</div>${r.fig?`<div class="fig">${r.fig}</div>`:''}<p><b>Jouw antwoord:</b> ${r.jij||'–'}</p><div class="fb ${r.goed?'goed':'fout'}">${r.html}</div></details>`).join('')}
     <div class="acties"><button id="tOpnieuw">Nog een keer (nieuwe vragen)</button><button class="ghost" id="tMenu">Naar het menu</button></div>`;
   $('vrKaart').querySelectorAll('[data-par]').forEach(b=>b.onclick=()=>{M=null;terugNaarStd();openPar(b.dataset.par)});
