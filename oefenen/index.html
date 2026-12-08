@@ -123,6 +123,46 @@
   body.met-achtergrond .blok b{color:color-mix(in srgb,var(--k,#e6edf3) 70%,#fff)}
   body.met-achtergrond h1,body.met-achtergrond p.sub,body.met-achtergrond .terug,body.met-achtergrond .vraagkop,body.met-achtergrond .hint{text-shadow:0 1px 4px rgba(0,0,0,.9)}
   body.met-achtergrond p.sub,body.met-achtergrond .terug,body.met-achtergrond .vraagkop{color:#e6e2f0}
+  .hkniv::after{content:" · "}
+  /* lichtgrijze, half doorschijnende knoppen op alle schermen met achtergrond (geen felle kleuren) */
+  body.met-achtergrond .blok{background:rgba(226,229,236,.74);color:#1b2030;border-color:rgba(255,255,255,.85);box-shadow:0 4px 18px rgba(0,0,0,.3)}
+  body.met-achtergrond .blok small{color:#2d3344}
+  body.met-achtergrond .blok:hover:not(:disabled){box-shadow:0 0 22px rgba(255,255,255,.45)}
+  body.met-achtergrond .blok b{color:#1b2030}
+  body.met-achtergrond .verder,body.met-achtergrond .plan{background:rgba(226,229,236,.74);color:#1b2030;border-color:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+  body.met-achtergrond .verder .hint,body.met-achtergrond .plan .hint,body.met-achtergrond .plan .hkop{color:#2d3344;text-shadow:none}
+  body.met-achtergrond .plan h3{color:#1b2030}
+  body.met-achtergrond .blok .label.blu{background:rgba(88,166,255,.28);color:#0b4592}
+  body.met-achtergrond .blok .label.grn{background:rgba(63,185,80,.3);color:#155f24}
+  body.met-achtergrond .blok .label.org{background:rgba(210,153,34,.3);color:#7a4f00}
+  body.met-achtergrond .blok .label.red{background:rgba(248,81,73,.28);color:#962018}
+  body.met-achtergrond .optie{background:rgba(226,229,236,.8);color:#1b2030;border-color:rgba(255,255,255,.7)}
+  body.met-achtergrond .optie.kies{background:rgba(205,225,250,.88);border-color:var(--blu)}
+  body.met-achtergrond .optie.goed{background:rgba(205,240,212,.9);border-color:var(--grn)}
+  body.met-achtergrond .optie.fout{background:rgba(250,210,208,.9);border-color:var(--red)}
+  /* hoofdstukpagina in schilderstijl (eerst HAVO H2) */
+  body[data-scherm=menu][data-hk=h4h2] main{max-width:1180px}
+  body[data-scherm=menu][data-hk=h4h2] #menu{display:grid;grid-template-columns:1fr;justify-items:center;text-align:center}
+  body[data-scherm=menu][data-hk=h4h2] #menuTerug{justify-self:end;border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:6px 16px;background:rgba(13,17,35,.55);color:#fff;margin:0}
+  body[data-scherm=menu][data-hk=h4h2] #menuTitel{margin:0;line-height:1.15;color:#f6dc9c;text-shadow:0 2px 0 rgba(40,25,10,.5),0 0 26px rgba(246,200,120,.35)}
+  body[data-scherm=menu][data-hk=h4h2] .hkniv{display:block;font-size:.62em;letter-spacing:.18em;color:#f3efe4}
+  body[data-scherm=menu][data-hk=h4h2] .hkniv::after{content:none}
+  body[data-scherm=menu][data-hk=h4h2] .hknaam{display:inline-block;font-size:1.35em}
+  body[data-scherm=menu][data-hk=h4h2] .hknaam::after{content:"";display:block;height:3px;margin:.35rem auto 0;width:80%;border-radius:3px;background:linear-gradient(90deg,transparent,#f6dc9c,transparent)}
+  body[data-scherm=menu][data-hk=h4h2] #menu>p.sub{margin:.5rem 0 1.2rem;color:#f3efe4}
+  body[data-scherm=menu][data-hk=h4h2] .menuextra{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));width:100%;text-align:left}
+  body[data-scherm=menu][data-hk=h4h2] .grid{grid-template-columns:repeat(3,1fr);width:100%;text-align:left}
+  body[data-scherm=menu][data-hk=h4h2] .blok{position:relative;min-height:150px;justify-content:flex-start;border-radius:18px}
+  body[data-scherm=menu][data-hk=h4h2] .blok b{font-size:1.5rem;color:#1b2030}
+  body[data-scherm=menu][data-hk=h4h2] .blok small{font-size:1.08rem}
+  body[data-scherm=menu][data-hk=h4h2] .blok.met-plaatje{padding-right:44%}
+  body[data-scherm=menu][data-hk=h4h2] .blok.met-plaatje::after{content:"";position:absolute;right:10px;top:10px;bottom:10px;width:40%;background:var(--plaatje) center/contain no-repeat;
+    -webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
+  body[data-scherm=menu][data-hk=h4h2] .blok[data-sleutel$="-toets"]{grid-column:1/-1;min-height:120px;padding-right:18px}
+  body[data-scherm=menu][data-hk=h4h2] .blok[data-sleutel$="-toets"].met-plaatje{padding-left:130px}
+  body[data-scherm=menu][data-hk=h4h2] .blok[data-sleutel$="-toets"]::after{right:auto;left:22px;width:90px}
+  @media (max-width:860px){body[data-scherm=menu][data-hk=h4h2] .grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){body[data-scherm=menu][data-hk=h4h2] .grid{grid-template-columns:1fr}body[data-scherm=menu][data-hk=h4h2] .blok.met-plaatje{padding-right:36%}body[data-scherm=menu][data-hk=h4h2] .blok.met-plaatje::after{width:32%}}
 </style>
 <script src="../gedeeld/firebase-config.js"></script>
 </head>
@@ -436,12 +476,16 @@ function melding(em,kop,tekst,knoppen){$('mlEm').textContent=em;$('mlKop').inner
   knoppen.forEach(([t,f,kl])=>{const b=document.createElement('button');b.textContent=t;if(kl)b.className=kl;b.onclick=()=>{$('melding').classList.remove('aan');f&&f()};k.appendChild(b)});$('melding').classList.add('aan')}
 function toon(id){document.querySelectorAll('.scherm').forEach(s=>s.classList.toggle('aan',s.id===id));scrollTo(0,0);zetAchtergrond(id)}
 /* Achtergrond per hoofdstuk: hoofdstuk-id → ../afbeeldingen/oefenen-<naam>-1600.webp (en -900 voor kleine schermen) */
-const ACHTERGRONDEN={h4h2:'elektriciteit',h4h9:'elektriciteit'};
+// per hoofdstuk: menu = hoofdstukpagina, rest = paragrafen/sets/vragen (bestanden: ../afbeeldingen/oefenen-<naam>-1600/900.webp)
+const ACHTERGRONDEN={h4h2:{menu:'h4h2-hoofdstuk',rest:'elektriciteit'},h4h9:{menu:'elektriciteit',rest:'elektriciteit'}};
+// blokken met een geschilderde illustratie op de hoofdstukpagina (../afbeeldingen/blok-<sleutel>.webp)
+const BLOKPLAATJES=['h4h2-1','h4h2-2','h4h2-3','h4h2-4','h4h2-5','h4h2-gemengd','h4h2-toets'];
 function zetAchtergrond(id){
   let hk=null;
   try{if(id!=='login')hk=id==='menu'?HK:(HK||(PK&&zoekBlok(PK).hk)||null)}catch(e){hk=null}
-  const a=hk&&ACHTERGRONDEN[hk];
+  const A=hk&&ACHTERGRONDEN[hk],a=A&&(id==='menu'?A.menu:A.rest);
   document.body.classList.toggle('met-achtergrond',!!a);
+  document.body.dataset.scherm=id;document.body.dataset.hk=a?hk:'';
   if(a)document.body.style.setProperty('--achtergrond',`url(../afbeeldingen/oefenen-${a}-${innerWidth>900?1600:900}.webp)`);
 }
 
@@ -622,7 +666,7 @@ function blokLabel(b){
 }
 function blokKnop(b,klik){
   const beschikbaar=b.sleutel&&window.OEFENSETS[b.sleutel];
-  const el=document.createElement('button');el.className='blok';el.style.setProperty('--k',b.k);el.disabled=!beschikbaar;
+  const el=document.createElement('button');el.className='blok';el.style.setProperty('--k',b.k);el.dataset.sleutel=b.sleutel||'';if(BLOKPLAATJES.includes(b.sleutel)){el.classList.add('met-plaatje');el.style.setProperty('--plaatje',`url(../afbeeldingen/blok-${b.sleutel}.webp)`)}el.disabled=!beschikbaar;
   el.innerHTML=`<span class="ic">${b.ic}</span><b>${b.titel}</b><small>${b.sub}</small>${beschikbaar?blokLabel(b):'<span class="label">binnenkort</span>'}`;
   if(beschikbaar)el.onclick=klik||(()=>openPar(b.sleutel));return el;
 }
@@ -653,7 +697,7 @@ function toonStart(){
 function toonMenu(){
   const n=niveau();if(!n)return toonNiveaus();
   const h=n.hoofdstukken.find(x=>x.id===HK);if(!h)return toonStart();
-  $('menuTitel').textContent=`${h.titel} – ${h.naam}`;$('menuTerug').hidden=false;$('menuTerug').textContent='← alle hoofdstukken';
+  {const t=h.titel.split(' · ');$('menuTitel').innerHTML=t.length>1?`<span class="hkniv">${t[0]}</span><span class="hknaam">${t[1]} – ${h.naam}</span>`:`${h.titel} – ${h.naam}`}$('menuTerug').hidden=false;$('menuTerug').textContent='← alle hoofdstukken';
   tekenMenuExtra();
   const g=$('blokken');g.innerHTML='';
   h.blokken.forEach(b=>g.appendChild(blokKnop(b)));
