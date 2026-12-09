@@ -277,6 +277,11 @@
 <script src="vragen/v5-h10-3.js"></script>
 <script src="vragen/v5-h10-4.js"></script>
 <script src="vragen/v5-h10-toets.js"></script>
+<script src="vragen/v5-h11-1.js"></script>
+<script src="vragen/v5-h11-2.js"></script>
+<script src="vragen/v5-h11-3.js"></script>
+<script src="vragen/v5-h11-4.js"></script>
+<script src="vragen/v5-h11-toets.js"></script>
 <script src="vragen/v6-h14-1.js"></script>
 <script src="vragen/v6-h14-2.js"></script>
 <script src="vragen/v6-h14-3.js"></script>
@@ -407,6 +412,13 @@ const NIVEAUS=[
       {sleutel:'v5h10-4',titel:'§10.4',sub:'Inductie',ic:'💡',k:'#ff922b'},
       {sleutel:'v5h10-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit alle paragrafen door elkaar',ic:'⇄',k:'#ff922b'},
       {sleutel:'v5h10-toets',titel:'Heel hoofdstuk 10',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]},
+    {id:'v5h11',titel:'VWO 5 · Hoofdstuk 11',naam:'Atoomfysica',ic:'⚛️',k:'#4dabf7',blokken:[
+      {sleutel:'v5h11-1',titel:'§11.1',sub:'Elektromagnetisch spectrum',ic:'📡',k:'#4dabf7'},
+      {sleutel:'v5h11-2',titel:'§11.2',sub:'Wet van Wien',ic:'🔥',k:'#4dabf7'},
+      {sleutel:'v5h11-3',titel:'§11.3',sub:'Emissie- en absorptiespectra',ic:'🌈',k:'#4dabf7'},
+      {sleutel:'v5h11-4',titel:'§11.4',sub:'Atoommodel van Bohr',ic:'⚛️',k:'#4dabf7'},
+      {sleutel:'v5h11-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit alle paragrafen door elkaar',ic:'⇄',k:'#4dabf7'},
+      {sleutel:'v5h11-toets',titel:'Heel hoofdstuk 11',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]},
     {id:'v6h14',titel:'VWO 6 · Hoofdstuk 14',naam:'Astrofysica',ic:'🌟',k:'#a371f7',blokken:[
       {sleutel:'v6h14-1',titel:'§14.1',sub:'Energie van sterren',ic:'☀️',k:'#a371f7'},
       {sleutel:'v6h14-2',titel:'§14.2',sub:'Dopplereffect',ic:'🌌',k:'#a371f7'},
@@ -467,7 +479,9 @@ const EH={
   'mL':{d:'V',f:1e-6},'kHz':{d:'f',f:1e3},'GHz':{d:'f',f:1e9},'µW m⁻²':{d:'I',f:1e-6},
   'Gy':{d:'Dg',f:1},'mGy':{d:'Dg',f:1e-3},'µGy':{d:'Dg',f:1e-6},'Sv':{d:'Dsv',f:1},'mSv':{d:'Dsv',f:1e-3},'µSv':{d:'Dsv',f:1e-6},
   /* vwo 5 H10 magnetische velden (Bm = magnetische inductie, Phi = flux, dPhi = fluxverandering) */
-  'T':{d:'Bm',f:1},'mT':{d:'Bm',f:1e-3},'µT':{d:'Bm',f:1e-6},'Wb':{d:'Phi',f:1},'mWb':{d:'Phi',f:1e-3},'µWb':{d:'Phi',f:1e-6},'Wb s⁻¹':{d:'dPhi',f:1},'µV':{d:'U',f:1e-6}
+  'T':{d:'Bm',f:1},'mT':{d:'Bm',f:1e-3},'µT':{d:'Bm',f:1e-6},'Wb':{d:'Phi',f:1},'mWb':{d:'Phi',f:1e-3},'µWb':{d:'Phi',f:1e-6},'Wb s⁻¹':{d:'dPhi',f:1},'µV':{d:'U',f:1e-6},
+  /* vwo 5 H11 atoomfysica */
+  'MW m⁻²':{d:'I',f:1e6}
 };
 const STANDAARD={Bm:['T','mT'],Phi:['Wb','mWb'],dPhi:['Wb s⁻¹'],Dg:['Gy','mGy'],Dsv:['Sv','mSv'],E:['J','kJ'],m:['kg','g'],L:['m','cm'],v:['m s⁻¹','km h⁻¹'],C:['N m⁻¹'],pct:['%'],F:['N'],P:['W','kW'],t:['s'],V:['m³','L'],hoek:['°'],a:['m s⁻²'],Q:['C','µC'],U:['V','kV'],Ev:['N C⁻¹','V m⁻¹'],sig:['C m⁻²'],f:['Hz'],temp:['K'],I:['W m⁻²'],H:['s⁻¹'],Ia:['A','mA'],R:['Ω','kΩ'],rhoE:['Ω m'],A2:['m²','mm²'],tC:['°C'],lux:['lux'],Act:['Bq','kBq'],ed:['MJ kg⁻¹']};
 const AFLEID=['T','Wb','Hz','Gy','Sv','J','kJ','kWh','kg','g','m','cm','m s⁻¹','km h⁻¹','N m⁻¹','N','W','kW','s','m s⁻²','%','L','V','kV','N C⁻¹','µC','nC','mN','eV','C m⁻²','K','W m⁻²','km s⁻¹','nm','jaar','A','mA','Ω','kΩ','Ω m','mm²','mAh','Bq','kBq','MJ kg⁻¹'];
@@ -528,7 +542,7 @@ function melding(em,kop,tekst,knoppen){$('mlEm').textContent=em;$('mlKop').inner
 function toon(id){document.querySelectorAll('.scherm').forEach(s=>s.classList.toggle('aan',s.id===id));scrollTo(0,0);zetAchtergrond(id)}
 /* Achtergrond per hoofdstuk: hoofdstuk-id → ../afbeeldingen/oefenen-<naam>-1600.webp (en -900 voor kleine schermen) */
 // per hoofdstuk: menu = hoofdstukpagina, rest = paragrafen/sets/vragen (bestanden: ../afbeeldingen/oefenen-<naam>-1600/900.webp)
-const ACHTERGRONDEN={h4h2:{menu:'h4h2-hoofdstuk',rest:'elektriciteit'},h4h9:{menu:'energietransitie',rest:'energietransitie'},v6h14:{menu:'astrofysica',rest:'astrofysica'},h4h3:{menu:'kracht',rest:'kracht'},h4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h9:{menu:'velden',rest:'velden'},h5h10:{menu:'straling',rest:'straling'},v5h10:{menu:'magnetisme',rest:'magnetisme'},v5h8:{menu:'energie',rest:'energie'},
+const ACHTERGRONDEN={h4h2:{menu:'h4h2-hoofdstuk',rest:'elektriciteit'},h4h9:{menu:'energietransitie',rest:'energietransitie'},v6h14:{menu:'astrofysica',rest:'astrofysica'},h4h3:{menu:'kracht',rest:'kracht'},h4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h9:{menu:'velden',rest:'velden'},h5h10:{menu:'straling',rest:'straling'},v5h10:{menu:'magnetisme',rest:'magnetisme'},v5h11:{menu:'atoomfysica',rest:'atoomfysica'},v5h8:{menu:'energie',rest:'energie'},
   'vaardigheden-havo':{rest:'vaardigheden'},vaardigheden:{rest:'vaardigheden'}}; // ook per losse sleutel (Algemene vaardigheden hoort bij geen hoofdstuk)
 // blokken met een geschilderde illustratie op de hoofdstukpagina (../afbeeldingen/blok-<sleutel>.webp)
 const BLOKPLAATJES=['h4h2-1','h4h2-2','h4h2-3','h4h2-4','h4h2-5','h4h2-gemengd','h4h2-toets'];
