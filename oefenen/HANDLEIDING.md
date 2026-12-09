@@ -3,7 +3,7 @@
 Lees dit bij de start van een nieuwe thread over Individueel oefenen. Keuzes en het waarom: zie `../KEUZES.md`. Mappen en algemene techniek: zie `../STRUCTUUR.md`.
 *(Bijgewerkt 6 dec 2026 voor de nieuwe mappenstructuur: `oefenen.html` → `oefenen/index.html`, `oefenen-docent.html` → `oefenen/docent.html`, `oefenen-vragen/` → `oefenen/vragen/`.)*
 
-Volledig afgewerkte voorbeelden: VWO 5 H8 (Energie), VWO 5 H9 (Elektrische velden), VWO 6 H14 (Astrofysica), HAVO 4 H2 (Elektriciteit), HAVO 4 H3 (Kracht en beweging), HAVO 4 H5 (Radioactiviteit) en HAVO 4 H9 (Elektriciteit 2).
+Volledig afgewerkte voorbeelden: VWO 5 H8 (Energie), VWO 5 H9 (Elektrische velden), VWO 6 H14 (Astrofysica), HAVO 4 H2 (Elektriciteit), HAVO 4 H3 (Kracht en beweging), HAVO 4 H5 (Radioactiviteit), HAVO 4 H9 (Elektriciteit 2) en HAVO 5 H10 (Straling en het menselijk lichaam).
 
 ## 1. Wat het is
 
@@ -27,7 +27,8 @@ Bronnen voor de inhoud (OneDrive `Claude/Boeken/Documenten Polaris/`):
 - vwo 5: `V5/PDF - Boek/Hfdst 0X - ….pdf`, uitwerkingen in `V5/Antwoorden/`
 - vwo 6: `V6/PDF - Boek/Hfdst 1X - ….pdf`, uitwerkingen in `V6/Uitwerkingen/`, werkbladen in `V6/Werkbladen/`
 - havo: `H4/PDF - Boek/H4 - Polaris Hfdst X - ….pdf`, uitwerkingen in `H4/Uitwerkingen/`, toetsen in `H4/Toetsen/Hfdst. X/`
-- havo H7–H11 staan in de map `H5/` (het H4-boek heeft alleen H1–H6): `H5/PDF - Boek/H5 - Polaris Hfdst 9 - Elektriciteit 2.pdf`, uitwerkingen `H5/Uitwerkingen/H5N Uitwerkingen H9 Elektriciteit.pdf`. Op de site staat H9 bij HAVO 4 (sleutel `h4h9`, gekozen door Sjoerd 8 dec 2026).
+- havo H7–H11 staan in de map `H5/` (het H4-boek heeft alleen H1–H6): `H5/PDF - Boek/H5 - Polaris Hfdst 9 - Elektriciteit 2.pdf`, uitwerkingen `H5/Uitwerkingen/H5N Uitwerkingen H9 Elektriciteit.pdf`. Op de site staat H9 bij HAVO 4 (sleutel `h4h9`, gekozen door Sjoerd 8 dec 2026). H10 staat bij HAVO 5 (sleutel `h5h10`, boek `H5 - Polaris Hfdst 10`, toets met correctievoorschrift in `H5/Toetsen/`).
+- **BiNaS:** `Bibliotheek/BiNaS/Binas-7e-editie.pdf` (gescand, 80 MB, alleen in de cloud). Inhoud op pdf-pagina 8. Gebruikt bij H10: 15A geluidssnelheid (p. 29), 19B uv-gebieden (p. 38–39), 25A medische isotopen (p. 47–53), 27D-3 weegfactoren w<sub>R</sub>/w<sub>T</sub> en dosislimieten, 28F halveringsdiktes.
 
 De boek-pdf's zijn gescande pagina's: render als afbeelding (pdftoppm, ±100–110 dpi). De uitwerkingen-pdf heeft wel tekst. Een recursieve lijst van de hele Polaris-map is te groot: filter (bijv. op V6).
 
@@ -49,6 +50,7 @@ Stof die alleen in de opgaven staat en niet in de theorietekst: **kort aan Sjoer
 - H4 H2: energie per seconde (ΔE = UIt, geen vermogen), regelbare weerstand als spanningsdeler en weerstand bij 0 V via raaklijn erin; geleidbaarheid eruit; capaciteit in Ah/mAh én coulomb.
 - H4 H3: havo-niveau zonder goniometrie; krachten samenstellen/ontbinden via constructie of Pythagoras bij loodrechte krachten.
 - H4 H9 (Elektriciteit 2, 8 dec 2026): R<sub>tot</sub>-basissommen niet opnieuw (staan in H2 §2.4). §9.3 heeft geen formules in de theorie; rendement, R = ρl/A, kabelverlies (P = I²R) en energiedichtheid (tabel 9.17, waarden in de vraag) zitten wél in het rekenwerk; de windformule ½ρAv³ niet.
+- H5 H10 (Straling en het menselijk lichaam, 9 dec 2026): **leerling zoekt BiNaS-waarden zelf op** (7e editie); de vraag noemt alleen de tabel (bijv. weegfactor w<sub>T</sub> in 27D-3, halveringsdikte in 28F, geluidssnelheid in 15A, halveringstijd in 25A). Halveringen: basis alleen hele aantallen, gevorderd ook (½)<sup>n</sup> met niet-gehele n. Stof die alleen in de opgaven staat zit wél in het rekenwerk: halveringsdikte/contrast, echo s = vt heen en terug, kwadratenwet, N = A·t. Het mAs-getal eruit.
 - H4 H5: altijd een geheel aantal halveringstijden/-diktes; A = 0,693·N/t½ alleen in gevorderd §5.4 (formule in de vraag); kernreacties (neutronvangst, splijting, fusie) alleen in Leg uit/gevorderd §5.2; dracht wel, geigerteller niet.
 
 **Regels die de engine al afhandelt:**
@@ -123,6 +125,8 @@ Het goede antwoord staat altijd op index 0 (`a: 0`); de engine schudt de opties.
 **Tips uit H4 H5 (radioactiviteit):** `h4-h5-1.js` definieert `window.H4H5` (laad als eerste van H5): `nuc(A, Z, X)`, `iso('U-238')`, `dochter`, `vgl`/`vglFout`, `opties`/`getalOpties`, `kromme(H, {y0, xh, x, y, raak})`, `TS`, `g(x)`. Aantallen als `dim: '-'`; samenstelling en vervalvergelijkingen als gegenereerde meerkeuzevraag (`mc: true`). Bij 2 significante cijfers kan het afgeronde antwoord > 2 % afwijken (1,05 → 1,1): de engine keurt ook het afgeronde modelantwoord goed, dus de test moet dat ook doen.
 
 **Tips uit H4 H9 (elektriciteit 2):** gebruikt `window.H4H2.schema` (laad H2 vóór H9). Nieuwe eenheden: `Wh`, `mW` en dimensie `ed` (energiedichtheid: `MJ kg⁻¹`, `kJ kg⁻¹`, `kWh kg⁻¹`). Kosten in euro en aantallen als `dim: '-'`. Een gegenereerde meerkeuzevraag (`mc: true`) met eigen uitkomst in de uitwerking: vervang `{{ANTW}}` zelf (zie `g-zekering` in `h4-h9-2.js`).
+
+**Tips uit H5 H10 (straling en het menselijk lichaam):** `h5-h10-1.js` definieert `window.H5H10` (laad na `h4-h5-1.js` en als eerste van H10): constanten `HP`, `C`, `EV`, `ME`, tabellen `MED` (25A), `WR`/`WT` (27D-3), `DH`/`DH_E` (28F), `VGEL` (15A) en helpers `sigV`, `pot`, `tijdTxt`. Gebruikt ook `window.H4H5` (`kromme`, `nuc`, `opties`). Nieuwe dimensies `Dg` (Gy, mGy, µGy) en `Dsv` (Sv, mSv, µSv); nieuwe eenheden `mL`, `kHz`, `GHz`, `µW m⁻²`. Echodiagram: `echoFig` in `h5-h10-3.js`. Achtergrond `oefenen-straling` heeft een extra donker waas (`body.met-achtergrond[data-hk="h5h10"]::after`) omdat de plaat druk is.
 
 **Tips uit V6 H14:** `H.f` toont pas vanaf 10⁵ als a·10ⁿ; voor temperaturen staat lokaal `sci(x, s)`. Logaritmes (HR-diagram) als `dim: '-'` met marge 0,003–0,004. Lokale diagramfuncties: `planck(T, lmax)`, `hr(ster)` in `v6-h14-4.js`. Kernreacties met atoommassa's: elektronencorrectie in het sjabloon zelf (`REACTIES` in `v6-h14-1.js`).
 

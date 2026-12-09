@@ -124,6 +124,8 @@
   body.met-achtergrond h1,body.met-achtergrond p.sub,body.met-achtergrond .terug,body.met-achtergrond .vraagkop,body.met-achtergrond .hint{text-shadow:0 1px 4px rgba(0,0,0,.9)}
   body.met-achtergrond p.sub,body.met-achtergrond .terug,body.met-achtergrond .vraagkop{color:#e6e2f0}
   .hkniv::after{content:" · "}
+  /* H10-plaat is druk: extra donkere waas zodat de knoppen leesbaar blijven */
+  body.met-achtergrond[data-hk="h5h10"]::after{background:linear-gradient(rgba(10,14,32,.5),rgba(10,14,32,.72))}
   /* drukke schilderijen: donkerder waas voor leesbaarheid */
   body.met-achtergrond[data-hk=v5h8]::after{background:linear-gradient(rgba(10,14,32,.5),rgba(10,14,32,.72))}
   /* lichtgrijze, half doorschijnende knoppen op alle schermen met achtergrond (geen felle kleuren) */
@@ -165,6 +167,14 @@
   body[data-scherm=menu][data-hk=h4h2] .blok[data-sleutel$="-toets"]::after{right:auto;left:22px;width:90px}
   @media (max-width:860px){body[data-scherm=menu][data-hk=h4h2] .grid{grid-template-columns:1fr 1fr}}
   @media (max-width:560px){body[data-scherm=menu][data-hk=h4h2] .grid{grid-template-columns:1fr}body[data-scherm=menu][data-hk=h4h2] .blok.met-plaatje{padding-right:36%}body[data-scherm=menu][data-hk=h4h2] .blok.met-plaatje::after{width:32%}}
+  /* zachte kleur #D98276 voor Herhaal vandaag en Ga verder; vakken met een fade (9 dec 2026) */
+  .verder{border-color:#D98276!important;background:linear-gradient(160deg,rgba(217,130,118,.24),rgba(217,130,118,.05))!important}
+  #btnHerhaal,#btnVerder{background:#D98276!important;color:#fff!important}
+  body.met-achtergrond .blok,body.met-achtergrond .optie,body.met-achtergrond .plan{background:linear-gradient(160deg,rgba(235,238,245,.32),rgba(235,238,245,.06))}
+  body.met-achtergrond .optie.kies{background:linear-gradient(160deg,rgba(88,166,255,.45),rgba(88,166,255,.12))}
+  body.met-achtergrond .optie.goed{background:linear-gradient(160deg,rgba(63,185,80,.45),rgba(63,185,80,.12))}
+  body.met-achtergrond .optie.fout{background:linear-gradient(160deg,rgba(248,81,73,.45),rgba(248,81,73,.12))}
+  body.met-achtergrond .kaart{background:linear-gradient(160deg,rgba(16,22,44,.86),rgba(16,22,44,.55))}
 </style>
 <script src="../gedeeld/firebase-config.js"></script>
 </head>
@@ -283,6 +293,12 @@
 <script src="vragen/h4-h9-3.js"></script>
 <script src="vragen/h4-h9-4.js"></script>
 <script src="vragen/h4-h9-toets.js"></script>
+<script src="vragen/h5-h10-1.js"></script>
+<script src="vragen/h5-h10-2.js"></script>
+<script src="vragen/h5-h10-3.js"></script>
+<script src="vragen/h5-h10-4.js"></script>
+<script src="vragen/h5-h10-5.js"></script>
+<script src="vragen/h5-h10-toets.js"></script>
 <script src="vragen/vaardigheden-havo.js"></script>
 <script src="vragen/gemengd.js"></script><!-- altijd als laatste: verzamelt de vragen per hoofdstuk -->
 
@@ -343,7 +359,15 @@ const NIVEAUS=[
       {sleutel:'h4h9-3',titel:'§9.3',sub:'Opwekken en transport van elektriciteit',ic:'🏭',k:'#39c5cf'},
       {sleutel:'h4h9-4',titel:'§9.4',sub:'Elektriciteit en de energietransitie',ic:'🌱',k:'#39c5cf'},
       {sleutel:'h4h9-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit alle paragrafen door elkaar',ic:'⇄',k:'#39c5cf'},
-      {sleutel:'h4h9-toets',titel:'Heel hoofdstuk 9',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]}
+      {sleutel:'h4h9-toets',titel:'Heel hoofdstuk 9',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]},
+    {id:'h5h10',titel:'HAVO 5 · Hoofdstuk 10',naam:'Straling en het menselijk lichaam',ic:'🩻',k:'#f778ba',blokken:[
+      {sleutel:'h5h10-1',titel:'§10.1',sub:'Het elektromagnetisch spectrum',ic:'🌈',k:'#f778ba'},
+      {sleutel:'h5h10-2',titel:'§10.2',sub:'Straling en energie',ic:'☀️',k:'#f778ba'},
+      {sleutel:'h5h10-3',titel:'§10.3',sub:'Echografie en röntgendiagnostiek',ic:'🩻',k:'#f778ba'},
+      {sleutel:'h5h10-4',titel:'§10.4',sub:'Nucleaire geneeskunde',ic:'💉',k:'#f778ba'},
+      {sleutel:'h5h10-5',titel:'§10.5',sub:'Effecten van bestraling en besmetting',ic:'🛡️',k:'#f778ba'},
+      {sleutel:'h5h10-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit alle paragrafen door elkaar',ic:'⇄',k:'#f778ba'},
+      {sleutel:'h5h10-toets',titel:'Heel hoofdstuk 10',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]}
   ],algemeen:[
     {sleutel:'vaardigheden-havo',titel:'Algemene vaardigheden',sub:'Formules, eenheden, omrekenen, diagrammen, verbanden, vectoren tekenen, significantie',ic:'🧰',k:'#bc8cff'}
   ]},
@@ -418,10 +442,13 @@ const EH={
   /* havo 4 H5 radioactiviteit (Act = activiteit) */
   'Bq':{d:'Act',f:1},'kBq':{d:'Act',f:1e3},'MBq':{d:'Act',f:1e6},'GBq':{d:'Act',f:1e9},'µg':{d:'m',f:1e-9},'ng':{d:'m',f:1e-12},
   /* havo H9 elektriciteit 2 (ed = energiedichtheid) */
-  'Wh':{d:'E',f:3600},'mW':{d:'P',f:1e-3},'MJ kg⁻¹':{d:'ed',f:1e6},'kJ kg⁻¹':{d:'ed',f:1e3},'kWh kg⁻¹':{d:'ed',f:3.6e6}
+  'Wh':{d:'E',f:3600},'mW':{d:'P',f:1e-3},'MJ kg⁻¹':{d:'ed',f:1e6},'kJ kg⁻¹':{d:'ed',f:1e3},'kWh kg⁻¹':{d:'ed',f:3.6e6},
+  /* havo 5 H10 straling en het menselijk lichaam (Dg = dosis in Gy, Dsv = equivalente/effectieve dosis in Sv) */
+  'mL':{d:'V',f:1e-6},'kHz':{d:'f',f:1e3},'GHz':{d:'f',f:1e9},'µW m⁻²':{d:'I',f:1e-6},
+  'Gy':{d:'Dg',f:1},'mGy':{d:'Dg',f:1e-3},'µGy':{d:'Dg',f:1e-6},'Sv':{d:'Dsv',f:1},'mSv':{d:'Dsv',f:1e-3},'µSv':{d:'Dsv',f:1e-6}
 };
-const STANDAARD={E:['J','kJ'],m:['kg','g'],L:['m','cm'],v:['m s⁻¹','km h⁻¹'],C:['N m⁻¹'],pct:['%'],F:['N'],P:['W','kW'],t:['s'],V:['m³','L'],hoek:['°'],a:['m s⁻²'],Q:['C','µC'],U:['V','kV'],Ev:['N C⁻¹','V m⁻¹'],sig:['C m⁻²'],f:['Hz'],temp:['K'],I:['W m⁻²'],H:['s⁻¹'],Ia:['A','mA'],R:['Ω','kΩ'],rhoE:['Ω m'],A2:['m²','mm²'],tC:['°C'],lux:['lux'],Act:['Bq','kBq'],ed:['MJ kg⁻¹']};
-const AFLEID=['J','kJ','kWh','kg','g','m','cm','m s⁻¹','km h⁻¹','N m⁻¹','N','W','kW','s','m s⁻²','%','L','V','kV','N C⁻¹','µC','nC','mN','eV','C m⁻²','K','W m⁻²','km s⁻¹','nm','jaar','A','mA','Ω','kΩ','Ω m','mm²','mAh','Bq','kBq','MJ kg⁻¹'];
+const STANDAARD={Dg:['Gy','mGy'],Dsv:['Sv','mSv'],E:['J','kJ'],m:['kg','g'],L:['m','cm'],v:['m s⁻¹','km h⁻¹'],C:['N m⁻¹'],pct:['%'],F:['N'],P:['W','kW'],t:['s'],V:['m³','L'],hoek:['°'],a:['m s⁻²'],Q:['C','µC'],U:['V','kV'],Ev:['N C⁻¹','V m⁻¹'],sig:['C m⁻²'],f:['Hz'],temp:['K'],I:['W m⁻²'],H:['s⁻¹'],Ia:['A','mA'],R:['Ω','kΩ'],rhoE:['Ω m'],A2:['m²','mm²'],tC:['°C'],lux:['lux'],Act:['Bq','kBq'],ed:['MJ kg⁻¹']};
+const AFLEID=['Hz','Gy','Sv','J','kJ','kWh','kg','g','m','cm','m s⁻¹','km h⁻¹','N m⁻¹','N','W','kW','s','m s⁻²','%','L','V','kV','N C⁻¹','µC','nC','mN','eV','C m⁻²','K','W m⁻²','km s⁻¹','nm','jaar','A','mA','Ω','kΩ','Ω m','mm²','mAh','Bq','kBq','MJ kg⁻¹'];
 function eenheidOpties(dim,goed){const andere=schud(AFLEID.filter(u=>EH[u].d!==dim)).slice(0,3);return schud([goed,...andere])}
 /* invoer lezen: 1,8 · 1.8e3 · 1,8·10^3 · 1,8*10^3 · 1,8 x 10^3 */
 function leesGetal(str){
@@ -479,7 +506,7 @@ function melding(em,kop,tekst,knoppen){$('mlEm').textContent=em;$('mlKop').inner
 function toon(id){document.querySelectorAll('.scherm').forEach(s=>s.classList.toggle('aan',s.id===id));scrollTo(0,0);zetAchtergrond(id)}
 /* Achtergrond per hoofdstuk: hoofdstuk-id → ../afbeeldingen/oefenen-<naam>-1600.webp (en -900 voor kleine schermen) */
 // per hoofdstuk: menu = hoofdstukpagina, rest = paragrafen/sets/vragen (bestanden: ../afbeeldingen/oefenen-<naam>-1600/900.webp)
-const ACHTERGRONDEN={h4h2:{menu:'h4h2-hoofdstuk',rest:'elektriciteit'},h4h9:{menu:'energietransitie',rest:'energietransitie'},v6h14:{menu:'astrofysica',rest:'astrofysica'},h4h3:{menu:'kracht',rest:'kracht'},h4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h9:{menu:'velden',rest:'velden'},v5h8:{menu:'energie',rest:'energie'},
+const ACHTERGRONDEN={h4h2:{menu:'h4h2-hoofdstuk',rest:'elektriciteit'},h4h9:{menu:'energietransitie',rest:'energietransitie'},v6h14:{menu:'astrofysica',rest:'astrofysica'},h4h3:{menu:'kracht',rest:'kracht'},h4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h9:{menu:'velden',rest:'velden'},h5h10:{menu:'straling',rest:'straling'},v5h8:{menu:'energie',rest:'energie'},
   'vaardigheden-havo':{rest:'vaardigheden'},vaardigheden:{rest:'vaardigheden'}}; // ook per losse sleutel (Algemene vaardigheden hoort bij geen hoofdstuk)
 // blokken met een geschilderde illustratie op de hoofdstukpagina (../afbeeldingen/blok-<sleutel>.webp)
 const BLOKPLAATJES=['h4h2-1','h4h2-2','h4h2-3','h4h2-4','h4h2-5','h4h2-gemengd','h4h2-toets'];

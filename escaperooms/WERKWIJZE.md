@@ -27,7 +27,8 @@ Per escape room:
    - `paragrafen`: lijst met de Polaris-paragrafen die in de room terugkomen, met titel zoals in `oefenen/vragen/` (bijv. `'§8.1 Energieomzettingen'`).
    - `live.js` zet **geplande tijd** (uit `duur`) en **paragrafen** automatisch bovenaan het introductiescherm (`#ovStart`). Niet zelf in de HTML zetten. Laad daarvoor in de `<head>` ook `<script src="../gedeeld/onderdelen.js"></script>`.
    - Noemt het verhaal in de HTML de speeltijd ("Jullie hebben 40 minuten")? Laat die gelijk lopen met `duur`.
-5. Testen (zie onder) → Sjoerd publiceert met GitHub Desktop.
+5. **Schilderstijl (9 dec 2026):** zet `data-room="<id>"` op de `<html>`-tag en als laatste regel in de `<head>` `<link rel="stylesheet" href="schilderij.css">`. Lever een schilderij aan als `afbeeldingen/er-<id>-1600.webp` en `-900.webp` (16:9, webp kwaliteit ~80) en zet twee regels voor dat id in `escaperooms/schilderij.css` (bovenaan, ook in het @media-blok). De stylesheet maakt de kopbalk, tabbladen, knoppen en opdrachtvakken doorschijnend; de eigen tekening (gang, achtbaan, windpark, sterrenwacht) blijft.
+6. Testen (zie onder) → Sjoerd publiceert met GitHub Desktop.
 
 ## Wat de escape room zelf moet leveren (koppeling met live.js en docentmodus.js)
 

@@ -45,3 +45,10 @@ input,select{background:rgba(0,0,0,.35)!important;color:#fff!important;border-co
 .hint{background:rgba(0,0,0,.3)!important}
 .final{background:rgba(1,4,9,.85)!important}
 footer.band{background:rgba(13,17,35,.55)!important;color:#d6d2e4!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+/* lesstof-gedeelte: licht waas achter de tekst die direct op het schilderij staat */
+main#room{background:rgba(10,14,32,.5);border-radius:18px;margin:14px max(1.5vw,6px);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-shadow:0 1px 2px rgba(0,0,0,.5)}
+main#room .card,main#room .box{text-shadow:none}
+/* fade in alle vakken (9 dec 2026) */
+.tab,.tog button,.sg,.chk label,.btn,header .meter{background:linear-gradient(160deg,rgba(235,238,245,.32),rgba(235,238,245,.06))!important}
+.tab[aria-selected=true],.tog button[aria-pressed=true],.sg.set{background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.2))!important}
+.card,.box{background:linear-gradient(160deg,rgba(16,22,44,.86),rgba(16,22,44,.55))!important}
