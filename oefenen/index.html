@@ -318,6 +318,11 @@
 <script src="vragen/h5-h10-5.js"></script>
 <script src="vragen/h5-h10-toets.js"></script>
 <script src="vragen/vaardigheden-havo.js"></script>
+<script src="vragen/v4-h2-1.js"></script>
+<script src="vragen/v4-h2-2.js"></script>
+<script src="vragen/v4-h2-3.js"></script>
+<script src="vragen/v4-h2-4.js"></script>
+<script src="vragen/v4-h2-toets.js"></script>
 <script src="vragen/gemengd.js"></script><!-- altijd als laatste: verzamelt de vragen per hoofdstuk -->
 
 <script type="module">
@@ -390,6 +395,13 @@ const NIVEAUS=[
     {sleutel:'vaardigheden-havo',titel:'Algemene vaardigheden',sub:'Formules, eenheden, omrekenen, diagrammen, verbanden, vectoren tekenen, significantie',ic:'🧰',k:'#bc8cff'}
   ]},
   {id:'vwo',titel:'VWO',sub:'Vwo 4, 5 en 6',ic:'📗',k:'#58a6ff',hoofdstukken:[
+    {id:'v4h2',titel:'VWO 4 · Hoofdstuk 2',naam:'Elektriciteit',ic:'🔌',k:'#3fb950',blokken:[
+      {sleutel:'v4h2-1',titel:'§2.1',sub:'Spanning en stroomsterkte',ic:'🔋',k:'#3fb950'},
+      {sleutel:'v4h2-2',titel:'§2.2',sub:'Weerstand',ic:'🌡️',k:'#3fb950'},
+      {sleutel:'v4h2-3',titel:'§2.3',sub:'Serie- en parallelschakelingen',ic:'🔀',k:'#3fb950'},
+      {sleutel:'v4h2-4',titel:'§2.4',sub:'Elektriciteit in huis',ic:'🏠',k:'#3fb950'},
+      {sleutel:'v4h2-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit alle paragrafen door elkaar',ic:'⇄',k:'#3fb950'},
+      {sleutel:'v4h2-toets',titel:'Heel hoofdstuk 2',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]},
     {id:'v5h8',titel:'VWO 5 · Hoofdstuk 8',naam:'Energie',ic:'⚡',k:'#58a6ff',blokken:[
       {sleutel:'v5h8-1',titel:'§8.1',sub:'Energieomzettingen',ic:'🔄',k:'#58a6ff'},
       {sleutel:'v5h8-2',titel:'§8.2',sub:'Arbeid en energieomzetting',ic:'🏗️',k:'#58a6ff'},
@@ -542,7 +554,7 @@ function melding(em,kop,tekst,knoppen){$('mlEm').textContent=em;$('mlKop').inner
 function toon(id){document.querySelectorAll('.scherm').forEach(s=>s.classList.toggle('aan',s.id===id));scrollTo(0,0);zetAchtergrond(id)}
 /* Achtergrond per hoofdstuk: hoofdstuk-id → ../afbeeldingen/oefenen-<naam>-1600.webp (en -900 voor kleine schermen) */
 // per hoofdstuk: menu = hoofdstukpagina, rest = paragrafen/sets/vragen (bestanden: ../afbeeldingen/oefenen-<naam>-1600/900.webp)
-const ACHTERGRONDEN={h4h2:{menu:'h4h2-hoofdstuk',rest:'elektriciteit'},h4h9:{menu:'energietransitie',rest:'energietransitie'},v6h14:{menu:'astrofysica',rest:'astrofysica'},h4h3:{menu:'kracht',rest:'kracht'},h4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h9:{menu:'velden',rest:'velden'},h5h10:{menu:'straling',rest:'straling'},v5h10:{menu:'magnetisme',rest:'magnetisme'},v5h11:{menu:'atoomfysica',rest:'atoomfysica'},v5h8:{menu:'energie',rest:'energie'},
+const ACHTERGRONDEN={v4h2:{menu:'schakelingen',rest:'schakelingen'},h4h2:{menu:'h4h2-hoofdstuk',rest:'elektriciteit'},h4h9:{menu:'energietransitie',rest:'energietransitie'},v6h14:{menu:'astrofysica',rest:'astrofysica'},h4h3:{menu:'kracht',rest:'kracht'},h4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h9:{menu:'velden',rest:'velden'},h5h10:{menu:'straling',rest:'straling'},v5h10:{menu:'magnetisme',rest:'magnetisme'},v5h11:{menu:'atoomfysica',rest:'atoomfysica'},v5h8:{menu:'energie',rest:'energie'},
   'vaardigheden-havo':{rest:'vaardigheden'},vaardigheden:{rest:'vaardigheden'}}; // ook per losse sleutel (Algemene vaardigheden hoort bij geen hoofdstuk)
 // blokken met een geschilderde illustratie op de hoofdstukpagina (../afbeeldingen/blok-<sleutel>.webp)
 const BLOKPLAATJES=['h4h2-1','h4h2-2','h4h2-3','h4h2-4','h4h2-5','h4h2-gemengd','h4h2-toets'];
