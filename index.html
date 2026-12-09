@@ -71,6 +71,9 @@
     /* vakken met een fade (9 dec 2026) */
     .kaart,.docentlink,.uit{background:linear-gradient(160deg,rgba(235,238,245,.32),rgba(235,238,245,.06))}
     #dpw{background:linear-gradient(160deg,rgba(20,26,52,.86),rgba(20,26,52,.55))}
+    /* potloodschets op de klikbare vakken: geschetste rand + arcering, kleur blijft gelijk (9 dec 2026) */
+    .kaart,.docentlink,.uit{background:url(afbeeldingen/potlood-arcering.webp) 0 0/220px repeat,linear-gradient(160deg,rgba(235,238,245,.32),rgba(235,238,245,.06));border-image:url(afbeeldingen/potlood-rand.png) 50 / 20px / 5px stretch}
+    .docentlink,.uit{border-image:url(afbeeldingen/potlood-rand.png) 50 / 12px / 3px stretch}
     /* voorpagina: kaarten in een raster van 2 x 2 */
     #home{max-width:1000px;padding-top:clamp(1rem,6vw,5rem)}
     #homeKaarten{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 1.6rem;width:100%}

@@ -175,6 +175,14 @@
   body.met-achtergrond .optie.goed{background:linear-gradient(160deg,rgba(63,185,80,.45),rgba(63,185,80,.12))}
   body.met-achtergrond .optie.fout{background:linear-gradient(160deg,rgba(248,81,73,.45),rgba(248,81,73,.12))}
   body.met-achtergrond .kaart{background:linear-gradient(160deg,rgba(16,22,44,.86),rgba(16,22,44,.55))}
+  /* potloodschets op de klikbare vakken: geschetste rand + arcering, kleur blijft gelijk (9 dec 2026) */
+  body.met-achtergrond .blok,body.met-achtergrond .optie,body.met-achtergrond .plan{border-image:url(../afbeeldingen/potlood-rand.png) 50 / 20px / 5px stretch}
+  body.met-achtergrond .blok,body.met-achtergrond .optie,body.met-achtergrond .plan{background:url(../afbeeldingen/potlood-arcering.webp) 0 0/220px repeat,linear-gradient(160deg,rgba(235,238,245,.32),rgba(235,238,245,.06))}
+  body.met-achtergrond .optie.kies{background:url(../afbeeldingen/potlood-arcering.webp) 0 0/220px repeat,linear-gradient(160deg,rgba(88,166,255,.45),rgba(88,166,255,.12))}
+  body.met-achtergrond .optie.goed{background:url(../afbeeldingen/potlood-arcering.webp) 0 0/220px repeat,linear-gradient(160deg,rgba(63,185,80,.45),rgba(63,185,80,.12))}
+  body.met-achtergrond .optie.fout{background:url(../afbeeldingen/potlood-arcering.webp) 0 0/220px repeat,linear-gradient(160deg,rgba(248,81,73,.45),rgba(248,81,73,.12))}
+  .verder{border-image:url(../afbeeldingen/potlood-rand-roze.png) 50 / 20px / 5px stretch;background:url(../afbeeldingen/potlood-arcering.webp) 0 0/220px repeat,linear-gradient(160deg,rgba(217,130,118,.24),rgba(217,130,118,.05))!important}
+  #btnHerhaal,#btnVerder{background:url(../afbeeldingen/potlood-arcering.webp) 0 0/220px repeat,#D98276!important;border-image:url(../afbeeldingen/potlood-rand.png) 50 / 12px / 3px stretch}
 </style>
 <script src="../gedeeld/firebase-config.js"></script>
 </head>

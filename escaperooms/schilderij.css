@@ -52,3 +52,8 @@ main#room .card,main#room .box{text-shadow:none}
 .tab,.tog button,.sg,.chk label,.btn,header .meter{background:linear-gradient(160deg,rgba(235,238,245,.32),rgba(235,238,245,.06))!important}
 .tab[aria-selected=true],.tog button[aria-pressed=true],.sg.set{background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.2))!important}
 .card,.box{background:linear-gradient(160deg,rgba(16,22,44,.86),rgba(16,22,44,.55))!important}
+/* potloodschets op de klikbare vakken: geschetste rand + arcering, kleur blijft gelijk (9 dec 2026) */
+.tab,.tog button,.sg,.chk label,.btn{border-image:url(../afbeeldingen/potlood-rand.png) 50 / 12px / 3px stretch!important}
+.tab,.tog button,.sg,.chk label,.btn,header .meter{background:url(../afbeeldingen/potlood-arcering.webp) 0 0/220px repeat,linear-gradient(160deg,rgba(235,238,245,.32),rgba(235,238,245,.06))!important}
+.tab[aria-selected=true],.tog button[aria-pressed=true],.sg.set{background:url(../afbeeldingen/potlood-arcering.webp) 0 0/220px repeat,linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.2))!important}
+.btn.ghost{background:url(../afbeeldingen/potlood-arcering.webp) 0 0/220px repeat!important}
