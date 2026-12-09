@@ -1,0 +1,47 @@
+/* =====================================================================
+   Schilderstijl voor alle escape rooms (8-9 dec 2026)
+   Geladen in de <head> van elke room, na de eigen <style>.
+   Achtergrond per room via <html data-room="<id>"> → ../afbeeldingen/er-<id>-1600/900.webp
+   Vakken: donker matglas; knoppen: doorschijnend licht glas met witte tekst (geen felle kleuren).
+   ===================================================================== */
+@font-face{font-family:Andika;font-weight:400;font-display:swap;src:url(../gedeeld/lettertype/andika-400.woff2) format('woff2')}
+@font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(../gedeeld/lettertype/andika-700.woff2) format('woff2')}
+:root{color-scheme:dark!important;--glas:rgba(235,238,245,.2);--glasrand:rgba(255,255,255,.6);--vak:rgba(16,22,44,.72);--vakrand:rgba(255,255,255,.3);--goud:#f6dc9c}
+:root[data-room=lab-lockdown]{--er-bg:url(../afbeeldingen/er-lab-lockdown-1600.webp)}
+:root[data-room=vrije-val]{--er-bg:url(../afbeeldingen/er-vrije-val-1600.webp)}
+:root[data-room=black-out]{--er-bg:url(../afbeeldingen/er-black-out-1600.webp)}
+:root[data-room=roodverschuiving]{--er-bg:url(../afbeeldingen/er-roodverschuiving-1600.webp)}
+@media (max-width:900px){
+  :root[data-room=lab-lockdown]{--er-bg:url(../afbeeldingen/er-lab-lockdown-900.webp)}
+  :root[data-room=vrije-val]{--er-bg:url(../afbeeldingen/er-vrije-val-900.webp)}
+  :root[data-room=black-out]{--er-bg:url(../afbeeldingen/er-black-out-900.webp)}
+  :root[data-room=roodverschuiving]{--er-bg:url(../afbeeldingen/er-roodverschuiving-900.webp)}
+}
+html{background:#0b1020}
+body{background:transparent!important;color:#f3efe4}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(rgba(10,14,32,.5),rgba(10,14,32,.72)),var(--er-bg) center/cover no-repeat}
+/* kopbalk */
+header.band{background:rgba(13,17,35,.6)!important;color:#fff!important;border-image:none!important;border-bottom:1px solid rgba(255,255,255,.2)!important;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+header.band h1{font-family:Andika,Figtree,sans-serif;color:var(--goud);text-shadow:0 2px 0 rgba(40,25,10,.45),0 0 24px rgba(246,200,120,.3)}
+header.band p{color:#e6e2f0!important}
+.meter{background:rgba(255,255,255,.12)!important;color:#fff!important}
+/* tekening met de voortgang (gang, achtbaan, sterrenwacht, windpark) */
+.hall,.ride,.sky{background:transparent!important;border-bottom:0!important}
+/* tabbladen en knoppen: doorschijnend glas */
+.tab,.tog button,.sg,.chk label{background:var(--glas)!important;color:#fff!important;border-color:var(--glasrand)!important;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.tab[aria-selected=true],.tog button[aria-pressed=true],.sg.set{background:rgba(255,255,255,.42)!important;border-color:#fff!important;color:#fff!important}
+.btn{background:rgba(235,238,245,.28)!important;color:#fff!important;border:2px solid var(--glasrand)!important;text-shadow:0 1px 3px rgba(0,0,0,.7);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.btn:hover{background:rgba(255,255,255,.4)!important}
+.btn.ghost{background:transparent!important}
+/* vakken met opdrachten en meldingen: donker matglas */
+.card,.box{background:var(--vak)!important;border-color:var(--vakrand)!important;color:#f3efe4!important;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.box{border-top-color:var(--goud)!important}
+input,select{background:rgba(0,0,0,.35)!important;color:#fff!important;border-color:var(--vakrand)!important}
+.hint{background:rgba(0,0,0,.3)!important}
+.final{background:rgba(1,4,9,.85)!important}
+footer.band{background:rgba(13,17,35,.55)!important;color:#d6d2e4!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}

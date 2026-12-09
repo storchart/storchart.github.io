@@ -61,6 +61,13 @@
     .label{background:rgba(0,0,0,.3);color:#fff}
     .docentlink,.uit{background:rgba(235,238,245,.2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;border-color:rgba(255,255,255,.7);text-shadow:0 1px 3px rgba(0,0,0,.75)}
     .docentlink:hover{color:#fff;border-color:#fff}
+    /* submenu's met eigen schilderij over het hele scherm (met donker waas voor leesbaarheid) */
+    body[data-view=escaperooms]{--viewbg:url(afbeeldingen/escaperooms-1600.webp)}
+    body[data-view=beklimming]{--viewbg:url(afbeeldingen/beklimming-1600.webp)}
+    @media (max-width:900px){body[data-view=escaperooms]{--viewbg:url(afbeeldingen/escaperooms-900.webp)}body[data-view=beklimming]{--viewbg:url(afbeeldingen/beklimming-900.webp)}}
+    body[data-view=escaperooms]::before,body[data-view=beklimming]::before{position:fixed;inset:0;aspect-ratio:auto;-webkit-mask-image:none;mask-image:none;
+      background:linear-gradient(rgba(10,14,32,.5),rgba(10,14,32,.72)),var(--viewbg) center/cover no-repeat}
+    body[data-view=escaperooms] .landschap,body[data-view=beklimming] .landschap{display:none}
     /* voorpagina: kaarten in een raster van 2 x 2 */
     #home{max-width:1000px;padding-top:clamp(1rem,6vw,5rem)}
     #homeKaarten{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 1.6rem;width:100%}
@@ -131,7 +138,7 @@ document.getElementById('erKaarten').innerHTML=O.escaperooms.filter(r=>r.actief!
   .map(r=>kaart(`escaperooms/${r.id}.html`,'',r.niveau,`${r.onderwerp}: <b>${r.naam}</b>`)).join('');
 
 function toon(){const id=(location.hash||'#home').slice(1);const v=document.getElementById(id)||document.getElementById('home');
-  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('aan',x===v));window.scrollTo(0,0)}
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('aan',x===v));document.body.dataset.view=v.id;window.scrollTo(0,0)}
 addEventListener('hashchange',toon);toon();
 
 /* docent: bekijkmodus (wachtwoord gecontroleerd met gedeeld/docentmodus.js) */

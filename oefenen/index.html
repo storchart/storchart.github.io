@@ -124,6 +124,8 @@
   body.met-achtergrond h1,body.met-achtergrond p.sub,body.met-achtergrond .terug,body.met-achtergrond .vraagkop,body.met-achtergrond .hint{text-shadow:0 1px 4px rgba(0,0,0,.9)}
   body.met-achtergrond p.sub,body.met-achtergrond .terug,body.met-achtergrond .vraagkop{color:#e6e2f0}
   .hkniv::after{content:" · "}
+  /* drukke schilderijen: donkerder waas voor leesbaarheid */
+  body.met-achtergrond[data-hk=v5h8]::after{background:linear-gradient(rgba(10,14,32,.5),rgba(10,14,32,.72))}
   /* lichtgrijze, half doorschijnende knoppen op alle schermen met achtergrond (geen felle kleuren) */
   body.met-achtergrond .blok{background:rgba(235,238,245,.2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;border-color:rgba(255,255,255,.7);box-shadow:0 4px 18px rgba(0,0,0,.25);text-shadow:0 1px 3px rgba(0,0,0,.75)}
   body.met-achtergrond .blok small{color:#f3f3f7}
@@ -477,7 +479,7 @@ function melding(em,kop,tekst,knoppen){$('mlEm').textContent=em;$('mlKop').inner
 function toon(id){document.querySelectorAll('.scherm').forEach(s=>s.classList.toggle('aan',s.id===id));scrollTo(0,0);zetAchtergrond(id)}
 /* Achtergrond per hoofdstuk: hoofdstuk-id → ../afbeeldingen/oefenen-<naam>-1600.webp (en -900 voor kleine schermen) */
 // per hoofdstuk: menu = hoofdstukpagina, rest = paragrafen/sets/vragen (bestanden: ../afbeeldingen/oefenen-<naam>-1600/900.webp)
-const ACHTERGRONDEN={h4h2:{menu:'h4h2-hoofdstuk',rest:'elektriciteit'},h4h9:{menu:'energietransitie',rest:'energietransitie'},v6h14:{menu:'astrofysica',rest:'astrofysica'},h4h3:{menu:'kracht',rest:'kracht'},h4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h9:{menu:'velden',rest:'velden'},
+const ACHTERGRONDEN={h4h2:{menu:'h4h2-hoofdstuk',rest:'elektriciteit'},h4h9:{menu:'energietransitie',rest:'energietransitie'},v6h14:{menu:'astrofysica',rest:'astrofysica'},h4h3:{menu:'kracht',rest:'kracht'},h4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h9:{menu:'velden',rest:'velden'},v5h8:{menu:'energie',rest:'energie'},
   'vaardigheden-havo':{rest:'vaardigheden'},vaardigheden:{rest:'vaardigheden'}}; // ook per losse sleutel (Algemene vaardigheden hoort bij geen hoofdstuk)
 // blokken met een geschilderde illustratie op de hoofdstukpagina (../afbeeldingen/blok-<sleutel>.webp)
 const BLOKPLAATJES=['h4h2-1','h4h2-2','h4h2-3','h4h2-4','h4h2-5','h4h2-gemengd','h4h2-toets'];
