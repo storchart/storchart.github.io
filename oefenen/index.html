@@ -329,6 +329,12 @@
 <script src="vragen/v4-h1-4.js"></script>
 <script src="vragen/v4-h1-5.js"></script>
 <script src="vragen/v4-h1-toets.js"></script>
+<script src="vragen/v4-h3-1.js"></script>
+<script src="vragen/v4-h3-2.js"></script>
+<script src="vragen/v4-h3-3.js"></script>
+<script src="vragen/v4-h3-4.js"></script>
+<script src="vragen/v4-h3-5.js"></script>
+<script src="vragen/v4-h3-toets.js"></script>
 <script src="vragen/gemengd.js"></script><!-- altijd als laatste: verzamelt de vragen per hoofdstuk -->
 
 <script type="module">
@@ -416,6 +422,14 @@ const NIVEAUS=[
       {sleutel:'v4h2-4',titel:'§2.4',sub:'Elektriciteit in huis',ic:'🏠',k:'#3fb950'},
       {sleutel:'v4h2-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit alle paragrafen door elkaar',ic:'⇄',k:'#3fb950'},
       {sleutel:'v4h2-toets',titel:'Heel hoofdstuk 2',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]},
+    {id:'v4h3',titel:'VWO 4 · Hoofdstuk 3',naam:'Kracht en beweging',ic:'🏋️',k:'#f0883e',blokken:[
+      {sleutel:'v4h3-1',titel:'§3.1',sub:'Eigenschappen van krachten',ic:'➡️',k:'#f0883e'},
+      {sleutel:'v4h3-2',titel:'§3.2',sub:'De eerste wet van Newton',ic:'⚖️',k:'#f0883e'},
+      {sleutel:'v4h3-3',titel:'§3.3',sub:'De tweede wet van Newton',ic:'🚀',k:'#f0883e'},
+      {sleutel:'v4h3-4',titel:'§3.4',sub:'De derde wet van Newton',ic:'⛸️',k:'#f0883e'},
+      {sleutel:'v4h3-5',titel:'§3.5',sub:'Weerstandskrachten',ic:'🪂',k:'#f0883e'},
+      {sleutel:'v4h3-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit alle paragrafen door elkaar',ic:'⇄',k:'#f0883e'},
+      {sleutel:'v4h3-toets',titel:'Heel hoofdstuk 3',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]},
     {id:'v5h8',titel:'VWO 5 · Hoofdstuk 8',naam:'Energie',ic:'⚡',k:'#58a6ff',blokken:[
       {sleutel:'v5h8-1',titel:'§8.1',sub:'Energieomzettingen',ic:'🔄',k:'#58a6ff'},
       {sleutel:'v5h8-2',titel:'§8.2',sub:'Arbeid en energieomzetting',ic:'🏗️',k:'#58a6ff'},
@@ -568,7 +582,7 @@ function melding(em,kop,tekst,knoppen){$('mlEm').textContent=em;$('mlKop').inner
 function toon(id){document.querySelectorAll('.scherm').forEach(s=>s.classList.toggle('aan',s.id===id));scrollTo(0,0);zetAchtergrond(id)}
 /* Achtergrond per hoofdstuk: hoofdstuk-id → ../afbeeldingen/oefenen-<naam>-1600.webp (en -900 voor kleine schermen) */
 // per hoofdstuk: menu = hoofdstukpagina, rest = paragrafen/sets/vragen (bestanden: ../afbeeldingen/oefenen-<naam>-1600/900.webp)
-const ACHTERGRONDEN={v4h2:{menu:'schakelingen',rest:'schakelingen'},h4h2:{menu:'h4h2-hoofdstuk',rest:'elektriciteit'},h4h9:{menu:'energietransitie',rest:'energietransitie'},v6h14:{menu:'astrofysica',rest:'astrofysica'},h4h3:{menu:'kracht',rest:'kracht'},h4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h9:{menu:'velden',rest:'velden'},h5h10:{menu:'straling',rest:'straling'},v5h10:{menu:'magnetisme',rest:'magnetisme'},v5h11:{menu:'atoomfysica',rest:'atoomfysica'},v5h8:{menu:'energie',rest:'energie'},
+const ACHTERGRONDEN={v4h3:{menu:'kracht',rest:'kracht'},v4h2:{menu:'schakelingen',rest:'schakelingen'},h4h2:{menu:'h4h2-hoofdstuk',rest:'elektriciteit'},h4h9:{menu:'energietransitie',rest:'energietransitie'},v6h14:{menu:'astrofysica',rest:'astrofysica'},h4h3:{menu:'kracht',rest:'kracht'},h4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h9:{menu:'velden',rest:'velden'},h5h10:{menu:'straling',rest:'straling'},v5h10:{menu:'magnetisme',rest:'magnetisme'},v5h11:{menu:'atoomfysica',rest:'atoomfysica'},v5h8:{menu:'energie',rest:'energie'},
   'vaardigheden-havo':{rest:'vaardigheden'},vaardigheden:{rest:'vaardigheden'}}; // ook per losse sleutel (Algemene vaardigheden hoort bij geen hoofdstuk)
 // blokken met een geschilderde illustratie op de hoofdstukpagina (../afbeeldingen/blok-<sleutel>.webp)
 const BLOKPLAATJES=['h4h2-1','h4h2-2','h4h2-3','h4h2-4','h4h2-5','h4h2-gemengd','h4h2-toets'];
