@@ -30,7 +30,7 @@ beklimming/
   vragen/<set>.js         ← één bestand per vragenset
 oefenen/
   index.html              ← leerlingkant (persoonlijke code)
-  docent.html             ← docentdashboard oefenen (eigen wachtwoord)
+  docent.html             ← docentdashboard oefenen (eigen wachtwoord; namen uit lokale namenlijst, knop 👤 Namenlijst)
   vragen/<paragraaf>.js
   vragen/gemengd.js       ← maakt per hoofdstuk automatisch 'Gemengd oefenen' (altijd als laatste laden)
 helden/
@@ -56,7 +56,7 @@ verwijderen/              ← overbodige bestanden; Sjoerd gooit deze map zelf w
 5. **Firebase-data per onderdeel onder een eigen hoofdtak** met de onderdeel-id als naam:
    - `escaperooms/{room}/{les}/{uid}`, `sessies/{room}/{les}`, `escaperooms-lessen/{les}`
    - `beklimming/{les}/meta|spelers|cmd`
-   - `oefenen/codes|voortgang|docent` (langdurige leerlingvoortgang — niet verplaatsen!)
+   - `oefenen/codes|voortgang|docent` (langdurige leerlingvoortgang — niet verplaatsen!). **Geen leerlingnamen in Firebase:** de koppeling code → naam staat alleen in Sjoerds namenlijst (Excel/CSV), die `oefenen/docent.html` lokaal inleest; de regels weigeren `docent/…/codes/<code>/n` (14 dec 2026)
    - `helden/scores/{id}` (ranglijst: score + datum, geen naam) en `helden/lessen/{les}/meta|spelers`
    - nieuw onderdeel: `{onderdeel}/{les}/spelers/{uid}` + eigen blok in `firebase-regels.json`
 6. **Openbare repository:** leerlinggegevens (namen, codes met voortgang) mogen **nooit** openbaar worden. Antwoorden van oefenmateriaal zijn geen groot probleem (geen toetsen). Privénotities in `_prive/`.

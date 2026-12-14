@@ -126,7 +126,18 @@
       "docent": {
         "$sleutel": {
           ".read": "auth != null && $sleutel.length === 64",
-          ".write": "auth != null && $sleutel.length === 64"
+          ".write": "auth != null && $sleutel.length === 64",
+          "klassen": {
+            "$klas": {
+              "codes": {
+                "$code": {
+                  "n": {
+                    ".validate": false
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },

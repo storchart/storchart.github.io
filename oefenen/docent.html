@@ -86,6 +86,9 @@
   .melding{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
   .melding.aan{display:flex}
   .melding .kaart{max-width:560px;width:100%}
+  .nbalk{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blu);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:.95rem}
+  .nbalk.let{border-left-color:var(--org)}.nbalk .nknop{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  label.knop{display:inline-flex;flex-direction:row;align-items:center;padding:9px 16px;border-radius:8px;background:var(--grn);color:#04120a;font-weight:700;font-size:1rem;cursor:pointer}
   .hint{color:var(--mut);font-size:.85rem}
   .code{font-family:ui-monospace,monospace;letter-spacing:.05em}
   @media print{
@@ -106,7 +109,7 @@
 <section id="inlog">
   <div class="kaart">
     <h1>Individueel oefenen</h1>
-    <p class="sub">Docentwachtwoord. Hiermee worden je klassen en (versleuteld) de namen van je leerlingen opgehaald.</p>
+    <p class="sub">Docentwachtwoord. Hiermee worden je klassen en de voortgang opgehaald. Namen komen uit je eigen namenlijst op dit apparaat.</p>
     <input id="inPw" type="password" style="width:100%" autocomplete="current-password" placeholder="wachtwoord">
     <label class="rij" style="margin:10px 0"><input type="checkbox" id="inOnthoud"> Onthoud op dit apparaat</label>
     <button id="btnInlog" style="width:100%">Inloggen</button>
@@ -128,10 +131,12 @@
     <button class="ghost" id="btnPlanKlas" disabled title="Eén bijspijkerplan voor meerdere leerlingen tegelijk">📌 Bijspijkerplan</button>
     <button class="ghost" id="btnPrint" disabled>🖨 Codes printen</button>
     <button class="ghost" id="btnCsv" disabled>⬇ Overzicht (CSV)</button>
+    <button class="ghost" id="btnNamen" disabled>👤 Namenlijst</button>
     <button class="ghost" id="btnKlasWeg" disabled>🗑 Klas verwijderen</button>
     <span class="status" id="st">● verbinden…</span>
     <button class="ghost klein" id="btnUit">Uitloggen</button>
   </div>
+  <div id="namenBalk"></div>
   <div class="kaart" style="padding:8px 8px 4px">
     <table>
       <thead id="thd"></thead>
@@ -268,7 +273,7 @@ async function sleutels(pw){
   const aes=await crypto.subtle.deriveKey({name:'PBKDF2',salt:enc.encode('storchart-oefenen-namen'),iterations:150000,hash:'SHA-256'},basis,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
   return {sl,aes};
 }
-async function versleutel(t){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},AES,enc.encode(t));const u=new Uint8Array(12+ct.byteLength);u.set(iv);u.set(new Uint8Array(ct),12);return b64(u)}
+/* Namen gaan sinds 14 dec 2026 nooit meer naar Firebase (alleen nog oude namen ontsleutelen om ze te exporteren). */
 async function ontsleutel(s){try{const u=unb64(s);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},AES,u.slice(12));return new TextDecoder().decode(pt)}catch(e){return '(?)'}}
 
 /* ── inloggen ── */
@@ -279,7 +284,7 @@ async function inloggen(pw,stil){
   const bestaat=(await get(ref(db,'oefenen/docent/'+k.sl+'/aangemaakt'))).exists();
   if(!bestaat&&!stil){
     $('btnInlog').disabled=false;$('inlogInfo').textContent='';
-    melding(`<h2>Nieuw wachtwoord?</h2><p>Onder dit wachtwoord staan nog geen klassen. Is dit de eerste keer, dan maak ik een nieuwe omgeving aan.</p><p class="hint">Typfout? Dan kom je in een lege omgeving terecht. Klik dan op Annuleren en probeer het opnieuw. Vergeet dit wachtwoord niet: zonder wachtwoord kun je de klassen en namen niet meer terugvinden.</p><div style="display:flex;gap:10px;margin-top:12px"><button id="mlJa">Nieuwe omgeving maken</button><button class="ghost" id="mlNee">Annuleren</button></div>`);
+    melding(`<h2>Nieuw wachtwoord?</h2><p>Onder dit wachtwoord staan nog geen klassen. Is dit de eerste keer, dan maak ik een nieuwe omgeving aan.</p><p class="hint">Typfout? Dan kom je in een lege omgeving terecht. Klik dan op Annuleren en probeer het opnieuw. Vergeet dit wachtwoord niet: zonder wachtwoord kun je de klassen niet meer terugvinden.</p><div style="display:flex;gap:10px;margin-top:12px"><button id="mlJa">Nieuwe omgeving maken</button><button class="ghost" id="mlNee">Annuleren</button></div>`);
     $('mlNee').onclick=sluit;$('mlJa').onclick=async()=>{sluit();await set(ref(db,'oefenen/docent/'+k.sl+'/aangemaakt'),Date.now());start(k,pw)};return;
   }
   if(!bestaat){localStorage.removeItem('oefenen-docent:pw');$('btnInlog').disabled=false;$('inlogInfo').textContent='';return}
@@ -288,11 +293,11 @@ async function inloggen(pw,stil){
 function start(k,pw){
   SL=k.sl;AES=k.aes;$('btnInlog').disabled=false;
   if($('inOnthoud').checked||localStorage.getItem('oefenen-docent:pw'))localStorage.setItem('oefenen-docent:pw',pw);
-  $('inlog').hidden=true;$('dash').hidden=false;luisterKlassen();
+  laadNamen();$('inlog').hidden=true;$('dash').hidden=false;luisterKlassen();
 }
 $('btnInlog').onclick=()=>inloggen($('inPw').value);
 $('inPw').addEventListener('keydown',e=>{if(e.key==='Enter')inloggen($('inPw').value)});
-$('btnUit').onclick=()=>{localStorage.removeItem('oefenen-docent:pw');location.reload()};
+$('btnUit').onclick=()=>{if(Object.keys(NAMEN).length&&!confirm('Uitloggen wist ook de namenlijst van dit apparaat. Heb je de namenlijst bewaard (👤 Namenlijst › downloaden)?'))return;localStorage.removeItem('oefenen-docent:pw');wisNamen();location.reload()};
 const ont=localStorage.getItem('oefenen-docent:pw');if(ont&&db){$('inOnthoud').checked=true;inloggen(ont,true)}
 
 /* ── paragrafen ── */
@@ -310,6 +315,137 @@ $('selPeriode').onchange=teken;
 
 /* ── klassen ── */
 let KLASSEN={},NAMEN={},DATA={},luisteraars=[],SEL=null,UITD={},MELDTEL={};
+/* ── namenlijst: staat alleen op dit apparaat, gaat nooit naar Firebase (AVG, 14 dec 2026) ── */
+const NKEY='oefenen-docent:namen';
+let FBN=new Set(),GEDOWNLOAD=false;
+const onthoudt=()=>!!localStorage.getItem('oefenen-docent:pw');
+function laadNamen(){try{NAMEN=JSON.parse(localStorage.getItem(NKEY)||sessionStorage.getItem(NKEY)||'{}')||{}}catch(e){NAMEN={}}}
+function bewaarNamen(){const t=JSON.stringify(NAMEN);
+  if(onthoudt()){localStorage.setItem(NKEY,t);sessionStorage.removeItem(NKEY)}else{sessionStorage.setItem(NKEY,t);localStorage.removeItem(NKEY)}namenBalk()}
+function wisNamen(){NAMEN={};localStorage.removeItem(NKEY);sessionStorage.removeItem(NKEY)}
+function namenBalk(){
+  const el=$('namenBalk');if(!el||!SL)return;
+  const codes=alleCodes(),met=codes.filter(c=>NAMEN[c]).length;
+  if(FBN.size){
+    el.innerHTML=`<div class="nbalk let"><b>Er staan nog ${FBN.size} leerlingnamen (versleuteld) in Firebase.</b> Namen staan voortaan alleen in je eigen namenlijst, niet meer online. De voortgang van de leerlingen blijft gewoon staan.<br>
+      1. Download de namenlijst en bewaar hem op je OneDrive van school. &nbsp; 2. Verwijder daarna de namen uit Firebase.
+      <div class="nknop"><button class="klein" id="nbDown">⬇ 1. Namenlijst downloaden</button><button class="klein red" id="nbWeg" ${GEDOWNLOAD?'':'disabled title="Download eerst de namenlijst"'}>2. Namen uit Firebase verwijderen</button></div></div>`;
+    $('nbDown').onclick=()=>{downloadNamen();GEDOWNLOAD=true;namenBalk()};$('nbWeg').onclick=namenUitFirebase;return}
+  if(codes.length&&!met){el.innerHTML=`<div class="nbalk"><b>Geen namenlijst geladen op dit apparaat.</b> Je ziet nu alleen codes. <button class="klein ghost" id="nbOpen">👤 Namenlijst openen</button></div>`;$('nbOpen').onclick=namenMenu;return}
+  el.innerHTML='';
+}
+async function namenUitFirebase(){
+  if(!confirm(`De ${FBN.size} versleutelde namen uit Firebase verwijderen?\n\nBewaar eerst de gedownloade namenlijst op je OneDrive: daarna staan de namen alleen nog in dat bestand (en op dit apparaat). Codes en voortgang blijven staan.`))return;
+  const upd={};for(const id of Object.keys(KLASSEN))for(const [c,v] of Object.entries(KLASSEN[id].codes||{}))if(v&&v.n)upd[`${id}/codes/${c}/n`]=null;
+  try{await update(ref(db,'oefenen/docent/'+SL+'/klassen'),upd);FBN.clear();namenBalk();
+    melding(`<h2>Klaar</h2><p>De namen zijn uit Firebase verwijderd. Codes en voortgang staan er nog. Op dit apparaat zie je de namen nog; op een ander apparaat open je je namenlijst via <b>👤 Namenlijst</b>.</p><button id="mlNee">Sluiten</button>`);$('mlNee').onclick=sluit}
+  catch(e){console.warn(e);alert('Verwijderen mislukt ('+(e.code||e.message)+'). Probeer het opnieuw.')}
+}
+/* lijst downloaden als Excel-bestand (klas, code, naam); ook codes zonder naam, zodat je ze in Excel kunt aanvullen */
+function downloadNamen(){
+  const R=[['klas','code','naam']];
+  Object.values(KLASSEN).sort((a,b)=>a.naam.localeCompare(b.naam,'nl',{numeric:true})).forEach(k=>
+    Object.keys(k.codes||{}).map(c=>[k.naam,fmtCode(c),NAMEN[c]||'']).sort((a,b)=>(a[2]||'~').localeCompare(b[2]||'~','nl')||a[1].localeCompare(b[1])).forEach(r=>R.push(r)));
+  const a=document.createElement('a');a.href=URL.createObjectURL(maakXlsx(R));a.download='namenlijst-oefenen-'+dagKey(new Date())+'.xlsx';a.click();
+}
+function maakXlsx(R){
+  const x=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const kol=i=>String.fromCharCode(65+i);
+  const blad=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="1" width="18" customWidth="1"/><col min="2" max="2" width="12" customWidth="1"/><col min="3" max="3" width="34" customWidth="1"/></cols><sheetData>`+
+    R.map((r,i)=>`<row r="${i+1}">`+r.map((v,j)=>`<c r="${kol(j)}${i+1}" t="inlineStr"><is><t>${x(v)}</t></is></c>`).join('')+'</row>').join('')+'</sheetData></worksheet>';
+  const F={
+    '[Content_Types].xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
+    '_rels/.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+    'xl/workbook.xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Namenlijst" sheetId="1" r:id="rId1"/></sheets></workbook>',
+    'xl/_rels/workbook.xml.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>',
+    'xl/worksheets/sheet1.xml':blad};
+  return new Blob([maakZip(F)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function maakZip(F){ /* zip zonder compressie (stored) */
+  const delen=[],cd=[];let off=0;
+  for(const [nm,txt] of Object.entries(F)){
+    const n=enc.encode(nm),d=enc.encode(txt),crc=crc32(d);
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,n.length,true);
+    delen.push(new Uint8Array(h.buffer),n,d);
+    const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,n.length,true);c.setUint32(42,off,true);
+    cd.push(new Uint8Array(c.buffer),n);off+=30+n.length+d.length}
+  const cdl=cd.reduce((t,u)=>t+u.length,0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,Object.keys(F).length,true);e.setUint16(10,Object.keys(F).length,true);e.setUint32(12,cdl,true);e.setUint32(16,off,true);
+  return new Blob([...delen,...cd,new Uint8Array(e.buffer)]);
+}
+/* lijst inlezen: .xlsx (alle tabbladen) of .csv/.txt */
+async function leesZip(buf){
+  const u=new Uint8Array(buf),dv=new DataView(buf);let e=u.length-22;
+  while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('geen xlsx');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const F={};
+  for(let i=0;i<n;i++){const nl=dv.getUint16(p+28,true);F[new TextDecoder().decode(u.subarray(p+46,p+46+nl))]={m:dv.getUint16(p+10,true),cs:dv.getUint32(p+20,true),off:dv.getUint32(p+42,true)};p+=46+nl+dv.getUint16(p+30,true)+dv.getUint16(p+32,true)}
+  const lees=async nm=>{const x=F[nm];if(!x)return null;const st=x.off+30+dv.getUint16(x.off+26,true)+dv.getUint16(x.off+28,true),d=u.subarray(st,st+x.cs);
+    if(x.m===0)return new TextDecoder().decode(d);
+    return await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()};
+  return {namen:Object.keys(F),lees};
+}
+async function leesXlsx(buf){
+  const z=await leesZip(buf),xml=t=>new DOMParser().parseFromString(t,'application/xml'),ss=[];
+  const sst=await z.lees('xl/sharedStrings.xml');if(sst)[...xml(sst).getElementsByTagName('si')].forEach(si=>ss.push([...si.getElementsByTagName('t')].map(t=>t.textContent).join('')));
+  const kolNr=r=>{const l=(r||'').replace(/\d+/g,'');let n=0;for(const ch of l)n=n*26+ch.charCodeAt(0)-64;return n-1};
+  const R=[];
+  for(const nm of z.namen.filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a,b)=>parseInt(a.match(/(\d+)\.xml/)[1])-parseInt(b.match(/(\d+)\.xml/)[1]))){
+    for(const row of xml(await z.lees(nm)).getElementsByTagName('row')){const r=[];let j=0;
+      for(const c of row.getElementsByTagName('c')){const k=c.getAttribute('r')?kolNr(c.getAttribute('r')):j;j=k+1;const t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];
+        r[k]=t==='s'?ss[+(v&&v.textContent)]:t==='inlineStr'?[...c.getElementsByTagName('t')].map(x=>x.textContent).join(''):(v?v.textContent:'')}
+      R.push(Array.from(r,x=>x??''))}}
+  return R;
+}
+function leesCsv(t){
+  t=t.replace(/^﻿/,'');const eerste=t.split(/\r?\n/)[0];const sep=[';','\t',','].sort((a,b)=>eerste.split(b).length-eerste.split(a).length)[0];
+  const R=[];let r=[],v='',q=false;
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){v+='"';i++}else q=false}else v+=ch}
+    else if(ch==='"')q=true;else if(ch===sep){r.push(v);v=''}else if(ch==='\n'){r.push(v);R.push(r);r=[];v=''}else if(ch!=='\r')v+=ch}
+  if(v||r.length){r.push(v);R.push(r)}return R;
+}
+/* zoekt per regel de code (ABC-123 of ABC123) en de naam; kopregel met 'naam' (of voornaam/tussenvoegsel/achternaam) mag, hoeft niet */
+function leesNamen(R){
+  R=R.map(r=>r.map(x=>String(x??'').trim()));
+  const bekend=new Set(alleCodes()),klasnamen=new Set(Object.values(KLASSEN).map(k=>k.naam.toLowerCase()));
+  const norm=x=>x.toUpperCase().replace(/[\s-]/g,'');
+  const codeIn=r=>{let i=r.findIndex(x=>bekend.has(norm(x)));if(i<0)i=r.findIndex(x=>/^[A-Z0-9]{3}-[A-Z0-9]{3}$/i.test(x));return i};
+  let kop=null;const kopI=R.findIndex(r=>codeIn(r)<0&&r.some(x=>/naam/i.test(x)));
+  if(kopI>=0){const h=R[kopI].map(x=>x.toLowerCase());
+    const vind=re=>h.findIndex(x=>re.test(x));
+    kop={naam:vind(/^(volledige naam|naam|leerling|naam leerling)$/),voor:vind(/^(voornaam|roepnaam)$/),tv:vind(/^(tussenvoegsel|tussenv\.?|voorvoegsel)$/),achter:vind(/^achternaam$/),klas:vind(/^(klas|groep|stamgroep)$/)}}
+  let n=0;
+  for(const r of R){const ci=codeIn(r);if(ci<0)continue;const c=norm(r[ci]);let naam='';
+    if(kop&&kop.naam>=0)naam=r[kop.naam]||'';
+    else if(kop&&(kop.voor>=0||kop.achter>=0))naam=[kop.voor,kop.tv,kop.achter].filter(i=>i>=0).map(i=>r[i]).filter(Boolean).join(' ');
+    else naam=r.filter((x,i)=>i!==ci&&x&&!(kop&&i===kop.klas)&&!klasnamen.has(x.toLowerCase())).join(' ');
+    naam=naam.replace(/\s+/g,' ').trim();if(naam){NAMEN[c]=naam.slice(0,80);n++}}
+  return n;
+}
+function namenMenu(){
+  const codes=alleCodes(),met=codes.filter(c=>NAMEN[c]).length;
+  melding(`<h2>👤 Namenlijst</h2>
+    <p>Leerlingnamen staan <b>niet</b> in Firebase. Ze komen uit je eigen namenlijst (Excel of CSV, bijv. op je OneDrive van school). Het dashboard leest die lijst alleen in deze browser in; er wordt niets verstuurd.</p>
+    <p class="hint">${met} van de ${codes.length} codes hebben een naam op dit apparaat${onthoudt()?' (onthouden tot je uitlogt).':' (tot je dit tabblad sluit; vink bij het inloggen "Onthoud op dit apparaat" aan om ze te bewaren).'}</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><label class="knop">📂 Namenlijst openen<input type="file" id="mlBestand" accept=".xlsx,.csv,.txt" hidden></label><button class="ghost" id="mlDown">⬇ Namenlijst downloaden</button><button class="ghost" id="mlWis">Namen van dit apparaat wissen</button><button class="ghost" id="mlNee">Sluiten</button></div>
+    <p class="hint" id="mlInfo">De lijst heeft per leerling een code (bijv. ABC-234) en een naam; een kolom klas mag erbij. Nieuwe leerlingen? Download de lijst, vul de namen aan in Excel en open hem hier weer.</p>`);
+  $('mlNee').onclick=sluit;
+  $('mlDown').onclick=()=>{downloadNamen();GEDOWNLOAD=true;namenBalk()};
+  $('mlWis').onclick=()=>{if(!confirm('Alle namen van dit apparaat wissen? Je ziet daarna alleen codes, tot je de namenlijst weer opent.'))return;wisNamen();namenBalk();teken();sluit()};
+  $('mlBestand').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+    try{const R=/\.xlsx$/i.test(f.name)?await leesXlsx(await f.arrayBuffer()):leesCsv(await f.text());
+      const n=leesNamen(R);bewaarNamen();teken();
+      $('mlInfo').innerHTML=n?`<b>${n} namen ingelezen</b> uit ${esc(f.name)}. Je ziet ze nu in het dashboard.`:'In dit bestand staan geen codes van je klassen. Staat er per leerling een code als ABC-234 in?'}
+    catch(err){console.warn(err);$('mlInfo').textContent='Dit bestand kon ik niet lezen. Bewaar het als .xlsx of .csv en probeer het opnieuw.'}};
+}
+$('btnNamen').onclick=namenMenu;
+function vraagDownload(kop){
+  melding(`<h2>${esc(kop)}</h2><p>De namen staan alleen op dit apparaat, niet in Firebase. Download de bijgewerkte namenlijst en bewaar hem op je OneDrive (vervang de oude lijst).</p>
+    <div style="display:flex;gap:10px;margin-top:12px"><button id="mlDown">⬇ Namenlijst downloaden</button><button class="ghost" id="mlNee">Later</button></div>`);
+  $('mlNee').onclick=sluit;$('mlDown').onclick=()=>{downloadNamen();sluit()};
+}
 const alleCodes=()=>Object.values(KLASSEN).flatMap(k=>Object.keys(k.codes||{}));
 /* gekozen klas, of '*' = alle klassen */
 const alleKlassen=()=>$('selKlas').value==='*';
@@ -325,9 +461,11 @@ function luisterKlassen(){
     ids.forEach(id=>sel.insertAdjacentHTML('beforeend',`<option value="${id}">${esc(KLASSEN[id].naam)} (${Object.keys(KLASSEN[id].codes||{}).length})</option>`));
     if(ids.length>1)sel.insertAdjacentHTML('beforeend',`<option value="*">★ Alle klassen (${alleCodes().length})</option>`);
     if(ids.includes(oud)||(oud==='*'&&ids.length>1))sel.value=oud;
-    // namen ontsleutelen
-    for(const id of ids)for(const [c,v] of Object.entries(KLASSEN[id].codes||{}))if(v&&v.n&&NAMEN[c]===undefined)NAMEN[c]=await ontsleutel(v.n);
-    ['btnCodes','btnPrint','btnCsv','btnKlasWeg','btnPlanKlas'].forEach(b=>$(b).disabled=!ids.length);knoppenKlas();
+    // oude, versleutelde namen in Firebase: ontsleutelen naar de lokale lijst (eigen lijst gaat voor), zodat ze geëxporteerd en daarna uit Firebase verwijderd kunnen worden
+    FBN=new Set();let nieuw=false;
+    for(const id of ids)for(const [c,v] of Object.entries(KLASSEN[id].codes||{}))if(v&&v.n){FBN.add(c);if(!NAMEN[c]){const nm=await ontsleutel(v.n);if(nm&&nm!=='(?)'){NAMEN[c]=nm;nieuw=true}}}
+    if(nieuw)bewaarNamen();else namenBalk();
+    ['btnCodes','btnPrint','btnCsv','btnKlasWeg','btnPlanKlas','btnNamen'].forEach(b=>$(b).disabled=!ids.length);knoppenKlas();
     kiesKlas();telMeldingen(ids);
   });
 }
@@ -366,7 +504,7 @@ $('btnKlasWeg').onclick=()=>{
       luisteraars.forEach(r=>off(r));luisteraars=[];
       for(let i=0;i<codes.length;i++){const c=codes[i];$('mlInfo').textContent=`Leerling ${i+1} van ${codes.length}…`;
         await remove(ref(db,'oefenen/voortgang/'+c));await remove(ref(db,'oefenen/codes/'+c));delete NAMEN[c]}
-      await remove(ref(db,'oefenen/docent/'+SL+'/klassen/'+id));
+      await remove(ref(db,'oefenen/docent/'+SL+'/klassen/'+id));bewaarNamen();
       localStorage.removeItem('oefenen-docent:klas');SEL=null;sluit();
     }catch(e){console.warn(e);$('mlInfo').textContent='Er ging iets mis ('+(e.code||e.message)+'). Probeer het opnieuw.';$('mlNee').disabled=false}
   };
@@ -378,7 +516,7 @@ const nieuweCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>ABC
 $('btnCodes').onclick=()=>{
   const id=$('selKlas').value;
   melding(`<h2>Leerlingen toevoegen aan ${esc(KLASSEN[id].naam)}</h2>
-    <p class="hint">Eén naam per regel (plakken uit Magister mag). Iedere leerling krijgt een eigen code. De namen worden versleuteld opgeslagen: alleen met jouw wachtwoord zijn ze leesbaar. Liever geen namen? Vul dan alleen een aantal in.</p>
+    <p class="hint">Eén naam per regel (plakken uit Magister mag). Iedere leerling krijgt een eigen code. De namen gaan <b>niet</b> naar Firebase: ze komen alleen in je namenlijst op dit apparaat. Download daarna de namenlijst en bewaar hem op je OneDrive. Liever geen namen? Vul dan alleen een aantal in.</p>
     <textarea id="mlNamen" placeholder="Anna de Vries&#10;Bram Jansen&#10;…"></textarea>
     <label style="margin-top:8px">…of alleen een aantal codes (zonder namen)<input id="mlAantal" type="number" min="1" max="60" style="width:7em"></label>
     <div style="display:flex;gap:10px;margin-top:14px"><button id="mlOk">Codes maken</button><button class="ghost" id="mlNee">Annuleren</button></div><p class="hint" id="mlInfo"></p>`);
@@ -391,10 +529,11 @@ $('btnCodes').onclick=()=>{
       $('mlInfo').textContent=`Code ${i+1} van ${namen.length}…`;
       let c;for(let t=0;t<10;t++){c=nieuweCode();try{await set(ref(db,'oefenen/codes/'+c),{klas:KLASSEN[id].naam,gemaakt:Date.now()});break}catch(e){c=null}}
       if(!c){$('mlInfo').textContent='Er ging iets mis bij het aanmaken. Staan de Firebase-regels goed?';$('mlOk').disabled=false;return}
-      upd[c]={t:Date.now()};if(namen[i]){upd[c].n=await versleutel(namen[i]);NAMEN[c]=namen[i]}
+      upd[c]={t:Date.now()};if(namen[i])NAMEN[c]=namen[i]
     }
     await update(ref(db,'oefenen/docent/'+SL+'/klassen/'+id+'/codes'),upd);
-    if(Object.keys(UITD).length)await update(ref(db,'oefenen/voortgang'),Object.fromEntries(Object.keys(upd).map(c=>[c+'/uit',UITD])));sluit();
+    if(Object.keys(UITD).length)await update(ref(db,'oefenen/voortgang'),Object.fromEntries(Object.keys(upd).map(c=>[c+'/uit',UITD])));
+    bewaarNamen();if(namen.some(Boolean))vraagDownload(`${namen.length} codes gemaakt`);else sluit();
   };
 };
 
@@ -504,7 +643,8 @@ function tekenDetail(){
   function koppel(){
     const c=SEL,kid=klasVan(c);
     $('dPlan').onclick=()=>planDialoog(c);
-    $('dNaam').onclick=async()=>{const n=prompt('Naam voor '+fmtCode(c),NAMEN[c]||'');if(n===null)return;NAMEN[c]=n.trim();await update(ref(db,`oefenen/docent/${SL}/klassen/${kid}/codes/${c}`),{n:n.trim()?await versleutel(n.trim()):null});teken()};
+    $('dNaam').onclick=async()=>{const n=prompt('Naam voor '+fmtCode(c)+' (alleen in je namenlijst op dit apparaat)',NAMEN[c]||'');if(n===null)return;if(n.trim())NAMEN[c]=n.trim();else delete NAMEN[c];bewaarNamen();
+      if(FBN.has(c))await update(ref(db,`oefenen/docent/${SL}/klassen/${kid}/codes/${c}`),{n:null});teken()};
     $('dWis').onclick=()=>{
       melding(`<h2>Voortgang wissen?</h2>
         <p>Alle voortgang van <b>${esc(NAMEN[c]||'(geen naam)')}</b> (code <b>${fmtCode(c)}</b>) wordt gewist: sets, scores, toetsen, tijd en activiteit. De code blijft geldig; de leerling begint opnieuw, ook op een apparaat waar de leerling nog ingelogd is.</p>
@@ -521,7 +661,7 @@ function tekenDetail(){
         }catch(e){console.warn(e);$('mlInfo').textContent='Er ging iets mis ('+(e.code||e.message)+'). Probeer het opnieuw.';$('mlNee').disabled=false}
       }};
     $('dDel').onclick=async()=>{if(!confirm(`Code ${fmtCode(c)} (${NAMEN[c]||'geen naam'}) en alle voortgang verwijderen? De leerling kan daarna niet meer inloggen.`))return;
-      await remove(ref(db,'oefenen/voortgang/'+c));await remove(ref(db,`oefenen/docent/${SL}/klassen/${kid}/codes/${c}`));await remove(ref(db,'oefenen/codes/'+c));SEL=null};
+      await remove(ref(db,'oefenen/voortgang/'+c));await remove(ref(db,`oefenen/docent/${SL}/klassen/${kid}/codes/${c}`));await remove(ref(db,'oefenen/codes/'+c));delete NAMEN[c];bewaarNamen();SEL=null};
   }
 }
 /* ── bijspijkerplan: geleid menu niveau → hoofdstuk → paragrafen/sets, gemengd oefenen en toets → voor wie ──

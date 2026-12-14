@@ -368,12 +368,12 @@ function naamStap(){
   $('naamInfo').innerHTML=`<b>${esc(SET.titel)}</b> · ${team?'Teamspel: speel samen op één apparaat. Om de beurt ben je <b>touwleider</b> en klik jij het antwoord aan.':'Solo: je speelt voor jezelf.'}`;
   if(team){
     $('velden').innerHTML=`<label class="veld"><span>Teamnaam</span><input id="inTeam" maxlength="24"></label>
-      <div class="veld"><span class="mut" style="font-size:.85rem">Namen van de teamleden (2–5)</span><div class="ledenrij" id="ledenrij"></div>
+      <div class="veld"><span class="mut" style="font-size:.85rem">Bijnamen van de teamleden (2–5), geen echte namen</span><div class="ledenrij" id="ledenrij"></div>
       <button class="ghost" id="btnLidErbij" type="button">+ teamlid</button></div>`;
-    const erbij=()=>{const n=$('ledenrij').children.length;if(n>=5)return;$('ledenrij').insertAdjacentHTML('beforeend',`<input class="lid" maxlength="20" placeholder="Naam ${n+1}">`)};
+    const erbij=()=>{const n=$('ledenrij').children.length;if(n>=5)return;$('ledenrij').insertAdjacentHTML('beforeend',`<input class="lid" maxlength="20" placeholder="Bijnaam ${n+1}">`)};
     erbij();erbij();erbij();$('btnLidErbij').onclick=erbij;
   }else{
-    $('velden').innerHTML=`<label class="veld"><span>Je naam</span><input id="inNaam" maxlength="24"></label>`;
+    $('velden').innerHTML=`<label class="veld"><span>Je bijnaam (geen echte naam)</span><input id="inNaam" maxlength="24"></label>`;
   }
 }
 $('btnStart').onclick=async()=>{
@@ -381,9 +381,9 @@ $('btnStart').onclick=async()=>{
   if(INTRO.modus==='teams'){
     naam=$('inTeam').value.trim();leden=[...document.querySelectorAll('.lid')].map(i=>i.value.trim()).filter(Boolean);
     if(!naam){$('foutNaam').textContent='Vul een teamnaam in.';return}
-    if(leden.length<2){$('foutNaam').textContent='Vul minstens twee namen in.';return}
-    if(new Set(leden.map(x=>x.toLowerCase())).size!==leden.length){$('foutNaam').textContent='Gebruik verschillende namen.';return}
-  }else{naam=$('inNaam').value.trim();leden=[naam];if(!naam){$('foutNaam').textContent='Vul je naam in.';return}}
+    if(leden.length<2){$('foutNaam').textContent='Vul minstens twee bijnamen in.';return}
+    if(new Set(leden.map(x=>x.toLowerCase())).size!==leden.length){$('foutNaam').textContent='Gebruik verschillende bijnamen.';return}
+  }else{naam=$('inNaam').value.trim();leden=[naam];if(!naam){$('foutNaam').textContent='Vul een bijnaam in.';return}}
   S=nieuweStaat({...INTRO,naam,leden,lokaleStart:INTRO.les?null:Date.now()});
   bewaar();
   if(S.les){luisterMeta();stuurNaarFB();
