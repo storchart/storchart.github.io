@@ -1,7 +1,7 @@
 # Structuur van storchart.github.io
 
 Website met lesmateriaal natuurkunde (Walburg College, H4–V6), gehost op GitHub Pages.
-Backend: Firebase Realtime Database, project `storchart-escaperoom` (Europa), anoniem inloggen.
+Backend: Firebase Realtime Database, project `storchart-escaperoom` (Europa). Leerlingpagina's loggen anoniem in; de docentpagina's (`docent/`, `oefenen/docent.html`) met het docentaccount (e-mail + wachtwoord, `gedeeld/docentlogin.js`). De regels geven alleen de UID van dat account toegang tot het docentdeel (lessen maken/starten, spelerslijsten lezen, oefen-omgeving, codes, opruimen).
 
 ## Lees ook
 
@@ -22,6 +22,7 @@ gedeeld/
   onderdelen.js           ← HET lijstje van alle onderdelen, escape rooms en Beklimming-sets
   firebase-config.js      ← Firebase-instellingen + bibliotheekversie, op één plek
   docentmodus.js          ← docentwachtwoord + bekijkmodus (?docent=1) voor alle onderdelen
+  docentlogin.js          ← inlogscherm docentaccount (Firebase e-mail + wachtwoord) voor docent/ en oefenen/docent.html
 escaperooms/
   live.js                 ← gedeelde live-sessie (lescode, klok, scorebord) voor alle escape rooms
   lab-lockdown.html, vrije-val.html, roodverschuiving.html, black-out.html

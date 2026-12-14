@@ -105,10 +105,12 @@
 </style>
 <script src="../gedeeld/firebase-config.js"></script>
 <script src="../gedeeld/onderdelen.js"></script>
+<script src="../gedeeld/docentlogin.js"></script>
 </head>
 <body>
 <h1>Dashboard</h1>
 <div class="tabs"><button data-tab="er">Escape rooms</button><button data-tab="bk">De Beklimming</button><button data-tab="kh">Ken je helden</button><a class="tablink" href="../oefenen/docent.html">Individueel oefenen</a></div>
+<div style="display:flex;justify-content:flex-end;margin:-8px 0 12px"><button class="ghost klein" id="opruim" title="Verwijdert escape rooms, Beklimming-lessen en klassenduels van vóór gisteren, met bijnamen en scores">🧹 Oude lessen opruimen</button></div>
 
 <!-- ════════ ESCAPE ROOMS ════════ -->
 <div class="sectie" id="tab-er">
@@ -232,13 +234,13 @@ tab(['er','bk','kh'].includes(location.hash.slice(1))?location.hash.slice(1):(()
 
 /* firebase */
 const V=window.FIREBASE_V;
-const [{initializeApp},{getAuth,signInAnonymously},{getDatabase,ref,onValue,off,get,set,update,remove,serverTimestamp}]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-database.js')]);
+const [{initializeApp},Au,{getDatabase,ref,onValue,off,get,set,update,remove,serverTimestamp}]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-database.js')]);
 const app=initializeApp(firebaseConfig);
 const db=getDatabase(app);
 let uid=null,offset=0;
 const nu=()=>Date.now()+offset;
 const zetStatus=(t,k)=>document.querySelectorAll('.st').forEach(e=>{e.textContent=t;e.style.color=k});
-try{uid=(await signInAnonymously(getAuth(app))).user.uid;}catch(e){zetStatus('● inloggen mislukt: '+e.code,'#f85149');}
+try{uid=(await window.docentLogin(Au,app)).uid;}catch(e){zetStatus('● inloggen mislukt: '+e.code,'#f85149');}
 onValue(ref(db,'.info/connected'),s=>zetStatus(s.val()?'● live verbonden':'● geen verbinding',s.val()?'#3fb950':'#f85149'));
 onValue(ref(db,'.info/serverTimeOffset'),s=>{offset=s.val()||0});
 
@@ -375,6 +377,25 @@ function startConfetti(){
 }
 function stopConfetti(){if(raf)cancelAnimationFrame(raf);raf=null;parts=[];const c=$('confetti');c.getContext('2d').clearRect(0,0,c.width,c.height)}
 try{const l=JSON.parse(localStorage.getItem('docent-last')||'null');if(l&&l.les)follow(l.room,l.les)}catch(e){}
+
+/* ═════════ OUDE LESSEN OPRUIMEN (AVG): escape rooms, Beklimming en klassenduel ouder dan een dag ═════════ */
+$('opruim').onclick=async()=>{
+  const b=$('opruim'),grens=nu()-864e5,oud=t=>!(typeof t==='number'&&t>grens);
+  b.disabled=true;
+  try{
+    const [bk,kh,el,se,er]=(await Promise.all(['beklimming','helden/lessen','escaperooms-lessen','sessies','escaperooms'].map(p=>get(ref(db,p))))).map(s=>s.val()||{});
+    const upd={},tel={er:0,bk:0,kh:0};
+    Object.entries(bk).forEach(([l,v])=>{if(oud(v&&v.meta&&v.meta.gemaakt)){upd['beklimming/'+l]=null;tel.bk++}});
+    Object.entries(kh).forEach(([l,v])=>{if(oud(v&&v.meta&&v.meta.gemaakt)){upd['helden/lessen/'+l]=null;tel.kh++}});
+    Object.entries(se).forEach(([r,ls])=>Object.entries(ls||{}).forEach(([l,v])=>{if(oud(v&&v.created))upd[`sessies/${r}/${l}`]=null}));
+    Object.entries(er).forEach(([r,ls])=>Object.keys(ls||{}).forEach(l=>{const s=se[r]&&se[r][l];if(!s||oud(s.created)){upd[`escaperooms/${r}/${l}`]=null;tel.er++}}));
+    Object.entries(el).forEach(([l,v])=>{if(oud(v&&v.aangemaakt))upd['escaperooms-lessen/'+l]=null});
+    if(!Object.keys(upd).length){alert('Er zijn geen lessen ouder dan een dag.');return}
+    if(!confirm(`Lessen ouder dan een dag verwijderen, met alle (bij)namen en scores?\n\nEscape rooms: ${tel.er} · De Beklimming: ${tel.bk} · Klassenduel: ${tel.kh}\n\nLessen van vandaag blijven staan. Individueel oefenen en de ranglijst van Ken je helden blijven ongemoeid. Dit kan niet ongedaan worden gemaakt.`))return;
+    await update(ref(db),upd);alert('Opgeruimd.');
+  }catch(e){alert('Opruimen mislukt: '+(e.code||e.message)+'\nStaan de nieuwe Firebase-regels (docentaccount) erin?')}
+  finally{b.disabled=false}
+};
 
 /* ═════════ DE BEKLIMMING ═════════ */
 SETS_LIJST.forEach(s=>$('bkSet').insertAdjacentHTML('beforeend',`<option value="${s.id}">${esc(s.titel)}</option>`));

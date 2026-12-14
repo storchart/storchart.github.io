@@ -101,6 +101,7 @@
   #print{display:none}
 </style>
 <script src="../gedeeld/firebase-config.js"></script>
+<script src="../gedeeld/docentlogin.js"></script>
 </head>
 <body>
 <div class="tabs"><a href="../docent/#er">Escape rooms</a><a href="../docent/#bk">De Beklimming</a><a class="aan" href="docent.html">Individueel oefenen</a></div>
@@ -255,10 +256,10 @@ function sluit(){$('ml').classList.remove('aan')}
 
 /* ── Firebase ── */
 const V=window.FIREBASE_V;
-const [{initializeApp},{getAuth,signInAnonymously},D]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-database.js')]);
+const [{initializeApp},Au,D]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-database.js')]);
 const {getDatabase,ref,onValue,off,set,get,update,remove}=D;
 const app=initializeApp(firebaseConfig);let db=null;
-try{await signInAnonymously(getAuth(app));db=getDatabase(app);$('st').textContent='● online';$('st').style.color='var(--grn)'}
+try{await window.docentLogin(Au,app);db=getDatabase(app);$('st').textContent='● online';$('st').style.color='var(--grn)'}
 catch(e){$('st').textContent='● geen verbinding: '+e.code;$('st').style.color='var(--red)';$('inlogInfo').textContent='Geen verbinding met Firebase ('+e.code+').'}
 
 /* ── wachtwoord → sleutel (pad) en AES-sleutel (namen) ── */
