@@ -363,6 +363,7 @@ const REGELS={
   PAUZE_VENSTER:5,     // … binnen de laatste zoveel vragen → pauze
   PAUZE_MIN:2,         // zoveel minuten lezen voordat de knop 'Ik heb het gelezen' werkt
   MARGE:0.02,          // toegestane afwijking rekenvragen (2%)
+  AFROND:0.005,        // ligt het antwoord vlak bij een afrondgrens (binnen 0,5%), dan zijn beide afrondingen goed (bijv. e = 1,6 of 1,602·10⁻¹⁹, g = 9,8 of 9,81)
   SIG_STRENG:true,     // verkeerd aantal significante cijfers = fout
   TERUG_NA:3,          // een foute vraag komt na zoveel andere vragen terug
   ACTIEF_GAT:5,        // actieve tijd: een pauze tussen twee handelingen van langer dan zoveel minuten telt niet mee
@@ -1165,7 +1166,8 @@ function antwoordReken(){
   if(dimVan(eh)!==q.dim){reden=`<b>${esc(eh)}</b> is geen eenheid van de gevraagde grootheid.`;q.valk='eenheid'}
   else{
     const x=inv.w*fEh(eh)/fEh(q.eh); // naar de eenheid van het modelantwoord
-    const mg=q.marge||REGELS.MARGE,past=y=>Math.abs(y-ref)<=mg*Math.abs(ref)||Math.abs(y-rondSig(ref,q.sig))<=mg*Math.abs(ref);
+    const mg=q.marge||REGELS.MARGE,buren=[rondSig(ref*(1-REGELS.AFROND),q.sig),rondSig(ref*(1+REGELS.AFROND),q.sig)];
+    const past=y=>Math.abs(y-ref)<=mg*Math.abs(ref)||Math.abs(y-rondSig(ref,q.sig))<=mg*Math.abs(ref)||buren.some(a=>Math.abs(y-a)<=0.001*Math.abs(ref));
     const ok=past(x)||(q.teken==='beide'&&past(-x));   // teken:'beide' = positief en negatief goed (sjabloon)
     if(!ok&&ref!==0&&past(-x)){q.valk='teken';reden=`De getalwaarde klopt, maar het teken niet: het antwoord is ${ref<0?'negatief':'positief'}.${q.tekenUitleg?' '+q.tekenUitleg:''}`}
     else if(!ok){const v=valkuil(x,ref,q,fEh(q.eh));q.valk=v?v[0]:'waarde';reden='De waarde klopt niet.'+(v?' '+v[1]:'')}
