@@ -340,6 +340,12 @@
 <script src="vragen/v5-h12-3.js"></script>
 <script src="vragen/v5-h12-4.js"></script>
 <script src="vragen/v5-h12-toets.js"></script>
+<script src="vragen/h4-h1-1.js"></script>
+<script src="vragen/h4-h1-2.js"></script>
+<script src="vragen/h4-h1-3.js"></script>
+<script src="vragen/h4-h1-4.js"></script>
+<script src="vragen/h4-h1-5.js"></script>
+<script src="vragen/h4-h1-toets.js"></script>
 <script src="vragen/gemengd.js"></script><!-- altijd als laatste: verzamelt de vragen per hoofdstuk -->
 
 <script type="module">
@@ -369,6 +375,14 @@ const REGELS={
    sleutel = naam van de vragenset (window.OEFENSETS[...]) of null = nog niet beschikbaar */
 const NIVEAUS=[
   {id:'havo',titel:'HAVO',sub:'Havo 4 en havo 5',ic:'📘',k:'#f0883e',hoofdstukken:[
+    {id:'h4h1',titel:'HAVO 4 · Hoofdstuk 1',naam:'Beweging',ic:'🏃',k:'#58a6ff',blokken:[
+      {sleutel:'h4h1-1',titel:'§1.1',sub:'Plaats en snelheid',ic:'📍',k:'#58a6ff'},
+      {sleutel:'h4h1-2',titel:'§1.2',sub:'Rekenen aan snelheid',ic:'🧮',k:'#58a6ff'},
+      {sleutel:'h4h1-3',titel:'§1.3',sub:'Plaats-tijddiagram',ic:'📈',k:'#58a6ff'},
+      {sleutel:'h4h1-4',titel:'§1.4',sub:'Versnelling',ic:'🚀',k:'#58a6ff'},
+      {sleutel:'h4h1-5',titel:'§1.5',sub:'Snelheid-tijddiagram',ic:'📉',k:'#58a6ff'},
+      {sleutel:'h4h1-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit alle paragrafen door elkaar',ic:'⇄',k:'#58a6ff'},
+      {sleutel:'h4h1-toets',titel:'Heel hoofdstuk 1',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]},
     {id:'h4h2',titel:'HAVO 4 · Hoofdstuk 2',naam:'Elektriciteit',ic:'🔌',k:'#3fb950',blokken:[
       {sleutel:'h4h2-1',titel:'§2.1',sub:'Spanning en stroomsterkte',ic:'🔋',k:'#3fb950'},
       {sleutel:'h4h2-2',titel:'§2.2',sub:'De wet van Ohm',ic:'📈',k:'#3fb950'},

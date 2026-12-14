@@ -154,7 +154,19 @@ window.OEFENSETS['v4h1-3'] = {
         const wat = H.kies(['voor', 'achter']); const v = wat === 'voor' ? (xb - xa) / tv : -(xb - xa) / ta;
         return { tekst: `Het diagram geeft de plaats van het zitje van een roeimachine (gemeten vanaf de achterkant). Het zitje glijdt rustig naar voren en wordt bij de haal snel naar achteren gebracht.<br>Bepaal de gemiddelde snelheid van het zitje tijdens ${wat === 'voor' ? 'het naar voren glijden' : 'de haal naar achteren (let op het teken)'}.`, fig, antw: v, dim: 'v', sig: 2, eenheid: 'm s⁻¹', marge: 0.05,
           valk: [[-v, 'Naar voren is positief, naar achteren negatief.']],
-          uitleg: H.uitw([wat === 'voor' ? 'stijgend stuk' : 'dalend stuk'], '<i>v</i><sub>gem</sub>', [`Aflezen: Δ<i>x</i> = ${wat === 'voor' ? '' : '−'}(${H.f(xb, 2)} − ${H.f(xa, 2)}) = ${H.f(wat === 'voor' ? xb - xa : xa - xb, 2)} m in Δ<i>t</i> = ${H.f(wat === 'voor' ? tv : ta, 2)} s`, `<i>v</i><sub>gem</sub> = ${H.f(v, 3)} m s⁻¹`]) }; } }
+          uitleg: H.uitw([wat === 'voor' ? 'stijgend stuk' : 'dalend stuk'], '<i>v</i><sub>gem</sub>', [`Aflezen: Δ<i>x</i> = ${wat === 'voor' ? '' : '−'}(${H.f(xb, 2)} − ${H.f(xa, 2)}) = ${H.f(wat === 'voor' ? xb - xa : xa - xb, 2)} m in Δ<i>t</i> = ${H.f(wat === 'voor' ? tv : ta, 2)} s`, `<i>v</i><sub>gem</sub> = ${H.f(v, 3)} m s⁻¹`]) }; } },
+    /* VWO-EXTRA: lastiger dan havo (14 dec 2026); h4h1/bouw/bouw.py laat dit weg */
+    { id: 'g-twee-raak', titel: 'Gemiddelde versnelling uit twee raaklijnen in een (x,t)-diagram', steun: ['b-raak'], gen(H) {
+        const a = H.kies([0.8, 1.0, 1.2, 1.5, 1.6]), t1 = H.kies([1, 2]), t2 = H.kies([5, 6]); const f = t => a * t * t / 2;
+        const ymax = Math.ceil(f(8) / 10) * 10, kader = { x: [0, 8], y: [0, ymax] };
+        const r1 = V.raak(f, t1, kader), r2 = V.raak(f, t2, kader);
+        const fig = V.diagram({ x: { max: 8, stap: 0.5, elke: 2, lab: 't (s)' }, y: { max: ymax, stap: ymax / 20, elke: 4, lab: 'x (m)' }, lijnen: [V.kromme(f, 0, 8, 160)], raak: [r1.seg, r2.seg], punten: [[t1, f(t1), 'P'], [t2, f(t2), 'Q']] });
+        const hel = s => (s[1][1] - s[0][1]) / (s[1][0] - s[0][0]); const v1 = hel(r1.seg), v2 = hel(r2.seg), am = (v2 - v1) / (t2 - t1);
+        const r = s => `(${H.f(s[1][1], 2)} − ${H.f(s[0][1], 2)}) / (${H.f(s[1][0], 2)} − ${H.f(s[0][0], 2)})`;
+        return { tekst: `Het diagram geeft de plaats van een karretje dat van een helling rolt. In de punten P (<i>t</i> = ${t1} s) en Q (<i>t</i> = ${t2} s) zijn de raaklijnen getekend.<br>Bepaal de gemiddelde versnelling van het karretje tussen <i>t</i> = ${t1} s en <i>t</i> = ${t2} s.`, fig, antw: am, dim: 'a', sig: 2, eenheid: 'm s⁻²', marge: 0.1,
+          valk: [[v2 - v1, 'Dat is Δ<i>v</i>. Deel nog door Δ<i>t</i>.']],
+          uitleg: H.uitw(['(<i>x</i>,<i>t</i>)-diagram met raaklijnen in P en Q'], '<i>a</i><sub>gem</sub>', [`<i>v</i><sub>P</sub> = (Δ<i>x</i>/Δ<i>t</i>)<sub>raaklijn</sub> = ${r(r1.seg)} = ${H.f(v1, 3)} m s⁻¹`, `<i>v</i><sub>Q</sub> = ${r(r2.seg)} = ${H.f(v2, 3)} m s⁻¹`, `<i>a</i><sub>gem</sub> = Δ<i>v</i>/Δ<i>t</i> = (${H.f(v2, 3)} − ${H.f(v1, 3)}) / (${t2} − ${t1}) = ${H.f(am, 3)} m s⁻²`]) }; } },
+    /* /VWO-EXTRA */
   ]}
   ]
 };

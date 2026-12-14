@@ -237,7 +237,22 @@ window.OEFENSETS['v4h1-1'] = {
         const fig = `<div style="margin-bottom:6px">(<i>x</i>,<i>t</i>)-diagram van een auto:</div>${V.schets(V.kromme(xf, 0, 10, 90).map(p => [p[0], p[1] / xmax * 9.5]), 'x', 't', 0, 10)}<div style="margin:8px 0 4px">Vier (<i>v</i>,<i>t</i>)-diagrammen:</div>${V.panelen(pan)}`;
         const nm = { stil: 'stilstaan', versneld: 'versnellen', eenparig: 'constante snelheid', vertraagd: 'vertragen' };
         return { mc: true, v: '<b>Welk (<i>v</i>,<i>t</i>)-diagram hoort bij het (<i>x</i>,<i>t</i>)-diagram?</b>', fig, o: [goed, ...volg.filter(q => q !== goed)],
-          uitleg: `De auto doet achtereenvolgens: ${vols.map(q => nm[q]).join(' → ')}. Horizontaal in (<i>x</i>,<i>t</i>) = stilstaan; recht en schuin = constante snelheid; steeds steiler = versnellen; steeds minder steil = vertragen.` }; } }
+          uitleg: `De auto doet achtereenvolgens: ${vols.map(q => nm[q]).join(' → ')}. Horizontaal in (<i>x</i>,<i>t</i>) = stilstaan; recht en schuin = constante snelheid; steeds steiler = versnellen; steeds minder steil = vertragen.` }; } },
+    /* VWO-EXTRA: lastiger dan havo (14 dec 2026); h4h1/bouw/bouw.py laat dit weg */
+    { id: 'g-hond', titel: 'Gemiddelde snelheid bij heen en terug met stilstand', steun: ['b-dx'], gen(H) {
+        const x1 = H.int(30, 60), t1 = H.n(6.0, 12, 2), t2 = H.int(4, 15), x2 = H.int(8, x1 - 10), t3 = H.n(3.0, 8.0, 2);
+        const T = t1.v + t2 + t3.v, v = (x1 - x2) / T;
+        return { tekst: `Een hond rent ${x1} m rechtdoor in ${t1.t} s, snuffelt daarna ${t2} s op dezelfde plek en rent dan ${x2} m terug in ${t3.t} s.<br>Bereken de gemiddelde snelheid van de hond over de hele beweging.`, antw: v, dim: 'v', sig: 2, eenheid: 'm s⁻¹',
+          valk: [[(x1 + x2) / T, 'Je hebt de afgelegde afstand gebruikt. Gemiddelde snelheid = verplaatsing / tijd: het terugrennen trek je eraf.'], [(x1 - x2) / (t1.v + t3.v), 'Ook de tijd dat de hond stilstaat telt mee.']],
+          uitleg: H.uitw([`heen ${x1} m in ${t1.t} s, stil ${t2} s, terug ${x2} m in ${t3.t} s`], '<i>v</i><sub>gem</sub>', [`Verplaatsing Δ<i>x</i> = ${x1} − ${x2} = ${x1 - x2} m`, `Totale tijd Δ<i>t</i> = ${t1.t} + ${t2} + ${t3.t} = ${H.f(T, 3)} s`, `<i>v</i><sub>gem</sub> = Δ<i>x</i>/Δ<i>t</i> = ${x1 - x2} / ${H.f(T, 3)} = ${H.f(v, 3)} m s⁻¹`]) }; } },
+    { id: 'g-tegen-later', titel: 'Waar komen twee lopers elkaar tegen als één later vertrekt?', steun: ['b-tegen'], gen(H) {
+        const L = H.kies([400, 500, 600, 800]), v1 = H.n(1.2, 2.0, 2), v2 = H.n(3.0, 5.0, 2), dt = H.int(30, 90);
+        if (v1.v * dt > 0.6 * L) return this.gen(H);
+        const t = (L + v2.v * dt) / (v1.v + v2.v), x = v1.v * t;
+        return { tekst: `Een wandelaar en een hardloper bewegen naar elkaar toe op een recht pad van ${L} m. De wandelaar vertrekt op <i>t</i> = 0 s bij het begin van het pad met ${v1.t} m s⁻¹. De hardloper vertrekt ${dt} s later bij het andere eind met ${v2.t} m s⁻¹.<br>Bereken hoe ver van het begin van het pad ze elkaar tegenkomen.`, antw: x, dim: 'L', sig: 2, eenheid: 'm',
+          valk: [[v1.v * L / (v1.v + v2.v), 'De hardloper vertrekt later: de wandelaar heeft al een stuk gelopen.']],
+          uitleg: H.uitw([`<i>L</i> = ${L} m`, `wandelaar ${v1.t} m s⁻¹ vanaf <i>t</i> = 0`, `hardloper ${v2.t} m s⁻¹ vanaf <i>t</i> = ${dt} s`], 'plaats van ontmoeting', [`Na ${dt} s heeft de wandelaar ${v1.t} × ${dt} = ${H.f(v1.v * dt, 3)} m gelopen; er is nog ${H.f(L - v1.v * dt, 3)} m tussen`, `Samen naderen ze met ${v1.t} + ${v2.t} = ${H.f(v1.v + v2.v, 3)} m s⁻¹: dat duurt ${H.f(L - v1.v * dt, 3)} / ${H.f(v1.v + v2.v, 3)} = ${H.f(t - dt, 3)} s`, `Wandelaar: <i>s</i> = ${v1.t} × ${H.f(t, 3)} = ${H.f(x, 3)} m vanaf het begin`]) }; } },
+    /* /VWO-EXTRA */
   ]}
   ]
 };

@@ -150,7 +150,23 @@ window.OEFENSETS['v4h1-5'] = {
         const fig = V.diagram({ x: { max: 40, stap: 2, elke: 5, lab: 't (s)' }, y: { max: 320, stap: 20, elke: 2, lab: 'v (km h⁻¹)' }, lijnen: [V.kromme(f, 0, 40)], raak: r.seg, punten: [[t0, f(t0)]] });
         return { tekst: `Het (<i>v</i>,<i>t</i>)-diagram hoort bij een vliegtuig dat opstijgt. De raaklijn op <i>t</i> = ${t0} s is getekend.<br>Bepaal de versnelling op dat moment in m s⁻².`, fig, antw: a, dim: 'a', sig: 2, eenheid: 'm s⁻²', marge: 0.08,
           valk: [[r.v, 'Reken km h⁻¹ om naar m s⁻¹ (delen door 3,6).']],
-          uitleg: H.uitw([`raaklijn op <i>t</i> = ${t0} s`], '<i>a</i> in m s⁻²', [`Twee punten op de raaklijn: (${H.f(r.seg[0][0], 2)} s; ${H.f(r.seg[0][1], 3)} km h⁻¹) en (${H.f(r.seg[1][0], 2)} s; ${H.f(r.seg[1][1], 3)} km h⁻¹)`, `Δ<i>v</i> = ${H.f(r.seg[1][1] - r.seg[0][1], 3)} km h⁻¹ = ${H.f((r.seg[1][1] - r.seg[0][1]) / 3.6, 3)} m s⁻¹, Δ<i>t</i> = ${H.f(r.seg[1][0] - r.seg[0][0], 3)} s`, `<i>a</i> = ${H.f(a, 3)} m s⁻²`, '<span class="let">Aflezen: je antwoord mag 8% afwijken.</span>']) }; } }
+          uitleg: H.uitw([`raaklijn op <i>t</i> = ${t0} s`], '<i>a</i> in m s⁻²', [`Twee punten op de raaklijn: (${H.f(r.seg[0][0], 2)} s; ${H.f(r.seg[0][1], 3)} km h⁻¹) en (${H.f(r.seg[1][0], 2)} s; ${H.f(r.seg[1][1], 3)} km h⁻¹)`, `Δ<i>v</i> = ${H.f(r.seg[1][1] - r.seg[0][1], 3)} km h⁻¹ = ${H.f((r.seg[1][1] - r.seg[0][1]) / 3.6, 3)} m s⁻¹, Δ<i>t</i> = ${H.f(r.seg[1][0] - r.seg[0][0], 3)} s`, `<i>a</i> = ${H.f(a, 3)} m s⁻²`, '<span class="let">Aflezen: je antwoord mag 8% afwijken.</span>']) }; } },
+    /* VWO-EXTRA: lastiger dan havo (14 dec 2026); h4h1/bouw/bouw.py laat dit weg */
+    { id: 'g-stop', titel: 'Stopafstand met reactietijd: hoeveel ruimte blijft er over?', steun: ['b-trap'], gen(H) {
+        const v = H.kies([50, 60, 70, 80, 100]), tr = H.kies([0.8, 1.0, 1.2, 1.5]), a = H.kies([5.0, 6.0, 7.0, 7.5]);
+        const sr = kmh(v) * tr, trem = kmh(v) / a, sb = kmh(v) / 2 * trem, D = Math.ceil((sr + sb) / 5) * 5 + H.kies([5, 10, 15]), rest = D - sr - sb;
+        return { tekst: `Een automobilist rijdt met ${v} km h⁻¹ en ziet ${D} m voor zich een overstekend hert. Zijn reactietijd is ${H.f(tr, 2)} s; daarna remt hij eenparig met een vertraging van ${H.f(a, 2)} m s⁻².<br>Bereken hoeveel meter voor het hert de auto stilstaat.`, antw: rest, dim: 'L', sig: 2, eenheid: 'm', marge: 0.03,
+          valk: [[D - sb, 'Tijdens de reactietijd rijdt de auto nog met de volle snelheid door.'], [D - sr - kmh(v) * trem, 'Tijdens het remmen is de gemiddelde snelheid de helft van de beginsnelheid.']],
+          uitleg: H.uitw([`<i>v</i> = ${v} km h⁻¹ = ${H.f(kmh(v), 3)} m s⁻¹`, `<i>t</i><sub>r</sub> = ${H.f(tr, 2)} s, <i>a</i> = −${H.f(a, 2)} m s⁻²`, `afstand tot het hert ${D} m`], 'ruimte die overblijft', [`Reactieafstand (rechthoek in het (<i>v</i>,<i>t</i>)-diagram): ${H.f(kmh(v), 3)} × ${H.f(tr, 2)} = ${H.f(sr, 3)} m`, `Remtijd: Δ<i>t</i> = Δ<i>v</i>/<i>a</i> = ${H.f(kmh(v), 3)} / ${H.f(a, 2)} = ${H.f(trem, 3)} s`, `Remweg (driehoek): ½ × ${H.f(trem, 3)} × ${H.f(kmh(v), 3)} = ${H.f(sb, 3)} m`, `Over: ${D} − ${H.f(sr, 3)} − ${H.f(sb, 3)} = ${H.f(rest, 3)} m`]) }; } },
+    { id: 'g-lift-hoogte', titel: 'Op welke hoogte is de lift midden in het afremmen?', steun: ['b-trap'], gen(H) {
+        const v = H.kies([2.0, 2.5, 3.0, 4.0]), t1 = H.kies([1.0, 1.5, 2.0]), t2 = t1 + H.kies([4, 5, 6]), t3 = t2 + H.kies([2.0, 3.0]), tq = t2 + (t3 - t2) / 2;
+        const kn = [[0, 0], [t1, v], [t2, v], [t3, 0], [12, 0]]; const vq = v * (t3 - tq) / (t3 - t2);
+        const h = v * t1 / 2 + v * (t2 - t1) + (v + vq) / 2 * (tq - t2);
+        const fig = vt({ x: { max: 12, stap: 0.5, elke: 2, lab: 't (s)' }, y: { max: 5, stap: 0.25, elke: 4, lab: 'v (m s⁻¹)' }, lijnen: [kn] });
+        return { tekst: `Het diagram geeft de snelheid van een lift die vanaf de begane grond omhoog gaat.<br>Bepaal op welke hoogte de lift is op <i>t</i> = ${H.f(tq, 2)} s.`, fig, antw: h, dim: 'L', sig: 2, eenheid: 'm', marge: 0.04,
+          valk: [[v * t1 / 2 + v * (t2 - t1) + v * (t3 - t2) / 2, 'Dat is de hoogte als de lift stilstaat. Neem alleen de oppervlakte tot <i>t</i> = ' + H.f(tq, 2) + ' s.'], [v * t1 / 2 + v * (t2 - t1), 'Ook tijdens het remmen tot dat tijdstip stijgt de lift nog.']],
+          uitleg: H.uitw(['(<i>v</i>,<i>t</i>)-diagram van de lift'], 'hoogte = oppervlakte tot <i>t</i> = ' + H.f(tq, 2) + ' s', [`Optrekken (driehoek): ½ × ${H.f(t1, 2)} × ${H.f(v, 2)} = ${H.f(v * t1 / 2, 3)} m`, `Constant (rechthoek): ${H.f(t2 - t1, 2)} × ${H.f(v, 2)} = ${H.f(v * (t2 - t1), 3)} m`, `Remmen tot ${H.f(tq, 2)} s (trapezium): snelheid zakt van ${H.f(v, 2)} naar ${H.f(vq, 3)} m s⁻¹, dus ½ × (${H.f(v, 2)} + ${H.f(vq, 3)}) × ${H.f(tq - t2, 2)} = ${H.f((v + vq) / 2 * (tq - t2), 3)} m`, `Hoogte: ${H.f(h, 3)} m`]) }; } },
+    /* /VWO-EXTRA */
   ]}
   ]
 };

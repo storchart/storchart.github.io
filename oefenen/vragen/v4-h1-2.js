@@ -152,7 +152,25 @@ window.OEFENSETS['v4h1-2'] = {
         const v = H.n(3.0, 9.0, 2), n = H.kies([3, 4, 5]), d = H.n(0.30, 0.90, 2); const t = d.v / v.v / n;
         return { tekst: `Op een stroboscopische foto van een vallende bal is de bal ${n + 1} keer te zien. Tussen de eerste en de laatste opname heeft de bal ${d.t} m afgelegd met een gemiddelde snelheid van ${v.t} m s⁻¹.<br>Bereken de tijd tussen twee flitsen.`, antw: t, dim: 't', sig: 2, eenheid: H.kies(['s', 'ms']),
           valk: [[d.v / v.v / (n + 1), `${n + 1} opnames betekent ${n} tussenpozen.`], [d.v / v.v, 'Dat is de tijd tussen de eerste en de laatste opname.']],
-          uitleg: H.uitw([`<i>s</i> = ${d.t} m, <i>v</i><sub>gem</sub> = ${v.t} m s⁻¹`, `${n + 1} opnames = ${n} tussenpozen`], 'tijd tussen twee flitsen', [`<i>t</i><sub>totaal</sub> = <i>s</i>/<i>v</i><sub>gem</sub> = ${d.t} / ${v.t} = ${H.f(d.v / v.v, 3)} s`, `per tussenpoos: ${H.f(d.v / v.v, 3)} / ${n} = ${H.f(t, 3)} s`]) }; } }
+          uitleg: H.uitw([`<i>s</i> = ${d.t} m, <i>v</i><sub>gem</sub> = ${v.t} m s⁻¹`, `${n + 1} opnames = ${n} tussenpozen`], 'tijd tussen twee flitsen', [`<i>t</i><sub>totaal</sub> = <i>s</i>/<i>v</i><sub>gem</sub> = ${d.t} / ${v.t} = ${H.f(d.v / v.v, 3)} s`, `per tussenpoos: ${H.f(d.v / v.v, 3)} / ${n} = ${H.f(t, 3)} s`]) }; } },
+    /* VWO-EXTRA: lastiger dan havo (14 dec 2026); h4h1/bouw/bouw.py laat dit weg */
+    { id: 'g-politie', titel: 'Politieauto zet de achtervolging in', steun: ['b-vbe'], gen(H) {
+        const v = H.kies([90, 100, 108, 115, 120, 126]), a = H.kies([2.5, 3.0, 3.5, 4.0]); const t = 2 * kmh(v) / a, s = kmh(v) * t;
+        const wat = H.kies(['t', 's']);
+        const tekst = `Een auto rijdt met een constante snelheid van ${v} km h⁻¹ langs een stilstaande politieauto. Op dat moment zet de politieauto de achtervolging in: hij versnelt eenparig met ${H.f(a, 2)} m s⁻² (neem aan dat hij blijft versnellen).<br>`;
+        const ber = [`De politieauto haalt in als beide dezelfde afstand in dezelfde tijd hebben afgelegd: dan is <i>v</i><sub>gem,politie</sub> = <i>v</i><sub>auto</sub> = ${H.f(kmh(v), 3)} m s⁻¹`, `<i>v</i><sub>gem</sub> = (0 + <i>v</i><sub>eind</sub>)/2 → <i>v</i><sub>eind</sub> = 2 × ${H.f(kmh(v), 3)} = ${H.f(2 * kmh(v), 3)} m s⁻¹`, `Δ<i>t</i> = Δ<i>v</i>/<i>a</i> = ${H.f(2 * kmh(v), 3)} / ${H.f(a, 2)} = ${H.f(t, 3)} s`];
+        const geg = [`<i>v</i><sub>auto</sub> = ${v} km h⁻¹ = ${H.f(kmh(v), 3)} m s⁻¹`, `<i>a</i> = ${H.f(a, 2)} m s⁻², <i>v</i><sub>begin</sub> = 0`];
+        if (wat === 't') return { tekst: tekst + 'Bereken na hoeveel seconden de politieauto de auto inhaalt.', antw: t, dim: 't', sig: 2, eenheid: 's',
+          valk: [[kmh(v) / a, 'Dan rijdt de politie even hard als de auto, maar ligt hij nog achter. Inhalen gebeurt pas als de gemiddelde snelheid gelijk is.'], [2 * v / a, 'Reken km h⁻¹ om naar m s⁻¹.']], uitleg: H.uitw(geg, 'Δ<i>t</i>', ber) };
+        return { tekst: tekst + 'Bereken hoeveel meter de politieauto heeft afgelegd als hij de auto inhaalt.', antw: s, dim: 'L', sig: 2, eenheid: 'm',
+          valk: [[s / 4, 'Dan rijdt de politie even hard als de auto, maar ligt hij nog achter.']], uitleg: H.uitw(geg, '<i>s</i>', [...ber, `<i>s</i> = <i>v</i><sub>auto</sub>·Δ<i>t</i> = ${H.f(kmh(v), 3)} × ${H.f(t, 3)} = ${H.f(s, 3)} m`]) }; } },
+    { id: 'g-rit', titel: 'Gemiddelde snelheid van een treinrit met optrekken en remmen', steun: ['b-vbe'], gen(H) {
+        const v = H.kies([108, 126, 144, 160]), t1 = H.int(40, 90), t2 = H.n(4.0, 12, 2), t3 = H.int(30, 70);
+        const s1 = kmh(v) / 2 * t1, s2 = kmh(v) * t2.v * 60, s3 = kmh(v) / 2 * t3, T = t1 + t2.v * 60 + t3, vg = (s1 + s2 + s3) / T;
+        return { tekst: `Een trein trekt eenparig op en bereikt na ${t1} s zijn snelheid van ${v} km h⁻¹. Daarna rijdt hij ${t2.t} min met die snelheid en remt dan in ${t3} s eenparig af tot stilstand.<br>Bereken de gemiddelde snelheid over de hele rit in km h⁻¹.`, antw: vg, dim: 'v', sig: 2, eenheid: 'km h⁻¹',
+          valk: [[kmh(v), 'Tijdens optrekken en remmen rijdt de trein langzamer: de gemiddelde snelheid is kleiner dan de topsnelheid.'], [kmh(v) * (2 / 3), 'Bereken per stuk de afstand en deel de totale afstand door de totale tijd.']],
+          uitleg: H.uitw([`<i>v</i> = ${v} km h⁻¹ = ${H.f(kmh(v), 3)} m s⁻¹`, `optrekken ${t1} s, constant ${t2.t} min = ${H.f(t2.v * 60, 3)} s, remmen ${t3} s`], '<i>v</i><sub>gem</sub>', [`Optrekken: <i>s</i>₁ = ½ × ${H.f(kmh(v), 3)} × ${t1} = ${H.f(s1, 3)} m`, `Constant: <i>s</i>₂ = ${H.f(kmh(v), 3)} × ${H.f(t2.v * 60, 3)} = ${H.f(s2, 3)} m`, `Remmen: <i>s</i>₃ = ½ × ${H.f(kmh(v), 3)} × ${t3} = ${H.f(s3, 3)} m`, `<i>v</i><sub>gem</sub> = ${H.f(s1 + s2 + s3, 4)} / ${H.f(T, 4)} = ${H.f(vg, 3)} m s⁻¹ = ${H.f(vg * 3.6, 3)} km h⁻¹`]) }; } },
+    /* /VWO-EXTRA */
   ]}
   ]
 };
