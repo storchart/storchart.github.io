@@ -83,7 +83,7 @@ window.OEFENSETS['v5h9-2'] = {
           uitleg: H.uitw([`<i>F</i><sub>1</sub> = ${F1.t} mN bij ${H.f(r1, 2)} cm`, `<i>r</i><sub>2</sub> = ${H.f(r2, 2)} cm`], '<i>F</i><sub>2</sub>', [`De afstand wordt ${k > 1 ? k + '× zo klein' : (1 / k) + '× zo groot'}`, `<i>F</i> ∝ 1/<i>r</i>² → <i>F</i><sub>2</sub> = ${F1.t} × (${H.f(r1, 2)}/${H.f(r2, 2)})² = ${H.f(F2, 3)} mN`]) }; } },
     { id: 'b-atoom', titel: 'Proton en elektron', gen(H) {
         const r = H.n(3.0, 9.0, 2); const ex = H.kies([-11, -10]); const R = r.v * 10 ** ex, F = FC * E0 * E0 / (R * R), sig = 2;
-        return { tekst: `In een atoom bevindt een elektron zich gemiddeld op ${r.t}·10${ex === -11 ? '⁻¹¹' : '⁻¹⁰'} m van een proton. ${CONST}, <i>e</i> = 1,602·10⁻¹⁹ C<br>Bereken de elektrische kracht waarmee het proton het elektron aantrekt.`, antw: F, dim: 'F', sig, eenheid: 'N',
+        return { tekst: `In een atoom bevindt een elektron zich gemiddeld op ${r.t}·10${ex === -11 ? '⁻¹¹' : '⁻¹⁰'} m van een proton. ${CONST}, <i>e</i> = 1,602·10⁻¹⁹ C<br>Bereken de elektrische kracht waarmee het proton het elektron aantrekt.`, antw: F, dim: 'F', sig, eenheid: 'N', teken: 'beide',
           uitleg: H.uitw([`<i>q</i> = <i>Q</i> = <i>e</i> = 1,602·10⁻¹⁹ C`, `<i>r</i> = ${H.f(R, 2)} m`], '<i>F</i><sub>el</sub>', [`<i>F</i> = 8,99·10⁹ × (1,602·10⁻¹⁹)² / (${H.f(R, 2)})² = ${H.f(F, 3)} N`]) }; } }
   ]},
 

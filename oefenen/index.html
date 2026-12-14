@@ -494,8 +494,8 @@ function rondSig(x,s){if(x===0||!isFinite(x))return x;const e=Math.floor(Math.lo
 function fmt(x,s){
   if(x===0)return '0';
   let r=rondSig(x,s);let e=Math.floor(Math.log10(Math.abs(r)));
-  if(e>=5||e<=-3){const m=r/10**e;return m.toFixed(Math.max(0,s-1)).replace('.',',')+'·10'+String(e).split('').map(c=>SUP[c]).join('')}
-  const dec=s-1-e;return (dec>0?r.toFixed(dec):String(Math.round(r))).replace('.',',');
+  if(e>=5||e<=-3){const m=r/10**e;return m.toFixed(Math.max(0,s-1)).replace('.',',').replace(/^-/,'−')+'·10'+String(e).split('').map(c=>SUP[c]).join('')}
+  const dec=s-1-e;return (dec>0?r.toFixed(dec):String(Math.round(r))).replace('.',',').replace(/^-/,'−');
 }
 /* eenheden: d = dimensie, f = factor naar SI */
 const EH={
@@ -877,7 +877,7 @@ function weekBalk(){
   return `<div class="week">${r.map(x=>`<div class="${x.nu?'nu':''}" title="${x.m} minuten actief"><b>${x.m||''}</b><i style="height:${Math.round(x.m/max*80)}px"></i>${x.nu?'vandaag':x.d.toLocaleDateString('nl-NL',{weekday:'short'})}</div>`).join('')}</div>`;
 }
 const setNaamVan=key=>{const [k,sid]=key.split('|');const st=OEFENSETS[k]&&OEFENSETS[k].sets&&OEFENSETS[k].sets.find(x=>x.id===sid);return st?`${parNaam(k)} · ${st.naam}`:key};
-const VALKTIP={macht:'let op het omrekenen van de eenheden (machten van 10)',f36:'let op km/h ↔ m/s (factor 3,6)',f2:'let op de ½ of de factor 2 (straal en diameter?)',f4:'let op straal of diameter, en vergeet het kwadraat niet',pi:'let op π in de formule',tijd:'let op seconden, minuten en uren',kelvin:'reken °C om naar kelvin (+273)',eenheid:'kies een eenheid die bij de grootheid past',sig:'let op het aantal significante cijfers',eigen:'lees de uitleg bij de fout nog eens goed'};
+const VALKTIP={macht:'let op het omrekenen van de eenheden (machten van 10)',f36:'let op km/h ↔ m/s (factor 3,6)',f2:'let op de ½ of de factor 2 (straal en diameter?)',f4:'let op straal of diameter, en vergeet het kwadraat niet',pi:'let op π in de formule',tijd:'let op seconden, minuten en uren',kelvin:'reken °C om naar kelvin (+273)',eenheid:'kies een eenheid die bij de grootheid past',sig:'let op het aantal significante cijfers',teken:'let op het teken (positief of negatief)',eigen:'lees de uitleg bij de fout nog eens goed'};
 function focusPunten(x){
   const uit=[];
   Object.entries(x.sets||{}).filter(([,v])=>v.f>=2&&v.f/(v.g+v.f)>=0.35).sort((a,b)=>b[1].f-a[1].f).slice(0,2).forEach(([key,v])=>{
@@ -1151,12 +1151,14 @@ function antwoordReken(){
   if(dimVan(eh)!==q.dim){reden=`<b>${esc(eh)}</b> is geen eenheid van de gevraagde grootheid.`;q.valk='eenheid'}
   else{
     const x=inv.w*fEh(eh)/fEh(q.eh); // naar de eenheid van het modelantwoord
-    const mg=q.marge||REGELS.MARGE;const ok=Math.abs(x-ref)<=mg*Math.abs(ref)||Math.abs(x-rondSig(ref,q.sig))<=mg*Math.abs(ref);
-    if(!ok){const v=valkuil(x,ref,q,fEh(q.eh));q.valk=v?v[0]:'waarde';reden='De waarde klopt niet.'+(v?' '+v[1]:'')}
+    const mg=q.marge||REGELS.MARGE,past=y=>Math.abs(y-ref)<=mg*Math.abs(ref)||Math.abs(y-rondSig(ref,q.sig))<=mg*Math.abs(ref);
+    const ok=past(x)||(q.teken==='beide'&&past(-x));   // teken:'beide' = positief en negatief goed (sjabloon)
+    if(!ok&&ref!==0&&past(-x)){q.valk='teken';reden=`De getalwaarde klopt, maar het teken niet: het antwoord is ${ref<0?'negatief':'positief'}.${q.tekenUitleg?' '+q.tekenUitleg:''}`}
+    else if(!ok){const v=valkuil(x,ref,q,fEh(q.eh));q.valk=v?v[0]:'waarde';reden='De waarde klopt niet.'+(v?' '+v[1]:'')}
     else if(REGELS.SIG_STRENG&&(q.sig<inv.sig.min||q.sig>inv.sig.max)&&(q.valk='sig'))reden=`De waarde klopt, maar je gaf ${inv.sig.min===inv.sig.max?inv.sig.min:inv.sig.min+'–'+inv.sig.max} significante cijfers in plaats van ${q.sig}.${q.sigUitleg?' '+q.sigUitleg:''}`;
   }
   const antwLijn=`${fmt(ref,q.sig)}${q.eh?' '+q.eh:''}`;q.goedTekst=antwLijn;
-  laatsteAntw=`${esc($('inAntw').value)}${eh&&eh!=='-'?' '+esc(eh):''}`;
+  laatsteAntw=`${esc($('inAntw').value)}${eh&&eh!=='-'?' '+esc(eh):''}`;q.invoer={getal:$('inAntw').value.slice(0,60),eh:eh||''};
   const uitleg=(q.uitleg||'').replace('{{ANTW}}',`<b>${antwLijn}</b> (${q.sig} significante cijfers)`);
   na(!reden,(reden?`<p>${reden}</p><p>Het goede antwoord is <b>${antwLijn}</b>.</p>`:'')+uitleg,null,true);
 }
@@ -1214,12 +1216,28 @@ function na(goed,html,kop,reken){
 function meldVraag(){
   const q=M.q,k=PK||q.par,tekst=(()=>{const d=document.createElement('div');d.innerHTML=(q.soort==='reken'?q.tekst:q.it.v)||'';return d.textContent.trim().slice(0,700)})();
   const st=d=>{const e=document.createElement('div');e.innerHTML=d||'';return e.textContent.trim().slice(0,200)};
+  const som=somDetails(q,q.soort==='reken'?q.tekst:q.it.v,document.querySelector('#fbBox .fb'));
   melding('⚠️','Klopt deze vraag niet?','Je docent krijgt deze vraag te zien, met jouw antwoord. Wat klopt er volgens jou niet? (mag leeg blijven)<textarea id="mlOpm" maxlength="400" placeholder="bijv. het goede antwoord staat er niet tussen"></textarea>',
     [['Versturen',async()=>{const opm=($('mlOpm')||{}).value||'';
-      const m={k:k||'',set:q.st?q.st.id:'',id:q.it.id,tekst,antw:st(laatsteAntw),goed:st(q.goedTekst),opm:opm.trim().slice(0,400),t:Date.now()};
+      const m=JSON.parse(JSON.stringify(Object.assign({k:k||'',set:q.st?q.st.id:'',id:q.it.id,tekst,antw:st(laatsteAntw),goed:st(q.goedTekst),opm:opm.trim().slice(0,400),t:Date.now()},som)));
       try{if(!db)throw new Error('offline');await fb.set(fb.ref(db,'oefenen/voortgang/'+CODE+'/meldingen/'+Date.now()),m);toast('✓ Bedankt! Je docent kijkt ernaar.');if($('btnMeld')){$('btnMeld').disabled=true;$('btnMeld').textContent='✓ Gemeld'}}
       catch(e){console.warn(e);toast('Melden lukte niet. Probeer het later opnieuw.','var(--red)')}}],['Annuleren',null,'ghost']]);
   setTimeout(()=>$('mlOpm')&&$('mlOpm').focus(),50);
+}
+/* De hele som bij een melding (sinds 14 dec 2026), zodat de docent precies ziet wat de leerling zag:
+   vraag (HTML met de gegenereerde getallen), figuur, opties, het modelantwoord in SI, de invoer van de leerling en de uitwerking. */
+function somDetails(q,ruw,fbEl){
+  const tx=h=>{const e=document.createElement('div');e.innerHTML=h||'';return e.textContent.trim()};
+  const d={soort:q.soort,html:String(ruw||'').slice(0,8000)};
+  if(q.it.titel)d.titel=tx(q.it.titel).slice(0,200);
+  if(q.it.bron)d.bron=q.it.bron;
+  if(q.fig&&q.fig.length<80000)d.fig=q.fig;
+  if(q.soort==='mc')d.opties=q.v.map(o=>tx(o.t).slice(0,300));
+  if(q.soort==='twee'){d.opties=q.v1.map(o=>tx(o.t).slice(0,300));d.opties2=q.v2.map(o=>tx(o.t).slice(0,300))}
+  if(q.soort==='reken')d.reken={antwSI:q.antw,eh:q.eh||'',dim:q.dim||'',sig:q.sig??null,marge:q.marge||REGELS.MARGE,teken:q.teken||'',invoer:q.invoer||null};
+  if(fbEl)d.uitw=fbEl.innerHTML.slice(0,15000);
+  if(M&&M.opwarm)d.ctx='herhaling';
+  return d;
 }
 function verwerkEvents(ev){
   if(ev.includes('pauze'))return toonPauze();

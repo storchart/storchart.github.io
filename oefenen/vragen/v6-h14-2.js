@@ -49,7 +49,7 @@ window.OEFENSETS['v6h14-2'] = {
     templates: [
     { id: 'b-v', titel: 'Radiale snelheid uit de verschuiving', gen(H) {
         const L = H.kies(LIJNEN), di = H.int(20, 300) * H.kies([1, -1]), dl = di / 100, lm = L.l + dl, v = Math.abs(dl) / L.l * C, sig = Math.abs(di) >= 100 ? 3 : 2;
-        return { tekst: `Een absorptielijn van ${L.el} heeft bij een stilstaande bron een golflengte van ${k(L.l, 2)} nm. In het spectrum van een ster meet je deze lijn bij ${k(lm, 2)} nm. ${CT}<br>Bereken de radiale snelheid van de ster.`, antw: v, dim: 'v', sig, eenheid: 'km s⁻¹',
+        return { tekst: `Een absorptielijn van ${L.el} heeft bij een stilstaande bron een golflengte van ${k(L.l, 2)} nm. In het spectrum van een ster meet je deze lijn bij ${k(lm, 2)} nm. ${CT}<br>Bereken de radiale snelheid van de ster.`, antw: v, dim: 'v', sig, eenheid: 'km s⁻¹', teken: 'beide',
           uitleg: H.uitw([`λ = ${k(L.l, 2)} nm`, `λ<sub>gemeten</sub> = ${k(lm, 2)} nm`], '<i>v</i>', [`Δλ = ${k(lm, 2)} − ${k(L.l, 2)} = ${k(dl, 2)} nm (${dl > 0 ? 'roodverschuiving: van ons af' : 'blauwverschuiving: naar ons toe'})`, `<i>v</i> = (Δλ/λ)·<i>c</i> = ${k(Math.abs(dl), 2)} / ${k(L.l, 2)} × 3,00·10⁸ = ${H.f(v, 3)} m s⁻¹`]) }; } },
     { id: 'b-dl', titel: 'Verschuiving uit de snelheid', gen(H) {
         const L = H.kies(LIJNEN), v = H.n(10, 500, 2), dl = v.v * 1e3 / C * L.l, sig = 2;
@@ -57,7 +57,7 @@ window.OEFENSETS['v6h14-2'] = {
           uitleg: H.uitw([`<i>v</i> = ${v.t} km s⁻¹ = ${H.f(v.v * 1e3, 2)} m s⁻¹`, `λ = ${k(L.l, 2)} nm`], 'Δλ', ['<i>v</i> = (Δλ/λ)·<i>c</i> → Δλ = <i>v</i>λ/<i>c</i>', `Δλ = ${H.f(v.v * 1e3, 2)} × ${k(L.l, 2)} / 3,00·10⁸ = ${H.f(dl, 3)} nm`]) }; } },
     { id: 'b-v2', titel: 'Dopplerformule met Δλ in pm', gen(H) {
         const L = H.kies(LIJNEN), dl = H.n(2.0, 90, 2), v = dl.v * 1e-12 / (L.l * 1e-9) * C, sig = 2;
-        return { tekst: `De lijn van ${L.el} (${k(L.l, 2)} nm) is in het spectrum van een ster ${dl.t} pm naar het blauw verschoven. ${CT}<br>Bereken de radiale snelheid van de ster.`, antw: v, dim: 'v', sig, eenheid: H.kies(['m s⁻¹', 'km s⁻¹']),
+        return { tekst: `De lijn van ${L.el} (${k(L.l, 2)} nm) is in het spectrum van een ster ${dl.t} pm naar het blauw verschoven. ${CT}<br>Bereken de radiale snelheid van de ster.`, antw: v, dim: 'v', sig, eenheid: H.kies(['m s⁻¹', 'km s⁻¹']), teken: 'beide',
           uitleg: H.uitw([`Δλ = ${dl.t} pm = ${H.f(dl.v * 1e-12, 2)} m`, `λ = ${H.f(L.l * 1e-9, 5)} m`], '<i>v</i>', [`<i>v</i> = (Δλ/λ)·<i>c</i> = ${H.f(dl.v * 1e-12, 2)} / ${H.f(L.l * 1e-9, 5)} × 3,00·10⁸ = ${H.f(v, 3)} m s⁻¹ (naar ons toe)`]) }; } },
     { id: 'b-pyth', titel: 'Snelheid uit radiale en transversale snelheid', gen(H) {
         const vr = H.n(10, 90, 2), vt = H.n(10, 90, 2), v = Math.hypot(vr.v, vt.v), sig = 2;
@@ -126,7 +126,7 @@ window.OEFENSETS['v6h14-2'] = {
     { id: 'g-waterstof', titel: 'Waterstoflijn herkennen (voorbeeld 2)', steun: ['b-v'], gen(H) {
         const l0 = H.kies(BALMER), v = H.n(300, 3000, 2).v * H.kies([1, -1]), lm = Number((l0 * (1 + v * 1e3 / C)).toFixed(1)), dl = lm - l0, vv = Math.abs(dl) / l0 * C, sig = Math.abs(dl) >= 1 ? 3 : 2;
         if (Math.abs(dl) < 0.3) return this.gen(H);
-        return { tekst: `In het spectrum van een ster meet je een waterstoflijn bij ${k(lm, 1)} nm. Bij een stilstaande bron zendt waterstof (zichtbaar) uit bij 410,17 nm, 434,05 nm, 486,13 nm en 656,28 nm. ${CT}<br>Bereken de radiale snelheid van de ster.`, antw: vv, dim: 'v', sig, eenheid: 'km s⁻¹',
+        return { tekst: `In het spectrum van een ster meet je een waterstoflijn bij ${k(lm, 1)} nm. Bij een stilstaande bron zendt waterstof (zichtbaar) uit bij 410,17 nm, 434,05 nm, 486,13 nm en 656,28 nm. ${CT}<br>Bereken de radiale snelheid van de ster.`, antw: vv, dim: 'v', sig, eenheid: 'km s⁻¹', teken: 'beide',
           uitleg: H.uitw([`λ<sub>gemeten</sub> = ${k(lm, 1)} nm`], '<i>v</i>', [`De dichtstbijzijnde waterstoflijn is ${k(l0, 2)} nm`, `Δλ = ${k(lm, 1)} − ${k(l0, 2)} = ${k(dl, 2)} nm (${dl > 0 ? 'van ons af' : 'naar ons toe'})`, `<i>v</i> = ${k(Math.abs(dl), 2)} / ${k(l0, 2)} × 3,00·10⁸ = ${H.f(vv, 3)} m s⁻¹`]) }; } },
     { id: 'g-rotatie', titel: 'Omlooptijd van een ster om zijn as', steun: ['b-v2'], gen(H) {
         const zon = H.kies([true, false]), l0 = H.kies([589.19, 656.28, 589.00]), dl = H.n(zon ? 3.5 : 20, zon ? 4.8 : 90, 2), fR = zon ? 1 : H.n(1.2, 4.0, 2).v, R = fR * RZON;
@@ -142,7 +142,7 @@ window.OEFENSETS['v6h14-2'] = {
         const l0 = H.kies([589.428, 656.280, 486.133]), vr = H.n(10, 80, 2).v * H.kies([1, -1]), vrand = H.n(20, 90, 2).v;
         const mid = l0 * (1 + vr * 1e3 / C), w = l0 * vrand * 1e3 / C, a = Number((mid - w).toFixed(3)), b = Number((mid + w).toFixed(3)), m2 = (a + b) / 2, d = m2 - l0, v = Math.abs(d) / l0 * C, sig = 2;
         if (Math.abs(d) < 0.008) return this.gen(H);
-        return { tekst: `Door rotatie loopt een absorptielijn van een ster van ${k(a, 3)} nm tot ${k(b, 3)} nm. In rust heeft deze lijn een golflengte van ${k(l0, 3)} nm. ${CT}<br>Bereken de radiale snelheid van de ster als geheel.`, antw: v, dim: 'v', sig, eenheid: 'km s⁻¹', marge: 0.03,
+        return { tekst: `Door rotatie loopt een absorptielijn van een ster van ${k(a, 3)} nm tot ${k(b, 3)} nm. In rust heeft deze lijn een golflengte van ${k(l0, 3)} nm. ${CT}<br>Bereken de radiale snelheid van de ster als geheel.`, antw: v, dim: 'v', sig, eenheid: 'km s⁻¹', marge: 0.03, teken: 'beide',
           uitleg: H.uitw([`λ van ${k(a, 3)} tot ${k(b, 3)} nm`, `λ<sub>rust</sub> = ${k(l0, 3)} nm`], '<i>v</i>', [`Midden van de lijn: (${k(a, 3)} + ${k(b, 3)})/2 = ${k(m2, 4)} nm`, `Δλ = ${k(m2, 4)} − ${k(l0, 3)} = ${k(d, 4)} nm (${d > 0 ? 'van ons af' : 'naar ons toe'})`, `<i>v</i> = ${k(Math.abs(d), 4)} / ${k(l0, 3)} × 3,00·10⁸ = ${H.f(v, 3)} m s⁻¹`]) }; } },
     { id: 'g-dubbel', titel: 'Dubbelster: massa van de sterren', steun: ['b-v'], gen(H) {
         const v = H.n(40, 150, 2), T = H.n(5.0, 40, 2), Ts = T.v * 86400, r = v.v * 1e3 * Ts / (2 * Math.PI), m = 4 * (v.v * 1e3) ** 2 * r / G, sig = 2;

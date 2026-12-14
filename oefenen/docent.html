@@ -60,6 +60,10 @@
   .meldk{border:1px solid #d2992288;background:#d2992212;border-radius:10px;padding:10px 12px;font-size:.92rem}
   .meldk .vr{margin:4px 0;color:var(--txt)}
   .meldk .kn{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .melding .kaart.breed{max-width:920px;max-height:94vh;overflow:auto}
+  .somkader{width:100%;height:50vh;border:1px solid var(--line);border-radius:10px;background:#0d1117}
+  .somgeg{font-size:.88rem;color:var(--mut);margin:4px 0 10px}.somgeg b{color:var(--txt)}
+  .somtekst{width:100%;height:120px;font-family:ui-monospace,Menlo,monospace;font-size:.78rem;margin-top:8px}
   .planchk{columns:2;font-size:.92rem;max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px}
   .planchk label{display:block;break-inside:avoid;margin:2px 0}.planchk b{display:block;margin-top:6px;color:var(--mut);font-size:.8rem}
   .pl-pad{font-size:.88rem;color:var(--mut);margin:-4px 0 10px}.pl-pad a{color:var(--blu);cursor:pointer}
@@ -235,7 +239,7 @@ const dagKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+S
 function geleden(ts){if(!ts)return '–';const d=Math.floor((new Date().setHours(0,0,0,0)-new Date(ts).setHours(0,0,0,0))/864e5);
   const tijd=new Date(ts).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
   return d<=0?'vandaag '+tijd:d===1?'gisteren':d<7?d+' dagen geleden':new Date(ts).toLocaleDateString('nl-NL',{day:'numeric',month:'short'})}
-function melding(html){$('mlInhoud').innerHTML=html;$('ml').classList.add('aan')}
+function melding(html,breed){$('mlInhoud').innerHTML=html;$('mlInhoud').classList.toggle('breed',!!breed);$('ml').classList.add('aan')}
 function sluit(){$('ml').classList.remove('aan')}
 
 /* ── Firebase ── */
@@ -610,7 +614,7 @@ $('btnPlanKlas').onclick=()=>planDialoog(null);
 
 /* ── meldingen van leerlingen en uitgezette vragen ── */
 function meldingenBlok(){
-  const L=[];rijen().forEach(r=>Object.entries((r.S&&r.S.meldingen)||{}).forEach(([id,m])=>{if(m&&!m.afg)L.push({c:r.c,id,m,naam:r.naam})}));
+  const L=[];rijen().forEach(r=>Object.entries((r.S&&r.S.meldingen)||{}).forEach(([id,m])=>{if(m&&!m.afg){L.push({c:r.c,id,m,naam:r.naam});MELDMAP[r.c+'|'+id]={m,naam:r.naam,c:r.c,id}}}));
   L.sort((a,b)=>b.m.t-a.m.t);
   let h='';
   if(L.length)h+=`<p style="margin:0"><b>⚠️ Meldingen van leerlingen (${L.length})</b></p><div class="meldlijst">${L.slice(0,12).map(x=>{const m=x.m,uit=UITD[m.k]&&UITD[m.k][m.id];
@@ -618,7 +622,7 @@ function meldingenBlok(){
       <div class="vr">${esc(m.tekst).slice(0,260)}${(m.tekst||'').length>260?'…':''}</div>
       <div class="hint">Antwoord leerling: <b>${esc(m.antw)||'–'}</b> · volgens de site: <b>${esc(m.goed)||'–'}</b></div>
       ${m.opm?`<div style="margin-top:4px">💬 “${esc(m.opm)}”</div>`:''}
-      <div class="kn"><button class="klein" data-afg="${x.c}|${x.id}">✓ Afgehandeld</button>${uit?`<button class="ghost klein" data-aan="${esc(m.k)}|${esc(m.id)}">Weer aanzetten</button>`:`<button class="ghost klein" data-uit="${esc(m.k)}|${esc(m.id)}" style="color:var(--red)">🚫 Vraag uitzetten</button>`}</div></div>`}).join('')}</div>`;
+      <div class="kn"><button class="klein" data-som="${x.c}|${x.id}">🔍 Bekijk de som</button><button class="ghost klein" data-afg="${x.c}|${x.id}">✓ Afgehandeld</button>${uit?`<button class="ghost klein" data-aan="${esc(m.k)}|${esc(m.id)}">Weer aanzetten</button>`:`<button class="ghost klein" data-uit="${esc(m.k)}|${esc(m.id)}" style="color:var(--red)">🚫 Vraag uitzetten</button>`}</div></div>`}).join('')}</div>`;
   const U=Object.entries(UITD).flatMap(([k,m])=>Object.keys(m||{}).map(id=>({k,id})));
   if(U.length)h+=`<details style="margin:0 0 14px"><summary class="hint">🚫 Uitgezette vragen (${U.length}) – leerlingen krijgen deze niet meer</summary><ul style="font-size:.9rem">${U.map(u=>`<li>${esc(OEFENSETS[u.k]?OEFENSETS[u.k].titel:u.k)} · ${esc(itemNaam(u.k,u.id))} <button class="ghost klein" data-aan="${esc(u.k)}|${esc(u.id)}">Weer aanzetten</button></li>`).join('')}</ul></details>`;
   return h;
@@ -628,7 +632,65 @@ async function zetUit(k,id,uit){
   await set(ref(db,'oefenen/docent/'+SL+'/uit'),Object.keys(nieuw).length?nieuw:null);
   const codes=alleCodes();if(codes.length)await update(ref(db,'oefenen/voortgang'),Object.fromEntries(codes.map(c=>[c+'/uit',Object.keys(nieuw).length?nieuw:null])));
 }
+/* ── de hele gemelde som bekijken (sinds 14 dec 2026) ──
+   Nieuwe meldingen bevatten de vraag met de gegenereerde getallen, figuur, opties, modelantwoord, invoer en uitwerking.
+   Die HTML komt van een leerlingapparaat: alleen tonen in een iframe met sandbox (geen scripts). */
+const MELDMAP={};
+const bestandVan=k=>'oefenen/vragen/'+String(k).replace(/^([a-z]+\d+)(h\d+)-/,'$1-$2-')+'.js';
+function somInfo(x){
+  const m=x.m,bron=m.bron||null,k=bron?bron.k:m.k,setId=bron?bron.set:m.set,id=bron?bron.id:m.id,D=OEFENSETS[k];
+  const setNaam=(D&&D.sets&&(D.sets.find(s=>s.id===setId)||{}).naam)||setId||'';
+  const it=vindItem(k,id);
+  return {k,setId,setNaam,id,titel:m.titel||(it?strip(it.titel||it.v).slice(0,140):''),parTitel:D?D.titel:k,bestand:D?bestandVan(k):'',it,via:bron?m.k:''};
+}
+function somHtml(x,I){
+  const m=x.m,r=m.reken;let vraag=m.html,opt=m.opties,opt2=m.opties2;
+  if(!vraag&&I.it&&I.it.v){vraag=I.it.v;if(I.it.o)opt=I.it.o.map(strip);if(I.it.o1){opt=I.it.o1.map(strip);opt2=I.it.o2.map(strip)}}   // oude melding: vaste vraag uit het vragenbestand
+  const lijst=(o,a)=>o&&o.length?`<ul>${o.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'';
+  const css=`body{background:#0d1117;color:#e6edf3;font:15px/1.5 system-ui,sans-serif;margin:14px}h4{margin:14px 0 4px;color:#8b949e;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+    .vak{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:10px 14px}svg{max-width:100%;height:auto;background:#fff;border-radius:8px}
+    table{border-collapse:collapse}td,th{border:1px solid #30363d;padding:3px 8px}.fb h3{margin:0 0 6px}details{margin:0}summary{color:#8b949e}
+    .goed{color:#3fb950}.fout{color:#f85149}ul{margin:4px 0;padding-left:20px}`;
+  return `<!DOCTYPE html><meta charset="utf-8"><style>${css}</style>
+    <h4>Vraag zoals de leerling hem zag</h4><div class="vak">${vraag||esc(m.tekst)}${m.fig?`<div style="margin-top:8px">${m.fig}</div>`:''}
+    ${opt?`<h4>${opt2?'Antwoordopties':'Opties'}</h4>${lijst(opt)}`:''}${opt2?`<h4>Redenen</h4>${lijst(opt2)}`:''}</div>
+    <h4>Antwoorden</h4><div class="vak">Leerling: <b>${esc(m.antw)||'–'}</b><br>Volgens de site: <b>${esc(m.goed)||'–'}</b>
+    ${r?`<br><span style="color:#8b949e">Modelantwoord in SI: ${esc(r.antwSI)} · eenheid ${esc(r.eh||'–')} · ${r.sig??'?'} sign. cijfers · marge ${Math.round((r.marge||0.02)*100)}%${r.teken==='beide'?' · teken vrij':''}</span>`:''}</div>
+    ${m.uitw?`<h4>Feedback en uitwerking die de leerling kreeg</h4><div class="vak">${m.uitw}</div>`:''}
+    ${m.html?'':'<p style="color:#8b949e">Oude melding: alleen de vraagtekst is bewaard. Nieuwe meldingen bevatten de hele som.</p>'}`;
+}
+function somTekst(x,I){
+  const m=x.m,r=m.reken,tx=h=>strip(String(h||'').replace(/<br\s*\/?>|<\/(p|div|li|tr|h3|h4|ul|ol|table|summary)>/gi,' | ')).replace(/(\s*\|\s*)+/g,' | ');
+  const L=[`Melding Individueel oefenen (${new Date(m.t).toLocaleString('nl-NL')})`,
+    `Paragraaf: ${strip(I.parTitel)} (sleutel ${I.k}${I.bestand?', bestand '+I.bestand:''})`,
+    `Set: ${I.setNaam} · vraag/sjabloon: ${I.id}${I.titel?' – '+I.titel:''}`];
+  if(I.via)L.push(`Gemeld vanuit: ${I.via}`);if(m.ctx)L.push(`Context: ${m.ctx}`);
+  L.push('',`Vraag: ${strip(m.html)||m.tekst||''}`);
+  if(m.opties)L.push(`Opties: ${m.opties.join(' / ')}`);if(m.opties2)L.push(`Redenen: ${m.opties2.join(' / ')}`);
+  L.push(`Verwacht antwoord (site): ${m.goed||'–'}`);
+  if(r)L.push(`Modelantwoord in SI: ${r.antwSI} (eenheid ${r.eh||'–'}, ${r.sig??'?'} sign. cijfers, marge ${r.marge})`);
+  L.push(`Antwoord leerling: ${m.antw||'–'}`);
+  if(m.opm)L.push(`Opmerking leerling: ${m.opm}`);
+  if(m.uitw)L.push('',`Feedback/uitwerking: ${tx(m.uitw)}`);
+  return L.join('\n');
+}
+function toonSom(sleutel){
+  const x=MELDMAP[sleutel];if(!x)return;const I=somInfo(x),tekst=somTekst(x,I);
+  melding(`<h2>Gemelde som</h2>
+    <div class="somgeg"><b>${esc(x.naam||fmtCode(x.c))}</b> · ${new Date(x.m.t).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}<br>
+      ${esc(strip(I.parTitel))} · ${esc(I.setNaam)} · <b>${esc(I.id)}</b>${I.titel?' – '+esc(I.titel):''}${I.via?` <span class="hint">(via ${esc(I.via)})</span>`:''}<br>
+      Bestand: <code>${esc(I.bestand||'–')}</code>${x.m.opm?`<br>💬 “${esc(x.m.opm)}”`:''}</div>
+    <iframe class="somkader" sandbox="" id="somFr"></iframe>
+    <p class="hint" style="margin:10px 0 0">Laten corrigeren? Kopieer de som (zonder naam of code van de leerling) en plak hem in een gesprek met Claude.</p>
+    <textarea class="somtekst" id="somTxt" readonly>${esc(tekst)}</textarea>
+    <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap"><button id="somKop">📋 Kopieer voor correctie</button><button class="ghost" data-afg="${x.c}|${x.id}">✓ Afgehandeld</button><button class="ghost" id="somSluit">Sluiten</button></div>`,true);
+  $('somFr').srcdoc=somHtml(x,I);
+  $('somSluit').onclick=sluit;
+  $('somKop').onclick=async()=>{try{await navigator.clipboard.writeText(tekst);$('somKop').textContent='✓ Gekopieerd'}catch(e){$('somTxt').select();document.execCommand('copy');$('somKop').textContent='✓ Gekopieerd'}};
+  $('mlInhoud').querySelector('[data-afg]').onclick=async()=>{await set(ref(db,'oefenen/voortgang/'+x.c+'/meldingen/'+x.id+'/afg'),Date.now());sluit();telMeldingen([$('selKlas').value])};
+}
 function koppelMeldingen(el){
+  el.querySelectorAll('[data-som]').forEach(b=>b.onclick=e=>{e.stopPropagation();toonSom(b.dataset.som)});
   el.querySelectorAll('[data-afg]').forEach(b=>b.onclick=async e=>{e.stopPropagation();const [c,id]=b.dataset.afg.split('|');await set(ref(db,'oefenen/voortgang/'+c+'/meldingen/'+id+'/afg'),Date.now());telMeldingen([$('selKlas').value])});
   el.querySelectorAll('[data-uit]').forEach(b=>b.onclick=async()=>{const [k,id]=b.dataset.uit.split('|');if(!confirm(`Deze vraag uitzetten voor álle leerlingen?\n\n${itemNaam(k,id)}`))return;b.disabled=true;await zetUit(k,id,true)});
   el.querySelectorAll('[data-aan]').forEach(b=>b.onclick=async()=>{const [k,id]=b.dataset.aan.split('|');b.disabled=true;await zetUit(k,id,false)});

@@ -51,8 +51,8 @@ window.OEFENSETS['v5h9-1'] = {
     { id: 'b-q', titel: 'Lading uit het aantal elektronen', gen(H) {
         const n = H.n(1.0, 9.9, 2), ex = H.int(9, 12); const N = n.v * 10 ** ex, Q = N * E0, sig = 2;
         const eh = Q < 1e-9 ? 'pC' : Q < 1e-6 ? 'nC' : 'µC';
-        return { tekst: `Een ballon heeft na het wrijven ${H.f(N, 2)} elektronen te veel.<br>Bereken de grootte van de lading van de ballon.`, antw: Q, dim: 'Q', sig, eenheid: eh,
-          uitleg: H.uitw([`<i>n</i> = ${H.f(N, 2)}`, '<i>e</i> = 1,602·10⁻¹⁹ C'], '<i>Q</i>', [`<i>Q</i> = <i>n</i>·<i>e</i> = ${H.f(N, 2)} × 1,602·10⁻¹⁹ = ${H.f(Q, 3)} C`, 'De ballon is negatief geladen.']) }; } },
+        return { tekst: `Een ballon heeft na het wrijven ${H.f(N, 2)} elektronen te veel.<br>Bereken de lading van de ballon.`, antw: -Q, dim: 'Q', sig, eenheid: eh, tekenUitleg: 'Een overschot aan elektronen geeft een negatieve lading.',
+          uitleg: H.uitw([`<i>n</i> = ${H.f(N, 2)}`, '<i>e</i> = 1,602·10⁻¹⁹ C'], '<i>Q</i>', ['Een overschot aan elektronen: de ballon is negatief geladen.', `<i>Q</i> = −<i>n</i>·<i>e</i> = −${H.f(N, 2)} × 1,602·10⁻¹⁹ = −${H.f(Q, 3)} C`]) }; } },
     { id: 'b-verdeel', titel: 'Lading verdelen over twee gelijke bollen', gen(H) {
         const p = H.kies([{ eh: 'nC', f: 1e-9 }, { eh: 'pC', f: 1e-12 }]);
         let Q1 = H.n(2.0, 9.5, 2), Q2 = H.n(-4.0, 8.0, 2); if (Math.abs(Q2.v) < 0.5 || Q1.v + Q2.v <= 0.3) return this.gen(H);
