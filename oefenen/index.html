@@ -369,6 +369,11 @@
 <script src="vragen/v5-h7-3.js"></script>
 <script src="vragen/v5-h7-4.js"></script>
 <script src="vragen/v5-h7-toets.js"></script>
+<script src="vragen/v6-h13-1.js"></script>
+<script src="vragen/v6-h13-2.js"></script>
+<script src="vragen/v6-h13-3.js"></script>
+<script src="vragen/v6-h13-4.js"></script>
+<script src="vragen/v6-h13-toets.js"></script>
 <script src="vragen/gemengd.js"></script><!-- altijd als laatste: verzamelt de vragen per hoofdstuk -->
 
 <script type="module">
@@ -540,6 +545,13 @@ const NIVEAUS=[
       {sleutel:'v5h12-4',titel:'§12.4',sub:'Effecten van bestraling en besmetting',ic:'🛡️',k:'#f778ba'},
       {sleutel:'v5h12-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit alle paragrafen door elkaar',ic:'⇄',k:'#f778ba'},
       {sleutel:'v5h12-toets',titel:'Heel hoofdstuk 12',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]},
+    {id:'v6h13',titel:'VWO 6 · Hoofdstuk 13',naam:'Gravitatie',ic:'🪐',k:'#a371f7',blokken:[
+      {sleutel:'v6h13-1',titel:'§13.1',sub:'Zonnestelsel',ic:'🌍',k:'#a371f7'},
+      {sleutel:'v6h13-2',titel:'§13.2',sub:'Gravitatiekracht',ic:'🍎',k:'#a371f7'},
+      {sleutel:'v6h13-3',titel:'§13.3',sub:'Middelpuntzoekende kracht',ic:'🛰️',k:'#a371f7'},
+      {sleutel:'v6h13-4',titel:'§13.4',sub:'Gravitatie-energie',ic:'🚀',k:'#a371f7'},
+      {sleutel:'v6h13-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit alle paragrafen door elkaar',ic:'⇄',k:'#a371f7'},
+      {sleutel:'v6h13-toets',titel:'Heel hoofdstuk 13',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]},
     {id:'v6h14',titel:'VWO 6 · Hoofdstuk 14',naam:'Astrofysica',ic:'🌟',k:'#a371f7',blokken:[
       {sleutel:'v6h14-1',titel:'§14.1',sub:'Energie van sterren',ic:'☀️',k:'#a371f7'},
       {sleutel:'v6h14-2',titel:'§14.2',sub:'Dopplereffect',ic:'🌌',k:'#a371f7'},
@@ -668,7 +680,7 @@ function melding(em,kop,tekst,knoppen){$('mlEm').textContent=em;$('mlKop').inner
 function toon(id){document.querySelectorAll('.scherm').forEach(s=>s.classList.toggle('aan',s.id===id));scrollTo(0,0);zetAchtergrond(id)}
 /* Achtergrond per hoofdstuk: hoofdstuk-id → ../afbeeldingen/oefenen-<naam>-1600.webp (en -900 voor kleine schermen) */
 // per hoofdstuk: menu = hoofdstukpagina, rest = paragrafen/sets/vragen (bestanden: ../afbeeldingen/oefenen-<naam>-1600/900.webp)
-const ACHTERGRONDEN={v5h7:{menu:'kracht',rest:'kracht'},v4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h12:{menu:'straling',rest:'straling'},v4h3:{menu:'kracht',rest:'kracht'},v4h2:{menu:'schakelingen',rest:'schakelingen'},h4h2:{menu:'h4h2-hoofdstuk',rest:'elektriciteit'},h4h9:{menu:'energietransitie',rest:'energietransitie'},v6h14:{menu:'astrofysica',rest:'astrofysica'},h4h3:{menu:'kracht',rest:'kracht'},h4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h9:{menu:'velden',rest:'velden'},h5h10:{menu:'straling',rest:'straling'},v5h10:{menu:'magnetisme',rest:'magnetisme'},v5h11:{menu:'atoomfysica',rest:'atoomfysica'},v5h8:{menu:'energie',rest:'energie'},
+const ACHTERGRONDEN={v6h13:{menu:'astrofysica',rest:'astrofysica'},v5h7:{menu:'kracht',rest:'kracht'},v4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h12:{menu:'straling',rest:'straling'},v4h3:{menu:'kracht',rest:'kracht'},v4h2:{menu:'schakelingen',rest:'schakelingen'},h4h2:{menu:'h4h2-hoofdstuk',rest:'elektriciteit'},h4h9:{menu:'energietransitie',rest:'energietransitie'},v6h14:{menu:'astrofysica',rest:'astrofysica'},h4h3:{menu:'kracht',rest:'kracht'},h4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h9:{menu:'velden',rest:'velden'},h5h10:{menu:'straling',rest:'straling'},v5h10:{menu:'magnetisme',rest:'magnetisme'},v5h11:{menu:'atoomfysica',rest:'atoomfysica'},v5h8:{menu:'energie',rest:'energie'},
   'vaardigheden-havo':{rest:'vaardigheden'},vaardigheden:{rest:'vaardigheden'}}; // ook per losse sleutel (Algemene vaardigheden hoort bij geen hoofdstuk)
 // blokken met een geschilderde illustratie op de hoofdstukpagina (../afbeeldingen/blok-<sleutel>.webp)
 const BLOKPLAATJES=['h4h2-1','h4h2-2','h4h2-3','h4h2-4','h4h2-5','h4h2-gemengd','h4h2-toets'];
