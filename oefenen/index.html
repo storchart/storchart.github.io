@@ -352,6 +352,12 @@
 <script src="vragen/v4-h4-4.js"></script>
 <script src="vragen/v4-h4-5.js"></script>
 <script src="vragen/v4-h4-toets.js"></script>
+<script src="vragen/v4-h5-1.js"></script>
+<script src="vragen/v4-h5-2.js"></script>
+<script src="vragen/v4-h5-3.js"></script>
+<script src="vragen/v4-h5-4.js"></script>
+<script src="vragen/v4-h5-5.js"></script>
+<script src="vragen/v4-h5-toets.js"></script>
 <script src="vragen/gemengd.js"></script><!-- altijd als laatste: verzamelt de vragen per hoofdstuk -->
 
 <script type="module">
@@ -464,6 +470,14 @@ const NIVEAUS=[
       {sleutel:'v4h4-5',titel:'§4.5',sub:'Staande golven',ic:'🎸',k:'#4dabf7'},
       {sleutel:'v4h4-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit alle paragrafen door elkaar',ic:'⇄',k:'#4dabf7'},
       {sleutel:'v4h4-toets',titel:'Heel hoofdstuk 4',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]},
+    {id:'v4h5',titel:'VWO 4 · Hoofdstuk 5',naam:'Radioactiviteit',ic:'☢️',k:'#d29922',blokken:[
+      {sleutel:'v4h5-1',titel:'§5.1',sub:'Het atoommodel',ic:'⚛️',k:'#d29922'},
+      {sleutel:'v4h5-2',titel:'§5.2',sub:'Radioactief verval',ic:'💥',k:'#d29922'},
+      {sleutel:'v4h5-3',titel:'§5.3',sub:'Halveringstijd',ic:'⏳',k:'#d29922'},
+      {sleutel:'v4h5-4',titel:'§5.4',sub:'Activiteit',ic:'📟',k:'#d29922'},
+      {sleutel:'v4h5-5',titel:'§5.5',sub:'Doordringend vermogen en dracht',ic:'🧱',k:'#d29922'},
+      {sleutel:'v4h5-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit alle paragrafen door elkaar',ic:'⇄',k:'#d29922'},
+      {sleutel:'v4h5-toets',titel:'Heel hoofdstuk 5',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]},
     {id:'v5h8',titel:'VWO 5 · Hoofdstuk 8',naam:'Energie',ic:'⚡',k:'#58a6ff',blokken:[
       {sleutel:'v5h8-1',titel:'§8.1',sub:'Energieomzettingen',ic:'🔄',k:'#58a6ff'},
       {sleutel:'v5h8-2',titel:'§8.2',sub:'Arbeid en energieomzetting',ic:'🏗️',k:'#58a6ff'},
@@ -553,7 +567,7 @@ const EH={
   'Ω m':{d:'rhoE',f:1},'m²':{d:'A2',f:1},'mm²':{d:'A2',f:1e-6},'mV':{d:'U',f:1e-3},
   'Ah':{d:'Q',f:3600},'mAh':{d:'Q',f:3.6},'°C':{d:'tC',f:1},'lux':{d:'lux',f:1},
   /* havo 4 H5 radioactiviteit (Act = activiteit) */
-  'Bq':{d:'Act',f:1},'kBq':{d:'Act',f:1e3},'MBq':{d:'Act',f:1e6},'GBq':{d:'Act',f:1e9},'µg':{d:'m',f:1e-9},'ng':{d:'m',f:1e-12},
+  'Bq':{d:'Act',f:1},'mBq':{d:'Act',f:1e-3},'µBq':{d:'Act',f:1e-6},'kBq':{d:'Act',f:1e3},'MBq':{d:'Act',f:1e6},'GBq':{d:'Act',f:1e9},'µg':{d:'m',f:1e-9},'ng':{d:'m',f:1e-12},
   /* havo H9 elektriciteit 2 (ed = energiedichtheid) */
   'Wh':{d:'E',f:3600},'mW':{d:'P',f:1e-3},'MJ kg⁻¹':{d:'ed',f:1e6},'kJ kg⁻¹':{d:'ed',f:1e3},'kWh kg⁻¹':{d:'ed',f:3.6e6},
   /* havo 5 H10 straling en het menselijk lichaam (Dg = dosis in Gy, Dsv = equivalente/effectieve dosis in Sv) */
@@ -625,7 +639,7 @@ function melding(em,kop,tekst,knoppen){$('mlEm').textContent=em;$('mlKop').inner
 function toon(id){document.querySelectorAll('.scherm').forEach(s=>s.classList.toggle('aan',s.id===id));scrollTo(0,0);zetAchtergrond(id)}
 /* Achtergrond per hoofdstuk: hoofdstuk-id → ../afbeeldingen/oefenen-<naam>-1600.webp (en -900 voor kleine schermen) */
 // per hoofdstuk: menu = hoofdstukpagina, rest = paragrafen/sets/vragen (bestanden: ../afbeeldingen/oefenen-<naam>-1600/900.webp)
-const ACHTERGRONDEN={v5h12:{menu:'straling',rest:'straling'},v4h3:{menu:'kracht',rest:'kracht'},v4h2:{menu:'schakelingen',rest:'schakelingen'},h4h2:{menu:'h4h2-hoofdstuk',rest:'elektriciteit'},h4h9:{menu:'energietransitie',rest:'energietransitie'},v6h14:{menu:'astrofysica',rest:'astrofysica'},h4h3:{menu:'kracht',rest:'kracht'},h4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h9:{menu:'velden',rest:'velden'},h5h10:{menu:'straling',rest:'straling'},v5h10:{menu:'magnetisme',rest:'magnetisme'},v5h11:{menu:'atoomfysica',rest:'atoomfysica'},v5h8:{menu:'energie',rest:'energie'},
+const ACHTERGRONDEN={v4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h12:{menu:'straling',rest:'straling'},v4h3:{menu:'kracht',rest:'kracht'},v4h2:{menu:'schakelingen',rest:'schakelingen'},h4h2:{menu:'h4h2-hoofdstuk',rest:'elektriciteit'},h4h9:{menu:'energietransitie',rest:'energietransitie'},v6h14:{menu:'astrofysica',rest:'astrofysica'},h4h3:{menu:'kracht',rest:'kracht'},h4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h9:{menu:'velden',rest:'velden'},h5h10:{menu:'straling',rest:'straling'},v5h10:{menu:'magnetisme',rest:'magnetisme'},v5h11:{menu:'atoomfysica',rest:'atoomfysica'},v5h8:{menu:'energie',rest:'energie'},
   'vaardigheden-havo':{rest:'vaardigheden'},vaardigheden:{rest:'vaardigheden'}}; // ook per losse sleutel (Algemene vaardigheden hoort bij geen hoofdstuk)
 // blokken met een geschilderde illustratie op de hoofdstukpagina (../afbeeldingen/blok-<sleutel>.webp)
 const BLOKPLAATJES=['h4h2-1','h4h2-2','h4h2-3','h4h2-4','h4h2-5','h4h2-gemengd','h4h2-toets'];
