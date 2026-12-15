@@ -358,6 +358,12 @@
 <script src="vragen/v4-h5-4.js"></script>
 <script src="vragen/v4-h5-5.js"></script>
 <script src="vragen/v4-h5-toets.js"></script>
+<script src="vragen/v4-h6-1.js"></script>
+<script src="vragen/v4-h6-2.js"></script>
+<script src="vragen/v4-h6-3.js"></script>
+<script src="vragen/v4-h6-4.js"></script>
+<script src="vragen/v4-h6-5.js"></script>
+<script src="vragen/v4-h6-toets.js"></script>
 <script src="vragen/gemengd.js"></script><!-- altijd als laatste: verzamelt de vragen per hoofdstuk -->
 
 <script type="module">
@@ -478,6 +484,14 @@ const NIVEAUS=[
       {sleutel:'v4h5-5',titel:'§5.5',sub:'Doordringend vermogen en dracht',ic:'🧱',k:'#d29922'},
       {sleutel:'v4h5-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit alle paragrafen door elkaar',ic:'⇄',k:'#d29922'},
       {sleutel:'v4h5-toets',titel:'Heel hoofdstuk 5',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]},
+    {id:'v4h6',titel:'VWO 4 · Hoofdstuk 6',naam:'Stoffen en materialen',ic:'🧊',k:'#58a6ff',blokken:[
+      {sleutel:'v4h6-1',titel:'§6.1',sub:'Het molecuulmodel',ic:'🧊',k:'#58a6ff'},
+      {sleutel:'v4h6-2',titel:'§6.2',sub:'Warmte',ic:'🔥',k:'#58a6ff'},
+      {sleutel:'v4h6-3',titel:'§6.3',sub:'Elektrische en warmtegeleiding',ic:'🏠',k:'#58a6ff'},
+      {sleutel:'v4h6-4',titel:'§6.4',sub:'Halfgeleiders',ic:'💡',k:'#58a6ff'},
+      {sleutel:'v4h6-5',titel:'§6.5',sub:'Functionele materialen',ic:'🧪',k:'#58a6ff'},
+      {sleutel:'v4h6-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit §6.1 t/m §6.3 door elkaar',ic:'⇄',k:'#58a6ff'},
+      {sleutel:'v4h6-toets',titel:'Heel hoofdstuk 6',sub:'Toets: gemengde vragen over §6.1 t/m §6.3',ic:'📚',k:'#e3b341'}]},
     {id:'v5h8',titel:'VWO 5 · Hoofdstuk 8',naam:'Energie',ic:'⚡',k:'#58a6ff',blokken:[
       {sleutel:'v5h8-1',titel:'§8.1',sub:'Energieomzettingen',ic:'🔄',k:'#58a6ff'},
       {sleutel:'v5h8-2',titel:'§8.2',sub:'Arbeid en energieomzetting',ic:'🏗️',k:'#58a6ff'},
@@ -578,10 +592,13 @@ const EH={
   /* vwo 5 H11 atoomfysica */
   'MW m⁻²':{d:'I',f:1e6},
   /* vwo 5 H12 medische beeldvorming */
-  'ns':{d:'t',f:1e-9}
+  'ns':{d:'t',f:1e-9},
+  /* vwo 4 H6 stoffen en materialen (cw = soortelijke warmte, Cw = warmtecapaciteit, lam = warmtegeleidingscoëfficiënt, alfa = lineaire uitzettingscoëfficiënt, Rw = warmteweerstand) */
+  'J kg⁻¹ K⁻¹':{d:'cw',f:1},'kJ kg⁻¹ K⁻¹':{d:'cw',f:1e3},'J K⁻¹':{d:'Cw',f:1},'kJ K⁻¹':{d:'Cw',f:1e3},'W m⁻¹ K⁻¹':{d:'lam',f:1},'K⁻¹':{d:'alfa',f:1},'m² K W⁻¹':{d:'Rw',f:1},
+  'cm³':{d:'V',f:1e-6},'mm³':{d:'V',f:1e-9},'g cm⁻³':{d:'rho',f:1e3}
 };
-const STANDAARD={Bm:['T','mT'],Phi:['Wb','mWb'],dPhi:['Wb s⁻¹'],Dg:['Gy','mGy'],Dsv:['Sv','mSv'],E:['J','kJ'],m:['kg','g'],L:['m','cm'],v:['m s⁻¹','km h⁻¹'],C:['N m⁻¹'],pct:['%'],F:['N'],P:['W','kW'],t:['s'],V:['m³','L'],hoek:['°'],a:['m s⁻²'],Q:['C','µC'],U:['V','kV'],Ev:['N C⁻¹','V m⁻¹'],sig:['C m⁻²'],f:['Hz'],temp:['K'],I:['W m⁻²'],H:['s⁻¹'],Ia:['A','mA'],R:['Ω','kΩ'],rhoE:['Ω m'],A2:['m²','mm²'],tC:['°C'],lux:['lux'],Act:['Bq','kBq'],ed:['MJ kg⁻¹']};
-const AFLEID=['T','Wb','Hz','Gy','Sv','J','kJ','kWh','kg','g','m','cm','m s⁻¹','km h⁻¹','N m⁻¹','N','W','kW','s','m s⁻²','%','L','V','kV','N C⁻¹','µC','nC','mN','eV','C m⁻²','K','W m⁻²','km s⁻¹','nm','jaar','A','mA','Ω','kΩ','Ω m','mm²','mAh','Bq','kBq','MJ kg⁻¹'];
+const STANDAARD={Bm:['T','mT'],Phi:['Wb','mWb'],dPhi:['Wb s⁻¹'],Dg:['Gy','mGy'],Dsv:['Sv','mSv'],E:['J','kJ'],m:['kg','g'],L:['m','cm'],v:['m s⁻¹','km h⁻¹'],C:['N m⁻¹'],pct:['%'],F:['N'],P:['W','kW'],t:['s'],V:['m³','L'],hoek:['°'],a:['m s⁻²'],Q:['C','µC'],U:['V','kV'],Ev:['N C⁻¹','V m⁻¹'],sig:['C m⁻²'],f:['Hz'],temp:['K'],I:['W m⁻²'],H:['s⁻¹'],Ia:['A','mA'],R:['Ω','kΩ'],rhoE:['Ω m'],A2:['m²','mm²'],tC:['°C'],lux:['lux'],Act:['Bq','kBq'],ed:['MJ kg⁻¹'],rho:['kg m⁻³'],cw:['J kg⁻¹ K⁻¹'],Cw:['J K⁻¹'],lam:['W m⁻¹ K⁻¹'],alfa:['K⁻¹'],Rw:['m² K W⁻¹']};
+const AFLEID=['T','Wb','Hz','Gy','Sv','J','kJ','kWh','kg','g','m','cm','m s⁻¹','km h⁻¹','N m⁻¹','N','W','kW','s','m s⁻²','%','L','V','kV','N C⁻¹','µC','nC','mN','eV','C m⁻²','K','W m⁻²','km s⁻¹','nm','jaar','A','mA','Ω','kΩ','Ω m','mm²','mAh','Bq','kBq','MJ kg⁻¹','kg m⁻³','J kg⁻¹ K⁻¹','J K⁻¹','W m⁻¹ K⁻¹'];
 function eenheidOpties(dim,goed){const andere=schud(AFLEID.filter(u=>EH[u].d!==dim)).slice(0,3);return schud([goed,...andere])}
 /* invoer lezen: 1,8 · 1.8e3 · 1,8·10^3 · 1,8*10^3 · 1,8 x 10^3 */
 function leesGetal(str){
