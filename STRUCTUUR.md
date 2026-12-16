@@ -34,6 +34,7 @@ oefenen/
   docent.html             ← docentdashboard oefenen (eigen wachtwoord; namen uit lokale namenlijst, knop 👤 Namenlijst)
   vragen/<paragraaf>.js
   vragen/gemengd.js       ← maakt per hoofdstuk automatisch 'Gemengd oefenen' (altijd als laatste laden)
+  vragen/h4-h3-combi.js   ← combi-opgaven H3 (havo + vwo) voor het submenu van Gemengd oefenen (vóór gemengd.js laden)
 helden/
   index.html              ← Ken je helden: oefenen, snelquiz met ranglijst + oorkonde, klassenduel, docentoverzicht
   helden.js               ← de lijst met helden (portret, naam, ontdekking)

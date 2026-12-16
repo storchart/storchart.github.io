@@ -384,6 +384,7 @@
 <script src="vragen/v6-h16-3.js"></script>
 <script src="vragen/v6-h16-4.js"></script>
 <script src="vragen/v6-h16-toets.js"></script>
+<script src="vragen/h4-h3-combi.js"></script><!-- combi-opgaven HAVO 4 H3 en VWO 4 H3 (16 dec 2026) -->
 <script src="vragen/gemengd.js"></script><!-- altijd als laatste: verzamelt de vragen per hoofdstuk -->
 
 <script type="module">
@@ -436,7 +437,7 @@ const NIVEAUS=[
       {sleutel:'h4h3-3',titel:'§3.3',sub:'De tweede wet van Newton',ic:'🚀',k:'#f0883e'},
       {sleutel:'h4h3-4',titel:'§3.4',sub:'De derde wet van Newton',ic:'⛸️',k:'#f0883e'},
       {sleutel:'h4h3-5',titel:'§3.5',sub:'Weerstandskrachten',ic:'🪂',k:'#f0883e'},
-      {sleutel:'h4h3-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit alle paragrafen door elkaar',ic:'⇄',k:'#f0883e'},
+      {sleutel:'h4h3-gemengd',titel:'Gemengd oefenen',sub:'Alles door elkaar, of opbouwend combineren: §3.1 + §3.2, t/m §3.3, t/m §3.4 en t/m §3.5',ic:'⇄',k:'#f0883e'},
       {sleutel:'h4h3-toets',titel:'Heel hoofdstuk 3',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]},
     {id:'h4h5',titel:'HAVO 4 · Hoofdstuk 5',naam:'Radioactiviteit',ic:'☢️',k:'#d29922',blokken:[
       {sleutel:'h4h5-1',titel:'§5.1',sub:'Het atoommodel',ic:'⚛️',k:'#d29922'},
@@ -486,7 +487,7 @@ const NIVEAUS=[
       {sleutel:'v4h3-3',titel:'§3.3',sub:'De tweede wet van Newton',ic:'🚀',k:'#f0883e'},
       {sleutel:'v4h3-4',titel:'§3.4',sub:'De derde wet van Newton',ic:'⛸️',k:'#f0883e'},
       {sleutel:'v4h3-5',titel:'§3.5',sub:'Weerstandskrachten',ic:'🪂',k:'#f0883e'},
-      {sleutel:'v4h3-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit alle paragrafen door elkaar',ic:'⇄',k:'#f0883e'},
+      {sleutel:'v4h3-gemengd',titel:'Gemengd oefenen',sub:'Alles door elkaar, of opbouwend combineren: §3.1 + §3.2, t/m §3.3, t/m §3.4 en t/m §3.5',ic:'⇄',k:'#f0883e'},
       {sleutel:'v4h3-toets',titel:'Heel hoofdstuk 3',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]},
     {id:'v4h4',titel:'VWO 4 · Hoofdstuk 4',naam:'Trillingen en golven',ic:'〰️',k:'#4dabf7',blokken:[
       {sleutel:'v4h4-1',titel:'§4.1',sub:'Trillingen',ic:'〰️',k:'#4dabf7'},
@@ -891,6 +892,7 @@ let HK=null;      // gekozen hoofdstuk (null = lijst met hoofdstukken)
 const niveau=()=>NIVEAUS.find(n=>n.id===NIV);
 function blokLabel(b){
   if(OEFENSETS[b.sleutel].type==='toets'){const T=((S.toetsen||{})[b.sleutel])||[];return T.length?`<span class="label blu">${T.length}× gemaakt · beste ${Math.max(...T.map(toetsPct))}%</span>`:`<span class="label">± ${REGELS.TOETS_PUNTEN} punten · ± ${toetsMin()} min</span>`}
+  if(isGemengd(b.sleutel)&&OEFENSETS[b.sleutel].sets.length>1){const P=parStaat(b.sleutel),sets=OEFENSETS[b.sleutel].sets,kl=sets.filter(s=>P.sets[s.id].klaar).length;return kl?`<span class="label grn">✓ ${opRij(b.sleutel)} op rij in ${kl} van de ${sets.length} onderdelen</span>`:sets.some(s=>P.sets[s.id].g+P.sets[s.id].f)?'<span class="label org">bezig</span>':'<span class="label">nog niet begonnen</span>'}
   if(isGemengd(b.sleutel)){const x=parStaat(b.sleutel).sets.gemengd;return x.klaar?`<span class="label grn">✓ ${opRij(b.sleutel)} op rij gehaald</span>`:(x.g+x.f)?`<span class="label org">bezig · beste reeks ${x.best}</span>`:'<span class="label">nog niet begonnen</span>'}
   const P=parStaat(b.sleutel),sets=OEFENSETS[b.sleutel].sets,n=sets.length,k=sets.filter(s=>P.sets[s.id].klaar).length;
   if(k===n&&sets.every(s=>P.sets[s.id].niv>=1))return '<span class="label grn">✓ alles stevig beheerst</span>';
@@ -978,7 +980,7 @@ function gaVerder(){
   const l=zoekBlok(p.k);NIV=l.niv;HK=l.hk;PK=p.k;const P=parStaat(p.k),sets=OEFENSETS[p.k].sets;
   if(teHerhalen(p.k).length&&P.opwarmDag!==vandaag())return openPar(p.k); // eerst de herhaalvragen
   let st=sets.find(x=>x.id===p.set)||sets[0];
-  if(P.sets[st.id].klaar&&!P.sets[st.id].herh){const volg=sets.find(x=>P.sets[x.id].open&&(!P.sets[x.id].klaar||P.sets[x.id].herh));if(volg)st=volg}
+  if(P.sets[st.id].klaar&&!P.sets[st.id].herh&&!isGemengd(p.k)){const volg=sets.find(x=>P.sets[x.id].open&&(!P.sets[x.id].klaar||P.sets[x.id].herh));if(volg)st=volg}
   M={set:st.id,gezien:[]};volgende();
 }
 
@@ -1068,7 +1070,7 @@ let M=null;       // huidige modus
 function openPar(k){
   if(OEFENSETS[k].type==='toets')return toetsIntro(k);
   PK=k;const P=parStaat(k);
-  if(isGemengd(k)){M={set:'gemengd',gezien:[]};return volgende()}
+  if(isGemengd(k)){if(OEFENSETS[k].sets.length>1)return toonPar();M={set:'gemengd',gezien:[]};return volgende()}   // combi-oefenen: eerst het submenu
   const due=teHerhalen(k);
   if(due.length&&P.opwarmDag!==vandaag()){
     P.opwarmDag=vandaag();bewaar();
@@ -1083,7 +1085,7 @@ function toonPar(){
   const k=PK,def=OEFENSETS[k],P=parStaat(k);$('parTitel').textContent=def.titel;$('parSub').textContent='Boek: '+def.boek;
   const g=$('sets');g.innerHTML='';
   def.sets.forEach((st,i)=>{const x=P.sets[st.id];const el=document.createElement('button');el.className='blok';el.style.setProperty('--k',['#58a6ff','#3fb950','#e3b341','#f0883e','#bc8cff','#39c5cf','#f778ba','#a5d6ff'][i%8]);el.disabled=!x.open;
-    const label=!x.open?'<span class="label">🔒 op slot</span>':x.herh?'<span class="label red">↻ herhaling nodig</span>':x.klaar?(x.niv>=1?'<span class="label grn">✓ stevig beheerst</span>':`<span class="label grn">✓ beheerst · nog één keer herhalen${x.hd&&x.hd>vandaag()?' vanaf '+datumKort(x.hd):''}</span>`):(x.g+x.f)?'<span class="label org">bezig</span>':'<span class="label blu">open</span>';
+    const label=isGemengd(k)?(x.klaar?`<span class="label grn">✓ ${opRij(k)} op rij gehaald</span>`:(x.g+x.f)?`<span class="label org">bezig · beste reeks ${x.best}</span>`:'<span class="label blu">open</span>'):!x.open?'<span class="label">🔒 op slot</span>':x.herh?'<span class="label red">↻ herhaling nodig</span>':x.klaar?(x.niv>=1?'<span class="label grn">✓ stevig beheerst</span>':`<span class="label grn">✓ beheerst · nog één keer herhalen${x.hd&&x.hd>vandaag()?' vanaf '+datumKort(x.hd):''}</span>`):(x.g+x.f)?'<span class="label org">bezig</span>':'<span class="label blu">open</span>';
     const dots=Array.from({length:opRij(k)},(_,j)=>`<i class="${j<Math.min(x.streak,opRij(k))?'v':''}"></i>`).join('');
     el.innerHTML=`<span class="ic">${st.ic}</span><b>${i+1}. ${st.naam}</b><small>${st.info}</small>${label}${planSets(k).includes(st.id)?' <span class="label org">📌 in je plan</span>':''}${x.open?`<div class="stippen" title="op rij goed">${dots}</div><small>${x.g} goed · ${x.f} fout</small>`:''}`;
     if(x.open)el.onclick=()=>{M={set:st.id,gezien:[]};volgende()};g.appendChild(el)});
@@ -1114,6 +1116,13 @@ function kiesItem(st){
       let b=bron.filter(it=>it.bron&&it.bron.set===soort&&(!vb||it.bron.k!==vb.k));if(!b.length)b=bron.filter(it=>it.bron&&it.bron.set===soort);
       if(b.length){bron=b;break}}
   }
+  // combi-oefenen (sinds 16 dec 2026): elke paragraaf van de stap evenredig. Een opgave over n paragrafen telt 1/n mee voor elk;
+  // de paragraaf die in deze ronde het minst aan bod kwam, gaat voor.
+  if(st.combi&&bron.length>1){
+    const tel={};st.combi.forEach(n=>tel[n]=0);M.gezien.forEach(id=>{const it=itemDef(st,id);if(it&&it.pars)it.pars.forEach(n=>{if(n in tel)tel[n]+=1/it.pars.length})});
+    const min=Math.min(...st.combi.map(n=>tel[n])),kand=schud(st.combi.filter(n=>tel[n]-min<1e-9));
+    for(const n of kand){const b=bron.filter(it=>it.pars&&it.pars.includes(n));if(b.length){bron=b;break}}
+  }
   const w=bron.map(it=>{const s=P.vragen[it.id];if(!s)return 3;return 1+2*s.f/(s.g+s.f)});
   let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<bron.length;i++){r-=w[i];if(r<=0)return bron[i]}return bron[bron.length-1];
 }
@@ -1141,8 +1150,8 @@ function volgende(){
     if(S.par[PK].wacht[it.id]!==undefined)banner='🔁 Deze vraag ging eerder fout – probeer het nog eens.';
   }
   M.gezien.push(it.id);M.q=maakVraag(st,it);M.q.st=st;
-  $('vrTerug').onclick=M.opwarm?()=>{const t=(M&&M.opwarmTerug)||toonPar;M=null;terugNaarStd();t()}:isGemengd(PK)?()=>{M=null;terugNaarStd();toonMenu()}:vrTerugStd;
-  $('vrTerug').textContent=M.opwarm?'← stoppen met herhalen':isGemengd(PK)?'← terug naar het hoofdstuk':'← terug naar de sets';
+  $('vrTerug').onclick=M.opwarm?()=>{const t=(M&&M.opwarmTerug)||toonPar;M=null;terugNaarStd();t()}:isGemengd(PK)&&OEFENSETS[PK].sets.length<2?()=>{M=null;terugNaarStd();toonMenu()}:vrTerugStd;
+  $('vrTerug').textContent=M.opwarm?'← stoppen met herhalen':isGemengd(PK)?(OEFENSETS[PK].sets.length<2?'← terug naar het hoofdstuk':'← terug naar Gemengd oefenen'):'← terug naar de sets';
   tekenVraag(banner);
   // eerste keer in een rekenset: aanbieden om eerst een voorbeeldsom te bekijken (optioneel)
   if(magVoorbeeld()&&!M.dwingNu){const x=S.par[PK].sets[st.id];if(!x.vbv&&x.g+x.f===0){x.vbv=1;bewaar();
@@ -1153,7 +1162,7 @@ function volgende(){
 function tekenKop(){
   if(M&&M.toets)return;
   const st=setDef(M.huidigSet),x=S.par[PK].sets[st.id],n=opRij(PK);
-  $('vrSet').innerHTML=isGemengd(PK)?`<b>${OEFENSETS[PK].titel}</b>`:`${OEFENSETS[PK].titel} · <b>${st.naam}</b>`;
+  $('vrSet').innerHTML=isGemengd(PK)&&OEFENSETS[PK].sets.length<2?`<b>${OEFENSETS[PK].titel}</b>`:`${OEFENSETS[PK].titel} · <b>${st.naam}</b>`;
   $('vrStreak').innerHTML=M.opwarm?'':`op rij: `+Array.from({length:n},(_,j)=>`<span style="color:${j<Math.min(x.streak,n)?'var(--grn)':'var(--line)'}">●</span>`).join('');
 }
 function tekenVraag(banner){
@@ -1174,7 +1183,7 @@ function tekenVraag(banner){
       ${q.dim==='-'?'<select id="inEh" hidden><option value="-" selected>-</option></select>':`<select id="inEh"><option value="">eenheid…</option>${q.opties.map(u=>`<option>${u}</option>`).join('')}</select>`}
       <button id="btnCheck">Controleer</button></div>
       <div class="hint">Komma of punt mag. Machten van 10 typ je zo: <b>3,2e5</b> of <b>3,2·10^5</b>.</div>
-      ${!M.toets&&q.st&&(q.st.id==='gevorderd'||(q.it.bron&&q.it.bron.set==='gevorderd'))&&hintDelen(q)?'<div class="acties" style="margin-top:10px"><button class="ghost" id="btnHint">💡 Hint</button></div><div id="hintBox"></div>':''}
+      ${!M.toets&&q.st&&(q.st.id==='gevorderd'||q.st.combi||(q.it.bron&&q.it.bron.set==='gevorderd'))&&hintDelen(q)?'<div class="acties" style="margin-top:10px"><button class="ghost" id="btnHint">💡 Hint</button></div><div id="hintBox"></div>':''}
       <p class="fout" id="invFout"></p><div id="fbBox"></div>`;
     $('btnCheck').onclick=antwoordReken;if($('btnHint'))$('btnHint').onclick=toonHint;$('inAntw').addEventListener('keydown',e=>{if(e.key==='Enter')antwoordReken()});$('inAntw').focus();
   }
@@ -1355,6 +1364,7 @@ function somDetails(q,ruw,fbEl){
 function verwerkEvents(ev){
   if(ev.includes('pauze'))return toonPauze();
   const sets=OEFENSETS[PK].sets,i=sets.findIndex(s=>s.id===M.q.st.id),volg=sets[i+1];
+  if(ev.includes('klaar')&&isGemengd(PK)&&M.q.st.combi)return melding('',`${opRij(PK)} op rij goed!`,`Je kunt de stof uit <b>${M.q.st.naam}</b> combineren. Knap gedaan!${volg?` Probeer nu <b>${volg.naam}</b>, of ga hier nog even door.`:' Ga zo door, of probeer de toets over het hele hoofdstuk.'}`,volg?[[`Naar ${volg.naam} →`,()=>{M={set:volg.id,gezien:[]};volgende()}],['Nog even doorgaan',volgende,'ghost']]:[['Nog even doorgaan',volgende],['Naar Gemengd oefenen',()=>{M=null;terugNaarStd();toonPar()},'ghost']]);
   if(ev.includes('klaar')&&isGemengd(PK))return melding('',`${opRij(PK)} op rij goed!`,'Je kunt de stof van het hele hoofdstuk door elkaar. Knap gedaan! Ga zo door, of probeer de toets over het hele hoofdstuk.',[['Nog even doorgaan',volgende],['Naar het hoofdstuk',()=>{M=null;terugNaarStd();toonMenu()},'ghost']]);
   if(ev.includes('klaar')){
     return melding('🎉',`${REGELS.OP_RIJ} op rij goed!`,volg?`Je beheerst <b>${sets[i].naam}</b>.${OEFENSETS[PK].alleOpen?'':` De set <b>${volg.naam}</b> is nu open.`} Ga door naar de volgende set!<br><span class="hint">Op een volgende dag krijg je hier ${REGELS.HERHAAL_PER_SET} herhaalvragen over. Heb je die goed, dan is de set <b>stevig beheerst</b>.</span>`:`Je beheerst alle sets van ${OEFENSETS[PK].titel}. Knap gedaan!<br><span class="hint">Op een volgende dag krijg je hier herhaalvragen over. Heb je die goed, dan is de stof <b>stevig beheerst</b>.</span>`,
