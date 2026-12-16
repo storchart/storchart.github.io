@@ -379,6 +379,11 @@
 <script src="vragen/v6-h15-3.js"></script>
 <script src="vragen/v6-h15-4.js"></script>
 <script src="vragen/v6-h15-toets.js"></script>
+<script src="vragen/v6-h16-1.js"></script>
+<script src="vragen/v6-h16-2.js"></script>
+<script src="vragen/v6-h16-3.js"></script>
+<script src="vragen/v6-h16-4.js"></script>
+<script src="vragen/v6-h16-toets.js"></script>
 <script src="vragen/gemengd.js"></script><!-- altijd als laatste: verzamelt de vragen per hoofdstuk -->
 
 <script type="module">
@@ -570,7 +575,14 @@ const NIVEAUS=[
       {sleutel:'v6h15-3',titel:'§15.3',sub:'Elektron: deeltje of golf?',ic:'🔬',k:'#a371f7'},
       {sleutel:'v6h15-4',titel:'§15.4',sub:'Golffunctie en waarschijnlijkheid',ic:'🎲',k:'#a371f7'},
       {sleutel:'v6h15-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit alle paragrafen door elkaar',ic:'⇄',k:'#a371f7'},
-      {sleutel:'v6h15-toets',titel:'Heel hoofdstuk 15',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]}
+      {sleutel:'v6h15-toets',titel:'Heel hoofdstuk 15',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]},
+    {id:'v6h16',titel:'VWO 6 · Hoofdstuk 16',naam:'Quantummechanische modellen',ic:'⚛️',k:'#a371f7',blokken:[
+      {sleutel:'v6h16-1',titel:'§16.1',sub:'Deeltjes in een energieput',ic:'📦',k:'#a371f7'},
+      {sleutel:'v6h16-2',titel:'§16.2',sub:'Waterstofatoom en tunnelen',ic:'🚇',k:'#a371f7'},
+      {sleutel:'v6h16-3',titel:'§16.3',sub:'Quantummechanisch atoommodel',ic:'⚛️',k:'#a371f7'},
+      {sleutel:'v6h16-4',titel:'§16.4',sub:'Bandentheorie van vaste stoffen',ic:'🔋',k:'#a371f7'},
+      {sleutel:'v6h16-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit alle paragrafen door elkaar',ic:'⇄',k:'#a371f7'},
+      {sleutel:'v6h16-toets',titel:'Heel hoofdstuk 16',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]}
   ],algemeen:[
     {sleutel:'vaardigheden',titel:'Algemene vaardigheden',sub:'Formules, eenheden, omrekenen, diagrammen, rechte lijnen, verbanden, goniometrie, significantie',ic:'🧰',k:'#bc8cff'}
   ]}
@@ -633,7 +645,9 @@ const EH={
   'J kg⁻¹ K⁻¹':{d:'cw',f:1},'kJ kg⁻¹ K⁻¹':{d:'cw',f:1e3},'J K⁻¹':{d:'Cw',f:1},'kJ K⁻¹':{d:'Cw',f:1e3},'W m⁻¹ K⁻¹':{d:'lam',f:1},'K⁻¹':{d:'alfa',f:1},'m² K W⁻¹':{d:'Rw',f:1},
   'cm³':{d:'V',f:1e-6},'mm³':{d:'V',f:1e-9},'g cm⁻³':{d:'rho',f:1e3},
   /* vwo 6 H15 golven en deeltjes (p = impuls) */
-  'kg m s⁻¹':{d:'p',f:1},'fm':{d:'L',f:1e-15},'fs':{d:'t',f:1e-15}
+  'kg m s⁻¹':{d:'p',f:1},'fm':{d:'L',f:1e-15},'fs':{d:'t',f:1e-15},
+  /* vwo 6 H16 quantummechanische modellen (tunnelstroom) */
+  'nA':{d:'Ia',f:1e-9},'pA':{d:'Ia',f:1e-12}
 };
 const STANDAARD={Bm:['T','mT'],Phi:['Wb','mWb'],dPhi:['Wb s⁻¹'],Dg:['Gy','mGy'],Dsv:['Sv','mSv'],E:['J','kJ'],m:['kg','g'],L:['m','cm'],v:['m s⁻¹','km h⁻¹'],C:['N m⁻¹'],pct:['%'],F:['N'],P:['W','kW'],t:['s'],V:['m³','L'],hoek:['°'],a:['m s⁻²'],Q:['C','µC'],U:['V','kV'],Ev:['N C⁻¹','V m⁻¹'],sig:['C m⁻²'],f:['Hz'],temp:['K'],I:['W m⁻²'],H:['s⁻¹'],Ia:['A','mA'],R:['Ω','kΩ'],rhoE:['Ω m'],A2:['m²','mm²'],tC:['°C'],lux:['lux'],Act:['Bq','kBq'],ed:['MJ kg⁻¹'],rho:['kg m⁻³'],cw:['J kg⁻¹ K⁻¹'],Cw:['J K⁻¹'],lam:['W m⁻¹ K⁻¹'],alfa:['K⁻¹'],Rw:['m² K W⁻¹'],p:['kg m s⁻¹']};
 const AFLEID=['T','Wb','Hz','Gy','Sv','J','kJ','kWh','kg','g','m','cm','m s⁻¹','km h⁻¹','N m⁻¹','N','W','kW','s','m s⁻²','%','L','V','kV','N C⁻¹','µC','nC','mN','eV','C m⁻²','K','W m⁻²','km s⁻¹','nm','jaar','A','mA','Ω','kΩ','Ω m','mm²','mAh','Bq','kBq','MJ kg⁻¹','kg m⁻³','J kg⁻¹ K⁻¹','J K⁻¹','W m⁻¹ K⁻¹','kg m s⁻¹'];
@@ -694,7 +708,7 @@ function melding(em,kop,tekst,knoppen){$('mlEm').textContent=em;$('mlKop').inner
 function toon(id){document.querySelectorAll('.scherm').forEach(s=>s.classList.toggle('aan',s.id===id));scrollTo(0,0);zetAchtergrond(id)}
 /* Achtergrond per hoofdstuk: hoofdstuk-id → ../afbeeldingen/oefenen-<naam>-1600.webp (en -900 voor kleine schermen) */
 // per hoofdstuk: menu = hoofdstukpagina, rest = paragrafen/sets/vragen (bestanden: ../afbeeldingen/oefenen-<naam>-1600/900.webp)
-const ACHTERGRONDEN={v6h15:{menu:'atoomfysica',rest:'atoomfysica'},v6h13:{menu:'astrofysica',rest:'astrofysica'},v5h7:{menu:'kracht',rest:'kracht'},v4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h12:{menu:'straling',rest:'straling'},v4h3:{menu:'kracht',rest:'kracht'},v4h2:{menu:'schakelingen',rest:'schakelingen'},h4h2:{menu:'h4h2-hoofdstuk',rest:'elektriciteit'},h4h9:{menu:'energietransitie',rest:'energietransitie'},v6h14:{menu:'astrofysica',rest:'astrofysica'},h4h3:{menu:'kracht',rest:'kracht'},h4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h9:{menu:'velden',rest:'velden'},h5h10:{menu:'straling',rest:'straling'},v5h10:{menu:'magnetisme',rest:'magnetisme'},v5h11:{menu:'atoomfysica',rest:'atoomfysica'},v5h8:{menu:'energie',rest:'energie'},
+const ACHTERGRONDEN={v6h16:{menu:'atoomfysica',rest:'atoomfysica'},v6h15:{menu:'atoomfysica',rest:'atoomfysica'},v6h13:{menu:'astrofysica',rest:'astrofysica'},v5h7:{menu:'kracht',rest:'kracht'},v4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h12:{menu:'straling',rest:'straling'},v4h3:{menu:'kracht',rest:'kracht'},v4h2:{menu:'schakelingen',rest:'schakelingen'},h4h2:{menu:'h4h2-hoofdstuk',rest:'elektriciteit'},h4h9:{menu:'energietransitie',rest:'energietransitie'},v6h14:{menu:'astrofysica',rest:'astrofysica'},h4h3:{menu:'kracht',rest:'kracht'},h4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h9:{menu:'velden',rest:'velden'},h5h10:{menu:'straling',rest:'straling'},v5h10:{menu:'magnetisme',rest:'magnetisme'},v5h11:{menu:'atoomfysica',rest:'atoomfysica'},v5h8:{menu:'energie',rest:'energie'},
   'vaardigheden-havo':{rest:'vaardigheden'},vaardigheden:{rest:'vaardigheden'}}; // ook per losse sleutel (Algemene vaardigheden hoort bij geen hoofdstuk)
 // blokken met een geschilderde illustratie op de hoofdstukpagina (../afbeeldingen/blok-<sleutel>.webp)
 const BLOKPLAATJES=['h4h2-1','h4h2-2','h4h2-3','h4h2-4','h4h2-5','h4h2-gemengd','h4h2-toets'];
