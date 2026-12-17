@@ -33,6 +33,9 @@ oefenen/
   index.html              ← leerlingkant (persoonlijke code)
   docent.html             ← docentdashboard oefenen (eigen wachtwoord; namen uit lokale namenlijst; tabbladen Overzicht/Voortgang/Plannen/Klas beheren)
   vragen/<paragraaf>.js
+  modelleren/model.js     ← modelleeromgeving (VWO 6 H17): rekent tekstmodellen door (Als/Dan/EindAls, Stop), editor, grafiek, tabel, stap voor stap; ook in vragen via MODEL.html(cfg)
+  modelleren/inhoud.js    ← VWO 6 H17: tabs Uitleg / CE-modellen / Zelf bouwen (lessen, CE-opgaven, bouwopdrachten); de tab Oefenen zijn de gewone sets
+  modelleren/ce/*.webp    ← examenpagina's en correctievoorschriften van de CE-opgaven vwo 2016–2026 met een computermodel
   vragen/gemengd.js       ← maakt per hoofdstuk automatisch 'Gemengd oefenen' (altijd als laatste laden)
   vragen/h4-h3-combi.js   ← combi-opgaven H3 (havo + vwo) voor de set Combineren in §3.2–3.5 (vóór gemengd.js laden)
   vragen/<hoofdstuk>-combi.js ← zo ook voor de andere hoofdstukken (nu v6-h14-combi.js, v5-h9-combi.js, v5-h10-combi.js, v5-h11-combi.js, v4-h2-combi.js, v4-h1-combi.js, v5-h8-combi.js, v5-h7-combi.js, v5-h12-combi.js, v4-h4-combi.js, v4-h5-combi.js, v4-h6-combi.js, v6-h13-combi.js, v6-h15-combi.js, v6-h16-combi.js, h4-h1-combi.js, h4-h2-combi.js, h4-h4-combi.js, h4-h5-combi.js, h4-h6-combi.js, h4-h9-combi.js, h5-h10-combi.js, h5-h11-combi.js); stand: oefenen/HANDLEIDING.md §3
