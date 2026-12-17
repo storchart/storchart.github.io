@@ -102,6 +102,118 @@
   #splash{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;flex-direction:column;background:#05070df2;font-size:clamp(40px,7vw,96px);font-weight:900}
   #splash.on{display:flex}
   #splash small{font-size:clamp(16px,2vw,24px);font-weight:500;color:var(--mut);margin-top:.6em}
+  /* ═════ klassenscherm escape rooms (beamer) + themafinale – 17 dec 2026 ═════ */
+  @font-face{font-family:Andika;font-weight:400;font-display:swap;src:url(../gedeeld/lettertype/andika-400.woff2) format('woff2')}
+  @font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(../gedeeld/lettertype/andika-700.woff2) format('woff2')}
+  @property --p{syntax:'<number>';inherits:true;initial-value:0}
+  #ks{position:fixed;inset:0;z-index:45;display:none;flex-direction:column;background:#05070d;color:#fff;overflow:hidden;font-family:Andika,system-ui,sans-serif}
+  #ks.on{display:flex}
+  #ksBg{position:absolute;inset:0;background-size:cover;background-position:center;transition:filter 3s}
+  #ks.spanning #ksBg{filter:brightness(.6) saturate(.8)}
+  .ksWaas{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,13,.72) 0%,rgba(5,7,13,.35) 30%,rgba(5,7,13,.45) 65%,rgba(5,7,13,.82) 100%)}
+  #ks.spanning .ksWaas{animation:hart 1.4s ease-in-out infinite}
+  @keyframes hart{0%,100%{box-shadow:inset 0 0 18vw rgba(170,20,20,.5)}50%{box-shadow:inset 0 0 10vw rgba(170,20,20,.25)}}
+  .ksKop,#ksLead,#ksLobby,#ksBaan{position:relative;z-index:1}
+  .ksKop{display:flex;align-items:flex-start;gap:24px;padding:2.2vh 3vw 0}
+  .ksTitel{font-size:clamp(22px,2.4vw,40px);color:#ffd75e;font-weight:700;text-shadow:0 2px 12px #000a;line-height:1.15}
+  .ksTitel small{display:block;font-size:.5em;color:#e6edf3d0;font-weight:400}
+  .ksKlok{margin-left:auto;font-size:clamp(36px,5vw,88px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1;text-shadow:0 2px 18px #000c;transition:color .5s}
+  #ks.spanning .ksKlok{color:#ff6b5e;animation:klop 1s ease-in-out infinite}
+  @keyframes klop{50%{transform:scale(1.07)}}
+  .ksKnoppen{display:flex;flex-direction:column;gap:6px;margin-top:30px;opacity:.35;transition:opacity .3s}
+  .ksKnoppen:hover{opacity:1}
+  .ksKnoppen button,#pod .geluidknop{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;font-weight:600;backdrop-filter:blur(6px)}
+  #ksLead{text-align:center;margin:0 auto;padding:.6vh 4vw 1.4vh;max-width:92vw}
+  #ksLead::before{content:"";position:absolute;left:50%;top:-40vh;width:64vw;height:calc(100% + 40vh);transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,240,190,0),rgba(255,240,190,.17) 70%,rgba(255,240,190,0));clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);pointer-events:none;z-index:-1}
+  #ksLead.leeg::before{opacity:.35}
+  #ksLead small{display:block;font-size:clamp(14px,1.3vw,22px);letter-spacing:.25em;text-transform:uppercase;color:#ffd75ed0}
+  #ksLeadNm{font-size:clamp(40px,6.2vw,110px);font-weight:700;color:#ffd75e;text-shadow:0 0 30px #ffd75e88,0 3px 14px #000c;line-height:1.1;overflow-wrap:anywhere}
+  #ksLeadNm.nieuw{animation:kroon 1.2s ease}
+  @keyframes kroon{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:none}}
+  #ksLeadSc{font-size:clamp(20px,2.4vw,40px);text-shadow:0 2px 10px #000c;min-height:1.2em}
+  #ksLead.leeg #ksLeadNm{color:#f3efe4;font-size:clamp(30px,4.2vw,72px);text-shadow:0 3px 14px #000c}
+  #ks.lobby #ksLead,#ks.lobby #ksBaan{display:none}
+  #ksLobby{display:none;margin:auto;text-align:center;padding-bottom:6vh}
+  #ks.lobby #ksLobby{display:block}
+  #ksLobby small{letter-spacing:.25em;text-transform:uppercase;color:#ffd75ed0;font-size:clamp(14px,1.4vw,22px)}
+  #ksCode{font-size:clamp(60px,10vw,180px);font-weight:700;letter-spacing:.08em;text-shadow:0 0 40px #ffd75e66,0 4px 20px #000c;line-height:1.1}
+  #ksLobbyTxt{font-size:clamp(18px,1.8vw,30px);margin:.4em 0 1em;text-shadow:0 2px 10px #000c}
+  #ksChips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:80vw;margin:0 auto}
+  #ksChips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);border-radius:99px;padding:6px 16px;font-size:clamp(16px,1.5vw,26px);animation:kroon .8s ease}
+  #ksBaan{flex:1;margin:1vh 4vw 3vh;min-height:0}
+  .ksT{transition:--p 1.6s cubic-bezier(.3,.8,.3,1)}
+  .ksL{line-height:1.15;min-width:0}
+  .ksN{font-weight:700;font-size:clamp(15px,1.5vw,26px);text-shadow:0 2px 8px #000d;overflow-wrap:anywhere}
+  .ksS{display:block;color:#ffd75ed0;font-size:clamp(12px,1.1vw,19px);font-variant-numeric:tabular-nums;text-shadow:0 2px 8px #000d}
+  .ksT.lead .ksN{color:#ffd75e}
+  .ksT.uit .ksS::after{content:" · ontsnapt";color:#7ee787}
+  #ksBanner{position:absolute;left:50%;top:46%;z-index:5;opacity:0;transform:translate(-50%,-50%);text-align:center;background:rgba(13,17,23,.62);backdrop-filter:blur(14px);border:1px solid #ffd75e88;border-radius:22px;padding:2.4vh 4vw;box-shadow:0 0 60px #ffd75e44;pointer-events:none;max-width:86vw}
+  #ksBanner small{display:block;font-size:clamp(16px,1.6vw,26px);letter-spacing:.2em;text-transform:uppercase;color:#ffd75ed0}
+  #ksBanner b{font-size:clamp(36px,5vw,88px);color:#ffd75e;overflow-wrap:anywhere}
+  #ksBanner.in{animation:ban 3.6s ease forwards}
+  @keyframes ban{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}20%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+  /* Lab Lockdown: banen naar de kluisdeur */
+  #ks[data-thema=lab-lockdown] #ksBaan{display:flex;flex-direction:column;justify-content:center;gap:clamp(6px,1.5vh,20px)}
+  #ks[data-thema=lab-lockdown] .ksT{display:grid;grid-template-columns:minmax(140px,20vw) 1fr;align-items:center;gap:2vw}
+  #ks[data-thema=lab-lockdown] .ksL{order:-1;text-align:right}
+  #ks[data-thema=lab-lockdown] .ksSpoor{position:relative;height:clamp(10px,1.4vh,16px);border-radius:99px;background:rgba(255,255,255,.13);margin-right:clamp(34px,3.4vw,60px)}
+  #ks[data-thema=lab-lockdown] .ksSpoor::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--p)*100%);border-radius:inherit;background:repeating-linear-gradient(135deg,#ffd400 0 12px,#2a2a2a 12px 24px);opacity:.8}
+  #ks[data-thema=lab-lockdown] .ksSpoor::after{content:"";position:absolute;right:calc(-1*clamp(34px,3.4vw,60px));top:50%;width:clamp(30px,3vw,52px);aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle,#4a4d52 0 20%,#8d939b 21% 28%,#5a5f66 29% 62%,#3a3d42 63%);border:3px solid #9aa0a8;box-shadow:0 0 0 2px #0006}
+  #ks[data-thema=lab-lockdown] .ksT.uit .ksSpoor::after{background:radial-gradient(circle,#fffbe6,#ffd75e 60%,#b98a1a);border-color:#ffd75e;box-shadow:0 0 30px #ffd75e}
+  #ks[data-thema=lab-lockdown] .ksM{position:absolute;top:50%;left:calc(var(--p)*100%);width:clamp(26px,2.6vw,46px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#ffd400 0 15%,#1a1a1a 16% 23%,transparent 24%),conic-gradient(from -30deg,#1a1a1a 0 60deg,#ffd400 0 120deg,#1a1a1a 0 180deg,#ffd400 0 240deg,#1a1a1a 0 300deg,#ffd400 0);border:2px solid #ffd400;box-shadow:0 0 calc(8px + var(--p)*26px) #ffd400aa}
+  #ks[data-thema=lab-lockdown] .ksT.lead .ksM{animation:gloed 1.6s ease-in-out infinite}
+  @keyframes gloed{50%{box-shadow:0 0 44px 12px #ffd400cc}}
+  /* De Vrije Val: gondels gaan de toren op */
+  #ks[data-thema=vrije-val] #ksBaan{display:flex;justify-content:center;align-items:stretch;gap:clamp(8px,1.6vw,30px)}
+  #ks[data-thema=vrije-val] .ksT{display:flex;flex-direction:column;align-items:center;flex:0 1 clamp(70px,9vw,150px);min-width:0}
+  #ks[data-thema=vrije-val] .ksSpoor{position:relative;flex:1;width:clamp(10px,.9vw,16px);border-radius:6px;background:linear-gradient(90deg,#3a2a1e,#6b4a2e,#3a2a1e);box-shadow:0 0 0 1px #0008}
+  #ks[data-thema=vrije-val] .ksSpoor::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--p)*100%);border-radius:inherit;background:repeating-linear-gradient(180deg,#ffe08a 0 5px,transparent 5px 16px);box-shadow:0 0 14px #ffb84d88}
+  #ks[data-thema=vrije-val] .ksM{position:absolute;left:50%;bottom:calc(var(--p)*(100% - 2.6vw));width:clamp(44px,4.4vw,72px);height:clamp(24px,2.4vw,38px);transform:translateX(-50%);border-radius:8px 8px 14px 14px;background:linear-gradient(180deg,#ff6b5e,#b8322a);border:2px solid #ffd75e;box-shadow:0 0 calc(6px + var(--p)*26px) #ffb84daa}
+  #ks[data-thema=vrije-val] .ksM::after{content:"";position:absolute;left:5px;right:5px;top:5px;height:4px;background:repeating-linear-gradient(90deg,#fff3b0 0 4px,transparent 4px 9px)}
+  #ks[data-thema=vrije-val] .ksT.lead .ksM{background:linear-gradient(180deg,#ffe58a,#d9a91a);animation:gloed2 1.6s ease-in-out infinite}
+  @keyframes gloed2{50%{box-shadow:0 0 40px 10px #ffd75ecc}}
+  #ks[data-thema=vrije-val] .ksL{text-align:center;margin-top:1vh;width:100%}
+  #ks[data-thema=vrije-val] .ksN{font-size:clamp(14px,1.3vw,23px)}
+  /* Black-out: lampen gaan branden */
+  #ks[data-thema=black-out] #ksBaan{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:3vh 3vw}
+  #ks[data-thema=black-out] .ksT{display:flex;flex-direction:column;align-items:center;width:clamp(90px,10vw,170px);text-align:center}
+  #ks[data-thema=black-out] .ksSpoor{position:relative;width:clamp(56px,5.5vw,100px);aspect-ratio:3/4.4;margin-bottom:.6vh}
+  #ks[data-thema=black-out] .ksM{position:absolute;left:0;right:0;top:0;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgb(255 250 225/calc(.06 + var(--p)*.94)) 0,rgb(255 196 90/calc(.04 + var(--p)*.8)) 55%,rgb(90 92 105/.4) 100%);border:2px solid rgb(255 255 255/calc(.22 + var(--p)*.5));box-shadow:0 0 calc(var(--p)*90px) calc(var(--p)*28px) rgb(255 200 90/calc(var(--p)*.72))}
+  #ks[data-thema=black-out] .ksM::before{content:"";position:absolute;left:36%;right:36%;top:40%;height:24%;border:2px solid rgb(255 170 70/calc(.3 + var(--p)*.7));border-bottom:0;border-radius:45% 45% 0 0}
+  #ks[data-thema=black-out] .ksSpoor::after{content:"";position:absolute;left:31%;right:31%;top:66%;bottom:0;border-radius:3px 3px 9px 9px;background:repeating-linear-gradient(180deg,#9aa0a8 0 4px,#5f656d 4px 8px)}
+  #ks[data-thema=black-out] .ksT.lead .ksM{border-color:#fff}
+  /* Roodverschuiving: sterren worden helderder (rood → blauwwit) */
+  #ks[data-thema=roodverschuiving] #ksBaan{position:relative}
+  #ks[data-thema=roodverschuiving] .ksT{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;width:clamp(110px,12vw,200px);transition:--p 1.6s cubic-bezier(.3,.8,.3,1),left 1s,top 1s}
+  #ks[data-thema=roodverschuiving] .ksSpoor{position:relative;width:clamp(60px,6vw,110px);aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+  #ks[data-thema=roodverschuiving] .ksSpoor::before{content:"";position:absolute;width:calc(12px + var(--p)*95%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,#ff6a4d,#bcd4ff calc(var(--p)*100%)) 0,transparent 70%);opacity:calc(.35 + var(--p)*.6)}
+  #ks[data-thema=roodverschuiving] .ksM{position:relative;width:calc(16px + var(--p)*80%);aspect-ratio:1;clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);background:radial-gradient(circle,#fff 0 20%,color-mix(in srgb,#ff6a4d,#e8efff calc(var(--p)*100%)) 46%,transparent 74%)}
+  #ks[data-thema=roodverschuiving] .ksT.lead .ksSpoor::after{content:"";position:absolute;inset:-12%;border-radius:50%;border:2px solid #ffd75e99;animation:ring 2.4s ease-out infinite}
+  @keyframes ring{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.4);opacity:0}}
+  /* themafinale (podium per escape room) */
+  #podA,#podB,#podWaas{position:absolute;inset:0;z-index:0;display:none;background-size:cover;background-position:center}
+  #pod[data-thema] #podA,#pod[data-thema] #podB,#pod[data-thema] #podWaas{display:block}
+  #podB{opacity:0;transition:opacity 2.4s ease}
+  #pod.open #podB{opacity:1}
+  #podWaas{background:linear-gradient(180deg,rgba(5,7,13,.6),rgba(5,7,13,.12) 40%,rgba(5,7,13,.35) 70%,rgba(5,7,13,.8))}
+  #podFlits{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 45%,rgba(255,250,225,.95),rgba(255,240,200,.4) 35%,transparent 70%)}
+  #pod.open #podFlits{animation:flits 1.8s ease-out}
+  @keyframes flits{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+  #pod[data-thema]{font-family:Andika,system-ui,sans-serif}
+  #pod[data-thema] h2{color:#ffd75e;text-shadow:0 3px 16px #000c}
+  #pod[data-thema] .sub2{color:#e6edf3d0;text-shadow:0 2px 10px #000c}
+  #pod[data-thema] .medal{display:none}
+  #pod[data-thema] .nm,#pod[data-thema] .sc{text-shadow:0 2px 12px #000d}
+  #pod[data-thema] .c1 .nm,#pod[data-thema] .c1 .sc{text-shadow:0 0 24px #ffd75e88,0 2px 12px #000d}
+  #pod[data-thema] .blokje{background:linear-gradient(135deg,rgba(255,255,255,.30),rgba(255,255,255,.07));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.35);border-bottom:0;color:rgba(255,255,255,.9);text-shadow:0 2px 12px rgba(0,0,0,.4)}
+  #pod[data-thema] .blokje{background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.04));backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  #pod[data-thema] .c1 .blokje{height:30vh}#pod[data-thema] .c2 .blokje{height:21vh}#pod[data-thema] .c3 .blokje{height:15vh}#pod[data-thema] .blokje{font-size:clamp(40px,5vw,84px)}
+  #pod[data-thema] .c1 .blokje{border-color:#ffd75e;box-shadow:0 0 40px #ffd75e55,inset 0 0 30px #ffd75e33;color:#ffe9a8}
+  #pod[data-thema] .c2 .blokje{border-color:#d7dde6aa}
+  #pod[data-thema] .c3 .blokje{border-color:#e0a36baa}
+  #pod[data-thema] #rest{background:rgba(13,17,23,.5);backdrop-filter:blur(8px);border-radius:14px;margin-bottom:14px}
+  #pod .geluidknop{position:absolute;top:48px;right:16px;z-index:4}
+  #pod[data-thema] #podx{top:48px;right:120px}
 </style>
 <script src="../gedeeld/firebase-config.js"></script>
 <script src="../gedeeld/onderdelen.js"></script>
@@ -136,6 +248,7 @@
     <button class="huge" id="erStart" hidden>▶ Start escape room</button>
     <button class="red" id="erStop" hidden>■ Nu beëindigen</button>
     <button id="erPod" hidden>🏆 Toon podium</button>
+    <button class="ghost" id="erScherm" hidden title="Volledig scherm voor de beamer: koploper en race in het thema van de escape room">Klassenscherm</button>
   </div>
   <p id="erNote" hidden></p>
 </div>
@@ -207,12 +320,28 @@
 
 <div id="splash"><div>⏰ De tijd is om!</div><small>Eindscores worden opgehaald…</small></div>
 <div id="pod">
+  <div id="podA"></div><div id="podB"></div><div id="podWaas"></div><div id="podFlits"></div>
   <canvas id="confetti"></canvas>
+  <button class="ghost klein geluidknop">Geluid uit</button>
   <button class="ghost" id="podx">✕ Terug naar tabel</button>
-  <h2>🏆 De winnaars</h2>
+  <h2 id="podTitel">🏆 De winnaars</h2>
   <p class="sub2" id="podsub"></p>
   <div id="stage"></div>
   <div id="rest"></div>
+</div>
+
+<!-- klassenscherm escape rooms (beamer) -->
+<div id="ks">
+  <div id="ksBg"></div><div class="ksWaas"></div>
+  <div class="ksKop">
+    <div class="ksTitel"><span id="ksRoom"></span><small id="ksSub"></small></div>
+    <div class="ksKlok" id="ksKlok">–</div>
+    <div class="ksKnoppen"><button class="klein geluidknop">Geluid uit</button><button class="klein" id="ksVol">Volledig scherm</button><button class="klein" id="ksX">✕ Sluiten</button></div>
+  </div>
+  <div id="ksLobby"><small>Lescode</small><div id="ksCode"></div><p id="ksLobbyTxt"></p><div id="ksChips"></div></div>
+  <div id="ksLead"><small id="ksLeadLbl">Koploper</small><div id="ksLeadNm"></div><div id="ksLeadSc"></div></div>
+  <div id="ksBaan"></div>
+  <div id="ksBanner"></div>
 </div>
 
 <script type="module">
@@ -258,7 +387,7 @@ function follow(r,l){
   erRefs.forEach(x=>off(x));erRefs=[];
   erRoom=r;erLes=l;sess=null;teams={};prev={};podShownFor=null;ending=false;
   $('room').value=r;$('les').value=l;$('code').textContent=l;$('erPanel').classList.add('on');
-  $('pod').classList.remove('on');stopConfetti();
+  $('pod').classList.remove('on');stopConfetti();ksReset();
   try{localStorage.setItem('docent-last',JSON.stringify({room:r,les:l}))}catch(e){}
   const a=sRef(),b=ref(db,`escaperooms/${r}/${l}`);erRefs=[a,b];
   onValue(a,x=>{sess=x.val();erUi();draw()});
@@ -294,7 +423,7 @@ $('podx').onclick=()=>{$('pod').classList.remove('on');stopConfetti()};
 function erUi(){
   if(!erLes)return;
   const n=Object.keys(teams).length;
-  $('erNote').hidden=true;
+  $('erNote').hidden=true;$('erScherm').hidden=!sess;
   if(!sess){$('erState').textContent='onbekende lescode';['erStart','erStop','erPod'].forEach(i=>$(i).hidden=true);$('erTimer').textContent='–';
     $('erNote').hidden=false;$('erNote').textContent='Deze lescode is niet gevonden (of gemaakt met de oude versie van het scorebord). Maak een nieuwe lescode.';return}
   const st=sess.state,over=sessOver();
@@ -306,6 +435,7 @@ function erUi(){
   if(st==='lobby')$('erTimer').textContent=fmt(sess.duration/1000);
 }
 setInterval(()=>{
+  ksDraw();
   if(!sess)return;
   if(sess.state==='running'&&sess.startAt){
     const t=nu();
@@ -330,7 +460,7 @@ function ranked(){
 }
 function draw(){
   const list=ranked();
-  if(!list.length){$('tb').innerHTML=`<tr><td colspan="9" class="empty">${sess?'Wachten op teams… Laat de leerlingen de lescode invullen.':'Maak een nieuwe lescode of volg een bestaande.'}</td></tr>`;erUi();return}
+  if(!list.length){$('tb').innerHTML=`<tr><td colspan="9" class="empty">${sess?'Wachten op teams… Laat de leerlingen de lescode invullen.':'Maak een nieuwe lescode of volg een bestaande.'}</td></tr>`;erUi();ksDraw();return}
   const t0=nu(),over=sessOver(),eind=sess&&sess.endAt?Math.min(sess.endAt,t0):t0;
   $('tb').innerHTML=list.map((t,i)=>{
     const run=t.start?((t.end||eind)-t.start)/1000:0;
@@ -340,14 +470,16 @@ function draw(){
     return `<tr class="${i===0&&t.start?'top':''} ${fl}"><td class="rank">${i+1}</td><td>${esc(t.team)}</td><td><span class="doors">${doors}</span></td><td class="n">${t.solved||0}/${t.total||'?'}</td><td class="n">${t.hints||0}</td><td class="n">${t.wrong||0}</td><td class="n">${fmt(Math.max(0,run))}</td><td class="n pts">${t.score||0}</td><td>${tag}</td></tr>`;
   }).join('');
   list.forEach(t=>prev[t.id]=t.solved);
-  erUi();
+  erUi();ksDraw();
 }
 
 /* podium: nr 1 in het midden en het hoogst, met confetti; nr 2 en 3 in een zachtere spotlight */
 let podSoort='er';
 function podium(fresh,lijst,sub){
   podSoort=lijst?'kh':'er';if(!lijst)podShownFor=erLes;
-  const l=lijst||ranked();
+  const l=lijst||ranked(),P=$('pod'),thema=lijst?null:erRoom;
+  if(thema){P.dataset.thema=thema;$('podA').style.backgroundImage=bgLagen('sb',thema);$('podB').style.backgroundImage=bgLagen('fi',thema)}else delete P.dataset.thema;
+  $('podTitel').textContent=thema?'De winnaars':'🏆 De winnaars';
   $('podsub').textContent=sub||`${ROOMS[erRoom]?.naam||erRoom} · lescode ${erLes} · ${l.length} team${l.length===1?'':'s'}`;
   const top=[l[1],l[0],l[2]],cls=['c2','c1','c3'],medal=['🥈','🥇','🥉'],nr=[2,1,3];
   const spot=i=>{const w=['34%','44%','34%'][i],left=['8%','28%','58%'][i],a=[.22,.42,.18][i];
@@ -357,17 +489,17 @@ function podium(fresh,lijst,sub){
   $('pod').classList.add('on');
   const cols=[...document.querySelectorAll('#stage .col')];
   if(fresh){
-    cols.forEach(c=>c.classList.remove('in'));
-    setTimeout(()=>cols[2]?.classList.add('in'),400);
-    setTimeout(()=>cols[0]?.classList.add('in'),1400);
-    setTimeout(()=>{cols[1]?.classList.add('in');if(top[1])startConfetti()},2600);
-  }else cols.forEach(c=>c.classList.add('in'));
+    cols.forEach(c=>c.classList.remove('in'));P.classList.remove('open');
+    setTimeout(()=>{cols[2]?.classList.add('in');if(top[2])geluid('plek')},400);
+    setTimeout(()=>{cols[0]?.classList.add('in');if(top[0])geluid('plek');geluid('roffel')},1400);
+    setTimeout(()=>{cols[1]?.classList.add('in');P.classList.add('open');if(top[1]){startConfetti(thema&&KS_KLEUR[thema]);geluid('fanfare')}},2600);
+  }else{cols.forEach(c=>c.classList.add('in'));P.classList.add('open')}
 }
 let raf=null,parts=[];
-function startConfetti(){
+function startConfetti(kleuren){
   const c=$('confetti'),x=c.getContext('2d');
   const rs=()=>{c.width=innerWidth;c.height=innerHeight};rs();addEventListener('resize',rs);
-  const col=['#ffd75e','#ff6b6b','#4dabf7','#69db7c','#f783ac','#ffa94d','#ffffff'];
+  const col=kleuren||['#ffd75e','#ff6b6b','#4dabf7','#69db7c','#f783ac','#ffa94d','#ffffff'];
   const add=n=>{for(let i=0;i<n;i++)parts.push({x:c.width*(0.3+Math.random()*0.4),y:-20-Math.random()*c.height*0.5,vx:(Math.random()-.5)*4,vy:2+Math.random()*3,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.3,w:6+Math.random()*8,h:8+Math.random()*10,c:col[Math.floor(Math.random()*col.length)]})};
   parts=[];add(260);const t0=performance.now();
   const step=t=>{x.clearRect(0,0,c.width,c.height);if(t-t0<12000&&parts.length<500)add(4);
@@ -376,6 +508,91 @@ function startConfetti(){
   if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(step);
 }
 function stopConfetti(){if(raf)cancelAnimationFrame(raf);raf=null;parts=[];const c=$('confetti');c.getContext('2d').clearRect(0,0,c.width,c.height)}
+
+/* ═════════ KLASSENSCHERM escape rooms (beamer) – 17 dec 2026 ═════════
+   Thema per room (data-thema), koploper groot, race op score, banner bij een nieuwe koploper,
+   laatste 5 min spanning, laatste 3 min bevroren (scores verborgen tot de finale). Alleen teamnamen. */
+const KS_KLEUR={'lab-lockdown':['#ffd400','#2a2a2a','#ffffff','#ff5a4d'],'vrije-val':['#ffd75e','#ff6b6b','#4dabf7','#69db7c','#f783ac','#ffa94d'],'black-out':['#fff3c4','#ffd75e','#ffb84d','#ffffff'],'roodverschuiving':['#ffffff','#bcd4ff','#ffd75e','#ff8a6b']};
+/* eigen schilderij (sb-/fi-<room>) als het er is, anders het schilderij van de room zelf */
+const bgLagen=(soort,r)=>`url(../afbeeldingen/${soort}-${r}-1600.webp), url(../afbeeldingen/er-${r}-1600.webp)`;
+let ksOpen=false,ksLeider=null,ksKlaar=false,ksBevroren=null;const ksEl={};
+const ksMax=t=>Math.max(300,(t.total||12)*75+100);   /* 75 per opdracht + hintbonus; tijdbonus telt niet mee */
+function ksReset(){ksLeider=null;ksKlaar=false;ksBevroren=null;for(const i in ksEl){ksEl[i].remove();delete ksEl[i]}$('ksChips').innerHTML=''}
+function ksThema(){const k=$('ks');if(k.dataset.thema!==erRoom){k.dataset.thema=erRoom;$('ksBg').style.backgroundImage=bgLagen('sb',erRoom);ksReset()}$('ksRoom').textContent=ROOMS[erRoom]?.naam||erRoom}
+function ksOpenen(){if(!erLes)return;ksOpen=true;ksReset();ksThema();$('ks').classList.add('on');document.documentElement.requestFullscreen?.().catch(()=>{});ksDraw()}
+function ksSluiten(){ksOpen=false;$('ks').classList.remove('on');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+$('erScherm').onclick=ksOpenen;$('ksX').onclick=ksSluiten;
+$('ksVol').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else document.documentElement.requestFullscreen?.().catch(()=>{})};
+function ksSterPos(i,n){const cols=Math.max(1,Math.ceil(Math.sqrt(n*2.2))),rows=Math.ceil(n/cols),c=i%cols,r=Math.floor(i/cols);
+  const h=k=>{const x=Math.sin((i+1)*12.9898+k*78.233)*43758.5453;return x-Math.floor(x)-.5};
+  return [8+(c+.5)/cols*84+h(1)*50/cols,10+(r+.5)/rows*78+h(2)*40/rows]}
+function ksBanner(kop,naam){const b=$('ksBanner');b.innerHTML=`<small>${esc(kop)}</small><b>${esc(naam)}</b>`;b.classList.remove('in');void b.offsetWidth;b.classList.add('in');geluid('ding')}
+function ksDraw(){
+  if(!ksOpen||!erLes)return;
+  ksThema();
+  const k=$('ks'),t0=nu(),st=sess?.state,over=sessOver(),list=ranked(),n=list.length;
+  const loopt=st==='running'&&!over&&sess.startAt&&t0>=sess.startAt;
+  const left=sess&&sess.endAt?(sess.endAt-t0)/1000:0;
+  $('ksKlok').textContent=!sess?'–':st==='lobby'?fmt(sess.duration/1000):(st==='running'&&!over&&t0<sess.startAt)?'Start over '+Math.ceil((sess.startAt-t0)/1000):over?'0:00':fmt(Math.ceil(left));
+  k.classList.toggle('spanning',!!loopt&&left<300);
+  k.classList.toggle('lobby',!sess||st==='lobby');
+  const uitslag=over&&podShownFor===erLes;              /* na de finale mag alles weer zichtbaar */
+  const bevr=!!sess&&st!=='lobby'&&!uitslag&&(over||(loopt&&left<=180));
+  $('ksSub').textContent=`lescode ${erLes} · ${n} team${n===1?'':'s'}`;
+  if(!sess||st==='lobby'){
+    $('ksCode').textContent=erLes;
+    $('ksLobbyTxt').textContent=sess?(n?`${n} team${n===1?'':'s'} ingelogd. Log in met jullie teamnaam en deze lescode.`:'Log in met jullie teamnaam en deze lescode.'):'Deze lescode is niet gevonden.';
+    const chips=$('ksChips'),al=new Set([...chips.children].map(c=>c.dataset.id));
+    list.forEach(t=>{if(!al.has(t.id))chips.insertAdjacentHTML('beforeend',`<span data-id="${esc(t.id)}">${esc(t.team||'?')}</span>`)});
+    [...chips.children].forEach(c=>{if(!list.some(t=>t.id===c.dataset.id))c.remove()});
+  }
+  if(bevr&&!ksBevroren)ksBevroren=Object.fromEntries(list.map(t=>[t.id,t.score||0]));
+  if(!bevr)ksBevroren=null;
+  /* banen: vaste volgorde (op teamnaam), zodat niemand heen en weer springt */
+  const baan=$('ksBaan'),stabiel=[...list].sort((a,b)=>String(a.team||'').localeCompare(String(b.team||''),'nl'));
+  for(const id in ksEl)if(!list.some(t=>t.id===id)){ksEl[id].remove();delete ksEl[id]}
+  stabiel.forEach((t,i)=>{
+    let e=ksEl[t.id];
+    if(!e){e=document.createElement('div');e.className='ksT';e.innerHTML='<div class="ksSpoor"><div class="ksM"></div></div><div class="ksL"><span class="ksN"></span><span class="ksS"></span></div>';ksEl[t.id]=e}
+    if(baan.children[i]!==e)baan.insertBefore(e,baan.children[i]||null);
+    const sc=ksBevroren?(ksBevroren[t.id]??0):(t.score||0);
+    e.style.setProperty('--p',Math.min(1,sc/ksMax(t)).toFixed(3));
+    e.querySelector('.ksN').textContent=t.team||'?';
+    e.querySelector('.ksS').textContent=bevr?'? punten':`${sc} punten`;
+    e.classList.toggle('uit',!!t.end&&!bevr);
+    if(erRoom==='roodverschuiving'){const [x,y]=ksSterPos(i,stabiel.length);e.style.left=x+'%';e.style.top=y+'%'}else{e.style.left=e.style.top=''}
+  });
+  const lead=!bevr&&list[0]&&(list[0].score||0)>0?list[0]:null;
+  stabiel.forEach(t=>ksEl[t.id].classList.toggle('lead',!!lead&&t.id===lead.id));
+  const L=$('ksLead'),nm=$('ksLeadNm');
+  if(bevr){$('ksLeadLbl').textContent='Scorebord bevroren';nm.textContent='Wie wint er?';$('ksLeadSc').textContent=over?'De uitslag komt zo…':'De laatste minuten tellen. Nog even volhouden!'}
+  else if(lead){$('ksLeadLbl').textContent=uitslag?'Winnaar':'Koploper';if(nm.textContent!==(lead.team||'?')){nm.textContent=lead.team||'?';nm.classList.remove('nieuw');void nm.offsetWidth;nm.classList.add('nieuw')}$('ksLeadSc').textContent=`${lead.score||0} punten`}
+  else{$('ksLeadLbl').textContent='Koploper';nm.textContent=loopt?'Wie neemt de leiding?':'Bijna begonnen…';$('ksLeadSc').textContent=''}
+  L.classList.toggle('leeg',!lead);
+  if(lead&&lead.id!==ksLeider&&!uitslag){if(ksKlaar&&loopt)ksBanner(ksLeider?'Nieuwe koploper':'Eerste koploper',lead.team||'?');ksLeider=lead.id}
+  ksKlaar=true;
+}
+
+/* geluid: standaard uit; aanzetten met de knop (browser staat geluid pas toe na een klik) */
+let ac=null,geluidAan=false;
+document.querySelectorAll('.geluidknop').forEach(b=>b.onclick=()=>{
+  geluidAan=!geluidAan;
+  if(geluidAan&&!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+  ac?.resume?.();
+  document.querySelectorAll('.geluidknop').forEach(x=>x.textContent=geluidAan?'Geluid aan':'Geluid uit');
+  if(geluidAan)geluid('ding');
+});
+function toon(f,t,d,type='sine',vol=.18){const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(vol,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.05)}
+function roffel(d){const n=Math.floor(ac.sampleRate*d),buf=ac.createBuffer(1,n,ac.sampleRate),x=buf.getChannelData(0);
+  for(let i=0;i<n;i++){const ph=(i/ac.sampleRate*16)%1;x[i]=(Math.random()*2-1)*Math.pow(1-ph,3)*(.25+.75*i/n)}
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.frequency.value=700;g.gain.value=.9;s.buffer=buf;s.connect(f).connect(g).connect(ac.destination);s.start()}
+function geluid(soort){if(!geluidAan||!ac)return;try{
+  if(soort==='ding'){toon(880,0,.5);toon(1318.5,.12,.8)}
+  else if(soort==='plek')toon(392,0,.7,'triangle',.2);
+  else if(soort==='roffel')roffel(1.2);
+  else if(soort==='fanfare'){[523.25,659.25,783.99,1046.5].forEach((f,i)=>toon(f,i*.12,1.5,'triangle',.16));[523.25,659.25,783.99].forEach(f=>toon(f,.55,2,'sawtooth',.04))}
+}catch(e){}}
+
 try{const l=JSON.parse(localStorage.getItem('docent-last')||'null');if(l&&l.les)follow(l.room,l.les)}catch(e){}
 
 /* ═════════ OUDE LESSEN OPRUIMEN (AVG): escape rooms, Beklimming en klassenduel ouder dan een dag ═════════ */
