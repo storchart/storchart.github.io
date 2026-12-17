@@ -93,7 +93,7 @@ Hoe je iets bouwt staat in de handleidingen per onderdeel (zie onderaan). Privé
 | Alle | **Nieuwe opmaak zonder 'AI-uitstraling'** (minder emoji, eigen karakter). Museumstijl (donker, perkament, messing, schreefletter, zalen) is op 8 dec 2026 bekeken en **afgewezen**; Sjoerd zoekt zelf verder naar alternatieven. 8 dec 2026: eerste stap gezet (voorpagina-afbeelding, symbolen bij onderdelen weg). | Bezig; verdere opmaak volgt van Sjoerd. |
 | Ken je helden | Moeilijke set (bijv. eenheid als extra vraag of hint), eventueel ranglijst per maand/klas. | Nog niet besloten. |
 | Oefenen | Meer hoofdstukken toevoegen (volgens `oefenen/HANDLEIDING.md`). | Doorlopend. |
-| Oefenen | **Combineren in alle hoofdstukken** (wens Sjoerd, 16 dec 2026). | Klaar: HAVO 4 H3, VWO 4 H3, VWO 6 H14, VWO 5 H9, H10 en H11, VWO 4 H2, VWO 4 H1, VWO 5 H8, VWO 5 H7, VWO 5 H12, VWO 4 H4, VWO 4 H5, VWO 4 H6 (alleen §6.2–6.3), VWO 6 H13, VWO 6 H15, VWO 6 H16, HAVO 4 H1. Overige hoofdstukken: lijst in `oefenen/HANDLEIDING.md` §3. |
+| Oefenen | **Combineren in alle hoofdstukken** (wens Sjoerd, 16 dec 2026). | Klaar: HAVO 4 H3, VWO 4 H3, VWO 6 H14, VWO 5 H9, H10 en H11, VWO 4 H2, VWO 4 H1, VWO 5 H8, VWO 5 H7, VWO 5 H12, VWO 4 H4, VWO 4 H5, VWO 4 H6 (alleen §6.2–6.3), VWO 6 H13, VWO 6 H15, VWO 6 H16, HAVO 4 H1, HAVO 4 H2, HAVO 4 H5. Havo-combi's zijn overal lichter dan vwo (minder tussenstappen, tussenstap genoemd, constanten in de vraag, geen vwo-stof); keuze Sjoerd 17 dec 2026. Overige hoofdstukken: lijst in `oefenen/HANDLEIDING.md` §3. |
 
 ## Handleidingen per onderdeel
 
