@@ -833,7 +833,8 @@ function bewaar(){
    S.ses = lopende sessie, S.sessies = afgesloten sessies (laatste 30). Een sessie eindigt met 'Stoppen'
    of als de leerling langer dan REGELS.SESSIE_GAT minuten niets deed (dan bij inloggen: 'Vorige keer'). */
 function sesNieuw(){S.ses={start:Date.now(),t:Date.now(),a:0,g:0,f:0,herst:[],klaar:[],sets:{},snel:0,hints:0};return S.ses}
-const ses=()=>S.ses||sesNieuw();
+// Firebase bewaart geen lege lijsten/objecten: na laden uit Firebase kunnen herst/klaar/sets ontbreken (fix 17 dec 2026)
+const ses=()=>{const s=S.ses||sesNieuw();s.herst=s.herst||[];s.klaar=s.klaar||[];s.sets=s.sets||{};return s};
 function sesAfsluiten(gestopt){
   if(!S||!S.ses)return null;const x=S.ses;x.eind=x.t;x.gestopt=!!gestopt;S.ses=null;
   if(x.g+x.f>0||x.a>=60)S.sessies=(S.sessies||[]).concat(x).slice(-30);
@@ -1310,7 +1311,7 @@ function registreer(setId,qid,goed,telStreak){
   const dg=S.dagen[d]=S.dagen[d]||{g:0,f:0};dg[goed?'g':'f']++;
   P.laatsteDag=d;if(!(M&&M.opwarm))S.plek={k:PK,set:setId};
   // sessie bijhouden (voor het overzicht bij stoppen)
-  const q=M&&M.q,se=ses(),sk=PK+'|'+setId,ss=se.sets[sk]=se.sets[sk]||{g:0,f:0,valk:{}};
+  const q=M&&M.q,se=ses(),sk=PK+'|'+setId,ss=se.sets[sk]=se.sets[sk]||{g:0,f:0,valk:{}};ss.valk=ss.valk||{};
   se[goed?'g':'f']++;ss[goed?'g':'f']++;se.t=Date.now();
   if(herstel&&!se.herst.includes(qid)&&se.herst.length<60)se.herst.push(qid);
   if(q&&!goed&&q.valk)ss.valk[q.valk]=(ss.valk[q.valk]||0)+1;

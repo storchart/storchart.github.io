@@ -33,6 +33,8 @@ Bronnen voor de inhoud (OneDrive `Claude/Boeken/Documenten Polaris/`):
 
 De boek-pdf's zijn gescande pagina's: render als afbeelding (pdftoppm, ±100–110 dpi). De uitwerkingen-pdf heeft wel tekst. Een recursieve lijst van de hele Polaris-map is te groot: filter (bijv. op V6).
 
+**Let op (17 dec 2026):** Firebase bewaart geen lege lijsten en objecten (`[]`, `{}`). Gegevens die uit Firebase komen kunnen zulke velden dus missen; vul ze bij het lezen aan (zoals `ses()` doet met `herst`, `klaar` en `sets`). Zonder dat liep het nakijken vast: het antwoord werd groen, maar er kwam geen uitleg en geen knop *Volgende vraag*.
+
 Firebase-paden: `oefenen/codes/<CODE>`, `oefenen/voortgang/<CODE>`, `oefenen/docent/<sha256-sleutel>`. **Een nieuw hoofdstuk vraagt geen wijziging van de Firebase-regels.**
 
 ## 3. Didactische opzet per paragraaf (vastgesteld met Sjoerd)
