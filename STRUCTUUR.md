@@ -31,7 +31,7 @@ beklimming/
   vragen/<set>.js         ← één bestand per vragenset
 oefenen/
   index.html              ← leerlingkant (persoonlijke code)
-  docent.html             ← docentdashboard oefenen (eigen wachtwoord; namen uit lokale namenlijst, knop 👤 Namenlijst)
+  docent.html             ← docentdashboard oefenen (eigen wachtwoord; namen uit lokale namenlijst; tabbladen Overzicht/Voortgang/Plannen/Klas beheren)
   vragen/<paragraaf>.js
   vragen/gemengd.js       ← maakt per hoofdstuk automatisch 'Gemengd oefenen' (altijd als laatste laden)
   vragen/h4-h3-combi.js   ← combi-opgaven H3 (havo + vwo) voor de set Combineren in §3.2–3.5 (vóór gemengd.js laden)
@@ -64,7 +64,7 @@ verwijderen/              ← overbodige bestanden; Sjoerd gooit deze map zelf w
    - nieuw onderdeel: `{onderdeel}/{les}/spelers/{uid}` + eigen blok in `firebase-regels.json`
 6. **Openbare repository:** leerlinggegevens (namen, codes met voortgang) mogen **nooit** openbaar worden. Antwoorden van oefenmateriaal zijn geen groot probleem (geen toetsen). Privénotities in `_prive/`.
 7. **Ids niet hernoemen** (escape room-id's, set-id's, Firebase-paden): daar hangen opgeslagen data en lopende lessen aan.
-8. Nederlands in alle teksten; donkere huisstijl (`#0d1117` achtergrond, kaarten `#161b22`).
+8. Nederlands in alle teksten; donkere huisstijl (`#0d1117` achtergrond, kaarten `#161b22`). Uitzondering: `oefenen/docent.html` is licht en warm (crème `#f7f1e8`, kaarten `#fffdf9`, accent `#D98276`, Andika; keuze Sjoerd 17 dec 2026).
 
 ## Een nieuw onderdeel toevoegen
 
