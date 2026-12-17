@@ -398,6 +398,11 @@
 <script src="vragen/h5-h11-3.js"></script>
 <script src="vragen/h5-h11-4.js"></script>
 <script src="vragen/h5-h11-toets.js"></script>
+<script src="vragen/h4-h6-1.js"></script>
+<script src="vragen/h4-h6-2.js"></script>
+<script src="vragen/h4-h6-3.js"></script>
+<script src="vragen/h4-h6-4.js"></script>
+<script src="vragen/h4-h6-toets.js"></script>
 <script src="vragen/h4-h3-combi.js"></script><!-- combi-opgaven HAVO 4 H3 en VWO 4 H3: set Combineren in §3.2–3.5 (16 dec 2026) -->
 <script src="vragen/v6-h14-combi.js"></script><!-- combi-opgaven VWO 6 H14: set Combineren in §14.2–14.4 (16 dec 2026) -->
 <script src="vragen/v5-h9-combi.js"></script><!-- combi-opgaven VWO 5 H9: set Combineren in §9.2–9.4 (16 dec 2026) -->
@@ -421,6 +426,7 @@
 <script src="vragen/h4-h9-combi.js"></script><!-- Combineren HAVO 4 H9 -->
 <script src="vragen/h5-h10-combi.js"></script><!-- Combineren HAVO 5 H10 -->
 <script src="vragen/h5-h11-combi.js"></script><!-- Combineren HAVO 5 H11 -->
+<script src="vragen/h4-h6-combi.js"></script><!-- Combineren HAVO 4 H6 -->
 <script src="vragen/gemengd.js"></script><!-- altijd als laatste: verzamelt de vragen per hoofdstuk -->
 
 <script type="module">
@@ -491,6 +497,13 @@ const NIVEAUS=[
       {sleutel:'h4h5-5',titel:'§5.5',sub:'Doordringend vermogen en dracht',ic:'🧱',k:'#d29922'},
       {sleutel:'h4h5-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit alle paragrafen door elkaar',ic:'⇄',k:'#d29922'},
       {sleutel:'h4h5-toets',titel:'Heel hoofdstuk 5',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]},
+    {id:'h4h6',titel:'HAVO 4 · Hoofdstuk 6',naam:'Stoffen en materialen',ic:'🧊',k:'#58a6ff',blokken:[
+      {sleutel:'h4h6-1',titel:'§6.1',sub:'Warmte en temperatuur',ic:'🌡️',k:'#58a6ff'},
+      {sleutel:'h4h6-2',titel:'§6.2',sub:'Warmtetransport',ic:'🏠',k:'#58a6ff'},
+      {sleutel:'h4h6-3',titel:'§6.3',sub:'Gas- en vloeistofstromen',ic:'🚿',k:'#58a6ff'},
+      {sleutel:'h4h6-4',titel:'§6.4',sub:'Functionele materialen',ic:'🧪',k:'#58a6ff'},
+      {sleutel:'h4h6-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit §6.1 t/m §6.3 door elkaar',ic:'⇄',k:'#58a6ff'},
+      {sleutel:'h4h6-toets',titel:'Heel hoofdstuk 6',sub:'Toets: gemengde vragen over §6.1 t/m §6.3',ic:'📚',k:'#e3b341'}]},
     {id:'h4h9',titel:'HAVO 4 · Hoofdstuk 9',naam:'Elektriciteit 2',ic:'⚡',k:'#39c5cf',blokken:[
       {sleutel:'h4h9-1',titel:'§9.1',sub:'Elektrisch vermogen',ic:'💡',k:'#39c5cf'},
       {sleutel:'h4h9-2',titel:'§9.2',sub:'Elektriciteit in huis',ic:'🏠',k:'#39c5cf'},
@@ -699,10 +712,13 @@ const EH={
   /* vwo 6 H15 golven en deeltjes (p = impuls) */
   'kg m s⁻¹':{d:'p',f:1},'fm':{d:'L',f:1e-15},'fs':{d:'t',f:1e-15},
   /* vwo 6 H16 quantummechanische modellen (tunnelstroom) */
-  'nA':{d:'Ia',f:1e-9},'pA':{d:'Ia',f:1e-12}
+  'nA':{d:'Ia',f:1e-9},'pA':{d:'Ia',f:1e-12},
+  /* havo 4 H6 stoffen en materialen (deb = debiet, pr = druk/treksterkte) */
+  'm³ s⁻¹':{d:'deb',f:1},'L s⁻¹':{d:'deb',f:1e-3},'L min⁻¹':{d:'deb',f:1e-3/60},'L h⁻¹':{d:'deb',f:1e-3/3600},'m³ h⁻¹':{d:'deb',f:1/3600},'mL s⁻¹':{d:'deb',f:1e-6},'mL min⁻¹':{d:'deb',f:1e-6/60},
+  'cm²':{d:'A2',f:1e-4},'Pa':{d:'pr',f:1},'kPa':{d:'pr',f:1e3},'MPa':{d:'pr',f:1e6},'GPa':{d:'pr',f:1e9}
 };
-const STANDAARD={Bm:['T','mT'],Phi:['Wb','mWb'],dPhi:['Wb s⁻¹'],Dg:['Gy','mGy'],Dsv:['Sv','mSv'],E:['J','kJ'],m:['kg','g'],L:['m','cm'],v:['m s⁻¹','km h⁻¹'],C:['N m⁻¹'],pct:['%'],F:['N'],P:['W','kW'],t:['s'],V:['m³','L'],hoek:['°'],a:['m s⁻²'],Q:['C','µC'],U:['V','kV'],Ev:['N C⁻¹','V m⁻¹'],sig:['C m⁻²'],f:['Hz'],temp:['K'],I:['W m⁻²'],H:['s⁻¹'],Ia:['A','mA'],R:['Ω','kΩ'],rhoE:['Ω m'],A2:['m²','mm²'],tC:['°C'],lux:['lux'],Act:['Bq','kBq'],ed:['MJ kg⁻¹'],rho:['kg m⁻³'],cw:['J kg⁻¹ K⁻¹'],Cw:['J K⁻¹'],lam:['W m⁻¹ K⁻¹'],alfa:['K⁻¹'],Rw:['m² K W⁻¹'],p:['kg m s⁻¹']};
-const AFLEID=['T','Wb','Hz','Gy','Sv','J','kJ','kWh','kg','g','m','cm','m s⁻¹','km h⁻¹','N m⁻¹','N','W','kW','s','m s⁻²','%','L','V','kV','N C⁻¹','µC','nC','mN','eV','C m⁻²','K','W m⁻²','km s⁻¹','nm','jaar','A','mA','Ω','kΩ','Ω m','mm²','mAh','Bq','kBq','MJ kg⁻¹','kg m⁻³','J kg⁻¹ K⁻¹','J K⁻¹','W m⁻¹ K⁻¹','kg m s⁻¹'];
+const STANDAARD={Bm:['T','mT'],Phi:['Wb','mWb'],dPhi:['Wb s⁻¹'],Dg:['Gy','mGy'],Dsv:['Sv','mSv'],E:['J','kJ'],m:['kg','g'],L:['m','cm'],v:['m s⁻¹','km h⁻¹'],C:['N m⁻¹'],pct:['%'],F:['N'],P:['W','kW'],t:['s'],V:['m³','L'],hoek:['°'],a:['m s⁻²'],Q:['C','µC'],U:['V','kV'],Ev:['N C⁻¹','V m⁻¹'],sig:['C m⁻²'],f:['Hz'],temp:['K'],I:['W m⁻²'],H:['s⁻¹'],Ia:['A','mA'],R:['Ω','kΩ'],rhoE:['Ω m'],A2:['m²','mm²'],tC:['°C'],lux:['lux'],Act:['Bq','kBq'],ed:['MJ kg⁻¹'],rho:['kg m⁻³'],cw:['J kg⁻¹ K⁻¹'],Cw:['J K⁻¹'],lam:['W m⁻¹ K⁻¹'],alfa:['K⁻¹'],Rw:['m² K W⁻¹'],p:['kg m s⁻¹'],deb:['m³ s⁻¹','L s⁻¹'],pr:['Pa','MPa']};
+const AFLEID=['T','Wb','Hz','Gy','Sv','J','kJ','kWh','kg','g','m','cm','m s⁻¹','km h⁻¹','N m⁻¹','N','W','kW','s','m s⁻²','%','L','V','kV','N C⁻¹','µC','nC','mN','eV','C m⁻²','K','W m⁻²','km s⁻¹','nm','jaar','A','mA','Ω','kΩ','Ω m','mm²','mAh','Bq','kBq','MJ kg⁻¹','kg m⁻³','J kg⁻¹ K⁻¹','J K⁻¹','W m⁻¹ K⁻¹','kg m s⁻¹','m³ s⁻¹','Pa'];
 function eenheidOpties(dim,goed){const andere=schud(AFLEID.filter(u=>EH[u].d!==dim)).slice(0,3);return schud([goed,...andere])}
 /* invoer lezen: 1,8 · 1.8e3 · 1,8·10^3 · 1,8*10^3 · 1,8 x 10^3 */
 function leesGetal(str){
