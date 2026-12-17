@@ -28,7 +28,8 @@ Per escape room:
    - `live.js` zet **geplande tijd** (uit `duur`) en **paragrafen** automatisch bovenaan het introductiescherm (`#ovStart`). Niet zelf in de HTML zetten. Laad daarvoor in de `<head>` ook `<script src="../gedeeld/onderdelen.js"></script>`.
    - Noemt het verhaal in de HTML de speeltijd ("Jullie hebben 40 minuten")? Laat die gelijk lopen met `duur`.
 5. **Schilderstijl (9 dec 2026):** zet `data-room="<id>"` op de `<html>`-tag en als laatste regel in de `<head>` `<link rel="stylesheet" href="schilderij.css">`. Lever een schilderij aan als `afbeeldingen/er-<id>-1600.webp` en `-900.webp` (16:9, webp kwaliteit ~80) en zet twee regels voor dat id in `escaperooms/schilderij.css` (bovenaan, ook in het @media-blok). De stylesheet maakt de kopbalk, tabbladen, knoppen en opdrachtvakken doorschijnend; de eigen tekening (gang, achtbaan, windpark, sterrenwacht) blijft.
-6. Testen (zie onder) → Sjoerd publiceert met GitHub Desktop.
+6. **Klassenscherm (17 dec 2026):** lever twee extra schilderijen aan: `afbeeldingen/sb-<id>-1600/900.webp` (scorebord, rustig midden en bovenkant) en `afbeeldingen/fi-<id>-1600/900.webp` (finale, **zelfde beeldopbouw** als sb, want hij vloeit erin over). Zonder deze platen gebruikt het klassenscherm `er-<id>`. Thema-opmaak van de race staat in `docent/index.html` (`#ks[data-thema=<id>]`); zonder eigen blok krijgt een nieuwe room nog geen race-tekening, voeg dan een blok toe (kopie van een bestaand thema).
+7. Testen (zie onder) → Sjoerd publiceert met GitHub Desktop.
 
 ## Wat de escape room zelf moet leveren (koppeling met live.js en docentmodus.js)
 

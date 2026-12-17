@@ -41,7 +41,8 @@ helden/
   helden.js               ← de lijst met helden (portret, naam, ontdekking)
   HANDLEIDING.md          ← helden toevoegen, hoe het spel werkt
 docent/
-  index.html              ← docentendashboard escape rooms + Beklimming + klassenduel Ken je helden
+  index.html              ← docentendashboard escape rooms + Beklimming + klassenduel Ken je helden;
+                            Klassenscherm escape rooms (beamer, thema per room, platen afbeeldingen/sb-<id> en fi-<id>)
   nettest.html            ← test of Firebase werkt op het schoolnetwerk
 _sjabloon/                ← startpunt voor een nieuw onderdeel (niet online: map begint met _)
 firebase-regels.json      ← beveiligingsregels; na wijziging handmatig in Firebase-console plakken
