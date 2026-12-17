@@ -35,7 +35,7 @@ Hoe je iets bouwt staat in de handleidingen per onderdeel (zie onderaan). Privé
 - **Lesuur van 50 min:** 40 min op de klok, 4 hints (+2 min per hint), fout antwoord = 20 s blokkade. Kortere variant: 5 min intro + 30 min spelen, ca. 10 opdrachten, 3 hints van +1 min.
 - **Hoeveelheid werk (bijgesteld 2 dec):** Lab Lockdown was in de helft van de tijd klaar → vanaf nu **1,5 × zoveel werk** (ca. 16–17 opdrachten in 40 min). Lab Lockdown zelf blijft zoals hij is.
 - **BiNaS opzoeken (standaard):** gegevens die in BiNaS staan zoeken leerlingen zelf op; noem alleen de tabel. Reken daar extra tijd voor (Roodverschuiving: 10 opdrachten met opzoeken in 25 min was te krap). Let op: tabel 25A geeft atoommassa's **inclusief elektronen**.
-- **Opbouw:** kamers per paragraaf, daarna een eindopdracht die gegevens uit de kamers combineert. Opdrachten die op elkaar voortbouwen **onder elkaar** als Stap 1, 2, … (niet naast elkaar).
+- **Opbouw:** kamers per paragraaf, daarna een eindopdracht die gegevens uit de kamers combineert. Opdrachten die op elkaar voortbouwen **onder elkaar** als Stap 1, 2, … (niet naast elkaar). Roodverschuiving (Dopplerspectrograaf, Stap 1–4) is zo omgezet op 17 dec 2026.
 - **Introductiescherm** toont de geplande tijd en de Polaris-paragrafen die in de room terugkomen (6 dec 2026; gegevens in `gedeeld/onderdelen.js`).
 - Optioneel een **introductievideo** (~40 s, gemaakt met een andere AI-tool).
 - Per escape room een **docentenblad (Word)** op OneDrive, en het overzicht *Docenteninformatie escape rooms.docx* moet **altijd actueel** blijven.
@@ -87,7 +87,6 @@ Hoe je iets bouwt staat in de handleidingen per onderdeel (zie onderaan). Privé
 
 | Onderdeel | Wat | Stand |
 |---|---|---|
-| Escape rooms | Roodverschuiving: Dopplerspectrograaf-opdrachten als **Stap 1–4 onder elkaar** zetten (i.p.v. naast elkaar). | Nog niet gedaan. (Speeltijd 30 min en max. 1000 punten zijn op 6 dec 2026 doorgevoerd.) |
 | Oefenen | **Open "leg uit"-vragen met zelf nakijken:** leerling schrijft eerst zelf een uitleg, ziet dan het modelantwoord met 2–3 punten waaraan het moet voldoen, vinkt zelf aan welke hij had, daarna een vergelijkbare meerkeuzevraag als controle. Optioneel: docent leest steekproefsgewijs mee in het dashboard. (Afgevallen: nakijken door AI vanwege AVG/kosten/foute feedback; alles zelf nakijken als docent vanwege tijd.) | Voorkeur van Sjoerd; nog niet gebouwd. Eerst kiezen voor welke sets/paragrafen. |
 | Alle | AVG / beveiliging: verbeterpunten voor docentendashboard en De Beklimming. | **Geparkeerd** door Sjoerd (6 dec 2026); niet zelf oppakken. Notities in `_prive/AVG-en-beveiliging.md`. Wél gedaan op verzoek (14 dec 2026): leerlingnamen uit Firebase (namenlijst lokaal), Beklimming met bijnamen. Ook gedaan: docentaccount + knop *Oude lessen opruimen*; notitie voor de FG in `_prive/notitie-FG.md`. Nog open: langere lescodes, automatisch opruimen, FG daadwerkelijk inlichten. |
 | Alle | **Nieuwe opmaak zonder 'AI-uitstraling'** (minder emoji, eigen karakter). Museumstijl (donker, perkament, messing, schreefletter, zalen) is op 8 dec 2026 bekeken en **afgewezen**; Sjoerd zoekt zelf verder naar alternatieven. 8 dec 2026: eerste stap gezet (voorpagina-afbeelding, symbolen bij onderdelen weg). | Bezig; verdere opmaak volgt van Sjoerd. |

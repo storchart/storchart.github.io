@@ -59,7 +59,7 @@ Per escape room:
 - **Lesuur van 50 min:** 40 min op de klok, 4 hints (elk +2 min), fout antwoord = 20 s blokkade.
 - **Kortere variant:** 5 min intro + 30 min op de klok, ca. 10 opdrachten, 3 hints van +1 min, tijdbonus max. 150.
 - **Hoeveelheid werk:** ca. 16–17 opdrachten in 40 minuten (1,5 × de oorspronkelijke inschatting). Schat de tijd per opdracht ongeveer een derde korter in dan je denkt, maar reken extra tijd bij opzoeken in BiNaS.
-- **Opbouw:** kamers per paragraaf, daarna een eindopdracht die gegevens uit de kamers combineert. Opdrachten die op elkaar voortbouwen onder elkaar als Stap 1, 2, …
+- **Opbouw:** kamers per paragraaf, daarna een eindopdracht die gegevens uit de kamers combineert. Opdrachten die op elkaar voortbouwen onder elkaar als Stap 1, 2, … Techniek: geef de opdracht `wide:1,stap:n` (zie black-out.html en roodverschuiving.html).
 - **Puntentelling:** 50 per opdracht, +25 als in één keer goed, 100 − 25 per hint, 5 per minuut binnen de tijd (echte speeltijd, alleen bij ontsnappen). Vermeld het juiste maximum in escape room, docentenblad en Word-overzicht.
 - **Live score** rechtsboven naast klok en hints (inclusief aflopende tijdbonus).
 - **Na afronden:** eindscherm blijft terugkomen (tot 20 min nadat de klok op 0 had moeten staan; daarna wist `live.js` de lokale stand en staat het startscherm met lescode weer klaar voor de volgende les, `NA_AFLOOP` in `live.js`; 8 dec 2026), vaste balk met eindscore, controlecode (bij teamnaam + score), eindscore in archief op het apparaat, aangepaste opgeslagen gegevens worden gemarkeerd.
