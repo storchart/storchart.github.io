@@ -35,7 +35,7 @@ oefenen/
   vragen/<paragraaf>.js
   vragen/gemengd.js       ← maakt per hoofdstuk automatisch 'Gemengd oefenen' (altijd als laatste laden)
   vragen/h4-h3-combi.js   ← combi-opgaven H3 (havo + vwo) voor de set Combineren in §3.2–3.5 (vóór gemengd.js laden)
-  vragen/<hoofdstuk>-combi.js ← zo ook voor de andere hoofdstukken (nu v6-h14-combi.js, v5-h9-combi.js, v5-h10-combi.js, v5-h11-combi.js, v4-h2-combi.js, v4-h1-combi.js, v5-h8-combi.js, v5-h7-combi.js, v5-h12-combi.js, v4-h4-combi.js, v4-h5-combi.js, v4-h6-combi.js, v6-h13-combi.js, v6-h15-combi.js, v6-h16-combi.js, h4-h1-combi.js, h4-h2-combi.js, h4-h4-combi.js, h4-h5-combi.js, h4-h9-combi.js, h5-h10-combi.js); stand: oefenen/HANDLEIDING.md §3
+  vragen/<hoofdstuk>-combi.js ← zo ook voor de andere hoofdstukken (nu v6-h14-combi.js, v5-h9-combi.js, v5-h10-combi.js, v5-h11-combi.js, v4-h2-combi.js, v4-h1-combi.js, v5-h8-combi.js, v5-h7-combi.js, v5-h12-combi.js, v4-h4-combi.js, v4-h5-combi.js, v4-h6-combi.js, v6-h13-combi.js, v6-h15-combi.js, v6-h16-combi.js, h4-h1-combi.js, h4-h2-combi.js, h4-h4-combi.js, h4-h5-combi.js, h4-h9-combi.js, h5-h10-combi.js, h5-h11-combi.js); stand: oefenen/HANDLEIDING.md §3
 helden/
   index.html              ← Ken je helden: oefenen, snelquiz met ranglijst + oorkonde, klassenduel, docentoverzicht
   helden.js               ← de lijst met helden (portret, naam, ontdekking)

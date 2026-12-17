@@ -393,6 +393,11 @@
 <script src="vragen/v6-h16-3.js"></script>
 <script src="vragen/v6-h16-4.js"></script>
 <script src="vragen/v6-h16-toets.js"></script>
+<script src="vragen/h5-h11-1.js"></script>
+<script src="vragen/h5-h11-2.js"></script>
+<script src="vragen/h5-h11-3.js"></script>
+<script src="vragen/h5-h11-4.js"></script>
+<script src="vragen/h5-h11-toets.js"></script>
 <script src="vragen/h4-h3-combi.js"></script><!-- combi-opgaven HAVO 4 H3 en VWO 4 H3: set Combineren in §3.2–3.5 (16 dec 2026) -->
 <script src="vragen/v6-h14-combi.js"></script><!-- combi-opgaven VWO 6 H14: set Combineren in §14.2–14.4 (16 dec 2026) -->
 <script src="vragen/v5-h9-combi.js"></script><!-- combi-opgaven VWO 5 H9: set Combineren in §9.2–9.4 (16 dec 2026) -->
@@ -415,6 +420,7 @@
 <script src="vragen/h4-h4-combi.js"></script><!-- Combineren HAVO 4 H4 -->
 <script src="vragen/h4-h9-combi.js"></script><!-- Combineren HAVO 4 H9 -->
 <script src="vragen/h5-h10-combi.js"></script><!-- Combineren HAVO 5 H10 -->
+<script src="vragen/h5-h11-combi.js"></script><!-- Combineren HAVO 5 H11 -->
 <script src="vragen/gemengd.js"></script><!-- altijd als laatste: verzamelt de vragen per hoofdstuk -->
 
 <script type="module">
@@ -499,7 +505,14 @@ const NIVEAUS=[
       {sleutel:'h5h10-4',titel:'§10.4',sub:'Nucleaire geneeskunde',ic:'💉',k:'#f778ba'},
       {sleutel:'h5h10-5',titel:'§10.5',sub:'Effecten van bestraling en besmetting',ic:'🛡️',k:'#f778ba'},
       {sleutel:'h5h10-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit alle paragrafen door elkaar',ic:'⇄',k:'#f778ba'},
-      {sleutel:'h5h10-toets',titel:'Heel hoofdstuk 10',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]}
+      {sleutel:'h5h10-toets',titel:'Heel hoofdstuk 10',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]},
+    {id:'h5h11',titel:'HAVO 5 · Hoofdstuk 11',naam:'Zonnestelsel en heelal',ic:'🪐',k:'#a371f7',blokken:[
+      {sleutel:'h5h11-1',titel:'§11.1',sub:'Zonnestelsel',ic:'🌍',k:'#a371f7'},
+      {sleutel:'h5h11-2',titel:'§11.2',sub:'Waarnemen van de ruimte',ic:'🔭',k:'#a371f7'},
+      {sleutel:'h5h11-3',titel:'§11.3',sub:'Bewegen in de ruimte',ic:'🛰️',k:'#a371f7'},
+      {sleutel:'h5h11-4',titel:'§11.4',sub:'Structuur van het heelal',ic:'🌌',k:'#a371f7'},
+      {sleutel:'h5h11-gemengd',titel:'Gemengd oefenen',sub:'Theorie, Leg uit en lastige rekenvragen uit alle paragrafen door elkaar',ic:'⇄',k:'#a371f7'},
+      {sleutel:'h5h11-toets',titel:'Heel hoofdstuk 11',sub:'Toets: gemengde vragen over het hele hoofdstuk',ic:'📚',k:'#e3b341'}]}
   ],algemeen:[
     {sleutel:'vaardigheden-havo',titel:'Algemene vaardigheden',sub:'Formules, eenheden, omrekenen, diagrammen, verbanden, vectoren tekenen, significantie',ic:'🧰',k:'#bc8cff'}
   ]},
@@ -747,7 +760,7 @@ function melding(em,kop,tekst,knoppen){$('mlEm').textContent=em;$('mlKop').inner
 function toon(id){document.querySelectorAll('.scherm').forEach(s=>s.classList.toggle('aan',s.id===id));scrollTo(0,0);zetAchtergrond(id)}
 /* Achtergrond per hoofdstuk: hoofdstuk-id → ../afbeeldingen/oefenen-<naam>-1600.webp (en -900 voor kleine schermen) */
 // per hoofdstuk: menu = hoofdstukpagina, rest = paragrafen/sets/vragen (bestanden: ../afbeeldingen/oefenen-<naam>-1600/900.webp)
-const ACHTERGRONDEN={h4h1:{menu:'beweging',rest:'beweging'},v4h1:{menu:'beweging',rest:'beweging'},v6h16:{menu:'atoomfysica',rest:'atoomfysica'},v6h15:{menu:'atoomfysica',rest:'atoomfysica'},v6h13:{menu:'astrofysica',rest:'astrofysica'},v5h7:{menu:'kracht',rest:'kracht'},v4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h12:{menu:'straling',rest:'straling'},v4h3:{menu:'kracht',rest:'kracht'},v4h2:{menu:'schakelingen',rest:'schakelingen'},h4h2:{menu:'h4h2-hoofdstuk',rest:'elektriciteit'},h4h9:{menu:'energietransitie',rest:'energietransitie'},v6h14:{menu:'astrofysica',rest:'astrofysica'},h4h3:{menu:'kracht',rest:'kracht'},h4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h9:{menu:'velden',rest:'velden'},h5h10:{menu:'straling',rest:'straling'},v5h10:{menu:'magnetisme',rest:'magnetisme'},v5h11:{menu:'atoomfysica',rest:'atoomfysica'},v5h8:{menu:'energie',rest:'energie'},
+const ACHTERGRONDEN={h5h11:{menu:'astrofysica',rest:'astrofysica'},h4h1:{menu:'beweging',rest:'beweging'},v4h1:{menu:'beweging',rest:'beweging'},v6h16:{menu:'atoomfysica',rest:'atoomfysica'},v6h15:{menu:'atoomfysica',rest:'atoomfysica'},v6h13:{menu:'astrofysica',rest:'astrofysica'},v5h7:{menu:'kracht',rest:'kracht'},v4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h12:{menu:'straling',rest:'straling'},v4h3:{menu:'kracht',rest:'kracht'},v4h2:{menu:'schakelingen',rest:'schakelingen'},h4h2:{menu:'h4h2-hoofdstuk',rest:'elektriciteit'},h4h9:{menu:'energietransitie',rest:'energietransitie'},v6h14:{menu:'astrofysica',rest:'astrofysica'},h4h3:{menu:'kracht',rest:'kracht'},h4h5:{menu:'radioactiviteit',rest:'radioactiviteit'},v5h9:{menu:'velden',rest:'velden'},h5h10:{menu:'straling',rest:'straling'},v5h10:{menu:'magnetisme',rest:'magnetisme'},v5h11:{menu:'atoomfysica',rest:'atoomfysica'},v5h8:{menu:'energie',rest:'energie'},
   'vaardigheden-havo':{rest:'vaardigheden'},vaardigheden:{rest:'vaardigheden'}}; // ook per losse sleutel (Algemene vaardigheden hoort bij geen hoofdstuk)
 // blokken met een geschilderde illustratie op de hoofdstukpagina (../afbeeldingen/blok-<sleutel>.webp)
 const BLOKPLAATJES=['h4h2-1','h4h2-2','h4h2-3','h4h2-4','h4h2-5','h4h2-gemengd','h4h2-toets'];
