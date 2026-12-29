@@ -86,12 +86,14 @@
 <main id="main"></main>
 <dialog id="uitleg" aria-labelledby="utitel"><div class="ukop"><h2 id="utitel">Wiskundige uitleg</h2><button class="ghost" id="usluit" type="button">Sluiten</button></div><div id="uinhoud"></div></dialog>
 
-<!-- ?v=… ophogen bij elke wijziging in deze vier bestanden: anders gebruikt de browser tot 10 minuten een oude versie naast de nieuwe pagina -->
-<script src="formule.js?v=20261229b"></script>
-<script src="uitleg.js?v=20261229b"></script>
+<!-- ?v=… ophogen bij elke wijziging in deze zes bestanden én in deze pagina: het nummer voorkomt een mix van oud en nieuw, en hieraan ziet een bewaarde oude pagina dat er een nieuwe is (zie 'bijwerken') -->
+<script src="formule.js?v=20261229d"></script>
+<script src="uitleg.js?v=20261229d"></script>
 <!-- thema's: één bestand per thema, volgorde = volgorde op het scherm -->
-<script src="opgaven/afgeleide.js?v=20261229b"></script>
-<script src="opgaven/integraal.js?v=20261229b"></script>
+<script src="opgaven/afgeleide.js?v=20261229d"></script>
+<script src="opgaven/integraal.js?v=20261229d"></script>
+<script src="opgaven/logaritme.js?v=20261229d"></script>
+<script src="opgaven/differentiaalvergelijking.js?v=20261229d"></script>
 <script type="module">
 const F = window.FORMULE, THEMAS = window.DENKWERK;
 const $ = id => document.getElementById(id), main = $('main');
@@ -99,14 +101,27 @@ const DOCENT = new URLSearchParams(location.search).has('docent');
 const HINT_FOUT = 3;                       // na zoveel foute pogingen mag de uitwerking bekeken worden
 let CODE = null, S = null, ALLES = false;  // CODE '' = zonder code (alleen op dit apparaat)
 
+/* ═══ bijwerken: een browser kan na een herstart een bewaarde oude pagina tonen. Vergelijk het versienummer met de server
+   en laad één keer opnieuw. Is de leerling al bezig, dan niet: de volgende keer opent de nieuwe versie. ═══ */
+(async () => {
+  try {
+    const nr = t => (t.match(/uitleg\.js\?v=(\w+)/) || [])[1];
+    let bezig = false; ['pointerdown', 'keydown'].forEach(e => addEventListener(e, () => { bezig = true; }, { once: true, capture: true }));
+    const hier = nr(document.querySelector('script[src^="uitleg.js"]').getAttribute('src'));
+    const r = await fetch(location.pathname, { cache: 'no-cache' }), nieuw = r.ok && nr(await r.text());
+    if (!nieuw || nieuw === hier || bezig || sessionStorage.getItem('denkwerk:versie') === nieuw) return;
+    sessionStorage.setItem('denkwerk:versie', nieuw); location.reload();
+  } catch (e) { console.warn(e); }
+})();
+
 /* ═══ tekst en formules ═══ */
 const integraal = (a, b) => `<span class="int"><span>∫</span>${a || b ? `<span><span>${b}</span><span>${a}</span></span>` : '<span></span>'}</span>`;
 const T = (s, vars) => String(s)
   .replace(/\{\{([^|}]*)\|([^}]*)\}\}/g, (_, a, b) => integraal(a, b))
   .replace(/\$([^$]+)\$/g, (_, x) => F.toon(F.lees(x, vars), vars));
 const nl = (x, n = 3) => { const a = Math.abs(x); if (a && (a >= 1e5 || a < 1e-3)) { const [m, e] = x.toExponential(n - 1).split('e'); return m.replace('.', ',') + '·10<sup>' + e.replace('+', '').replace('-', '−') + '</sup>'; } return String(+x.toPrecision(n)).replace('.', ',').replace('-', '−'); };
-/* alle variabelen van een opgave, ook die van losse stappen: nodig om uitwerkingen te tonen */
-const alleVars = o => Object.assign({ m: {}, r: {}, C: {}, t: {} }, ...o.stappen.map(s => s.vars || {}), o.vars);
+/* alle variabelen van een opgave, ook die van losse stappen en extra (alleen in tekst): nodig om uitwerkingen te tonen */
+const alleVars = o => Object.assign({ m: {}, r: {}, C: {}, t: {} }, ...o.stappen.map(s => s.vars || {}), o.vars, o.extra);
 const varsVan = (o, s) => s.vars || o.vars || {};
 
 /* ═══ opslag: oefenen/voortgang/<code>/denkwerk ═══
@@ -142,6 +157,7 @@ function samen(a, b) {
   Object.entries(b.opg || {}).forEach(([k, v]) => { if (!r.opg[k] || (v.t || 0) > (r.opg[k].t || 0)) r.opg[k] = v; });
   return r;
 }
+const metGrens = p => Promise.race([p, new Promise((_, nee) => setTimeout(() => nee(new Error('geen antwoord van de server')), 12000))]);   // nooit eindeloos 'Laden…'
 const schoon = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 
 async function login(code) {
@@ -150,11 +166,12 @@ async function login(code) {
   if (code.length !== 6) return fout('Een code bestaat uit 6 tekens, bijvoorbeeld ABC-123.');
   if ($('btnLogin')) $('btnLogin').disabled = true;
   let hier = lees(code), ver = null, gewist = null;
-  if (await fbKlaar) {
+  let online; try { online = await metGrens(fbKlaar); } catch (e) { console.warn(e); return fout('Geen verbinding met de server. Probeer het opnieuw.'); }
+  if (online) {
     try {
-      if (!(await fb.get(fb.ref(db, 'oefenen/codes/' + code))).exists()) return fout('Deze code bestaat niet. Controleer hem of vraag je docent.');
-      ver = (await fb.get(fb.ref(db, `oefenen/voortgang/${code}/denkwerk`))).val();
-      gewist = (await fb.get(fb.ref(db, `oefenen/voortgang/${code}/gewist`))).val();
+      if (!(await metGrens(fb.get(fb.ref(db, 'oefenen/codes/' + code)))).exists()) return fout('Deze code bestaat niet. Controleer hem of vraag je docent.');
+      ver = (await metGrens(fb.get(fb.ref(db, `oefenen/voortgang/${code}/denkwerk`)))).val();
+      gewist = (await metGrens(fb.get(fb.ref(db, `oefenen/voortgang/${code}/gewist`)))).val();
     } catch (e) { console.warn(e); return fout('Geen verbinding met de server. Probeer het opnieuw.'); }
     // docent heeft de voortgang gewist: een oudere kopie op dit apparaat niet terugzetten
     if (gewist && hier && (hier.gewist || 0) !== gewist) hier = null;
@@ -203,7 +220,9 @@ function grafiek(g) {
   h += `<path d="M${l} ${b}V${H - o}M${l} ${Y(nul)}H${W - r}" stroke="#e8eaf4" stroke-width="1.5" fill="none"/>`;
   h += `<path d="${pad(...g.x)}" stroke="#f6dc9c" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
   if (g.f2) { const a = g.f; g.f = g.f2; h += `<path d="${pad(...g.x)}" stroke="#8fc4ff" stroke-width="3" stroke-dasharray="7 5" fill="none"/>`; g.f = a; }
+  if (g.streep) h += `<path d="${g.streep.map(([a, c, d, e]) => `M${X(a).toFixed(1)} ${Y(c).toFixed(1)}L${X(d).toFixed(1)} ${Y(e).toFixed(1)}`).join('')}" stroke="#8fc4ff" stroke-width="1.6" stroke-opacity=".75"/>`;
   if (g.lijn) g.lijn.forEach(([a, c, d, e]) => h += `<path d="M${X(a)} ${Y(c)}L${X(d)} ${Y(e)}" stroke="#8fc4ff" stroke-width="2.5" stroke-dasharray="7 5"/>`);
+  (g.punten || []).forEach(([x, y]) => h += `<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="#8fc4ff" stroke="#141a30"/>`);
   if (g.punt) h += `<circle cx="${X(g.punt[0])}" cy="${Y(g.punt[1])}" r="6" fill="#fff"/>`;
   h += `<text x="${W - r}" y="${g.kaal ? Y(nul) + (g.y[0] < 0 ? -10 : 22) : H - 6}" text-anchor="end" font-style="italic" font-size="15">${g.xl}</text><text x="${g.kaal || g.kaalY ? l - 20 : 6}" y="${b + 3}" font-style="italic" font-size="15"${g.kaal || g.kaalY ? '' : ` transform="rotate(-90 14 ${b + 60}) translate(-46 ${b + 47})"`}>${g.yl}</text></svg>`;
   return `<div class="fig">${h}</div>`;
@@ -211,7 +230,7 @@ function grafiek(g) {
 const tekst = (x, y, t, e = '') => `<text x="${x}" y="${y}" ${e}>${t}</text>`;
 const svg = (h, inh, label) => `<div class="fig"><svg viewBox="0 0 460 ${h}" role="img" aria-label="${label}" font-family="system-ui,sans-serif" font-size="16" fill="#e8eaf4">${inh}</svg></div>`;
 /* ═══ wiskundige uitleg (uitleg.js) in een venster: wat de leerling al typte blijft staan ═══ */
-const UV = Object.fromEntries([...'xtngkcamvIRPE'].map(k => [k, {}]));
+const UV = Object.fromEntries([...'xytngkcamvbIRPEAω'].map(k => [k, {}]));
 function toonUitleg(o) {
   const lijst = (o.uitleg || []).filter(id => (window.DENKWERK_UITLEG || {})[id]);
   if (!lijst.length) {   // oude bestanden in de browser: nooit stil niets doen
@@ -237,6 +256,12 @@ const EIGEN = {
   worp: () => svg(190, `<path d="M20 165H440" stroke="#e8eaf4" stroke-width="2"/><path d="M50 165Q225 -45 400 165" fill="none" stroke="#f6dc9c" stroke-width="3" stroke-dasharray="8 6"/>
     <path d="M50 165L112 91" stroke="#8fc4ff" stroke-width="4"/><path d="M119 82l-4 14-10-8z" fill="#8fc4ff"/><path d="M90 165A40 40 0 0 0 76 134" fill="none" stroke="#fff" stroke-width="2"/>
     ${tekst(94, 148, 'α', 'font-style="italic"')}${tekst(82, 92, 'v', 'font-style="italic" fill="#8fc4ff"')}${tekst(225, 185, 'x', 'font-style="italic"')}<circle cx="400" cy="160" r="6" fill="#D98276"/>`, 'Schuine worp met beginsnelheid v onder hoek alfa'),
+  laagje: () => svg(200, `<rect x="120" y="14" width="130" height="172" fill="#4f8fd0" fill-opacity=".18"/><rect x="120" y="88" width="130" height="26" fill="#D98276" fill-opacity=".75"/><path d="M60 186H400" stroke="#e8eaf4" stroke-width="2"/>
+    <g stroke="#f6dc9c" stroke-width="3" fill="#f6dc9c"><path d="M185 42V74"/><path d="M185 86l-6 -13h12z" stroke="none"/><path d="M185 162V128"/><path d="M185 116l-6 13h12z" stroke="none"/></g>
+    <path d="M262 88V114M256 88H268M256 114H268M84 101V186M78 101H90M78 186H90" stroke="#fff" stroke-width="1.5"/>${tekst(276, 107, 'd<tspan font-style="italic">h</tspan>')}${tekst(62, 149, 'h', 'font-style="italic"')}${tekst(196, 60, '<tspan font-style="italic">p</tspan> erboven', 'font-size="13"')}${tekst(196, 150, '<tspan font-style="italic">p</tspan> eronder', 'font-size="13"')}`, 'Een dun laagje lucht op hoogte h; de druk eronder is groter dan de druk erboven'),
+  aarde: () => svg(250, `<circle cx="230" cy="125" r="112" fill="#4f8fd0" fill-opacity=".3" stroke="#8fc4ff" stroke-width="2"/><circle cx="230" cy="125" r="62" fill="#D98276" fill-opacity=".4" stroke="#f2b3aa" stroke-dasharray="6 5"/><path d="M224 13V237M236 13V237" stroke="#e8eaf4" stroke-width="1.5"/>
+    <circle cx="230" cy="63" r="6" fill="#fff"/><path d="M230 70V94" stroke="#f6dc9c" stroke-width="3"/><path d="M230 106l-6 -13h12z" fill="#f6dc9c"/><path d="M230 125L327 69" stroke="#fff" stroke-width="1.5"/><path d="M210 63V125M205 63H215M205 125H215" stroke="#fff" stroke-width="1.5"/>
+    ${tekst(196, 99, 'r', 'font-style="italic"')}${tekst(303, 76, 'R', 'font-style="italic"')}${tekst(243, 106, 'F', 'font-style="italic" fill="#f6dc9c"')}`, 'Doorsnede van de aarde met een tunnel door het middelpunt; alleen de massa binnen straal r trekt aan je'),
 };
 
 /* ═══ proefjes bij de inleiding van een thema ═══ */
@@ -257,6 +282,25 @@ const PROEF = {
     const t = () => { const n = N[+inp.value], b = 10 / n, st = Array.from({ length: n }, (_, i) => [i * b, b, f(i * b)]), som = st.reduce((s, x) => s + x[1] * x[2], 0);
       fig.innerHTML = grafiek({ x: [0, 10], y: [0, 5], xl: 't (s)', yl: 'v (m/s)', f, staven: st });
       out.innerHTML = `${n} strookjes samen: ${som.toFixed(2).replace('.', ',')} m. De integraal geeft ${echt.toFixed(2).replace('.', ',')} m.`; };
+    inp.oninput = t; t();
+  },
+  machtenvantien(el) {
+    const W = [[-15, 'een proton'], [-10, 'een atoom'], [-7, 'een virus'], [-5, 'een rode bloedcel'], [-3, 'een zandkorrel'], [0, 'een kind'], [2, 'een voetbalveld'], [4, 'de Mount Everest'], [7, 'de aarde'], [9, 'de zon'], [11, 'de afstand van de aarde tot de zon'], [16, 'één lichtjaar'], [21, 'de Melkweg'], [27, 'het zichtbare heelal']];
+    el.innerHTML = `<div></div><label>Kies iets op de schaal <input type="range" min="0" max="${W.length - 1}" step="1" value="5"></label><output></output>`;
+    const [fig, , out] = el.children, inp = el.querySelector('input'), X = p => 24 + (p + 16) / 44 * 412, sup = p => `10<tspan dy="-6" font-size="10">${String(p).replace('-', '−')}</tspan>`;
+    const t = () => { const i = +inp.value, [p, n] = W[i], vor = W[i - 1];
+      fig.innerHTML = svg(92, `<path d="M16 50H444" stroke="#e8eaf4" stroke-width="2"/>${[-15, -10, -5, 0, 5, 10, 15, 20, 25].map(q => `<path d="M${X(q)} 44V56" stroke="#e8eaf4" stroke-width="1.5"/>${tekst(X(q), 78, sup(q), 'text-anchor="middle" font-size="13"')}`).join('')}${W.map(([q]) => `<circle cx="${X(q)}" cy="50" r="4" fill="#8fc4ff"/>`).join('')}<circle cx="${X(p)}" cy="50" r="9" fill="#f6dc9c"/>${tekst(X(p), 28, sup(p) + '<tspan dy="6"> m</tspan>', 'text-anchor="middle" fill="#f6dc9c"')}`, `Logaritmische schaal van 10 tot de macht −15 tot 10 tot de macht 27 meter, met ${n} aangewezen`);
+      out.innerHTML = `${n[0] === 'é' ? 'E' + n.slice(1) : n[0].toUpperCase() + n.slice(1)}: ongeveer 10<sup>${String(p).replace('-', '−')}</sup> m, dus de log is ${String(p).replace('-', '−')}.${vor ? ` Dat is 10<sup>${p - vor[0]}</sup> keer zo groot als ${vor[1]}.` : ''}`; };
+    inp.oninput = t; t();
+  },
+  richtingsveld(el) {
+    const k = .08, Tk = 20, d = T => -k * (T - Tk);
+    el.innerHTML = '<div></div><label>Begintemperatuur <input type="range" min="0" max="100" step="5" value="90"></label><output></output>';
+    const [fig, , out] = el.children, inp = el.querySelector('input'), streep = [];
+    for (let x = 2; x <= 58; x += 4) for (let y = 5; y <= 100; y += 10) { const sx = 392 / 60, sy = 210 / 105, h = d(y) * sy / sx, n = 1.5 / Math.hypot(1, h); streep.push([x - n, y - d(y) * n, x + n, y + d(y) * n]); }
+    const t = () => { const T0 = +inp.value;
+      fig.innerHTML = grafiek({ x: [0, 60], y: [0, 105], xl: 't (min)', yl: 'T (°C)', f: x => Tk + (T0 - Tk) * Math.exp(-k * x), streep, punt: [0, T0] });
+      const v = d(T0); out.innerHTML = `Begin: ${T0} °C. ${v ? `De temperatuur ${v < 0 ? 'daalt' : 'stijgt'} eerst met ${nl(Math.abs(v), 2)} °C per minuut, en daarna steeds langzamer.` : 'De verandering is nul. De temperatuur blijft 20 °C: dit is het evenwicht.'}`; };
     inp.oninput = t; t();
   },
 };
