@@ -2,6 +2,22 @@
 // kern = de regel, waarom = waar die vandaan komt, voorbeeld = uitgewerkt, let = valkuil, zelf = [vraag, antwoord].
 // Gebruik nooit een voorbeeld dat (bijna) gelijk is aan een stap uit een opgave: dan geef je het antwoord weg.
 window.DENKWERK_UITLEG = {
+  afgeleide: {
+    titel: 'Wat is een afgeleide?',
+    kern: '<p>De afgeleide vertelt <b>hoe snel iets verandert op één moment</b>. Van een functie <i>y</i>(<i>t</i>) schrijf je de afgeleide als <i>y</i>′(<i>t</i>) of als d<i>y</i>/d<i>t</i>. In een grafiek is het de steilheid van de raaklijn.</p><ul><li><i>y</i>′ positief: <i>y</i> neemt toe</li><li><i>y</i>′ = 0: <i>y</i> verandert op dat moment niet</li><li><i>y</i>′ negatief: <i>y</i> neemt af</li></ul>',
+    waarom: '<p>Over een stukje tijd is de verandering (verschil in <i>y</i>)/(verschil in <i>t</i>). Maak je dat stukje steeds korter, dan gaat de uitkomst naar één vast getal. Dat getal is de afgeleide.</p>',
+    voorbeeld: '<p><i>y</i> = <i>t</i>² op <i>t</i> = 4:</p><ul><li>van 4 tot 5: (25 − 16)/1 = 9</li><li>van 4 tot 4,1: (16,81 − 16)/0,1 = 8,1</li><li>van 4 tot 4,01: (16,0801 − 16)/0,01 = 8,01</li></ul><p>Dus <i>y</i>′(4) = 8.</p>',
+    let: '<i>y</i>′(4) = 8 zegt niet hoe groot <i>y</i> is, maar hoe snel <i>y</i> verandert. De eenheid is die van <i>y</i> gedeeld door die van <i>t</i>, bijvoorbeeld m/s.',
+    zelf: ['Voor het water in een regenton geldt <i>V</i>′ = −3 liter per uur. Wat gebeurt er?', 'De ton loopt leeg: op dat moment verdwijnt er 3 liter per uur.'],
+  },
+  balans: {
+    titel: 'Zelf een differentiaalvergelijking opstellen',
+    kern: '<p class="form">verandering = wat erbij komt − wat eraf gaat</p><p>Bij beweging gebruik je krachten: <i>m</i>·<i>v</i>′ = krachten vooruit − krachten achteruit.</p><p>Lees “evenredig met” als: een vast getal <b>keer</b>.</p>',
+    waarom: '<p>Een grootheid kan alleen veranderen als er iets bij komt of iets af gaat. Meer mogelijkheden zijn er niet. Bij beweging is het de resulterende kracht die de snelheid verandert: <i>F</i> = <i>m</i>·<i>a</i>, en <i>a</i> = <i>v</i>′.</p>',
+    voorbeeld: '<p>Een spaarrekening geeft 3% rente per jaar. Je neemt elk jaar 200 euro op.</p><ul><li>Erbij: 3% van wat erop staat, dus 0,03·<i>S</i></li><li>Eraf: 200, altijd evenveel</li><li><i>S</i>′ = 0,03·<i>S</i> − 200</li></ul>',
+    let: 'Controleer de eenheden: elke term moet dezelfde eenheid hebben als de afgeleide. Staat er een percentage, dan hoort er bijna altijd “van wat er nu is” bij, en dus een letter.',
+    zelf: ['In een stad worden elk jaar 500 huizen gebouwd en 1% van alle huizen wordt gesloopt. Geef <i>H</i>′.', '<i>H</i>′ = 500 − 0,01·<i>H</i>'],
+  },
   letters: {
     titel: 'Van x en y naar natuurkunde: welke letter verandert?',
     kern: `<p>Bij wiskunde differentieer je <i>f</i>(<i>x</i>) naar <i>x</i>. Bij natuurkunde heet de variabele bijna nooit <i>x</i>. Vraag je daarom eerst af: <b>welke letter verandert, en welke letters zijn gewone getallen?</b></p>

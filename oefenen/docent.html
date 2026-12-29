@@ -407,6 +407,7 @@
 <script src="../denkwerk/opgaven/integraal.js"></script>
 <script src="../denkwerk/opgaven/logaritme.js"></script>
 <script src="../denkwerk/opgaven/differentiaalvergelijking.js"></script>
+<script src="../denkwerk/lessen/differentiaalvergelijking.js"></script>
 
 <script type="module">
 const firebaseConfig=window.FIREBASE_CONFIG;
@@ -1243,8 +1244,8 @@ function feedVan(r,a,start){
 /* Denkwerk (denkwerk/index.html): voortgang/<code>/denkwerk = {laatst, opg:{<id>:{s0:{f,h,k}, …, klaar, t}}}; k 1 = zelf, 2 = uitwerking bekeken */
 function denkwerkBlok(S){
   const D=S&&S.denkwerk;if(!D||!D.opg)return '';
-  const rij=(window.DENKWERK||[]).flatMap(t=>t.opgaven.map(o=>{const x=D.opg[o.id];if(!x)return '';const st=o.stappen.map((_,i)=>x['s'+i]||{}),n=st.filter(s=>s.k).length,som=k=>st.reduce((a,s)=>a+(s[k]||0),0),uit=st.filter(s=>s.k===2).length;
-    return `<tr><td>${esc(o.titel)}<br><small class="hint">${geleden(x.t)}</small></td><td><span class="chip ${x.klaar?'c-klaar':n?'c-bezig':'c-niet'}">${x.klaar?'opgelost':n+'/'+o.stappen.length}</span></td><td class="n">${som('h')}</td><td class="n">${som('f')}</td><td class="n">${uit}</td></tr>`})).join('');
+  const rij=(window.DENKWERK||[]).flatMap(t=>[...(t.test?[t.test]:[]),...(t.lessen||[]).map((l,i)=>({...l,titel:'Les '+(i+1)+': '+l.titel})),...t.opgaven].map(o=>{const x=D.opg[o.id];if(!x)return '';const st=o.stappen.map((_,i)=>x['s'+i]||{}),n=st.filter(s=>s.k).length,som=k=>st.reduce((a,s)=>a+(s[k]||0),0),uit=st.filter(s=>s.k===2).length;
+    return `<tr><td>${esc(o.titel)}<br><small class="hint">${geleden(x.t)}</small></td><td><span class="chip ${x.klaar?'c-klaar':n?'c-bezig':'c-niet'}">${x.klaar?(o===t.test?st.filter(s=>s.k===1).length+'/'+o.stappen.length+' goed':o.id.startsWith('dvl-')?'klaar':'opgelost'):n+'/'+o.stappen.length}</span></td><td class="n">${som('h')}</td><td class="n">${som('f')}</td><td class="n">${uit}</td></tr>`})).join('');
   return rij?`<p style="margin:14px 0 4px"><b>Denkwerk</b></p><table style="font-size:.9rem"><tr><th>Opgave</th><th>Stappen</th><th class="n">Hints</th><th class="n">✗</th><th class="n">Uitw.</th></tr>${rij}</table>`:'';
 }
 function overAllesBlok(c){

@@ -9,7 +9,19 @@ Uitdaging voor sterke leerlingen: met wiskunde ontdekken waar natuurkundeformule
 - `uitleg.js`: de wiskundige uitleg, één blok per vaardigheid (machten, sinus en cosinus, kettingregel, …)
 - `opgaven/<thema>.js`: één bestand per thema (`afgeleide.js`, `integraal.js`, `logaritme.js` en `differentiaalvergelijking.js`, elk 6 opgaven)
 
-**Na elke wijziging in `index.html`, `formule.js`, `uitleg.js` of `opgaven/`:** hoog in `index.html` het nummer achter `?v=` op (bij alle zes de scripts hetzelfde). Anders combineert de browser tot 10 minuten de nieuwe pagina met oude bestanden en werkt er iets niet (29 dec 2026: de uitlegknop deed niets). De pagina vergelijkt dit nummer bij het openen met de server en laadt één keer opnieuw als de browser een oude versie toonde (gebeurt bijvoorbeeld na een herstart van Chrome). Is de leerling dan al bezig, dan gebeurt dat pas de volgende keer.
+**Na elke wijziging in `index.html`, `formule.js`, `uitleg.js`, `opgaven/` of `lessen/`:** hoog in `index.html` het nummer achter `?v=` op (bij alle zeven de scripts hetzelfde). Anders combineert de browser tot 10 minuten de nieuwe pagina met oude bestanden en werkt er iets niet (29 dec 2026: de uitlegknop deed niets). De pagina vergelijkt dit nummer bij het openen met de server en laadt één keer opnieuw als de browser een oude versie toonde (gebeurt bijvoorbeeld na een herstart van Chrome). Is de leerling dan al bezig, dan gebeurt dat pas de volgende keer.
+
+## Leerroute (zelfstandig doorwerken)
+
+`lessen/differentiaalvergelijking.js` breidt het thema uit; laden ná het opgavenbestand, ook in `oefenen/docent.html`. Uitgangspunt: de leerling kan nog **niet** differentiëren (keuze Sjoerd, 29 dec 2026). Dezelfde velden werken bij elk thema:
+
+- `th.inleiding`, `th.voorbeeld`, `th.proeftekst`: introductie, uitgewerkt voorbeeld en tekst bij het proefje
+- `th.test`: instaptest, één meerkeuzevraag per les (`les` = id), één poging; `k` 1 = goed, 3 = fout of weet ik niet
+- `th.lessen`: `id`, `titel`, `sub`, `doel`, `kort` (samenvatting), `stappen` = vragen zoals bij een opgave, met `voor` (uitleg erboven) en `vfig` (grafiek daarbij). Alles is meteen leesbaar; vragen staan los van elkaar
+- `th.naslag`: `plan` (stappenplan), `kaart` (formulekaart), `onderwerpen` (id's uit `uitleg.js`); opent met de knop *Naslag* rechtsonder
+- extra bij een opgave: `lessen` (nodig vooraf), `natkort` (benodigde natuurkunde); per stap `klein` (tussenstappen; `kleinOpen` = meteen open), `nog` (controlevraag na een bekeken uitwerking), `zie` (onderwerp bij *Lees terug*)
+
+Een bestaande opgave krijgt dus kleinere stappen via `klein`, nooit door stappen tussen te voegen. Opslag: `s1.c0`, `s1.c1` (tussenstappen) en `s1.n` (controlevraag), binnen de bestaande stap. Id's `dvl-1` t/m `dvl-7` en `dv-test` nooit hernoemen.
 
 ## Nieuwe opgave
 
