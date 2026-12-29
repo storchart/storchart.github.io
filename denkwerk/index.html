@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Denkwerk – natuurkunde</title>
+<script src="../gedeeld/firebase-config.js"></script>
+<style>
+  @font-face{font-family:Andika;font-weight:400;font-display:swap;src:url(../gedeeld/lettertype/andika-400.woff2) format('woff2')}
+  @font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(../gedeeld/lettertype/andika-700.woff2) format('woff2')}
+  :root{--txt:#f3f3f7;--mut:#d6d8e4;--goud:#f6dc9c;--grn:#6fdc84;--red:#ff9a90;--blu:#8fc4ff;--roze:#D98276;--line:rgba(255,255,255,.28);--vak:linear-gradient(160deg,rgba(16,22,44,.92),rgba(16,22,44,.76))}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;color:var(--txt);font-family:system-ui,sans-serif;font-size:18px;line-height:1.55;background:#141a30;isolation:isolate}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(10,14,32,.42),rgba(10,14,32,.68)),url(../afbeeldingen/oefenen-vaardigheden-1600.webp) center/cover no-repeat}
+  @media (max-width:900px){body::before{background:linear-gradient(rgba(10,14,32,.42),rgba(10,14,32,.68)),url(../afbeeldingen/oefenen-vaardigheden-900.webp) center/cover no-repeat}}
+  header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 18px;background:rgba(13,17,35,.78);border-bottom:1px solid rgba(255,255,255,.15)}
+  header a{font-weight:700;text-decoration:none;color:var(--txt)}
+  header div{margin-left:auto;display:flex;gap:12px;align-items:center;font-size:.85rem;color:var(--mut)}
+  main{max-width:860px;margin:0 auto;padding:24px 18px 70px}
+  h1{font-family:Andika,system-ui,sans-serif;font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.15;color:var(--goud);margin:.2rem 0 .4rem;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+  h2{font-size:1.25rem;margin:0 0 .4rem}
+  .sub{margin:0 0 1.2rem;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+  button,input{font:inherit}
+  button{cursor:pointer;border:0;border-radius:9px;padding:10px 18px;font-weight:700;background:var(--roze);color:#fff}
+  button.ghost{background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--txt);font-weight:400}
+  button:disabled{opacity:.45;cursor:default}
+  :is(button,input,a,summary):focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+  .terug{display:inline-block;color:var(--txt);text-decoration:none;margin-bottom:10px;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+  .vak{background:var(--vak);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 16px}
+  .vak p:first-child{margin-top:0}.vak p:last-child{margin-bottom:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+  .blok{display:flex;flex-direction:column;gap:6px;text-align:left;text-decoration:none;color:#fff;padding:16px 18px;border:2px solid #fff;text-shadow:0 1px 3px rgba(0,0,0,.8);
+    background:url(../afbeeldingen/potlood-arcering.webp) 0 0/220px repeat,linear-gradient(160deg,rgba(60,68,98,.8),rgba(30,36,62,.7));border-image:url(../afbeeldingen/potlood-rand.png) 50 / 20px / 5px stretch;transition:transform .15s}
+  .blok:hover{transform:translateY(-3px)}
+  .blok b{font-size:1.2rem}.blok small{color:#f3f3f7;font-size:.88rem}
+  .stand{margin-top:auto;padding-top:6px;font-size:.88rem;font-weight:700;color:var(--goud)}
+  .stand.klaar{color:var(--grn)}
+  .form{font-size:1.25rem;text-align:center;overflow-x:auto;padding:4px 0}
+  math{font-size:1.12em}
+  .hoofdvraag{border-left:4px solid var(--goud);padding:4px 0 4px 14px;font-size:1.15rem;font-weight:700;margin:16px 0 0}
+  .tags{font-size:.88rem;color:var(--mut);margin:0 0 14px;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+  .fig{margin:14px auto;max-width:460px}.fig svg{display:block;width:100%;height:auto}
+  .stap h2{font-size:.95rem;color:var(--goud);font-weight:700}
+  .stap.af{padding:14px 20px}
+  .rij{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  .rij .links{font-size:1.15rem;white-space:nowrap}
+  .rij input{flex:1 1 220px;min-width:0;font-size:1.15rem;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.4);color:#fff}
+  .rij input.kort{flex:0 1 200px}
+  .toetsen{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .toetsen button{min-width:44px;min-height:44px;padding:6px 10px;background:rgba(255,255,255,.1);border:1px solid var(--line);font-weight:400}
+  .zien{min-height:3.2em;display:flex;align-items:center;gap:10px;margin-top:10px;padding:6px 12px;border-radius:9px;background:rgba(255,255,255,.06);font-size:1.2rem;overflow-x:auto}
+  .zien small{color:var(--mut);font-size:.85rem}
+  .opties{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+  .optie{text-align:left;font-weight:400;background:rgba(255,255,255,.09);border:2px solid var(--line);color:#fff}
+  .optie:hover:not(:disabled){border-color:var(--blu)}
+  .optie.mis{border-color:var(--red);opacity:.7}
+  .acties{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .melding{margin-top:12px;padding:10px 14px;border-radius:10px;border:1px solid var(--red);background:rgba(248,81,73,.16)}
+  .hint{margin-top:10px;padding:10px 14px;border-radius:10px;border:1px dashed var(--goud)}
+  .hint b:first-child{color:var(--goud)}
+  .uitw{margin-top:10px;padding:10px 14px;border-radius:10px;border:1px solid rgba(111,220,132,.5);background:rgba(63,185,80,.14);overflow-x:auto}
+  .uitw.getoond{border-color:var(--line);background:rgba(255,255,255,.07)}
+  .uitw>b:first-child{color:var(--grn)}.uitw.getoond>b:first-child{color:var(--mut)}
+  .int{display:inline-flex;align-items:center;vertical-align:middle;margin:0 .15em}.int>span:first-child{font-size:1.7em;line-height:1}
+  .int>span:last-child{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:.72em;line-height:1.15;gap:.5em}
+  .proef input{width:100%;accent-color:var(--roze);height:32px}
+  .proef output{display:block;font-weight:700}
+  #login{max-width:460px;margin:7vh auto 0;text-align:center}
+  #login input{width:100%;font-size:1.5rem;text-align:center;letter-spacing:.14em;text-transform:uppercase;margin:12px 0;padding:10px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.4);color:#fff}
+  #login button{width:100%}#login .ghost{margin-top:10px}
+  .foutm{color:var(--red);min-height:1.5em;margin:.5em 0}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><a href="../">← Startpagina</a><div id="kop" hidden><span id="sync" role="status"></span><span id="wie"></span><button class="ghost" id="uitlog" type="button" style="padding:5px 10px">Uitloggen</button></div></header>
+<main id="main"></main>
+
+<script src="formule.js"></script>
+<!-- thema's: één bestand per thema, volgorde = volgorde op het scherm -->
+<script src="opgaven/afgeleide.js"></script>
+<script src="opgaven/integraal.js"></script>
+<script type="module">
+const F = window.FORMULE, THEMAS = window.DENKWERK;
+const $ = id => document.getElementById(id), main = $('main');
+const DOCENT = new URLSearchParams(location.search).has('docent');
+const HINT_FOUT = 3;                       // na zoveel foute pogingen mag de uitwerking bekeken worden
+let CODE = null, S = null, ALLES = false;  // CODE '' = zonder code (alleen op dit apparaat)
+
+/* ═══ tekst en formules ═══ */
+const integraal = (a, b) => `<span class="int"><span>∫</span>${a || b ? `<span><span>${b}</span><span>${a}</span></span>` : '<span></span>'}</span>`;
+const T = (s, vars) => String(s)
+  .replace(/\{\{([^|}]*)\|([^}]*)\}\}/g, (_, a, b) => integraal(a, b))
+  .replace(/\$([^$]+)\$/g, (_, x) => F.toon(F.lees(x, vars), vars));
+const nl = (x, n = 3) => { const a = Math.abs(x); if (a && (a >= 1e5 || a < 1e-3)) { const [m, e] = x.toExponential(n - 1).split('e'); return m.replace('.', ',') + '·10<sup>' + e.replace('+', '').replace('-', '−') + '</sup>'; } return String(+x.toPrecision(n)).replace('.', ',').replace('-', '−'); };
+/* alle variabelen van een opgave, ook die van losse stappen: nodig om uitwerkingen te tonen */
+const alleVars = o => Object.assign({ m: {}, r: {}, C: {}, t: {} }, ...o.stappen.map(s => s.vars || {}), o.vars);
+const varsVan = (o, s) => s.vars || o.vars || {};
+
+/* ═══ opslag: oefenen/voortgang/<code>/denkwerk ═══
+   { laatst, opg: { <opgave-id>: { s0:{f:fout, h:hints, k:1 zelf | 2 uitwerking bekeken}, …, klaar: tijdstip, t: laatste tijdstip } } } */
+let db = null, fb = {}, timer = null, stopLuister = null;
+const leeg = () => ({ laatst: 0, opg: {} });
+const sync = t => { $('sync').textContent = t; };
+const fbKlaar = DOCENT ? Promise.resolve(false) : (async () => {
+  try {
+    const V = window.FIREBASE_V;
+    const [A, Au, D] = await Promise.all([import(V + 'firebase-app.js'), import(V + 'firebase-auth.js'), import(V + 'firebase-database.js')]);
+    const app = A.initializeApp(window.FIREBASE_CONFIG); await Au.signInAnonymously(Au.getAuth(app));
+    db = D.getDatabase(app); fb = D; return true;
+  } catch (e) { console.warn(e); return false; }
+})();
+const lees = c => { try { return JSON.parse(localStorage.getItem('denkwerk:' + c) || 'null'); } catch (e) { return null; } };
+const lokaal = () => { try { localStorage.setItem('denkwerk:' + CODE, JSON.stringify(S)); } catch (e) {} };
+function bewaar(id) {
+  if (DOCENT) return;
+  const nu = Date.now(); S.laatst = nu; if (id && S.opg[id]) S.opg[id].t = nu; lokaal();
+  if (!CODE) return;
+  const c = CODE, st = S; clearTimeout(timer);
+  timer = setTimeout(async () => {
+    if (!db) return sync('niet opgeslagen: geen verbinding');
+    try { await fb.set(fb.ref(db, `oefenen/voortgang/${c}/denkwerk`), st); sync('opgeslagen'); } catch (e) { console.warn(e); sync('niet opgeslagen'); }
+  }, 400);
+}
+const klaarN = o => Object.keys(o || {}).filter(k => /^s\d/.test(k) && o[k].k).length;
+/* twee versies (dit apparaat en online): per opgave de versie die het laatst is veranderd */
+function samen(a, b) {
+  a = Object.assign(leeg(), a || {}); b = Object.assign(leeg(), b || {});
+  const r = { laatst: Math.max(a.laatst || 0, b.laatst || 0), opg: Object.assign({}, a.opg) };
+  Object.entries(b.opg || {}).forEach(([k, v]) => { if (!r.opg[k] || (v.t || 0) > (r.opg[k].t || 0)) r.opg[k] = v; });
+  return r;
+}
+const schoon = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+async function login(code) {
+  code = schoon(code);
+  const fout = t => { toonLogin(t); $('inCode').value = code.slice(0, 3) + (code.length > 3 ? '-' + code.slice(3) : ''); };
+  if (code.length !== 6) return fout('Een code bestaat uit 6 tekens, bijvoorbeeld ABC-123.');
+  if ($('btnLogin')) $('btnLogin').disabled = true;
+  let hier = lees(code), ver = null, gewist = null;
+  if (await fbKlaar) {
+    try {
+      if (!(await fb.get(fb.ref(db, 'oefenen/codes/' + code))).exists()) return fout('Deze code bestaat niet. Controleer hem of vraag je docent.');
+      ver = (await fb.get(fb.ref(db, `oefenen/voortgang/${code}/denkwerk`))).val();
+      gewist = (await fb.get(fb.ref(db, `oefenen/voortgang/${code}/gewist`))).val();
+    } catch (e) { console.warn(e); return fout('Geen verbinding met de server. Probeer het opnieuw.'); }
+    // docent heeft de voortgang gewist: een oudere kopie op dit apparaat niet terugzetten
+    if (gewist && hier && (hier.gewist || 0) !== gewist) hier = null;
+  } else if (!hier) return fout('Geen verbinding met de server. Probeer het later opnieuw.');
+  else gewist = hier.gewist || null;
+  CODE = code; S = samen(hier, ver); if (gewist) S.gewist = gewist;
+  localStorage.setItem('oefenen:code', code);   // dezelfde code als bij Individueel oefenen
+  lokaal(); start();
+  if (db && fb.onValue) stopLuister = fb.onValue(fb.ref(db, `oefenen/voortgang/${code}/gewist`), x => {
+    const g = x.val(); if (g && S && CODE === code && S.gewist !== g) { clearTimeout(timer); S = leeg(); S.gewist = g; lokaal(); teken(); }
+  });
+}
+function start() {
+  $('kop').hidden = DOCENT; $('wie').textContent = CODE ? 'code ' + CODE.slice(0, 3) + '-' + CODE.slice(3) : 'zonder code';
+  sync(CODE ? (db ? 'online' : 'offline') : 'alleen op dit apparaat bewaard'); teken();
+}
+$('uitlog').onclick = () => {
+  if (stopLuister) stopLuister(); stopLuister = null;
+  if (CODE) localStorage.removeItem('oefenen:code'); else localStorage.removeItem('denkwerk:zonder');
+  CODE = null; S = null; $('kop').hidden = true; history.replaceState(null, '', location.pathname + location.search); toonLogin();
+};
+function toonLogin(fout = '') {
+  main.innerHTML = `<div class="vak" id="login"><h1>Denkwerk</h1>
+    <p>Vul je persoonlijke code in. Het is dezelfde code als bij Individueel oefenen.</p>
+    <input id="inCode" maxlength="9" autocomplete="off" spellcheck="false" placeholder="ABC-123" aria-label="Persoonlijke code">
+    <button id="btnLogin" type="button">Start</button><p class="foutm" role="alert">${fout}</p>
+    <p>Heb je geen code? Dan kun je ook meedoen. Je voortgang staat dan alleen op dit apparaat.</p>
+    <button class="ghost" id="btnZonder" type="button">Verder zonder code</button></div>`;
+  $('btnLogin').onclick = () => login($('inCode').value);
+  $('inCode').onkeydown = e => { if (e.key === 'Enter') login(e.target.value); };
+  $('btnZonder').onclick = () => { localStorage.setItem('denkwerk:zonder', '1'); CODE = ''; S = samen(lees('')); start(); };
+}
+
+/* ═══ grafieken ═══ */
+const as = (a, b) => { const r = b - a, p = 10 ** Math.floor(Math.log10(r)), st = [1, 2, 5, 10].map(k => k * p / 5).find(s => r / s <= 7) || p; const L = []; for (let x = Math.ceil(a / st) * st; x <= b + 1e-9; x += st) L.push(+x.toPrecision(10)); return L; };
+function grafiek(g) {
+  const W = 460, H = 270, l = 52, r = 16, o = 44, b = 16;
+  const X = x => l + (x - g.x[0]) / (g.x[1] - g.x[0]) * (W - l - r), Y = y => H - o - (y - g.y[0]) / (g.y[1] - g.y[0]) * (H - o - b);
+  const pad = (a, z) => { let d = ''; for (let i = 0; i <= 140; i++) { const x = a + (z - a) * i / 140; d += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(g.f(x)).toFixed(1); } return d; };
+  const nul = Math.min(Math.max(0, g.y[0]), g.y[1]);
+  let h = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Diagram: ${g.yl} tegen ${g.xl}" font-family="system-ui,sans-serif" font-size="13" fill="#e8eaf4">`;
+  if (!g.kaal) as(...g.x).forEach(x => h += `<path d="M${X(x)} ${b}V${H - o}" stroke="#ffffff1c"/><text x="${X(x)}" y="${H - o + 17}" text-anchor="middle">${nl(x)}</text>`);
+  if (!g.kaal && !g.kaalY) as(...g.y).forEach(y => h += `<path d="M${l} ${Y(y)}H${W - r}" stroke="#ffffff1c"/><text x="${l - 7}" y="${Y(y) + 4}" text-anchor="end">${nl(y)}</text>`);
+  if (g.vlak) h += `<path d="${pad(...g.vlak)}L${X(g.vlak[1])} ${Y(nul)}L${X(g.vlak[0])} ${Y(nul)}Z" fill="#D98276" fill-opacity=".38"/>`;
+  (g.staven || []).forEach(([x, d, y]) => h += `<rect x="${X(x)}" y="${Y(y)}" width="${X(x + d) - X(x)}" height="${Y(0) - Y(y)}" fill="#D98276" fill-opacity=".45" stroke="#f2b3aa" stroke-width="${g.staven.length > 40 ? 0 : 1}"/>`);
+  h += `<path d="M${l} ${b}V${H - o}M${l} ${Y(nul)}H${W - r}" stroke="#e8eaf4" stroke-width="1.5" fill="none"/>`;
+  h += `<path d="${pad(...g.x)}" stroke="#f6dc9c" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
+  if (g.lijn) g.lijn.forEach(([a, c, d, e]) => h += `<path d="M${X(a)} ${Y(c)}L${X(d)} ${Y(e)}" stroke="#8fc4ff" stroke-width="2.5" stroke-dasharray="7 5"/>`);
+  if (g.punt) h += `<circle cx="${X(g.punt[0])}" cy="${Y(g.punt[1])}" r="6" fill="#fff"/>`;
+  h += `<text x="${W - r}" y="${g.kaal ? Y(nul) + (g.y[0] < 0 ? -10 : 22) : H - 6}" text-anchor="end" font-style="italic" font-size="15">${g.xl}</text><text x="${g.kaal || g.kaalY ? l - 20 : 6}" y="${b + 3}" font-style="italic" font-size="15"${g.kaal || g.kaalY ? '' : ` transform="rotate(-90 14 ${b + 60}) translate(-46 ${b + 47})"`}>${g.yl}</text></svg>`;
+  return `<div class="fig">${h}</div>`;
+}
+const tekst = (x, y, t, e = '') => `<text x="${x}" y="${y}" ${e}>${t}</text>`;
+const svg = (h, inh, label) => `<div class="fig"><svg viewBox="0 0 460 ${h}" role="img" aria-label="${label}" font-family="system-ui,sans-serif" font-size="16" fill="#e8eaf4">${inh}</svg></div>`;
+const EIGEN = {
+  schakeling: () => svg(210, `<rect x="38" y="24" width="150" height="162" rx="10" fill="#ffffff10" stroke="#ffffff66" stroke-dasharray="6 5"/>
+    <g fill="none" stroke="#e8eaf4" stroke-width="2.5"><path d="M80 90V45H115M165 45H340V80M340 130V165H80V104"/><path d="M58 90H102" /><path d="M68 104H92" stroke-width="5"/><rect x="115" y="33" width="50" height="24" fill="#D98276"/><rect x="328" y="80" width="24" height="50" fill="#8fc4ff"/></g>
+    ${tekst(110, 104, '<tspan font-style="italic">U</tspan>')}${tekst(131, 76, '<tspan font-style="italic">R</tspan><tspan font-size="11" dy="4">i</tspan>')}${tekst(362, 111, '<tspan font-style="italic">R</tspan>')}${tekst(113, 205, 'batterij', 'text-anchor="middle" font-size="14"')}${tekst(362, 131, 'apparaat', 'font-size="14"')}`, 'Schakeling: spanningsbron en inwendige weerstand in serie met een apparaat'),
+  dam: () => svg(230, `<rect x="30" y="40" width="250" height="160" fill="#4f8fd0" fill-opacity=".5"/><path d="M280 25H310L350 200H280Z" fill="#a9adbd"/><path d="M20 200H440" stroke="#e8eaf4" stroke-width="2"/>
+    <g stroke="#f6dc9c" stroke-width="3" fill="#f6dc9c">${[60, 90, 120, 150, 180].map(y => { const L = (y - 40) * .75; return `<path d="M${276 - L} ${y}H272" /><path d="M278 ${y}l-9 -5v10z" stroke="none"/>`; }).join('')}</g>
+    <path d="M60 40V200M54 40H66M54 200H66" stroke="#fff" stroke-width="1.5"/>${tekst(40, 125, 'H', 'font-style="italic"')}
+    <path d="M110 40V120M104 40H116M104 120H116" stroke="#fff" stroke-width="1.5"/>${tekst(120, 85, 'h', 'font-style="italic"')}${tekst(155, 222, 'water', 'text-anchor="middle" font-size="14"')}${tekst(315, 222, 'dam', 'text-anchor="middle" font-size="14"')}`, 'Doorsnede van een stuwdam; de waterdruk neemt toe met de diepte'),
+  worp: () => svg(190, `<path d="M20 165H440" stroke="#e8eaf4" stroke-width="2"/><path d="M50 165Q225 -45 400 165" fill="none" stroke="#f6dc9c" stroke-width="3" stroke-dasharray="8 6"/>
+    <path d="M50 165L112 91" stroke="#8fc4ff" stroke-width="4"/><path d="M119 82l-4 14-10-8z" fill="#8fc4ff"/><path d="M90 165A40 40 0 0 0 76 134" fill="none" stroke="#fff" stroke-width="2"/>
+    ${tekst(94, 148, 'α', 'font-style="italic"')}${tekst(82, 92, 'v', 'font-style="italic" fill="#8fc4ff"')}${tekst(225, 185, 'x', 'font-style="italic"')}<circle cx="400" cy="160" r="6" fill="#D98276"/>`, 'Schuine worp met beginsnelheid v onder hoek alfa'),
+};
+
+/* ═══ proefjes bij de inleiding van een thema ═══ */
+const PROEF = {
+  raaklijn(el) {
+    const f = t => .6 * t * t - .05 * t ** 3, d = t => 1.2 * t - .15 * t * t;
+    el.innerHTML = '<div></div><label>Tijdstip <input type="range" min="0" max="10" step="0.1" value="3"></label><output></output>';
+    const [fig, , out] = el.children, inp = el.querySelector('input');
+    const t = () => { const x = +inp.value, h = d(x), a = Math.max(0, x - 2), b = Math.min(10, x + 2);
+      fig.innerHTML = grafiek({ x: [0, 10], y: [0, 14], xl: 't (s)', yl: 's (m)', f, punt: [x, f(x)], lijn: [[a, f(x) + h * (a - x), b, f(x) + h * (b - x)]] });
+      out.innerHTML = `Op <i>t</i> = ${x.toFixed(1).replace('.', ',')} s is de helling van de raaklijn ${h.toFixed(1).replace('.', ',').replace('-', '−')} m/s. ${Math.abs(h) < .05 ? 'De raaklijn is horizontaal: het voorwerp staat even stil.' : h < 0 ? 'Negatief: het voorwerp gaat terug.' : 'Dat is de snelheid.'}`; };
+    inp.oninput = t; t();
+  },
+  strookjes(el) {
+    const f = t => 4 - .16 * (t - 5) ** 2, echt = 40 - .16 * 2 * 125 / 3;
+    el.innerHTML = '<div></div><label>Aantal strookjes <input type="range" min="0" max="7" step="1" value="1"></label><output></output>';
+    const [fig, , out] = el.children, inp = el.querySelector('input'), N = [2, 4, 5, 10, 20, 50, 100, 200];
+    const t = () => { const n = N[+inp.value], b = 10 / n, st = Array.from({ length: n }, (_, i) => [i * b, b, f(i * b)]), som = st.reduce((s, x) => s + x[1] * x[2], 0);
+      fig.innerHTML = grafiek({ x: [0, 10], y: [0, 5], xl: 't (s)', yl: 'v (m/s)', f, staven: st });
+      out.innerHTML = `${n} strookjes samen: ${som.toFixed(2).replace('.', ',')} m. De integraal geeft ${echt.toFixed(2).replace('.', ',')} m.`; };
+    inp.oninput = t; t();
+  },
+};
+
+/* ═══ schermen (adres: # = thema's, #<thema>, #<opgave>) ═══ */
+const vind = id => { for (const th of THEMAS) { const o = th.opgaven.find(x => x.id === id); if (o) return [th, o]; } return []; };
+const stand = o => { const s = S.opg[o.id]; if (s && s.klaar) return ['klaar', 'Opgelost']; const n = klaarN(s); return n ? ['', `Bezig: stap ${n + 1} van ${o.stappen.length}`] : ['', '']; };
+function teken() {
+  if (!S) return toonLogin();
+  const id = decodeURIComponent(location.hash.slice(1)), th = THEMAS.find(t => t.id === id), [th2, o] = vind(id);
+  if (o) toonOpgave(th2, o); else if (th) toonThema(th); else toonThemas();
+}
+function toonThemas() {
+  main.innerHTML = `<h1>Denkwerk</h1><p class="sub">Waar komen de formules uit je boek vandaan? Met wiskunde ontdek je het zelf.</p>
+    <div class="grid">${THEMAS.map(t => { const n = t.opgaven.filter(o => (S.opg[o.id] || {}).klaar).length, N = t.opgaven.length; return `<a class="blok" href="#${t.id}"><b>${t.titel}</b><small>${t.tekst}</small><span class="stand ${n === N ? 'klaar' : ''}">${n} van ${N} opgelost</span></a>`; }).join('')}</div>
+    <div class="vak" style="margin-top:18px"><h2>Hoe werkt het?</h2><p>Elke opgave is een klein onderzoek van ongeveer 15 minuten. Pak pen en papier erbij: het rekenen doe je daar. Hints krijg je alleen als je erom vraagt, en fout antwoorden kost niets.</p></div>`;
+}
+function toonThema(t) {
+  main.innerHTML = `<a class="terug" href="#">← alle thema's</a><h1>${t.titel}</h1>
+    <div class="vak">${T(t.inleiding, {})}<div class="proef" id="proef"></div></div>
+    <div class="grid">${t.opgaven.map(o => { const [k, s] = stand(o); return `<a class="blok" href="#${o.id}"><b>${o.titel}</b><small>${o.vraag}</small><small>Wiskunde: ${o.wis}</small>${s ? `<span class="stand ${k}">${s}</span>` : ''}</a>`; }).join('')}</div>`;
+  if (PROEF[t.proef]) PROEF[t.proef]($('proef'));
+}
+const antwoord = (o, s) => s.soort === 'formule' ? `${T(s.links || '', alleVars(o))} ${F.toon(F.lees(s.antw, varsVan(o, s)), varsVan(o, s))}` : s.soort === 'getal' ? `${s.links || ''} ${nl(s.antw)} ${s.eh || ''}` : s.opties[0];
+const uitwHtml = (o, s, k) => `<div class="uitw ${k === 1 ? '' : 'getoond'}"><b>${k === 1 ? 'Goed!' : 'Uitwerking'}</b><br>${s.soort === 'keuze' ? `<b>${s.opties[0]}</b><br>` : ''}${T(s.uitw, alleVars(o))}</div>${s.na ? grafiek(s.na) : ''}`;
+
+function toonOpgave(th, o) {
+  const V = alleVars(o), st = S.opg[o.id] || {};
+  const nu = DOCENT ? o.stappen.length : o.stappen.findIndex((_, i) => !(st['s' + i] || {}).k), tot = nu < 0 ? o.stappen.length : nu;
+  const i0 = th.opgaven.indexOf(o), volg = th.opgaven[i0 + 1];
+  main.innerHTML = `<a class="terug" href="#${th.id}">← ${th.titel}</a><h1>${o.titel}</h1><p class="tags">Wiskunde: ${o.wis}<br>Natuurkunde: ${o.nat}</p>
+    <div class="vak">${T(o.intro, V)}${o.fig ? grafiek(o.fig) : ''}${Object.keys(EIGEN).filter(k => o[k]).map(k => EIGEN[k]()).join('')}<p class="hoofdvraag">${o.vraag}</p></div><div id="stappen"></div><div id="slot"></div>`;
+  o.stappen.forEach((s, i) => {
+    if (i > tot) return;
+    const d = document.createElement('section'); d.className = 'vak stap'; $('stappen').append(d);
+    if (i < tot && !DOCENT) { d.classList.add('af'); d.innerHTML = `<h2>Stap ${i + 1} van ${o.stappen.length}</h2><p>${T(s.vraag, V)}</p>${uitwHtml(o, s, st['s' + i].k)}`; }
+    else stapInvoer(th, o, s, i, d);
+  });
+  if (!DOCENT && nu < 0) {
+    const hulp = o.stappen.some((_, i) => st['s' + i].k === 2), hints = o.stappen.reduce((n, _, i) => n + (st['s' + i].h || 0), 0);
+    $('slot').innerHTML = `<div class="vak"><h2>Opgave af</h2><p>${hulp ? 'Bij een of meer stappen heb je de uitwerking bekeken. Probeer de opgave over een paar dagen nog eens zonder.' : hints ? `Helemaal zelf opgelost, met ${hints} ${hints === 1 ? 'hint' : 'hints'}.` : 'Helemaal zelf opgelost, zonder één hint. Knap werk.'}</p>
+      <div class="acties">${volg ? `<button id="btnVolg" type="button">Volgende: ${volg.titel}</button>` : `<button id="btnVolg" type="button">Terug naar het thema</button>`}<button class="ghost" id="btnOver" type="button">Opnieuw maken</button></div></div>`;
+    $('btnVolg').onclick = () => { location.hash = volg ? volg.id : th.id; };
+    $('btnOver').onclick = () => { S.opg[o.id] = { klaar: st.klaar }; bewaar(o.id); toonOpgave(th, o); scrollTo(0, 0); };
+  }
+}
+
+function stapInvoer(th, o, s, i, d) {
+  const V = alleVars(o), vars = varsVan(o, s), sl = 's' + i;
+  const st = () => { const x = S.opg[o.id] = S.opg[o.id] || {}; return x[sl] = x[sl] || { f: 0, h: 0 }; };
+  const nu = (S.opg[o.id] || {})[sl] || { f: 0, h: 0 };
+  let inv = '';
+  if (s.soort === 'formule') {
+    const knop = (t, w, n = t) => `<button type="button" data-in="${w}" aria-label="${w} invoegen">${n}</button>`;
+    inv = `<div class="rij"><label class="links" for="in${i}">${T(s.links, V)}</label><input id="in${i}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="typ je formule"><button type="button" class="ok">Controleer</button></div>
+      <div class="toetsen">${Object.keys(vars).map(k => knop(k, { th: 't½', a: vars.a && vars.a.s ? 'α' : 'a' }[k] || k, F.toon({ o: 'v', v: k }, vars))).join('')}${(s.fn || []).map(f => f === '√' ? knop('√', '√(') : f === 'e^' ? knop('e', 'e^(', 'e<sup>□</sup>') : knop(f, f + '(')).join('')}${knop('π', 'π')}${knop('²', '²', '□²')}${knop('^', '^', '□<sup>□</sup>')}${knop('·', '·')}${knop('/', '/')}${knop('(', '(')}${knop(')', ')')}</div>
+      <div class="zien" aria-live="polite"><small>Zo leest de site je formule.</small></div>`;
+  } else if (s.soort === 'getal') {
+    inv = `<div class="rij">${s.links ? `<label class="links" for="in${i}">${T(s.links, V)}</label>` : ''}<input class="kort" id="in${i}" autocomplete="off" autocapitalize="off" placeholder="antwoord" ${s.links ? '' : 'aria-label="Antwoord"'}><span>${s.eh}</span><button type="button" class="ok">Controleer</button></div>`;
+  } else {
+    const L = s.opties.map((t, n) => [t, n]); for (let a = L.length - 1; a > 0; a--) { const b = Math.floor(Math.random() * (a + 1)); [L[a], L[b]] = [L[b], L[a]]; }
+    inv = `<div class="opties">${L.map(([t, n]) => `<button type="button" class="optie" data-n="${n}">${t}</button>`).join('')}</div>`;
+  }
+  d.innerHTML = `<h2>Stap ${i + 1} van ${o.stappen.length}</h2><p>${T(s.vraag, V)}</p>${inv}<div class="fb" role="status"></div><div class="hints"></div>
+    <div class="acties"><button type="button" class="ghost hintk">Hint</button><button type="button" class="ghost uitk">Toon de uitwerking</button></div><div class="doc"></div>`;
+  const q = c => d.querySelector(c), inp = q('input');
+  const hints = () => { const n = nu.h || 0; q('.hints').innerHTML = s.hints.slice(0, n).map((h, k) => `<div class="hint"><b>Hint ${k + 1}</b> ${T(h, V)}</div>`).join(''); q('.hintk').hidden = n >= s.hints.length; q('.hintk').textContent = n ? 'Nog een hint' : 'Hint'; q('.uitk').hidden = !DOCENT && !((nu.f || 0) >= HINT_FOUT || n >= s.hints.length); };
+  hints();
+  q('.hintk').onclick = () => { nu.h = (nu.h || 0) + 1; if (!DOCENT) { st().h = nu.h; bewaar(o.id); } hints(); };
+  const klaar = k => {
+    if (DOCENT) { q('.fb').innerHTML = ''; q('.doc').innerHTML = uitwHtml(o, s, k); return; }
+    st().k = k; if (o.stappen.every((_, n) => (S.opg[o.id]['s' + n] || {}).k)) S.opg[o.id].klaar = S.opg[o.id].klaar || Date.now();
+    bewaar(o.id); toonOpgave(th, o);
+    const el = $('stappen').children[i]; el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    const vlg = $('stappen').children[i + 1]; const f = vlg && vlg.querySelector('input'); if (f) f.focus({ preventScroll: true });
+  };
+  q('.uitk').onclick = () => klaar(2);
+  if (DOCENT && ALLES) klaar(2);
+  const mis = t => { q('.fb').innerHTML = `<div class="melding">${t}</div>`; nu.f = (nu.f || 0) + 1; if (!DOCENT) { st().f = nu.f; bewaar(o.id); } hints(); };
+  const nietGeteld = t => { q('.fb').innerHTML = `<div class="melding">${t}</div>`; };
+  if (s.soort === 'keuze') { d.querySelectorAll('.optie').forEach(b => b.onclick = () => { if (b.dataset.n === '0') return klaar(1); b.classList.add('mis'); b.disabled = true; mis('Dat klopt niet. Denk er nog eens over na.'); }); return; }
+  const controleer = () => {
+    let boom;
+    try { boom = F.lees(inp.value, s.soort === 'formule' ? vars : {}); } catch (e) { return nietGeteld(e.message); }
+    if (s.soort === 'formule') {
+      if (F.gelijk(boom, F.lees(s.antw, vars), vars, s.tol)) return klaar(1);
+      const w = (s.fout || []).find(([x]) => F.gelijk(boom, F.lees(x, vars), vars));
+      return mis(w ? w[1] : 'Dat klopt nog niet. Controleer je stappen op papier.');
+    }
+    const x = F.reken(boom, {}), dicht = (a, m) => Math.abs(x - a) <= m * Math.abs(a);
+    if (!isFinite(x)) return nietGeteld('Vul een getal in.');
+    if (dicht(s.antw, .02)) return klaar(1);
+    const w = (s.fout || []).find(([a]) => dicht(a, .02));
+    mis(w ? w[1] : dicht(-s.antw, .02) ? 'De grootte klopt, maar het teken niet.' : dicht(s.antw, .06) ? 'Je zit er dichtbij. Rond tussendoor niet af.' : 'Dat klopt nog niet. Controleer je berekening en de eenheden.');
+  };
+  q('.ok').onclick = controleer; inp.onkeydown = e => { if (e.key === 'Enter') controleer(); };
+  if (s.soort === 'getal') inp.addEventListener('input', () => { inp.value = inp.value.replace(/(\d)[eE](?=[+-]?\d)/, '$1·10^').replace('^+', '^'); });
+  if (s.soort === 'formule') {
+    const zien = () => { const z = q('.zien'); if (!inp.value.trim()) { z.innerHTML = '<small>Zo leest de site je formule.</small>'; return; } try { z.innerHTML = F.toon(F.lees(inp.value, vars), vars); } catch (e) { z.innerHTML = '<small></small>'; z.firstChild.textContent = e.message; } };
+    inp.oninput = zien;
+    d.querySelectorAll('[data-in]').forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => { const a = inp.selectionStart ?? inp.value.length, z = inp.selectionEnd ?? a, w = b.dataset.in; inp.value = inp.value.slice(0, a) + w + inp.value.slice(z); inp.focus(); inp.setSelectionRange(a + w.length, a + w.length); zien(); }; });
+  }
+}
+addEventListener('hashchange', () => { teken(); scrollTo(0, 0); });
+
+/* docent-bekijkmodus: gedeeld/docentmodus.js controleert het wachtwoord en roept preview() aan */
+window.__denkwerk = { preview() { CODE = ''; S = leeg(); start(); }, alles(aan) { ALLES = aan; teken(); } };
+if (!DOCENT) {
+  const c = localStorage.getItem('oefenen:code');
+  if (c) { main.innerHTML = '<p class="sub">Laden…</p>'; login(c); }
+  else if (localStorage.getItem('denkwerk:zonder')) { CODE = ''; S = samen(lees('')); start(); }
+  else toonLogin();
+}
+</script>
+<script>window.__DENKWERK = true;</script>
+<script src="../gedeeld/docentmodus.js"></script>
+</body>
+</html>

@@ -29,7 +29,12 @@ window.ONDERDELEN = {
       plaatje: 'afbeeldingen/kaart-helden.webp',
       tekst: 'Herken natuurkundigen en hun ontdekkingen en kom op de ranglijst',
       link: 'helden/',
-      docent: { titel: 'Alle helden en proefspelen', tekst: 'Portret, naam en ontdekking; klassenduel start je in het dashboard' } }
+      docent: { titel: 'Alle helden en proefspelen', tekst: 'Portret, naam en ontdekking; klassenduel start je in het dashboard' } },
+    { id: 'denkwerk', titel: 'Denkwerk', icoon: '', kleur: '#D98276', actief: true,
+      plaatje: 'afbeeldingen/kaart-denkwerk.webp',
+      tekst: 'Ontdek met wiskunde waar de formules vandaan komen',
+      link: 'denkwerk/',
+      docent: { titel: 'Alle thema\'s en opgaven', tekst: 'Alle stappen open, met uitwerkingen' } }
   ],
 
   // Escape rooms: id = bestandsnaam in escaperooms/ én de naam in Firebase (niet wijzigen!)

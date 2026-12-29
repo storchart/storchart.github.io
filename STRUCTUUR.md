@@ -9,6 +9,7 @@ Backend: Firebase Realtime Database, project `storchart-escaperoom` (Europa). Le
 - `escaperooms/WERKWIJZE.md`: een nieuwe escape room maken
 - `oefenen/HANDLEIDING.md`: een nieuw hoofdstuk toevoegen aan Individueel oefenen
 - `helden/HANDLEIDING.md`: Ken je helden (helden toevoegen)
+- `denkwerk/HANDLEIDING.md`: Denkwerk (opgaven en thema's toevoegen)
 - `_prive/`: privénotities; staat in `.gitignore`, komt nooit online
 
 ## Mappen
@@ -43,6 +44,11 @@ helden/
   index.html              ← Ken je helden: oefenen, snelquiz met ranglijst + oorkonde, klassenduel, docentoverzicht
   helden.js               ← de lijst met helden (portret, naam, ontdekking)
   HANDLEIDING.md          ← helden toevoegen, hoe het spel werkt
+denkwerk/
+  index.html              ← Denkwerk: uitdaging, natuurkunde met wiskunde (zelfde code als Oefenen, of zonder code)
+  formule.js              ← formules van leerlingen lezen, tonen en vergelijken
+  opgaven/<thema>.js      ← afgeleide.js, integraal.js; ook geladen in oefenen/docent.html
+  HANDLEIDING.md          ← opgaven en thema's toevoegen
 docent/
   index.html              ← docentendashboard escape rooms + Beklimming + klassenduel Ken je helden;
                             Klassenscherm escape rooms (beamer, thema per room, platen afbeeldingen/sb-<id> en fi-<id>)
@@ -64,6 +70,7 @@ verwijderen/              ← overbodige bestanden; Sjoerd gooit deze map zelf w
    - `escaperooms/{room}/{les}/{uid}`, `sessies/{room}/{les}`, `escaperooms-lessen/{les}`
    - `beklimming/{les}/meta|spelers|cmd`
    - `oefenen/codes|voortgang|docent` (langdurige leerlingvoortgang — niet verplaatsen!). **Geen leerlingnamen in Firebase:** de koppeling code → naam staat alleen in Sjoerds namenlijst (Excel/CSV), die `oefenen/docent.html` lokaal inleest; de regels weigeren `docent/…/codes/<code>/n` (14 dec 2026)
+   - `oefenen/voortgang/<code>/denkwerk`: voortgang van Denkwerk (zelfde code, geen eigen hoofdtak, dus geen extra regels)
    - `helden/scores/{id}` (ranglijst: score + datum, geen naam) en `helden/lessen/{les}/meta|spelers`
    - nieuw onderdeel: `{onderdeel}/{les}/spelers/{uid}` + eigen blok in `firebase-regels.json`
 6. **Openbare repository:** leerlinggegevens (namen, codes met voortgang) mogen **nooit** openbaar worden. Antwoorden van oefenmateriaal zijn geen groot probleem (geen toetsen). Privénotities in `_prive/`.

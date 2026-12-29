@@ -855,7 +855,7 @@ let CODE=null,S=null;
 const leeg=()=>({v:1,laatst:0,dagen:{},pauzeTot:0,pauzes:0,pauzeVragen:[],par:{}});
 /* Docent schrijft in voortgang/<code>: opdracht (bijspijkerplan) en uit (uitgezette vragen); leerling schrijft meldingen.
    Die sleutels horen niet in S: bewaar() gebruikt update(), zodat ze nooit worden overschreven. */
-const EXTERN=['opdracht','uit','meldingen'];
+const EXTERN=['opdracht','uit','meldingen','denkwerk'];   // denkwerk = voortgang van denkwerk/index.html
 let OPDRACHT=null,UIT={},afmelden=[];
 function normaliseer(s){s=Object.assign(leeg(),s||{});EXTERN.forEach(k=>delete s[k]);s.dagen=s.dagen||{};s.par=s.par||{};s.pauzeVragen=s.pauzeVragen||[];s.toetsen=s.toetsen||{};s.sessies=s.sessies||[];s.taken=s.taken||{};return s}
 const isUit=(k,id)=>!!(UIT&&UIT[k]&&UIT[k][id]);

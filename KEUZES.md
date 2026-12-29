@@ -10,7 +10,7 @@ Hoe je iets bouwt staat in de handleidingen per onderdeel (zie onderaan). Privé
 ## Algemeen
 
 - **Doelgroep en doel.** Lesmateriaal natuurkunde voor H4, V5 en V6 (Walburg College).
-- **Vier onderdelen, meer volgen:** Escape rooms, De Beklimming, Individueel oefenen, Ken je helden (sinds 7 dec 2026).
+- **Vijf onderdelen, meer volgen:** Escape rooms, De Beklimming, Individueel oefenen, Ken je helden (sinds 7 dec 2026), Denkwerk (sinds 29 dec 2026).
 - **Escape rooms en De Beklimming alleen in de les**, altijd met een lescode uit het docentendashboard. Leerlingen kunnen ze nooit alleen spelen. Individueel oefenen is wél zelfstandig (persoonlijke code).
 - **Labels op de site:** niveau, hoofdstuk en onderwerp, bijv. *"HAVO · Hoofdstuk 5 – Ioniserende straling: Lab Lockdown"*. Achter de tegel "De Beklimming" heet een set naar de stof (*"VWO · Hoofdstuk 8 – Arbeid en energie"*), niet nog eens "Beklimming".
 - **Eén docentwachtwoord voor alles** (escape rooms, Beklimming, Oefenen-bekijkmodus), alleen in te voeren **op de leerlingsite** (startpagina › Docent). Geen aparte docentensite. In de code staat alleen de SHA-256-hash (`gedeeld/docentmodus.js`). Uitzondering: het dashboard van Individueel oefenen heeft bewust een eigen wachtwoord (daarmee worden je klassen opgehaald).
@@ -84,6 +84,14 @@ Hoe je iets bouwt staat in de handleidingen per onderdeel (zie onderaan). Privé
 - **Portretten** van Wikimedia Commons (publiek domein), rechtstreeks gelinkt (niet in de repository).
 - Na een fout antwoord: juiste naam + ontdekking + één zin uitleg; aan het eind een lijstje "Deze helden ken je nog niet goed".
 
+## Denkwerk
+
+- **Doel (29 dec 2026, keuze Sjoerd):** uitdaging voor leerlingen die makkelijk meekomen, met de koppeling **wiskunde – natuurkunde**. Begonnen met de thema's **De afgeleide** en **De integraal** (elk 6 opgaven).
+- *Hieronder: invulling van Claude, Sjoerd kan dit nog bijstellen.* Ingedeeld per wiskundig gereedschap in plaats van per hoofdstuk. Elke opgave is één vraagstuk in 4–5 stappen: formule afleiden, toepassen, uitkomst uitleggen. De leerling typt formules; de site kijkt ze na en herkent veelgemaakte fouten.
+- Geen '5 op rij', geen pauze, geen punten. Hints alleen op verzoek; de uitwerking pas na alle hints of 3 fouten. Bij elke opgave staat welke wiskunde nodig is.
+- Op de site staat nergens dat het voor de betere leerlingen is.
+- Inloggen met de code van Oefenen; **zonder code** kan ook (voortgang dan alleen op het apparaat).
+
 ---
 
 ## Openstaande wensen en punten
@@ -94,6 +102,8 @@ Hoe je iets bouwt staat in de handleidingen per onderdeel (zie onderaan). Privé
 | Alle | AVG / beveiliging: verbeterpunten voor docentendashboard en De Beklimming. | **Geparkeerd** door Sjoerd (6 dec 2026); niet zelf oppakken. Notities in `_prive/AVG-en-beveiliging.md`. Wél gedaan op verzoek (14 dec 2026): leerlingnamen uit Firebase (namenlijst lokaal), Beklimming met bijnamen. Ook gedaan: docentaccount + knop *Oude lessen opruimen*; notitie voor de FG in `_prive/notitie-FG.md`. Nog open: langere lescodes, automatisch opruimen, FG daadwerkelijk inlichten. |
 | Alle | **Nieuwe opmaak zonder 'AI-uitstraling'** (minder emoji, eigen karakter). Museumstijl (donker, perkament, messing, schreefletter, zalen) is op 8 dec 2026 bekeken en **afgewezen**; Sjoerd zoekt zelf verder naar alternatieven. 8 dec 2026: eerste stap gezet (voorpagina-afbeelding, symbolen bij onderdelen weg). | Bezig; verdere opmaak volgt van Sjoerd. |
 | Ken je helden | Moeilijke set (bijv. eenheid als extra vraag of hint), eventueel ranglijst per maand/klas. | Nog niet besloten. |
+| Denkwerk | Meer thema's (voorstel: maximum zoeken, logaritmen, differentiaalvergelijkingen, eenheden en verhoudingen; dat laatste ook voor havo). | Nog niet besloten. |
+| Denkwerk | Wanneer krijgen wiskunde B-leerlingen de afgeleide van sinus en e-machten? Bepaalt welke opgaven in vwo 5 al kunnen. | Vraag aan Sjoerd. |
 | Oefenen | Meer hoofdstukken toevoegen (volgens `oefenen/HANDLEIDING.md`). | Doorlopend. |
 | Oefenen | **Combineren in alle hoofdstukken** (wens Sjoerd, 16 dec 2026). | Klaar: HAVO 4 H3, VWO 4 H3, VWO 6 H14, VWO 5 H9, H10 en H11, VWO 4 H2, VWO 4 H1, VWO 5 H8, VWO 5 H7, VWO 5 H12, VWO 4 H4, VWO 4 H5, VWO 4 H6 (alleen §6.2–6.3), VWO 6 H13, VWO 6 H15, VWO 6 H16, HAVO 4 H1, HAVO 4 H2, HAVO 4 H4, HAVO 4 H5, HAVO 4 H6 (alleen §6.2–6.3), HAVO 4 H9, HAVO 5 H10, HAVO 5 H11, HAVO 5 H7, HAVO 5 H8 (VWO 6 H17 Modelleren bewust zonder Combineren: eigen inrichting). Havo-combi's zijn overal lichter dan vwo (minder tussenstappen, tussenstap genoemd, constanten in de vraag, geen vwo-stof); keuze Sjoerd 17 dec 2026. Overige hoofdstukken: lijst in `oefenen/HANDLEIDING.md` §3. |
 
@@ -103,3 +113,4 @@ Hoe je iets bouwt staat in de handleidingen per onderdeel (zie onderaan). Privé
 - `escaperooms/WERKWIJZE.md`: een nieuwe escape room maken
 - `oefenen/HANDLEIDING.md`: een nieuw hoofdstuk toevoegen aan Individueel oefenen
 - `helden/HANDLEIDING.md`: Ken je helden
+- `denkwerk/HANDLEIDING.md`: Denkwerk

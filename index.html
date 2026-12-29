@@ -78,6 +78,8 @@
     #home{max-width:1000px;padding-top:clamp(1rem,6vw,5rem)}
     #homeKaarten{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 1.6rem;width:100%}
     #homeKaarten .kaart{height:100%}
+    /* oneven aantal kaarten: de laatste gecentreerd op een eigen rij */
+    @media (min-width:761px){#homeKaarten .kaart:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - .8rem);justify-self:center}}
     @media (max-width:760px){#homeKaarten{grid-template-columns:1fr}.kaart .plaatje{width:92px;height:72px}}
   </style>
 </head>

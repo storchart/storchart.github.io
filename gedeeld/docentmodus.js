@@ -1,5 +1,5 @@
 // =====================================================================
-// Docentmodus voor storchart.github.io (escape rooms, De Beklimming, Individueel oefenen)
+// Docentmodus voor storchart.github.io (escape rooms, De Beklimming, Individueel oefenen, Denkwerk)
 // - één docentwachtwoord, ingevoerd op de startpagina (index.html#docent)
 // - bekijkmodus (?docent=1): alles open, geen klok, niets opslaan,
 //   niets naar het scorebord of de voortgang, bij elke vraag "Toon antwoord"
@@ -16,7 +16,7 @@ const __DM_HOME = new URL('../#docent', document.currentScript.src).href;
   window.__pwOk = async (pw) => (await sha(String(pw || '').trim().toLowerCase())) === HASH;
 
   if (!new URLSearchParams(location.search).has('docent')) return;
-  const SOORT = window.__ERC ? 'escape' : document.getElementById('vrKaart') ? 'oefenen' : (typeof SETS_LIJST !== 'undefined') ? 'beklimming' : null;
+  const SOORT = window.__ERC ? 'escape' : document.getElementById('vrKaart') ? 'oefenen' : (typeof SETS_LIJST !== 'undefined') ? 'beklimming' : window.__DENKWERK ? 'denkwerk' : null;
   if (!SOORT) return;
 
   const css = document.createElement('style');
@@ -77,7 +77,7 @@ const __DM_HOME = new URL('../#docent', document.currentScript.src).href;
   function start() {
     window.__PREVIEW = true;
     document.body.classList.add('dm-on');
-    const naam = { escape: 'alle kamers open', beklimming: 'alle vragensets met antwoorden', oefenen: 'alle paragrafen open, er wordt geen voortgang bewaard' }[SOORT];
+    const naam = { escape: 'alle kamers open', beklimming: 'alle vragensets met antwoorden', oefenen: 'alle paragrafen open, er wordt geen voortgang bewaard', denkwerk: 'alle stappen open' }[SOORT];
     const bar = document.createElement('div');
     bar.id = 'dm-bar';
     bar.innerHTML = `<span>👁 Docent · bekijkmodus — ${naam}; niets wordt opgeslagen of verstuurd</span>
@@ -145,6 +145,14 @@ const __DM_HOME = new URL('../#docent', document.currentScript.src).href;
       };
       new MutationObserver(fill).observe(kaart, { childList: true, subtree: true });
       zetAlle(() => { kaart.querySelectorAll('.dm-ans').forEach((x) => x.remove()); fill(); });
+      return;
+    }
+
+    /* ───── Denkwerk ───── */
+    if (SOORT === 'denkwerk') {
+      const wacht = (n = 0) => { if (window.__denkwerk) return window.__denkwerk.preview(); if (n < 100) setTimeout(() => wacht(n + 1), 100); };
+      wacht();
+      zetAlle(() => window.__denkwerk && window.__denkwerk.alles(all));
       return;
     }
 
