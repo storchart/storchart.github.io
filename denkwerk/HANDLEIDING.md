@@ -9,6 +9,8 @@ Uitdaging voor sterke leerlingen: met wiskunde ontdekken waar natuurkundeformule
 - `uitleg.js`: de wiskundige uitleg, één blok per vaardigheid (machten, sinus en cosinus, kettingregel, …)
 - `opgaven/<thema>.js`: één bestand per thema (nu `afgeleide.js` en `integraal.js`, elk 6 opgaven)
 
+**Na elke wijziging in `formule.js`, `uitleg.js` of `opgaven/`:** hoog in `index.html` het nummer achter `?v=` op (bij alle vier de scripts hetzelfde). Anders combineert de browser tot 10 minuten de nieuwe pagina met oude bestanden en werkt er iets niet (29 dec 2026: de uitlegknop deed niets).
+
 ## Nieuwe opgave
 
 Voeg een blok toe aan `opgaven` in het themabestand. **Id's nooit hernoemen en geen stappen tussenvoegen of weghalen** bij bestaande opgaven: daar hangt de voortgang aan.
