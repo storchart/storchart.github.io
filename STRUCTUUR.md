@@ -17,7 +17,7 @@ Backend: Firebase Realtime Database, project `storchart-escaperoom` (Europa). Le
 index.html                ← startpagina; kaarten komen uit gedeeld/onderdelen.js
 afbeeldingen/             ← afbeeldingen van de site zelf: lucht/landschap (startpagina), kaart-<id>.webp (illustratie per onderdeel),
                             oefenen-<onderwerp>-1600/900.webp (achtergrond per hoofdstuk in Oefenen)
-gedeeld/lettertype/       ← Andika (woff2), lettertype van de startpagina; lokaal, dus geen Google Fonts (AVG)
+gedeeld/lettertype/       ← Andika (woff2), lettertype van de startpagina, en Source Sans 3 (docentdashboard Oefenen, licentie OFL); lokaal, dus geen Google Fonts (AVG)
 gedeeld/
   onderdelen.js           ← HET lijstje van alle onderdelen, escape rooms en Beklimming-sets
   firebase-config.js      ← Firebase-instellingen + bibliotheekversie, op één plek
@@ -68,7 +68,7 @@ verwijderen/              ← overbodige bestanden; Sjoerd gooit deze map zelf w
    - nieuw onderdeel: `{onderdeel}/{les}/spelers/{uid}` + eigen blok in `firebase-regels.json`
 6. **Openbare repository:** leerlinggegevens (namen, codes met voortgang) mogen **nooit** openbaar worden. Antwoorden van oefenmateriaal zijn geen groot probleem (geen toetsen). Privénotities in `_prive/`.
 7. **Ids niet hernoemen** (escape room-id's, set-id's, Firebase-paden): daar hangen opgeslagen data en lopende lessen aan.
-8. Nederlands in alle teksten; donkere huisstijl (`#0d1117` achtergrond, kaarten `#161b22`). Uitzondering: `oefenen/docent.html` is licht en warm (crème `#f7f1e8`, kaarten `#fffdf9`, accent `#D98276`, Andika; keuze Sjoerd 17 dec 2026).
+8. Nederlands in alle teksten; donkere huisstijl (`#0d1117` achtergrond, kaarten `#161b22`). Uitzondering: `oefenen/docent.html` is licht en formeel (achtergrond `#f5f6f8`, kaarten `#fff`, accent `#2b5797`, lettertype Source Sans 3; keuze Sjoerd 29 dec 2026).
 
 ## Een nieuw onderdeel toevoegen
 
