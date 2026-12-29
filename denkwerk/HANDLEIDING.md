@@ -6,6 +6,7 @@ Uitdaging voor sterke leerlingen: met wiskunde ontdekken waar natuurkundeformule
 
 - `index.html`: de pagina (inloggen, thema's, opgaven, opslag, grafieken en tekeningen)
 - `formule.js`: leest formules die de leerling typt, toont ze netjes en vergelijkt ze (24 willekeurige punten)
+- `uitleg.js`: de wiskundige uitleg, één blok per vaardigheid (machten, sinus en cosinus, kettingregel, …)
 - `opgaven/<thema>.js`: één bestand per thema (nu `afgeleide.js` en `integraal.js`, elk 6 opgaven)
 
 ## Nieuwe opgave
@@ -16,6 +17,7 @@ Voeg een blok toe aan `opgaven` in het themabestand. **Id's nooit hernoemen en g
 |---|---|
 | `id`, `titel` | id begint met `afg-` of `int-` |
 | `wis`, `nat` | welke wiskunde nodig is, en bij welk hoofdstuk het hoort |
+| `uitleg` | lijst vaardigheden uit `uitleg.js` voor de knop *Wiskundige uitleg*, in volgorde van gebruik |
 | `intro`, `vraag` | de situatie (HTML) en de hoofdvraag |
 | `fig` | grafiek: `x`, `y` (bereik), `xl`, `yl`, `f`, eventueel `vlak`, `lijn`, `punt`, `kaal` (geen getallen) |
 | `vars` | variabelen die in een formule mogen: `{ Ri: { b: [1, 9], s: ['R', 'i'], ook: ['ri'] } }`; `b` = bereik voor het vergelijken, `s` = letter + index, `ook` = andere schrijfwijzen |
@@ -24,6 +26,10 @@ Voeg een blok toe aan `opgaven` in het themabestand. **Id's nooit hernoemen en g
 Stap: `soort` (`formule`, `getal` of `keuze`), `vraag`, `links` (wat vóór het invoervak staat), `antw`, `eh` (eenheid), `hints`, `uitw`, en `fout`: een lijst `[fout antwoord, uitleg]` voor veelgemaakte fouten. Bij `keuze` staat het **goede antwoord altijd als eerste** in `opties` (de site schudt). `fn` = extra knoppen (`sin`, `ln`, `√`, `e^`), `vars` = andere variabelen voor deze stap, `na` = grafiek na het antwoord, `tol` = ruimere marge bij een formule. Getallen: marge 2%.
 
 In teksten: `$2*pi*A/T$` wordt een nette formule, `{{0|∞}}` een integraalteken met grenzen.
+
+## Wiskundige uitleg
+
+Elke vaardigheid staat één keer in `uitleg.js` en wordt door meer opgaven gebruikt: `titel`, `kern` (de regel), `waarom` (waar de regel vandaan komt), `voorbeeld`, `let` (valkuil) en `zelf` (oefenvraag + antwoord). **Gebruik nooit een voorbeeld dat lijkt op een stap uit een opgave**, anders geeft de uitleg het antwoord weg. In formules mogen de letters uit `UV` (in `index.html`). Bij een nieuwe opgave: vul altijd `uitleg` in en controleer of elke gebruikte regel erbij staat.
 
 ## Nieuw thema
 

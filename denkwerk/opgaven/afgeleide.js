@@ -16,6 +16,7 @@
   opgaven: [
     {
       id: 'afg-metro', titel: 'De metro',
+      uitleg: ['letters', 'machten', 'maximum'],
       wis: 'afgeleide van machten', nat: 'Beweging (vwo 4 H1)',
       intro: `<p>Een metro rijdt van het ene station naar het volgende. Voor de plaats van de metro geldt, van vertrek tot stilstand:</p>
         <p class="form"><i>s</i>(<i>t</i>) = $0.45 t^2 - 0.0050 t^3$</p>
@@ -44,6 +45,7 @@
     },
     {
       id: 'afg-trilling', titel: 'De zwaaiende wolkenkrabber',
+      uitleg: ['letters', 'sincos', 'ketting'],
       wis: 'afgeleide van sinus en cosinus, kettingregel', nat: 'Trillingen (vwo 4 H4)',
       intro: `<p>Voor een harmonische trilling geldt:</p>
         <p class="form"><i>u</i>(<i>t</i>) = $A sin(2*pi*t/T)$</p>
@@ -77,6 +79,7 @@
     },
     {
       id: 'afg-verval', titel: 'Hoe radioactief ben jij?',
+      uitleg: ['letters', 'exp', 'ketting', 'ln'],
       wis: 'afgeleide van een exponentiële functie', nat: 'Radioactiviteit (vwo 4 H5)',
       intro: `<p>Het aantal radioactieve kernen in een bron neemt af volgens</p>
         <p class="form"><i>N</i>(<i>t</i>) = $N0*(1/2)^(t/th)$</p>
@@ -105,6 +108,7 @@
     },
     {
       id: 'afg-dynamo', titel: 'De dynamo',
+      uitleg: ['letters', 'sincos', 'ketting'],
       wis: 'afgeleide van sinus en cosinus, kettingregel', nat: 'Magnetische velden (vwo 5 H10)',
       intro: `<p>Een spoel met <i>N</i> windingen en oppervlakte <i>A</i> draait met frequentie <i>f</i> rond in een homogeen magneetveld <i>B</i>. De flux door de spoel is</p>
         <p class="form"><i>Φ</i>(<i>t</i>) = $B A cos(2*pi*f*t)$</p>
@@ -133,6 +137,7 @@
     },
     {
       id: 'afg-accu', titel: 'Het meeste uit een batterij',
+      uitleg: ['letters', 'quotient', 'ketting', 'maximum'],
       wis: 'quotiëntregel, maximum berekenen', nat: 'Elektriciteit (vwo 4 H2)',
       intro: `<p>In elke batterij zit zelf ook weerstand: de <b>inwendige weerstand</b> <i>R</i><sub>i</sub>. Die staat in serie met het apparaat (weerstand <i>R</i>) dat je aansluit. De bronspanning is <i>U</i>.</p>
         <p>Neem je <i>R</i> heel klein, dan loopt er veel stroom maar gaat bijna alle energie in de batterij zelf verloren. Neem je <i>R</i> heel groot, dan loopt er nauwelijks stroom. Ergens ertussenin krijgt het apparaat het meeste vermogen.</p>`,
@@ -161,6 +166,7 @@
     },
     {
       id: 'afg-werpen', titel: 'De verste worp',
+      uitleg: ['letters', 'sincos', 'product', 'maximum'],
       wis: 'productregel, afgeleide van sinus en cosinus', nat: 'Beweging (vwo 4 H1) en krachten ontbinden (vwo 5 H7)',
       intro: `<p>Je gooit een bal weg met beginsnelheid <i>v</i> onder een hoek <i>α</i> met de grond. De bal komt op dezelfde hoogte neer en je verwaarloost de luchtweerstand.</p>
         <p>De beweging is te splitsen: horizontaal is de snelheid constant (<i>v</i> cos <i>α</i>), verticaal werkt de zwaartekracht op een beginsnelheid <i>v</i> sin <i>α</i>.</p>`,

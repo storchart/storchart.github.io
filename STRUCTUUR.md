@@ -47,6 +47,7 @@ helden/
 denkwerk/
   index.html              ← Denkwerk: uitdaging, natuurkunde met wiskunde (zelfde code als Oefenen, of zonder code)
   formule.js              ← formules van leerlingen lezen, tonen en vergelijken
+  uitleg.js               ← wiskundige uitleg per vaardigheid (knop bij elke opgave)
   opgaven/<thema>.js      ← afgeleide.js, integraal.js; ook geladen in oefenen/docent.html
   HANDLEIDING.md          ← opgaven en thema's toevoegen
 docent/

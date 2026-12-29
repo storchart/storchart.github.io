@@ -89,6 +89,7 @@ Hoe je iets bouwt staat in de handleidingen per onderdeel (zie onderaan). Privé
 - **Doel (29 dec 2026, keuze Sjoerd):** uitdaging voor leerlingen die makkelijk meekomen, met de koppeling **wiskunde – natuurkunde**. Begonnen met de thema's **De afgeleide** en **De integraal** (elk 6 opgaven).
 - *Hieronder: invulling van Claude, Sjoerd kan dit nog bijstellen.* Ingedeeld per wiskundig gereedschap in plaats van per hoofdstuk. Elke opgave is één vraagstuk in 4–5 stappen: formule afleiden, toepassen, uitkomst uitleggen. De leerling typt formules; de site kijkt ze na en herkent veelgemaakte fouten.
 - Geen '5 op rij', geen pauze, geen punten. Hints alleen op verzoek; de uitwerking pas na alle hints of 3 fouten. Bij elke opgave staat welke wiskunde nodig is.
+- **Wiskundige uitleg (29 dec 2026, wens Sjoerd):** knop bij elke opgave met uitleg van de wiskunde die daar nodig is (machten, sinus en cosinus, kettingregel, primitiveren, …). Invulling van Claude: per vaardigheid de regel, waarom die werkt, een voorbeeld, een valkuil en een oefenvraag; altijd andere voorbeelden dan in de opgave; kijken telt niet als hint.
 - Op de site staat nergens dat het voor de betere leerlingen is.
 - Inloggen met de code van Oefenen; **zonder code** kan ook (voortgang dan alleen op het apparaat).
 

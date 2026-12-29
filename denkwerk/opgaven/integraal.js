@@ -15,6 +15,7 @@
   opgaven: [
     {
       id: 'int-lift', titel: 'De lift',
+      uitleg: ['letters', 'primmachten', 'grenzen', 'maximum'],
       wis: 'primitieve van machten', nat: 'Beweging (vwo 4 H1)',
       intro: `<p>Een lift gaat omhoog en staat na 6,0 s weer stil. Onderweg geldt voor de snelheid:</p>
         <p class="form"><i>v</i>(<i>t</i>) = $1.2 t - 0.20 t^2$</p>
@@ -43,6 +44,7 @@
     },
     {
       id: 'int-katapult', titel: 'De katapult',
+      uitleg: ['letters', 'primmachten', 'grenzen'],
       wis: 'primitieve van machten', nat: 'Energie (vwo 5 H8)',
       intro: `<p>Trek je een veer uit, dan wordt de kracht steeds groter: <i>F</i> = <i>Cu</i>. <i>W</i> = <i>F</i>·<i>s</i> mag je dan niet zomaar gebruiken, want welke <i>F</i> moet je invullen?</p>
         <p>Knip de uitrekking in kleine stukjes d<i>u</i>. Over elk stukje is de kracht bijna constant. Alles optellen geeft</p>
@@ -71,6 +73,7 @@
     },
     {
       id: 'int-stuwdam', titel: 'De stuwdam',
+      uitleg: ['letters', 'opstellen', 'primmachten', 'grenzen'],
       wis: 'primitieve van machten, zelf een integraal opstellen', nat: 'Krachten en druk',
       intro: `<p>Water drukt tegen een stuwdam. Op diepte <i>h</i> onder het wateroppervlak is de druk van het water <i>p</i> = <i>ρgh</i>. Voor de kracht op een stukje muur geldt <i>F</i> = <i>p</i>·<i>A</i>.</p>
         <p>De dam is <i>b</i> breed en het water staat <i>H</i> hoog. Onderin is de druk veel groter dan bovenin, dus één keer <i>p</i>·<i>A</i> uitrekenen kan niet.</p>`,
@@ -104,6 +107,7 @@
     },
     {
       id: 'int-ontsnappen', titel: 'Voor altijd weg',
+      uitleg: ['letters', 'primmachten', 'grenzen', 'oneindig'],
       wis: 'primitieve van 1/r², grens naar oneindig', nat: 'Gravitatie (vwo 6 H13)',
       intro: `<p>Gooi je een steen omhoog, dan valt hij terug. Gooi je harder, dan komt hij hoger. Kun je zó hard gooien dat hij nooit meer terugkomt?</p>
         <p>Op afstand <i>r</i> van het middelpunt van een hemellichaam met massa <i>M</i> is de gravitatiekracht</p>
@@ -137,6 +141,7 @@
     },
     {
       id: 'int-injectie', titel: 'Straling in je lichaam',
+      uitleg: ['letters', 'primexp', 'grenzen', 'oneindig', 'ln'],
       wis: 'primitieve van een exponentiële functie, grens naar oneindig', nat: 'Medische beeldvorming (vwo 5 H12)',
       intro: `<p>Voor een botscan krijgt een patiënt een stof met technetium-99m ingespoten. De activiteit neemt af volgens</p>
         <p class="form"><i>A</i>(<i>t</i>) = $A0*(1/2)^(t/th)$</p>
@@ -169,6 +174,7 @@
     },
     {
       id: 'int-kano', titel: 'De kano die nooit stopt',
+      uitleg: ['letters', 'exp', 'ketting', 'primexp', 'oneindig', 'ln'],
       wis: 'afgeleide en primitieve van e-machten', nat: 'Kracht en beweging (vwo 4 H3)',
       intro: `<p>Je stopt met peddelen en laat je kano uitdrijven. De weerstandskracht van het water is bij lage snelheid evenredig met de snelheid: <i>F</i><sub>w</sub> = <i>kv</i>. Hoe langzamer je gaat, hoe kleiner de kracht die je afremt.</p>
         <p>Volgens Newton geldt dan <i>m</i>·<i>v</i>′(<i>t</i>) = −<i>k</i>·<i>v</i>(<i>t</i>). De snelheid is dus een functie waarvan de afgeleide op zichzelf lijkt. Dat is een e-macht:</p>
