@@ -48,8 +48,8 @@ denkwerk/
   index.html              ← Denkwerk: uitdaging, natuurkunde met wiskunde (zelfde code als Oefenen, of zonder code)
   formule.js              ← formules van leerlingen lezen, tonen en vergelijken
   uitleg.js               ← wiskundige uitleg per vaardigheid (knop bij elke opgave)
-  opgaven/<thema>.js      ← afgeleide.js, integraal.js, logaritme.js, differentiaalvergelijking.js; ook geladen in oefenen/docent.html
-  lessen/<thema>.js       ← leerroute bij een thema (introductie, instaptest, lessen, naslag); zelfde vier namen als opgaven/; ook geladen in oefenen/docent.html
+  opgaven/<thema>.js      ← afgeleide.js, integraal.js, logaritme.js, differentiaalvergelijking.js, complex.js; ook geladen in oefenen/docent.html
+  lessen/<thema>.js       ← leerroute bij een thema (introductie, instaptest, lessen, naslag); zelfde vijf namen als opgaven/; ook geladen in oefenen/docent.html
   lessen/gereedschap.js   ← hulpfuncties voor de lessen, vóór de lesbestanden laden
   oefenen/<thema>.js      ← extra oefenen aan het einde van een les: sjablonen met wisselende getallen (gereedschap.js eerst laden)
   HANDLEIDING.md          ← opgaven en thema's toevoegen

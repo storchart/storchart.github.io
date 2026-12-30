@@ -7,7 +7,7 @@ window.OEF = (() => {
   const n = (x, sig = 3) => String(+(+x).toPrecision(sig)).replace('.', ',').replace('-', '−');       // getal netjes: komma, echt minteken
   const pm = (x, sig) => (x < 0 ? '− ' : '+ ') + n(Math.abs(x), sig);                                 // + 3 of − 3
   // mini-opmaak (1_t_ wordt _t_): _x_ schuin, ^{…} boven, ~{…} onder, **…** vet
-  const mk = t => t.replace(/(^|[^\d,])1·?(?=_[A-Za-z]_)/g, '$1').replace(/\^\{(.*?)\}/g, '<sup>$1</sup>').replace(/~\{(.*?)\}/g, '<sub>$1</sub>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/_([A-Za-zαλωρ]+)_/g, '<i>$1</i>');
+  const mk = t => t.replace(/(^|[^\d,])1·?(?=_[A-Za-z]_)/g, '$1').replace(/\^\{(.*?)\}/g, '<sup>$1</sup>').replace(/~\{(.*?)\}/g, '<sub>$1</sub>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/_([A-Za-zαλωρφ]+)_/g, '<i>$1</i>');
   const getal = (vraag, links, antw, eh, hints, uitw, fout = [], x) => ({ soort: 'getal', vraag, links, antw, eh, hints, uitw, fout, ...x });
   const formule = (vraag, links, antw, vars, hints, uitw, fout = [], x) => ({ soort: 'formule', vraag, links, antw, vars, hints, uitw, fout, ...x });
   const keuze = (vraag, opties, hints, uitw, x) => ({ soort: 'keuze', vraag, opties, hints, uitw, ...x });   // goede optie vooraan

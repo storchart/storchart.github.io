@@ -10,15 +10,15 @@ Uitdaging voor sterke leerlingen: met wiskunde ontdekken waar natuurkundeformule
 - `lessen/gereedschap.js`: hulpfuncties voor de lessen (`tabel`, `keuze`, `getal`, `formule`, `deel`, `koppel`)
 - `lessen/<thema>.js`: de leerroute per thema (introductie, instaptest, lessen, naslag)
 - `oefenen/<thema>.js`: extra oefenen aan het einde van een les, met `oefenen/gereedschap.js`
-- `opgaven/<thema>.js`: één bestand per thema (`afgeleide.js`, `integraal.js`, `logaritme.js` en `differentiaalvergelijking.js`, elk 6 opgaven)
+- `opgaven/<thema>.js`: één bestand per thema (`afgeleide.js`, `integraal.js`, `logaritme.js`, `differentiaalvergelijking.js` en `complex.js`, elk 6 opgaven)
 
 **Na elke wijziging in `index.html`, `formule.js`, `uitleg.js`, `opgaven/`, `lessen/` of `oefenen/`:** hoog in `index.html` het nummer achter `?v=` op (bij alle scripts hetzelfde). Anders combineert de browser tot 10 minuten de nieuwe pagina met oude bestanden en werkt er iets niet (29 dec 2026: de uitlegknop deed niets). De pagina vergelijkt dit nummer bij het openen met de server en laadt één keer opnieuw als de browser een oude versie toonde (gebeurt bijvoorbeeld na een herstart van Chrome). Is de leerling dan al bezig, dan gebeurt dat pas de volgende keer.
 
 ## Leerroute (zelfstandig doorwerken)
 
-Alle vier de thema's hebben dezelfde indeling (akkoord Sjoerd, 30 dec 2026). Uitgangspunt: de leerling heeft de stof nog **niet** gehad en kan nog niet differentiëren. Aanbevolen volgorde: Afgeleide, Logaritmes, Integraal, Differentiaalvergelijkingen; Logaritmes kan ook los.
+Alle vijf de thema's hebben dezelfde indeling (akkoord Sjoerd, 30 dec 2026). Uitgangspunt: de leerling heeft de stof nog **niet** gehad en kan nog niet differentiëren. Aanbevolen volgorde: Afgeleide, Logaritmes, Integraal, Differentiaalvergelijkingen, Complexe getallen; Logaritmes kan ook los. Complexe getallen bouwt op `dvl-3` (e-macht) en `dvl-7` (trilling).
 
-Laadvolgorde in `denkwerk/index.html` én `oefenen/docent.html`: alle opgavenbestanden (bepalen de volgorde van de thema's), `lessen/gereedschap.js`, `lessen/differentiaalvergelijking.js` (bevat gedeelde lessen), daarna afgeleide, logaritme en integraal. Elk lesbestand sluit af met `LES.koppel(th, hulp)`; `hulp` zet de extra velden op bestaande opgaven.
+Laadvolgorde in `denkwerk/index.html` én `oefenen/docent.html`: alle opgavenbestanden (bepalen de volgorde van de thema's), `lessen/gereedschap.js`, `lessen/differentiaalvergelijking.js` (bevat gedeelde lessen), daarna afgeleide, logaritme, integraal en complex. Elk lesbestand sluit af met `LES.koppel(th, hulp)`; `hulp` zet de extra velden op bestaande opgaven.
 
 **Gedeelde lessen:** `LES.deel('dvl-1')` zet een les uit een ander thema in de lijst. De voortgang hangt aan het les-id, dus één keer doen telt overal. `van` = het thema waar de les vandaan komt; in een ander thema is het adres `#<thema>/<les-id>`. Nu gedeeld: `dvl-1` (afgeleide), `dvl-3` (e-macht) en `afl-exp` (halveren en verdubbelen). Verwijs in een gedeelde les nooit naar een lesnummer: dat verschilt per thema.
 
@@ -30,7 +30,7 @@ Laadvolgorde in `denkwerk/index.html` én `oefenen/docent.html`: alle opgavenbes
 - `th.naslag`: `plan` (stappenplan), `kaart` (formulekaart), `onderwerpen` (id's uit `uitleg.js`); opent met de knop *Naslag* rechtsonder
 - extra bij een opgave: `lessen` (nodig vooraf), `natkort` (benodigde natuurkunde); per stap `klein` (tussenstappen; `kleinOpen` = meteen open), `nog` (controlevraag na een bekeken uitwerking), `zie` (onderwerp bij *Lees terug*)
 
-Een bestaande opgave krijgt dus kleinere stappen via `klein`, nooit door stappen tussen te voegen. Opslag: `s1.c0`, `s1.c1` (tussenstappen) en `s1.n` (controlevraag), binnen de bestaande stap. Les-id's (`afl-`, `lgl-`, `itl-`, `dvl-`) en `afg-test`, `log-test`, `int-test`, `dv-test` nooit hernoemen.
+Een bestaande opgave krijgt dus kleinere stappen via `klein`, nooit door stappen tussen te voegen. Opslag: `s1.c0`, `s1.c1` (tussenstappen) en `s1.n` (controlevraag), binnen de bestaande stap. Les-id's (`afl-`, `lgl-`, `itl-`, `dvl-`, `cpl-`) en `afg-test`, `log-test`, `int-test`, `dv-test`, `cp-test` nooit hernoemen.
 
 ## Extra oefenen
 Aan het einde van een les staat het blok "Extra oefenen": steeds een nieuwe opgave met andere getallen. Drie niveaus: Basis (één stap), Toepassen (hele opgave), Uitdaging (terugredeneren, fout zoeken). Na 3 keer achter elkaar meteen goed volgt het advies om door te gaan. Elke 5e opgave is een herhaling uit een eerdere les van het thema. Het telt niet mee voor de les. Lessen zonder voorraad tonen het blok niet.
@@ -40,7 +40,7 @@ De sjablonen staan in `denkwerk/oefenen/`, één bestand per thema. Een gedeelde
 - Trek getallen met `van(a, b, stap)` en `kies(…)`. Zet ze in de tekst met `n(x)` (komma, 3 cijfers) of `pm(x)` (+ 3 of − 3).
 - Opmaak: `_x_` schuin, `^{…}` boven, `~{…}` onder, `**…**` vet. Het antwoord staat vet in de uitwerking.
 - `fout: [[antwoord, melding], …]`: valt een fout antwoord bij toeval samen met het goede, dan wordt het vanzelf weggelaten.
-- `ok`: het antwoord op een andere manier uitgerekend. Alleen voor de test, die elk sjabloon honderden keren narekent.
+- `ok`: het antwoord op een andere manier uitgerekend. Alleen voor de test, die elk sjabloon honderden keren narekent. Bij een complex antwoord een paar: `[re, im]`.
 
 Geef per niveau minstens 2 echt verschillende vraagtypes, met een andere context dan in de les. Verwijs niet naar lesnummers.
 
@@ -50,7 +50,7 @@ Voeg een blok toe aan `opgaven` in het themabestand. **Id's nooit hernoemen en g
 
 | Veld | Betekenis |
 |---|---|
-| `id`, `titel` | id begint met `afg-`, `int-`, `log-` of `dv-` |
+| `id`, `titel` | id begint met `afg-`, `int-`, `log-`, `dv-` of `cp-` |
 | `wis`, `nat` | welke wiskunde nodig is, en bij welk hoofdstuk het hoort |
 | `uitleg` | lijst vaardigheden uit `uitleg.js` voor de knop *Wiskundige uitleg*, in volgorde van gebruik |
 | `intro`, `vraag` | de situatie (HTML) en de hoofdvraag |
@@ -61,6 +61,8 @@ Voeg een blok toe aan `opgaven` in het themabestand. **Id's nooit hernoemen en g
 
 Stap: `soort` (`formule`, `getal` of `keuze`), `vraag`, `links` (wat vóór het invoervak staat), `antw`, `eh` (eenheid), `hints`, `uitw`, en `fout`: een lijst `[fout antwoord, uitleg]` voor veelgemaakte fouten. Bij `keuze` staat het **goede antwoord altijd als eerste** in `opties` (de site schudt). `fn` = extra knoppen (`sin`, `ln`, `√`, `e^`), `vars` = andere variabelen voor deze stap, `na` = grafiek na het antwoord, `tol` = ruimere marge bij een formule. Getallen: marge 2%. Maak de foute opties ongeveer even lang als de goede (zie `oefenen/HANDLEIDING.md`).
 
+**Complexe getallen:** zet `vars: { i: { im: true } }`; dan rekent `formule.js` complex en is `i` de imaginaire eenheid. Met `abi: true` bij de stap moet het antwoord uitgewerkt zijn tot a + bi; een goed maar niet uitgewerkt antwoord krijgt een melding en telt niet als fout. Een `vfig` met `pijlen: [{ z: [re, im], naam }]` en `r` (bereik) tekent het complexe vlak; ook `cirkel`, `boog`, `pad` en per pijl `van` (beginpunt), `hulp` en `streep`.
+
 In teksten: `$2*pi*A/T$` wordt een nette formule, `{{0|∞}}` een integraalteken met grenzen.
 
 ## Wiskundige uitleg
@@ -69,7 +71,7 @@ Elke vaardigheid staat één keer in `uitleg.js` en wordt door meer opgaven gebr
 
 ## Nieuw thema
 
-Nieuw bestand in `opgaven/`, met een `<script src>` in `denkwerk/index.html` én in `oefenen/docent.html` (voor het dashboard). Daarna een leerroute in `lessen/`, zie hierboven. `proef` = proefje bij de inleiding (`raaklijn`, `grondtal`, `strookjes`, `machtenvantien` of `richtingsveld`, zie `PROEF` in `index.html`).
+Nieuw bestand in `opgaven/`, met een `<script src>` in `denkwerk/index.html` én in `oefenen/docent.html` (voor het dashboard). Daarna een leerroute in `lessen/`, zie hierboven. `proef` = proefje bij de inleiding (`raaklijn`, `grondtal`, `strookjes`, `machtenvantien`, `richtingsveld` of `draaipijl`; in de lessen over complexe getallen ook `pijl`, `keer`, `euler`, `fasen` en `demping`, zie `PROEF` in `index.html`).
 
 ## Voortgang
 

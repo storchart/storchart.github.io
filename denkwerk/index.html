@@ -65,6 +65,7 @@
   .uitw>b:first-child{color:var(--grn)}.uitw.getoond>b:first-child{color:var(--mut)}
   .int{display:inline-flex;align-items:center;vertical-align:middle;margin:0 .15em}.int>span:first-child{font-size:1.7em;line-height:1}
   .int>span:last-child{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:.72em;line-height:1.15;gap:.5em}
+  .vlakfig{max-width:380px}.vlakfig svg{user-select:none;-webkit-user-select:none}
   .proef input{width:100%;accent-color:var(--roze);height:32px}
   .proef output{display:block;font-weight:700}
   #login{max-width:460px;margin:7vh auto 0;text-align:center}
@@ -105,25 +106,28 @@
 <dialog id="uitleg" aria-labelledby="utitel"><div class="ukop"><h2 id="utitel">Wiskundige uitleg</h2><button class="ghost" id="usluit" type="button">Sluiten</button></div><div id="uinhoud"></div></dialog>
 
 <!-- ?v=… ophogen bij elke wijziging in deze bestanden én in deze pagina: het nummer voorkomt een mix van oud en nieuw, en hieraan ziet een bewaarde oude pagina dat er een nieuwe is (zie 'bijwerken') -->
-<script src="formule.js?v=20261230h"></script>
-<script src="uitleg.js?v=20261230h"></script>
+<script src="formule.js?v=20261230i"></script>
+<script src="uitleg.js?v=20261230i"></script>
 <!-- thema's: één bestand per thema, volgorde = aanbevolen volgorde op het scherm -->
-<script src="opgaven/afgeleide.js?v=20261230h"></script>
-<script src="opgaven/logaritme.js?v=20261230h"></script>
-<script src="opgaven/integraal.js?v=20261230h"></script>
-<script src="opgaven/differentiaalvergelijking.js?v=20261230h"></script>
+<script src="opgaven/afgeleide.js?v=20261230i"></script>
+<script src="opgaven/logaritme.js?v=20261230i"></script>
+<script src="opgaven/integraal.js?v=20261230i"></script>
+<script src="opgaven/differentiaalvergelijking.js?v=20261230i"></script>
+<script src="opgaven/complex.js?v=20261230i"></script>
 <!-- leerroutes: ná de opgaven en in deze volgorde, want ze delen lessen -->
-<script src="lessen/gereedschap.js?v=20261230h"></script>
-<script src="lessen/differentiaalvergelijking.js?v=20261230h"></script>
-<script src="lessen/afgeleide.js?v=20261230h"></script>
-<script src="lessen/logaritme.js?v=20261230h"></script>
-<script src="lessen/integraal.js?v=20261230h"></script>
+<script src="lessen/gereedschap.js?v=20261230i"></script>
+<script src="lessen/differentiaalvergelijking.js?v=20261230i"></script>
+<script src="lessen/afgeleide.js?v=20261230i"></script>
+<script src="lessen/logaritme.js?v=20261230i"></script>
+<script src="lessen/integraal.js?v=20261230i"></script>
+<script src="lessen/complex.js?v=20261230i"></script>
 <!-- extra oefenen aan het einde van elke les: sjablonen met wisselende getallen -->
-<script src="oefenen/gereedschap.js?v=20261230h"></script>
-<script src="oefenen/differentiaalvergelijking.js?v=20261230h"></script>
-<script src="oefenen/afgeleide.js?v=20261230h"></script>
-<script src="oefenen/logaritme.js?v=20261230h"></script>
-<script src="oefenen/integraal.js?v=20261230h"></script>
+<script src="oefenen/gereedschap.js?v=20261230i"></script>
+<script src="oefenen/differentiaalvergelijking.js?v=20261230i"></script>
+<script src="oefenen/afgeleide.js?v=20261230i"></script>
+<script src="oefenen/logaritme.js?v=20261230i"></script>
+<script src="oefenen/integraal.js?v=20261230i"></script>
+<script src="oefenen/complex.js?v=20261230i"></script>
 <script type="module">
 const F = window.FORMULE, THEMAS = window.DENKWERK;
 const $ = id => document.getElementById(id), main = $('main');
@@ -151,7 +155,7 @@ const T = (s, vars) => String(s)
   .replace(/\$([^$]+)\$/g, (_, x) => F.toon(F.lees(x, vars), vars));
 const nl = (x, n = 3) => { const a = Math.abs(x); if (a && (a >= 1e5 || a < 1e-3)) { const [m, e] = x.toExponential(n - 1).split('e'); return m.replace('.', ',') + '·10<sup>' + e.replace('+', '').replace('-', '−') + '</sup>'; } return String(+x.toPrecision(n)).replace('.', ',').replace('-', '−'); };
 /* alle variabelen van een opgave, ook die van losse stappen en extra (alleen in tekst): nodig om uitwerkingen te tonen */
-const alleVars = o => Object.assign({ m: {}, r: {}, C: {}, t: {}, n: {}, k: {}, y: {}, ω: {} }, ...o.stappen.map(s => s.vars || {}), o.vars, o.extra);
+const alleVars = o => Object.assign({ m: {}, r: {}, C: {}, t: {}, n: {}, k: {}, y: {}, ω: {}, φ: {} }, ...o.stappen.map(s => s.vars || {}), o.vars, o.extra);
 const varsVan = (o, s) => s.vars || o.vars || {};
 
 /* ═══ opslag: oefenen/voortgang/<code>/denkwerk ═══
@@ -241,6 +245,7 @@ function toonLogin(fout = '') {
 /* ═══ grafieken ═══ */
 const as = (a, b) => { const r = b - a, p = 10 ** Math.floor(Math.log10(r)), st = [1, 2, 5, 10].map(k => k * p / 5).find(s => r / s <= 7) || p; const L = []; for (let x = Math.ceil(a / st) * st; x <= b + 1e-9; x += st) L.push(+x.toPrecision(10)); return L; };
 function grafiek(g) {
+  if (g.pijlen) return vlakFig(g);
   const W = 460, H = 270, l = 52, r = 16, o = 44, b = 16;
   const X = x => l + (x - g.x[0]) / (g.x[1] - g.x[0]) * (W - l - r), Y = y => H - o - (y - g.y[0]) / (g.y[1] - g.y[0]) * (H - o - b);
   const pad = (a, z) => { let d = ''; for (let i = 0; i <= 140; i++) { const x = a + (z - a) * i / 140; d += (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(g.f(x)).toFixed(1); } return d; };
@@ -251,8 +256,8 @@ function grafiek(g) {
   if (g.vlak) h += `<path d="${pad(...g.vlak)}L${X(g.vlak[1])} ${Y(nul)}L${X(g.vlak[0])} ${Y(nul)}Z" fill="#D98276" fill-opacity=".38"/>`;
   (g.staven || []).forEach(([x, d, y]) => h += `<rect x="${X(x)}" y="${Y(y)}" width="${X(x + d) - X(x)}" height="${Y(0) - Y(y)}" fill="#D98276" fill-opacity=".45" stroke="#f2b3aa" stroke-width="${g.staven.length > 40 ? 0 : 1}"/>`);
   h += `<path d="M${l} ${b}V${H - o}M${l} ${Y(nul)}H${W - r}" stroke="#e8eaf4" stroke-width="1.5" fill="none"/>`;
-  h += `<path d="${pad(g.vanaf ?? g.x[0], g.tot ?? g.x[1])}" stroke="#f6dc9c" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
-  if (g.f2) { const a = g.f; g.f = g.f2; h += `<path d="${pad(...g.x)}" stroke="#8fc4ff" stroke-width="3" stroke-dasharray="7 5" fill="none"/>`; g.f = a; }
+  h += `<path d="${pad(g.vanaf ?? g.x[0], g.tot ?? g.x[1])}" stroke="${g.kl || '#f6dc9c'}" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
+  if (g.f2) { const a = g.f; g.f = g.f2; h += `<path d="${pad(...g.x)}" stroke="${g.kl2 || '#8fc4ff'}" stroke-width="3" stroke-dasharray="7 5" fill="none"/>`; g.f = a; }
   if (g.streep) h += `<path d="${g.streep.map(([a, c, d, e]) => `M${X(a).toFixed(1)} ${Y(c).toFixed(1)}L${X(d).toFixed(1)} ${Y(e).toFixed(1)}`).join('')}" stroke="#8fc4ff" stroke-width="1.6" stroke-opacity=".75"/>`;
   if (g.lijn) g.lijn.forEach(([a, c, d, e]) => h += `<path d="M${X(a)} ${Y(c)}L${X(d)} ${Y(e)}" stroke="#8fc4ff" stroke-width="2.5" stroke-dasharray="7 5"/>`);
   (g.punten || []).forEach(([x, y]) => h += `<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="#8fc4ff" stroke="#141a30"/>`);
@@ -260,10 +265,31 @@ function grafiek(g) {
   h += `<text x="${W - r}" y="${g.kaal ? Y(nul) + (g.y[0] < 0 ? -10 : 22) : H - 6}" text-anchor="end" font-style="italic" font-size="15">${g.xl}</text><text x="${g.kaal || g.kaalY ? l - 20 : 6}" y="${b + 3}" font-style="italic" font-size="15"${g.kaal || g.kaalY ? '' : ` transform="rotate(-90 14 ${b + 60}) translate(-46 ${b + 47})"`}>${g.yl}</text></svg>`;
   return `<div class="fig">${h}</div>`;
 }
+/* het complexe vlak: r = bereik, pijlen = [{ z:[a, b], van:[a, b], kl, naam, hulp }] (hulp = stippellijntjes naar de assen), cirkel = straal,
+   boog = [van, tot, straal, tekst] in graden, pad = [[a, b], …], greep = [[a, b, i], …] (bolletjes om te verslepen) */
+const KL = ['#f6dc9c', '#8fc4ff', '#f0a195', '#8fe3a0'];
+function vlakFig(g) {
+  const M = 200, R = 172, s = R / g.r, X = a => +(M + a * s).toFixed(1), Y = b => +(M - b * s).toFixed(1), k = as(-g.r, g.r), st = k[1] - k[0];
+  let h = `<svg viewBox="0 0 400 400" role="img" aria-label="${g.label || 'Het complexe vlak met ' + g.pijlen.map(p => (p.naam || 'een pijl') + ' naar ' + nl(p.z[0], 3) + ' + ' + nl(p.z[1], 3) + 'i').join(', ')}" font-family="system-ui,sans-serif" font-size="13" fill="#e8eaf4">`;
+  k.forEach(v => { h += `<path d="M${X(v)} ${M - R}V${M + R}M${M - R} ${Y(v)}H${M + R}" stroke="#ffffff1c"/>`; if (Math.abs(v) > st / 9 && !g.kaal) h += `<text x="${X(v)}" y="${M + 17}" text-anchor="middle">${nl(v)}</text><text x="${M - 7}" y="${Y(v) + 4}" text-anchor="end">${nl(v)}<tspan font-style="italic">i</tspan></text>`; });
+  h += `<path d="M${M - R} ${M}H${M + R}M${M} ${M - R}V${M + R}" stroke="#e8eaf4" stroke-width="1.5"/><text x="396" y="${M - 8}" text-anchor="end" font-size="14">reëel</text><text x="${M + 8}" y="18" font-size="14">imaginair</text>`;
+  if (g.cirkel) h += `<circle cx="${M}" cy="${M}" r="${g.cirkel * s}" fill="none" stroke="#e8eaf4" stroke-opacity=".5" stroke-dasharray="5 5"/>`;
+  if (g.pad) h += `<path d="${g.pad.map(([a, b], i) => (i ? 'L' : 'M') + X(a) + ' ' + Y(b)).join('')}" fill="none" stroke="#f0a195" stroke-width="2.5" stroke-linejoin="round"/>`;
+  if (g.boog) { const [a, b, r, t] = g.boog, P = [], mid = (a + b) / 2 * Math.PI / 180; for (let i = 0; i <= 40; i++) { const q = (a + (b - a) * i / 40) * Math.PI / 180; P.push((i ? 'L' : 'M') + X(r * Math.cos(q)) + ' ' + Y(r * Math.sin(q))); } h += `<path d="${P.join('')}" fill="none" stroke="#fff" stroke-width="1.8"/>`; if (t) h += `<text x="${+X(r * Math.cos(mid)) + 16 * Math.cos(mid)}" y="${+Y(r * Math.sin(mid)) - 14 * Math.sin(mid) + 4}" text-anchor="${Math.cos(mid) < -.3 ? 'end' : Math.cos(mid) > .3 ? 'start' : 'middle'}">${t}</text>`; }
+  g.pijlen.forEach((p, i) => {
+    const v = p.van || [0, 0], x0 = X(v[0]), y0 = Y(v[1]), x1 = X(p.z[0]), y1 = Y(p.z[1]), L = Math.hypot(x1 - x0, y1 - y0), kl = p.kl || KL[i % 4], q = Math.atan2(y1 - y0, x1 - x0), c = Math.cos(q), d = Math.sin(q);
+    if (p.hulp) h += `<path d="M${x1} ${M}V${y1}H${M}" fill="none" stroke="${kl}" stroke-opacity=".7" stroke-dasharray="4 4"/>`;
+    if (L > 3) { const k = Math.min(13, L * .6); h += `<path d="M${x0} ${y0}L${(x1 - c * k * .8).toFixed(1)} ${(y1 - d * k * .8).toFixed(1)}" stroke="${kl}" stroke-width="3.5"${p.streep ? ' stroke-dasharray="7 5"' : ''}/><path d="M${x1} ${y1}L${(x1 - c * k - d * k * .5).toFixed(1)} ${(y1 - d * k + c * k * .5).toFixed(1)}L${(x1 - c * k + d * k * .5).toFixed(1)} ${(y1 - d * k - c * k * .5).toFixed(1)}Z" fill="${kl}"/>`; }
+    else h += `<circle cx="${x1}" cy="${y1}" r="5" fill="${kl}"/>`;
+    if (p.naam) { const w = Math.atan2(-(p.z[1] + v[1]) / 2, (p.z[0] + v[0]) / 2), a = p.van ? q + (Math.sin(w - q) < 0 ? -1 : 1) * Math.PI / 2 : q, u = p.van ? 12 + 4 * p.naam.length * Math.abs(Math.cos(a)) : 17, mx = p.van ? (x0 + x1) / 2 : x1, my = p.van ? (y0 + y1) / 2 : y1; h += `<text x="${Math.min(388, Math.max(12, mx + u * Math.cos(a))).toFixed(1)}" y="${Math.min(392, Math.max(14, my + u * Math.sin(a) + 5)).toFixed(1)}" text-anchor="middle" font-size="16" font-style="italic" fill="${kl}" stroke="#141a30" stroke-width="4" paint-order="stroke">${p.naam}</text>`; }
+  });
+  (g.greep || []).forEach(([a, b, i]) => { h += `<circle data-g="${i}" cx="${X(a)}" cy="${Y(b)}" r="22" fill="#fff" fill-opacity=".13" stroke="#fff" stroke-opacity=".6" style="touch-action:none;cursor:grab"/>`; });
+  return `<div class="fig vlakfig">${h}</svg></div>`;
+}
 const tekst = (x, y, t, e = '') => `<text x="${x}" y="${y}" ${e}>${t}</text>`;
 const svg = (h, inh, label) => `<div class="fig"><svg viewBox="0 0 460 ${h}" role="img" aria-label="${label}" font-family="system-ui,sans-serif" font-size="16" fill="#e8eaf4">${inh}</svg></div>`;
 /* ═══ wiskundige uitleg (uitleg.js) in een venster: wat de leerling al typte blijft staan ═══ */
-const UV = Object.fromEntries([...'xytngkcamvbIRPEAω'].map(k => [k, {}]));
+const UV = Object.fromEntries([...'xytngkcamvbIRPEAωφ'].map(k => [k, {}])); UV.i = { im: true };
 function toonUitleg(o) {
   const lijst = (o.uitleg || []).filter(id => (window.DENKWERK_UITLEG || {})[id]);
   if (!lijst.length) {   // oude bestanden in de browser: nooit stil niets doen
@@ -358,6 +384,74 @@ const PROEF = {
     inp.oninput = t; t();
   },
 };
+
+/* ═══ proefjes met het complexe vlak ═══ */
+const kc = (x, n = 1) => { const t = (Math.abs(x) < .5 * 10 ** -n ? 0 : x).toFixed(n).replace(/\.0+$/, '').replace('.', ','); return t.replace('-', '−'); };
+const cx = (a, b, n = 1) => { const B = kc(Math.abs(b), n); return B === '0' ? kc(a, n) : `${kc(a, n) === '0' ? (b < 0 ? '−' : '') : kc(a, n) + (b < 0 ? ' − ' : ' + ')}${B === '1' ? '' : B}<i>i</i>`; };
+const graden = (a, b) => Math.atan2(b, a) * 180 / Math.PI;
+/* pijlpunten verslepen: P = lijst [a, b], teken() maakt de figuur opnieuw; pijltjestoetsen werken via de schuifjes */
+function sleep(fig, r, max, P, na) {   // r = bereik van de figuur, max = grootste lengte van een pijl
+  let i = -1;
+  const zet = e => { const v = fig.querySelector('svg').getBoundingClientRect(), f = 400 / v.width / 172 * r; let x = (e.clientX - v.left - v.width / 2) * f, y = (v.top + v.width / 2 - e.clientY) * f; const L = Math.hypot(x, y); if (L > max) { x *= max / L; y *= max / L; } const k = q => (L > max ? Math.trunc(q * 2) : Math.round(q * 2)) / 2; P[i][0] = k(x); P[i][1] = k(y); na(); };
+  fig.onpointerdown = e => { const g = e.target.closest('[data-g]'); if (!g) return; i = +g.dataset.g; fig.setPointerCapture(e.pointerId); e.preventDefault(); };
+  fig.onpointermove = e => { if (i >= 0) zet(e); };
+  fig.onpointerup = fig.onpointercancel = () => { i = -1; };
+}
+const schuif = (t, min, max, st, v) => `<label><span>${t}</span><input type="range" min="${min}" max="${max}" step="${st}" value="${v}"></label>`;
+Object.assign(PROEF, {
+  draaipijl(el) {   // inleiding: een trilling is de schaduw van een draaiende pijl
+    el.innerHTML = `<div></div>${schuif('Tijd', 0, 12, .1, 1)}<output></output><div class="acties"><button class="ghost" type="button">Laat draaien</button></div>`;
+    const fig = el.children[0], inp = el.querySelector('input'), out = el.querySelector('output'), knop = el.querySelector('button'); let loop = null;
+    const t = () => { const x = +inp.value, a = x * 2 * Math.PI / 6, c = Math.cos(a), s = Math.sin(a), X = u => 225 + u / 12 * 215, Y = u => 110 - 80 * u; let d = '';
+      for (let i = 0; i <= 120; i++) { const u = x * i / 120; d += (i ? 'L' : 'M') + X(u).toFixed(1) + ' ' + Y(Math.sin(u * 2 * Math.PI / 6)).toFixed(1); }
+      fig.innerHTML = svg(220, `<circle cx="105" cy="110" r="80" fill="none" stroke="#ffffff66"/><path d="M15 110H195M105 20V200M225 110H445M225 20V200" stroke="#ffffff55"/><path d="M${105 + 80 * c} ${Y(s)}H${X(x)}" stroke="#8fc4ff" stroke-dasharray="5 5"/><path d="M105 110L${105 + 80 * c} ${Y(s)}" stroke="#f6dc9c" stroke-width="4"/><circle cx="${105 + 80 * c}" cy="${Y(s)}" r="7" fill="#f6dc9c"/><path d="${d}" fill="none" stroke="#8fc4ff" stroke-width="3"/><circle cx="${X(x)}" cy="${Y(s)}" r="7" fill="#8fc4ff"/>${tekst(441, 130, 't', 'text-anchor="end" font-style="italic"')}${tekst(232, 24, 'u', 'font-style="italic"')}`, 'Links een draaiende pijl, rechts de hoogte van de punt tegen de tijd');
+      out.innerHTML = `De pijl is ${Math.round(x * 60)}° gedraaid. De hoogte van de punt is ${kc(s, 2)}.`; };
+    const stop = () => { clearInterval(loop); loop = null; knop.textContent = 'Laat draaien'; };
+    knop.onclick = () => { if (loop) return stop(); knop.textContent = 'Stop'; loop = setInterval(() => { if (!inp.isConnected) return stop(); inp.value = +inp.value >= 12 ? 0 : +inp.value + .1; t(); }, 50); };
+    inp.oninput = () => { if (loop) stop(); t(); }; t();
+  },
+  pijl(el) {   // versleep z: reëel deel, imaginair deel, lengte en hoek
+    const P = [[4, 3]]; el.innerHTML = `<div></div>${schuif('Reëel deel', -6, 6, .5, 4)}${schuif('Imaginair deel', -6, 6, .5, 3)}<output></output>`;
+    const fig = el.children[0], [a, b] = el.querySelectorAll('input'), out = el.querySelector('output');
+    const t = () => { const [x, y] = P[0], h = graden(x, y), l = Math.hypot(x, y); a.value = x; b.value = y; fig.innerHTML = vlakFig({ r: 6.5, pijlen: [{ z: [x, y], naam: 'z', hulp: true }], boog: l && Math.abs(h) > 3 ? [0, h, Math.min(1.5, l * .5)] : null, greep: [[x, y, 0]] });
+      out.innerHTML = `<i>z</i> = ${cx(x, y)}<br>Lengte: ${kc(l, 2)}<br>Hoek: ${l ? kc(h) + '°' : 'geen, want de pijl heeft geen lengte'}`; };
+    a.oninput = b.oninput = () => { P[0] = [+a.value, +b.value]; t(); }; sleep(fig, 6.5, 6, P, t); t();
+  },
+  keer(el) {   // z·w: lengtes keer elkaar, hoeken bij elkaar
+    const P = [[2, 1], [0, 1]]; el.innerHTML = '<div></div><p class="wacht">Versleep de gele pijl (<i>z</i>) of de blauwe pijl (<i>w</i>). Roze is <i>z</i>·<i>w</i>.</p><output></output><div class="acties"><button class="ghost" type="button">Keer <i>i</i></button><button class="ghost" type="button">Keer 2</button><button class="ghost" type="button">Keer 1 + <i>i</i></button><button class="ghost" type="button">Keer −1</button></div>';
+    const fig = el.children[0], out = el.querySelector('output');
+    const t = () => { const [[a, b], [c, d]] = P, z = [a * c - b * d, a * d + b * c], L = Math.hypot, rij = (n, [x, y]) => [n, cx(x, y, 2), kc(L(x, y), 2), L(x, y) ? kc(graden(x, y)) + '°' : '–'];
+      fig.innerHTML = vlakFig({ r: 6.5, pijlen: [{ z: P[0], naam: 'z' }, { z: P[1], naam: 'w' }, { z, naam: 'zw' }], greep: [[...P[0], 0], [...P[1], 1]] });
+      out.innerHTML = window.LES.tabel(['', 'Getal', 'Lengte', 'Hoek'], [rij('<i>z</i>', P[0]), rij('<i>w</i>', P[1]), rij('<i>z</i>·<i>w</i>', z)]); };
+    el.querySelectorAll('button').forEach((k, i) => { k.onclick = () => { P[1] = [[0, 1], [2, 0], [1, 1], [-1, 0]][i]; t(); }; });
+    sleep(fig, 6.5, 2.5, P, t); t();
+  },
+  euler(el) {   // e^(iφ): een pijl met lengte 1
+    el.innerHTML = `<div></div>${schuif('Hoek', 0, 360, 5, 60)}<output></output>`;
+    const fig = el.children[0], inp = el.querySelector('input'), out = el.querySelector('output');
+    const t = () => { const h = +inp.value, q = h * Math.PI / 180, c = Math.cos(q), s = Math.sin(q);
+      fig.innerHTML = vlakFig({ r: 1.4, cirkel: 1, pijlen: [{ z: [c, s], hulp: true }], boog: h > 8 ? [0, h, .3, 'φ'] : null });
+      out.innerHTML = `<i>φ</i> = ${h}° = ${kc(q, 2)} rad<br>cos <i>φ</i> = ${kc(c, 2)} en sin <i>φ</i> = ${kc(s, 2)}<br>e<sup><i>iφ</i></sup> = ${cx(c, s, 2)}`; };
+    inp.oninput = t; t();
+  },
+  fasen(el) {   // twee trillingen optellen als pijlen
+    el.innerHTML = `<div></div><div></div>${schuif('Faseverschil', 0, 360, 5, 60)}<output></output>`;
+    const [f1, f2] = el.children, inp = el.querySelector('input'), out = el.querySelector('output');
+    const t = () => { const h = +inp.value, q = h * Math.PI / 180, z = [3 + 2 * Math.cos(q), 2 * Math.sin(q)], A = Math.hypot(...z), p = Math.atan2(z[1], z[0]);
+      f1.innerHTML = vlakFig({ r: 5.5, pijlen: [{ z: [3, 0], naam: '' }, { z, van: [3, 0], naam: '' }, { z, naam: '' }] });
+      f2.innerHTML = grafiek({ x: [0, 12], y: [-5.5, 5.5], xl: 't', yl: 'u', kaal: true, f: x => A * Math.cos(x + p), f2: x => 3 * Math.cos(x), kl: KL[2], kl2: KL[0] });
+      out.innerHTML = `Geel: 3. Blauw: 2, met ${h}° verschil. Roze is de som: ${cx(...z, 2)}.<br>Amplitude van de som: ${kc(A, 2)}. In de grafiek is roze de som, en de gele stippellijn de eerste trilling.`; };
+    inp.oninput = t; t();
+  },
+  demping(el) {   // e^(kt) met k = a + bi
+    el.innerHTML = `<div></div>${schuif('Reëel deel van <i>k</i>', -1, .3, .05, -.3)}${schuif('Imaginair deel van <i>k</i>', 0, 6, .5, 3)}<output></output>`;
+    const fig = el.children[0], [ia, ib] = el.querySelectorAll('input'), out = el.querySelector('output');
+    const t = () => { const a = +ia.value, b = +ib.value, m = a > 0 ? 6 : 1.2;
+      fig.innerHTML = grafiek({ x: [0, 6], y: [-m, m], xl: 't (s)', yl: 'u', f: x => Math.exp(a * x) * Math.cos(b * x), f2: x => Math.exp(a * x) });
+      out.innerHTML = `<i>k</i> = ${cx(a, b, 2)}<br>${b ? `Eén trilling duurt 2π/${kc(b)} = ${kc(2 * Math.PI / b, 2)} s.` : 'Geen imaginair deel: het trilt niet.'} ${a < 0 ? 'Het reële deel is negatief: de trilling dooft uit.' : a ? 'Het reële deel is positief: de trilling groeit!' : 'Het reële deel is nul: geen demping.'}`; };
+    ia.oninput = ib.oninput = t; t();
+  },
+});
 
 /* ═══ schermen (adres: # = thema's, #<thema>, #<opgave>, #<les>; een les van een ander thema: #<thema>/<les>) ═══ */
 const adres = (t, x) => x.van && x.van !== t.id ? t.id + '/' + x.id : x.id;
@@ -554,9 +648,9 @@ function stapInvoer(th, o, s, d, x) {
   let inv = '';
   if (s.soort === 'formule') {
     const knop = (t, w, n = t) => `<button type="button" data-in="${w}" aria-label="${w} invoegen">${n}</button>`;
-    inv = `<div class="rij"><label class="links" for="in${i}">${T(s.links, V)}</label><input id="in${i}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="typ je formule"><button type="button" class="ok">Controleer</button></div>
+    inv = `<div class="rij"><label class="links" for="in${i}">${T(s.links, V)}</label><input id="in${i}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${s.abi ? 'bijvoorbeeld 2 + 3i' : 'typ je formule'}"><button type="button" class="ok">Controleer</button></div>
       <div class="toetsen">${Object.keys(vars).map(k => knop(k, { th: 't½', a: vars.a && vars.a.s ? 'α' : 'a' }[k] || k, F.toon({ o: 'v', v: k }, vars))).join('')}${(s.fn || []).map(f => f === '√' ? knop('√', '√(') : f === 'e^' ? knop('e', 'e^(', 'e<sup>□</sup>') : knop(f, f + '(')).join('')}${knop('π', 'π')}${knop('²', '²', '□²')}${knop('^', '^', '□<sup>□</sup>')}${knop('·', '·')}${knop('/', '/')}${knop('(', '(')}${knop(')', ')')}</div>
-      <div class="zien" aria-live="polite"><small>Zo leest de site je formule.</small></div>`;
+      <div class="zien" aria-live="polite"><small>Zo leest de site je ${s.abi ? 'antwoord' : 'formule'}.</small></div>`;
   } else if (s.soort === 'getal') {
     inv = `<div class="rij">${s.links ? `<label class="links" for="in${i}">${T(s.links, V)}</label>` : ''}<input class="kort" id="in${i}" autocomplete="off" autocapitalize="off" placeholder="antwoord" ${s.links ? '' : 'aria-label="Antwoord"'}><span>${s.eh}</span><button type="button" class="ok">Controleer</button></div>`;
   } else {
@@ -585,9 +679,9 @@ function stapInvoer(th, o, s, d, x) {
     let boom;
     try { boom = F.lees(inp.value, s.soort === 'formule' ? vars : {}); } catch (e) { return nietGeteld(e.message); }
     if (s.soort === 'formule') {
-      if (F.gelijk(boom, F.lees(s.antw, vars), vars, s.tol)) return klaar(1);
-      const w = (s.fout || []).find(([x]) => F.gelijk(boom, F.lees(x, vars), vars));
-      return mis(w ? w[1] : 'Dat klopt nog niet. Controleer je stappen op papier.');
+      if (F.gelijk(boom, F.lees(s.antw, vars), vars, s.tol)) return s.abi && !F.uitgewerkt(boom) ? nietGeteld('Dit klopt, maar werk het nog uit tot de vorm <i>a</i> + <i>bi</i>.') : klaar(1);
+      const w = (s.fout || []).find(([x]) => F.gelijk(boom, F.lees(x, vars), vars, s.abi ? s.tol : undefined));
+      return mis(w ? w[1] : s.abi && F.gelijk(boom, F.lees(`-(${s.antw})`, vars), vars, s.tol) ? 'Bijna: allebei de tekens zijn omgedraaid.' : 'Dat klopt nog niet. Controleer je stappen op papier.');
     }
     const w0 = F.reken(boom, {}), dicht = (a, m) => Math.abs(w0 - a) <= m * Math.abs(a);
     if (!isFinite(w0)) return nietGeteld('Vul een getal in.');

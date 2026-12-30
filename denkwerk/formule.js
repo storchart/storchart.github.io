@@ -5,6 +5,8 @@
 // - FORMULE.gelijk(boom, boom2, vars)  → zelfde formule? (vergelijkt op 24 willekeurige punten)
 // vars = { T:{b:[1,5]}, Ri:{b:[..], s:['R','i'], ook:['ri']} }
 //   b = bereik voor het vergelijken, s = [letter, index] voor de weergave, ook = andere schrijfwijzen
+// vars = { i:{im:true} } → i is de imaginaire eenheid; dan wordt met complexe getallen gerekend ([reëel, imaginair])
+// - FORMULE.rekenC(boom, w) → [re, im];  FORMULE.uitgewerkt(boom) → staat het antwoord er als a + bi?
 // =====================================================================
 window.FORMULE = (() => {
   const FN = ['sin', 'cos', 'tan', 'ln', 'log', 'sqrt', 'wortel', '√'];
@@ -115,8 +117,64 @@ window.FORMULE = (() => {
     }
   }
 
+  /* complexe getallen als [reëel, imaginair] */
+  const maal = ([a, b], [c, d]) => [a * c - b * d, a * d + b * c];
+  const deel = ([a, b], [c, d]) => { const n = c * c + d * d; return [(a * c + b * d) / n, (b * c - a * d) / n]; };
+  const expC = ([a, b]) => [Math.exp(a) * Math.cos(b), Math.exp(a) * Math.sin(b)];
+  const lnC = ([a, b]) => [Math.log(Math.hypot(a, b)), Math.atan2(b, a)];
+  function rekenC(b, w) {
+    const A = () => rekenC(b.a, w), B = () => rekenC(b.b, w);
+    switch (b.o) {
+      case 'v': return Array.isArray(w[b.v]) ? w[b.v] : [w[b.v], 0];
+      case 'neg': { const [x, y] = A(); return [-x, -y]; }
+      case '+': { const x = A(), y = B(); return [x[0] + y[0], x[1] + y[1]]; }
+      case '-': { const x = A(), y = B(); return [x[0] - y[0], x[1] - y[1]]; }
+      case '*': return maal(A(), B());
+      case '/': return deel(A(), B());
+      case '^': {
+        const x = A(), y = B();
+        if (!y[1] && Number.isInteger(y[0]) && Math.abs(y[0]) <= 60) { let r = [1, 0]; for (let k = Math.abs(y[0]); k--;) r = maal(r, x); return y[0] < 0 ? deel([1, 0], r) : r; }
+        return b.a.o === 'c' && b.a.v === 'e' ? expC(y) : x[0] || x[1] ? expC(maal(y, lnC(x))) : [0, 0];
+      }
+      case 'f': {
+        const x = A();
+        if (b.f === 'sqrt') { const r = Math.hypot(...x), h = Math.atan2(x[1], x[0]) / 2; return [Math.sqrt(r) * Math.cos(h), Math.sqrt(r) * Math.sin(h)]; }
+        if (b.f === 'ln') return lnC(x);
+        if (b.f === 'log') return lnC(x).map(k => k / Math.LN10);
+        const s = [Math.sin(x[0]) * Math.cosh(x[1]), Math.cos(x[0]) * Math.sinh(x[1])], c = [Math.cos(x[0]) * Math.cosh(x[1]), -Math.sin(x[0]) * Math.sinh(x[1])];
+        return b.f === 'sin' ? s : b.f === 'cos' ? c : deel(s, c);
+      }
+      default: return [reken(b, w), 0];
+    }
+  }
+  /* staat er a + bi? Hoogstens één keer i, niet in een macht, noemer, functie of product met haakjes */
+  function uitgewerkt(b) {
+    const tel = x => !x || typeof x !== 'object' ? 0 : x.o === 'v' && x.v === 'i' ? 1 : tel(x.a) + tel(x.b);
+    const goed = (x, los) => {
+      if (!tel(x)) return true;
+      if (x.o === 'v') return true;
+      if (x.o === 'neg') return goed(x.a, los);
+      if (x.o === '+' || x.o === '-') return !los && goed(x.a) && goed(x.b);
+      if (x.o === '*') return goed(x.a, true) && goed(x.b, true);
+      if (x.o === '/') return !tel(x.b) && goed(x.a, true);
+      return false;
+    };
+    return tel(b) < 2 && goed(b);
+  }
+
   function gelijk(a, b, vars, tol = 1e-7) {
     let n = 0;
+    const im = Object.keys(vars).filter(k => vars[k].im);
+    if (im.length) {
+      for (let i = 0; i < 24; i++) {
+        const w = {}; Object.entries(vars).forEach(([k, v]) => { const [l, h] = v.b || [1, 5]; w[k] = v.im ? [0, 1] : l + Math.random() * (h - l); });
+        const x = rekenC(a, w), y = rekenC(b, w);
+        if (!y.every(isFinite)) continue;
+        if (!x.every(isFinite) || Math.hypot(x[0] - y[0], x[1] - y[1]) > tol * Math.max(Math.hypot(...x), Math.hypot(...y), 1e-9)) return false;
+        n++;
+      }
+      return n > 5;
+    }
     for (let i = 0; i < 24; i++) {
       const w = {}; Object.entries(vars).forEach(([k, v]) => { const [l, h] = v.b || [1, 5]; w[k] = l + Math.random() * (h - l); });
       const x = reken(a, w), y = reken(b, w);
@@ -153,5 +211,5 @@ window.FORMULE = (() => {
     }
   }
   const toon = (b, V) => `<math displaystyle="true">${mml(b, V || {})}</math>`;
-  return { lees, reken, gelijk, toon };
+  return { lees, reken, rekenC, uitgewerkt, gelijk, toon };
 })();
