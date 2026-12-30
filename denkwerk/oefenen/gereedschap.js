@@ -14,7 +14,7 @@ window.OEF = (() => {
   function maak(id, niveau, vorige) {
     const L = voorraad[id][niveau]; let i;
     do i = Math.floor(Math.random() * L.length); while (L.length > 1 && i === vorige);
-    const q = L[i]();
+    let q; do q = L[i](); while (q.over);   // over: deze getallen geven geen bruikbare vraag, trek opnieuw
     ['vraag', 'links', 'uitw', 'eh'].forEach(k => { if (q[k]) q[k] = mk(q[k]); });
     q.hints = q.hints.map(mk); if (q.opties) q.opties = q.opties.map(mk);
     // foute antwoorden die bij deze getallen toevallig (bijna) goed zijn, tellen niet als fout
