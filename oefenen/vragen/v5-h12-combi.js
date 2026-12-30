@@ -31,7 +31,7 @@ add([1, 2], { id: 'k-golflengtes', titel: 'Golflengte van ultrageluid en van de 
 
 add([1, 2], { id: 'k-niet-ioniserend', type: 'twee', v: 'Bij welke twee technieken krijgt de patiënt <b>geen</b> dosis ioniserende straling?',
   o1: ['Echografie en MRI', 'Röntgenfoto en CT-scan', 'MRI en CT-scan'], a1: 0,
-  o2: ['Geluid is geen straling, en RF-fotonen hebben veel te weinig energie om te ioniseren', 'Bij die technieken is de belichtingstijd korter', 'Magneetvelden houden ioniserende straling tegen'], a2: 0,
+  o2: ['Geluid is geen straling, en RF-fotonen hebben veel te weinig energie om te ioniseren', 'Bij die technieken is de belichtingstijd zo kort dat er geen dosis is', 'De magneetvelden van de apparaten houden alle ioniserende straling bij de patiënt weg'], a2: 0,
   fb1: [null, 'Röntgen- en CT-scans gebruiken röntgenstraling: die ioniseert.', 'Een CT-scan gebruikt röntgenstraling.'],
   uitleg: 'Echografie werkt met ultrageluid, MRI met een magneetveld en RF-pulsen (fotonenergie ~10⁻⁷ eV). Röntgen en CT gebruiken fotonen van tientallen keV: ioniserend.' });
 
@@ -65,7 +65,7 @@ add([1, 4], { id: 'k-ct-fotonen', titel: 'Hoeveel fotonen geeft een CT-scan?', g
 
 add([1, 4], { id: 'k-schort-energie', type: 'twee', v: 'Een loodschort dat bij een gewone röntgenfoto goed beschermt, wordt gebruikt bij een onderzoek met fotonen van veel hogere energie.<br><b>Beschermt het schort dan even goed?</b>',
   o1: ['Nee, er gaat een groter deel doorheen', 'Ja, lood houdt alle straling tegen', 'Ja, want het schort is even dik'], a1: 0,
-  o2: ['Bij hogere fotonenergie is de halveringsdikte groter, dus het schort is minder halveringsdiktes dik', 'Fotonen met hogere energie worden sterker geabsorbeerd', 'De halveringsdikte hangt alleen af van het materiaal'], a2: 0,
+  o2: ['Bij hogere fotonenergie is de halveringsdikte groter, dus het schort is minder halveringsdiktes dik', 'Fotonen met een hogere energie worden sterker geabsorbeerd, dus het schort houdt juist meer tegen', 'De halveringsdikte hangt alleen af van het materiaal, dus het schort houdt evenveel tegen als eerst'], a2: 0,
   fb2: [null, 'Juist andersom: ze dringen dieper door.', 'Ook de fotonenergie telt mee (BiNaS 28F).'],
   uitleg: 'De halveringsdikte neemt toe met de fotonenergie. Hetzelfde schort is dan minder halveringsdiktes dik, dus er komt meer straling door en de patiënt of medewerker krijgt een grotere dosis.' });
 
@@ -78,7 +78,7 @@ add([2, 3], { id: 'k-pet-rf', titel: 'PET-foton tegenover RF-foton', gen(H) {
 
 add([2, 3], { id: 'k-mri-pet-wat', type: 'twee', v: 'Een arts wil zien welke delen van een tumor actief zijn (veel glucose opnemen), en daarnaast de vorm van de tumor scherp in beeld hebben.<br><b>Welke combinatie van scans past daarbij?</b>',
   o1: ['PET voor de activiteit, MRI voor de vorm', 'MRI voor de activiteit, PET voor de vorm', 'Alleen een MRI-scan'], a1: 0,
-  o2: ['Een PET-tracer hoopt zich op waar veel stofwisseling is; MRI geeft een scherp beeld van zacht weefsel', 'MRI meet de radioactiviteit van de tumor', 'PET geeft het scherpste beeld van zacht weefsel'], a2: 0,
+  o2: ['Een PET-tracer hoopt zich op waar veel stofwisseling is; MRI geeft een scherp beeld van zacht weefsel', 'MRI meet de radioactiviteit van de tumor waar veel stofwisseling is; PET geeft een scherp beeld van de vorm', 'PET geeft van alle technieken het scherpste beeld van zacht weefsel; MRI is alleen nodig voor botten'], a2: 0,
   fb1: [null, 'MRI laat de waterstofkernen zien, niet de stofwisseling.', 'MRI laat niet zien waar de glucose wordt opgenomen.'],
   uitleg: 'Bij PET zit de positronstraler aan glucose: veel signaal = veel stofwisseling. MRI geeft een gedetailleerd beeld van zacht weefsel, maar zegt weinig over de activiteit. Daarom worden ze vaak gecombineerd.' });
 
@@ -90,7 +90,7 @@ add([2, 4], { id: 'k-rf-fotonen', titel: 'Hoeveel RF-fotonen neemt een patiënt 
 
 add([2, 4], { id: 'k-mri-dosis', type: 'twee', v: 'Een patiënt krijgt in een jaar tien MRI-scans.<br><b>Telt dat mee voor zijn effectieve dosis door ioniserende straling?</b>',
   o1: ['Nee', 'Ja, elke scan geeft een paar mSv', 'Ja, maar alleen bij een sterk magneetveld'], a1: 0,
-  o2: ['RF-fotonen zijn niet ioniserend: ze kunnen geen elektronen uit atomen maken', 'Het magneetveld houdt de straling binnen de scanner', 'Na een scan is de straling weer verdwenen'], a2: 0,
+  o2: ['RF-fotonen zijn niet ioniserend: ze kunnen geen elektronen uit atomen maken', 'Het magneetveld houdt alle ioniserende straling binnen de wand van de scanner', 'Na elke scan is de straling weer verdwenen, dus die telt niet op tot een dosis'], a2: 0,
   fb1: [null, 'Dat geldt voor een CT-scan, niet voor MRI.', 'Ook bij een sterk veld zijn de RF-fotonen niet ioniserend.'],
   uitleg: 'De dosis in Sv gaat over ioniserende straling. De fotonen bij MRI hebben een energie van ~10⁻⁷ eV, veel te weinig om te ioniseren (daarvoor is ~10 eV nodig).' });
 
@@ -111,7 +111,7 @@ add([3, 4], { id: 'k-jodium-schildklier', titel: 'Dosis in de schildklier door j
 
 add([3, 4], { id: 'k-besmet-tracer', type: 'twee', v: 'Een patiënt heeft een PET-tracer ingespoten gekregen en gaat daarna naar huis.<br><b>Is de patiënt besmet of bestraald?</b>',
   o1: ['Besmet', 'Alleen bestraald', 'Geen van beide'], a1: 0,
-  o2: ['De radioactieve stof zit ín het lichaam en blijft straling uitzenden tot hij vervallen of uitgescheiden is', 'De straling is na de scan direct weg', 'Bij een scan word je alleen van buitenaf bestraald'], a2: 0,
+  o2: ['De radioactieve stof zit ín het lichaam en blijft straling uitzenden tot hij vervallen of uit het lichaam is', 'De patiënt is van buitenaf bestraald door de scanner; zodra de scan klaar is, is alle straling meteen weg', 'De stof is ingespoten en dus geen besmetting; je bent pas besmet als er radioactieve stof op je huid zit'], a2: 0,
   fb1: [null, 'Bestraling stopt zodra de bron weg is; deze bron zit in de patiënt.', 'Er zit nog een radioactieve stof in het lichaam.'],
   uitleg: 'Besmetting: de radioactieve stof zit op of in het lichaam. Bij een tracer gaat de bestraling (van binnenuit) door tot de stof vervallen is; daarom zijn korte halveringstijden gekozen.' });
 

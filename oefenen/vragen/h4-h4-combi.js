@@ -81,7 +81,7 @@ add([2, 3], { id: 'k-res-massa', titel: 'Welke massa geeft resonantie?', gen(H) 
       valk: [[C.v * (f.v / PI2) ** 2, 'Vul de trillingstijd in, niet de frequentie.'], [C.v * T / PI2, 'Vergeet niet te kwadrateren.']],
       uitleg: H.uitw([`<i>C</i> = ${C.t} N m⁻¹`, `<i>f</i> = ${f.t} Hz`], '<i>m</i>', ['Resonantie: eigenfrequentie = frequentie van het motortje', `<i>T</i> = 1/<i>f</i> = ${H.f(T, 3)} s`, `<i>m</i> = (<i>T</i>/2π)² × <i>C</i> = (${H.f(T, 3)} / 2π)² × ${C.t} = ${H.f(m, 3)} kg = ${H.f(m * 1000, 3)} g`]) }; } });
 add([2, 3], { id: 'k-res-zwaarder', type: 'twee', v: 'Een massa aan een veer is in resonantie met een motortje. Je hangt er een zwaardere massa aan.<br><b>Moet het motortje nu sneller of langzamer draaien om weer resonantie te krijgen?</b>', o1: ['Langzamer', 'Sneller', 'Even snel'], a1: 0,
-  o2: ['Met een grotere massa is de trillingstijd groter en de eigenfrequentie kleiner', 'Een zwaardere massa heeft meer kracht nodig', 'De eigenfrequentie hangt niet af van de massa'], a2: 0,
+  o2: ['Met een grotere massa is de trillingstijd groter en de eigenfrequentie kleiner', 'Een zwaardere massa heeft meer kracht nodig, dus moet het motortje sneller draaien', 'De eigenfrequentie hangt alleen af van de veerconstante en niet van de massa'], a2: 0,
   fb2: [null, 'Het gaat om de frequentie, niet om de kracht.', 'Bij een massa-veersysteem wel: <i>T</i> = 2π√(<i>m</i>/<i>C</i>).'], uitleg: 'Grotere <i>m</i> → grotere <i>T</i> → kleinere eigenfrequentie: het motortje moet langzamer.' });
 
 /* ═══════════ §4.2 + §4.4 ═══════════ */
@@ -111,8 +111,8 @@ add([3, 4], { id: 'k-boot', titel: 'Boot in resonantie met golven', gen(H) {
     return { tekst: `Een bootje heeft een eigenfrequentie van ${f0.t} Hz voor het op en neer gaan. Er komen golven aan met een golflengte van ${lam.t} m.<br>Bij welke golfsnelheid komt het bootje in resonantie?`, antw: v, dim: 'v', sig: 2, eenheid: 'm s⁻¹',
       valk: [[lam.v / f0.v, '<i>v</i> = λ<i>f</i>.']],
       uitleg: H.uitw([`<i>f</i><sub>eigen</sub> = ${f0.t} Hz`, `λ = ${lam.t} m`], '<i>v</i>', ['Resonantie: de golven moeten het bootje met zijn eigenfrequentie op en neer laten gaan', `<i>v</i> = λ<i>f</i> = ${lam.t} × ${f0.t} = ${H.f(v, 3)} m s⁻¹`]) }; } });
-add([3, 4], { id: 'k-stemvork-lucht', type: 'twee', v: 'Twee gelijke stemvorken staan op een klankkast, een paar meter uit elkaar. Je slaat de linker aan en de rechter gaat meetrillen.<br><b>Hoe komt de trilling bij de rechter stemvork?</b>', o1: ['Via een geluidsgolf in de lucht', 'Via de tafel', 'Via licht'], a1: 0,
-  o2: ['De lucht geeft de trilling door als longitudinale golf met dezelfde frequentie; die is gelijk aan de eigenfrequentie van de rechter stemvork', 'Geluid is een elektromagnetische golf', 'De rechter stemvork trilt altijd mee met elk geluid'], a2: 0,
+add([3, 4], { id: 'k-stemvork-lucht', type: 'twee', v: 'Twee gelijke stemvorken staan op een klankkast, een paar meter uit elkaar. Je slaat de linker aan en de rechter gaat meetrillen.<br><b>Hoe komt de trilling bij de rechter stemvork?</b>', o1: ['Via een geluidsgolf in de lucht', 'Via een trilling in de tafel', 'Via licht'], a1: 0,
+  o2: ['De lucht geeft de trilling door met dezelfde frequentie, en dat is de eigenfrequentie van de rechter stemvork', 'Geluid is een elektromagnetische golf met de frequentie van de linker stemvork, en die gaat dwars door de lucht', 'De lucht geeft de trilling door, en een stemvork op een klankkast trilt altijd mee met elk geluid dat hij opvangt'], a2: 0,
   fb2: [null, 'Geluid heeft lucht nodig; het is geen elektromagnetische golf.', 'Alleen bij dezelfde eigenfrequentie: resonantie.'], uitleg: 'Een lopende geluidsgolf brengt de trilling over. Omdat de frequentie gelijk is aan de eigenfrequentie, treedt resonantie op.' });
 
 /* ═══════════ §4.3 + §4.5 ═══════════ */
@@ -122,7 +122,7 @@ add([3, 5], { id: 'k-klankkast', titel: 'Lengte van een klankkast', gen(H) {
       valk: vk(l, [[VL[c] / f / 2, 'Eén open uiteinde: grondtoon B K, <i>l</i> = ¼λ.'], [343 / f / 4, 'Gebruik de geluidssnelheid bij ' + gr(c) + '.']]),
       uitleg: H.uitw([`<i>f</i> = ${f} Hz (resonantie: de lucht trilt met de frequentie van de stemvork)`, `<i>v</i> = ${VL[c]} m s⁻¹`], '<i>l</i>', [`λ = <i>v</i>/<i>f</i> = ${VL[c]} / ${f} = ${H.f(VL[c] / f, 3)} m`, `Grondtoon B K: <i>l</i> = ¼λ = ${H.f(l, 3)} m = ${H.f(l * 100, 3)} cm`]) }; } });
 add([3, 5], { id: 'k-snaar-mee', type: 'twee', v: 'Je tokkelt een gitaarsnaar. Een even lange snaar ernaast, met dezelfde spanning, gaat vanzelf meetrillen.<br><b>Waarom?</b>', o1: ['Resonantie', 'Demping', 'De snaren raken elkaar'], a1: 0,
-  o2: ['Beide snaren hebben dezelfde grondtoon, dus dezelfde eigenfrequentie', 'Elke snaar trilt mee met elk geluid', 'De tweede snaar is strakker gespannen'], a2: 0,
+  o2: ['Beide snaren hebben dezelfde grondtoon, dus dezelfde eigenfrequentie', 'Elke snaar trilt mee met elk geluid, als dat geluid maar hard genoeg is', 'De tweede snaar is strakker gespannen, dus heeft hij een hogere eigenfrequentie'], a2: 0,
   fb2: [null, 'Alleen bij (bijna) dezelfde eigenfrequentie.', 'Ze hebben juist dezelfde spanning.'], uitleg: 'Even lang en even strak: dezelfde golfsnelheid en golflengte, dus dezelfde eigenfrequentie → resonantie.' });
 
 /* ═══════════ §4.4 + §4.5 ═══════════ */
@@ -132,7 +132,7 @@ add([4, 5], { id: 'k-snaar-lucht', titel: 'Van snaar naar geluidsgolf in de luch
       valk: vk(lam, [[2 * l.v, 'Dat is de golflengte in de snaar. In de lucht is de golfsnelheid anders.'], [VL[c] / (v.v / l.v), 'Bij de grondtoon is λ in de snaar 2<i>l</i>.']]),
       uitleg: H.uitw([`<i>l</i> = ${l.t} m, <i>v</i><sub>snaar</sub> = ${v.t} m s⁻¹`, `<i>v</i><sub>lucht</sub> = ${VL[c]} m s⁻¹`], 'λ<sub>lucht</sub>', [`Snaar: λ = 2<i>l</i> = ${H.f(2 * l.v, 2)} m → <i>f</i> = ${v.t} / ${H.f(2 * l.v, 2)} = ${H.f(f, 3)} Hz`, 'De frequentie in de lucht is dezelfde', `λ<sub>lucht</sub> = ${VL[c]} / ${H.f(f, 3)} = ${H.f(lam, 3)} m`]) }; } });
 add([4, 5], { id: 'k-lucht-snaar-f', type: 'twee', v: 'Een snaar trilt in de grondtoon en maakt geluid in de lucht. De golfsnelheid in de snaar is kleiner dan in de lucht.<br><b>Wat is in de lucht anders dan in de snaar?</b>', o1: ['De golflengte is groter', 'De frequentie is groter', 'De golflengte is kleiner'], a1: 0,
-  o2: ['De frequentie blijft gelijk en λ = <i>v</i>/<i>f</i>; in de lucht is <i>v</i> groter', 'Geluid in lucht heeft altijd een hogere frequentie', 'In de lucht staat de golf stil'], a2: 0,
+  o2: ['De frequentie blijft gelijk en λ = <i>v</i>/<i>f</i>; in de lucht is <i>v</i> groter', 'Geluid in lucht heeft altijd een hogere frequentie dan een trilling', 'De golf in de lucht staat stil, dus alleen de golfsnelheid is anders'], a2: 0,
   fb2: [null, 'De bron (de snaar) bepaalt de frequentie.', 'In de lucht is het een lopende golf.'], uitleg: 'Dezelfde frequentie, grotere golfsnelheid → grotere golflengte.' });
 
 window.COMBI.h4h4 = L;

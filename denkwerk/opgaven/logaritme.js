@@ -75,7 +75,7 @@
           hints: ['De daling is 30 dB. Vul je formule in.', 'log(<i>r</i><sub>2</sub>/<i>r</i><sub>1</sub>) = 30/20 = 1,5'],
           uitw: '30 = 20·log(<i>r</i><sub>2</sub>/2,0), dus <i>r</i><sub>2</sub> = 2,0·10<sup>1,5</sup> = <b>63 m</b>. Oordoppen die 20 dB dempen, helpen net zo goed als 10 keer zo ver weg gaan staan.' },
         { soort: 'keuze', vraag: 'Een zaag maakt 95 dB. Je zet er een radio van 75 dB naast. Hoeveel dB meet je samen?',
-          opties: ['Iets meer dan 95 dB: de radio merk je bijna niet.', '170 dB', '98 dB', '85 dB: het gemiddelde van de twee.'],
+          opties: ['Iets meer dan 95 dB: de radio merk je bijna niet.', '170 dB: je telt de twee geluidsniveaus bij elkaar op.', '98 dB: er komt altijd 3 dB bij.', '85 dB: het gemiddelde van de twee.'],
           hints: ['Hoeveel keer zo klein is de intensiteit van de radio?'],
           uitw: '20 dB verschil betekent een factor 100 in intensiteit. Samen is dat 1,01 keer de zaag, en 10·log 1,01 = 0,04 dB. Je meet dus 95,04 dB. Alleen bij twee <b>even harde</b> bronnen komt er 3 dB bij.' }
       ]
@@ -213,7 +213,7 @@
           hints: ['Bereken Δ<i>v</i> voor elke trap apart en tel ze op.', 'Eerste trap: van 500 naar 130 ton. Daarna valt er 30 ton af. Tweede trap: van 100 naar 10 ton.'],
           uitw: 'Eerste trap: 3,5·ln(500/130) = 4,71 km/s. Tweede trap: 3,5·ln(100/10) = 8,06 km/s. Samen <b>12,8 km/s</b>. Evenveel brandstof en evenveel metaal als eerst, maar 4 km/s sneller. Je versnelt geen lege tanks meer.' },
         { soort: 'keuze', vraag: 'Een ingenieur stelt voor om bij een raket met één trap de verhouding <i>m</i><sub>0</sub>/<i>m</i><sub>1</sub> te verdubbelen. Wat levert dat op?',
-          opties: ['Er komt een vast bedrag bij: <i>u</i>·ln 2, hoe groot de verhouding ook al was.', 'De Δ<i>v</i> wordt 2 keer zo groot.', 'De Δ<i>v</i> wordt ln 2 keer zo groot.', 'De Δ<i>v</i> wordt 4 keer zo groot.'],
+          opties: ['Er komt een vast bedrag bij: <i>u</i>·ln 2, hoe groot de verhouding ook al was.', 'De Δ<i>v</i> wordt 2 keer zo groot, want die is evenredig met de verhouding.', 'De Δ<i>v</i> wordt ln 2 keer zo groot, hoe groot de verhouding ook al was.', 'De Δ<i>v</i> wordt 4 keer zo groot.'],
           hints: ['ln(2<i>x</i>) = ln 2 + ln <i>x</i>'],
           uitw: '<i>u</i>·ln(2<i>m</i><sub>0</sub>/<i>m</i><sub>1</sub>) = <i>u</i>·ln 2 + <i>u</i>·ln(<i>m</i><sub>0</sub>/<i>m</i><sub>1</sub>). Verdubbelen geeft er bij <i>u</i> = 3,5 km/s steeds maar 2,4 km/s bij. Door die logaritme is ruimtevaart zo duur.' }
       ]

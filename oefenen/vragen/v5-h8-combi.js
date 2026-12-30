@@ -36,7 +36,7 @@ add([1, 2], { id: 'k-skate-uitrollen', titel: 'Hoe ver rolt een skater uit?', ge
 
 add([1, 2], { id: 'k-val-lucht', type: 'twee', v: 'Een bal valt van een flat, eerst zonder en daarna (een tweede keer) met merkbare luchtweerstand.<br><b>Hoe is de kinetische energie onderaan in het tweede geval?</b>',
   o1: ['Kleiner, het verschil is warmte', 'Even groot, energie gaat niet verloren', 'Groter'], a1: 0,
-  o2: ['De luchtweerstand verricht negatieve arbeid: <i>Q</i> = <i>F</i><sub>w</sub><i>s</i> gaat van E<sub>z</sub> af', 'E<sub>z</sub> wordt in beide gevallen helemaal E<sub>k</sub>', 'De luchtweerstand maakt de bal lichter'], a2: 0,
+  o2: ['De luchtweerstand verricht negatieve arbeid: <i>Q</i> = <i>F</i><sub>w</sub><i>s</i> gaat van E<sub>z</sub> af', 'Bij het vallen wordt <i>E</i><sub>z</sub> = <i>mgh</i> altijd helemaal omgezet in <i>E</i><sub>k</sub>', 'De luchtweerstand maakt de bal lichter, dus <i>E</i><sub>z</sub> is kleiner'], a2: 0,
   fb1: [null, 'De totale energie blijft gelijk, maar een deel wordt warmte en geen E<sub>k</sub>.', 'Luchtweerstand remt juist af.'],
   uitleg: 'Met luchtweerstand: E<sub>z</sub> = E<sub>k</sub> + <i>Q</i>, met <i>Q</i> = <i>F</i><sub>w</sub><i>s</i>. Er blijft dus minder E<sub>k</sub> over.' });
 
@@ -51,7 +51,7 @@ add([1, 3], { id: 'k-ski-veind', titel: 'Eindsnelheid van een skiër met wrijvin
 
 add([1, 3], { id: 'k-wz-omhoog', type: 'twee', v: 'Een bal wordt recht omhoog gegooid en stijgt 5,0 m. Verwaarloos de luchtweerstand.<br><b>Wat geldt voor de arbeid van de zwaartekracht tijdens het stijgen?</b>',
   o1: ['<i>W</i><sub>z</sub> is negatief en gelijk aan −ΔE<sub>z</sub>', '<i>W</i><sub>z</sub> is positief en gelijk aan ΔE<sub>z</sub>', '<i>W</i><sub>z</sub> = 0, want de bal komt weer terug'], a1: 0,
-  o2: ['<i>F</i><sub>z</sub> wijst omlaag en de verplaatsing omhoog: cos 180° = −1. De E<sub>k</sub> die afneemt wordt E<sub>z</sub>', 'De bal krijgt er energie bij, dus de arbeid is positief', 'De zwaartekracht verricht alleen arbeid bij vallen'], a2: 0,
+  o2: ['<i>F</i><sub>z</sub> wijst omlaag en de verplaatsing omhoog: cos 180° = −1. De E<sub>k</sub> die afneemt wordt E<sub>z</sub>', 'De bal krijgt er tijdens het stijgen zwaarte-energie bij, dus de arbeid van <i>F</i><sub>z</sub> is positief', 'De zwaartekracht verricht alleen arbeid bij vallen; bij het stijgen doet je hand dat'], a2: 0,
   fb2: [null, 'De bal verliest E<sub>k</sub>: Σ<i>W</i> = ΔE<sub>k</sub> &lt; 0.', 'Ook bij stijgen werkt de zwaartekracht, tegen de beweging in.'],
   uitleg: '<i>W</i><sub>z</sub> = <i>F</i><sub>z</sub><i>s</i> cos 180° = −<i>mgh</i>. Volgens de wet van arbeid en kinetische energie neemt E<sub>k</sub> daardoor af, en die energie wordt E<sub>z</sub>.' });
 
@@ -63,7 +63,7 @@ add([2, 3], { id: 'k-kist-hoek-warmte', titel: 'Kist trekken onder een hoek: war
 
 add([2, 3], { id: 'k-doos-constant', type: 'twee', v: 'Een doos glijdt met constante snelheid een helling af.<br><b>Wat gebeurt er met de zwaarte-energie die de doos verliest?</b>',
   o1: ['Die wordt helemaal warmte', 'Die wordt kinetische energie', 'Die verdwijnt'], a1: 0,
-  o2: ['Σ<i>W</i> = ΔE<sub>k</sub> = 0, dus <i>W</i><sub>w</sub> = −<i>W</i><sub>z</sub>: de wrijving zet alles om in warmte', 'De doos gaat steeds sneller', 'Energie kan verloren gaan bij een helling'], a2: 0,
+  o2: ['Σ<i>W</i> = ΔE<sub>k</sub> = 0, dus <i>W</i><sub>w</sub> = −<i>W</i><sub>z</sub>: de wrijving zet alles om in warmte', 'De doos gaat door de zwaartekracht steeds sneller: <i>E</i><sub>z</sub> wordt <i>E</i><sub>k</sub>', 'Op een helling kan energie verloren gaan zonder dat er warmte ontstaat'], a2: 0,
   fb1: [null, 'De snelheid is constant, dus E<sub>k</sub> verandert niet.', 'Energie gaat nooit verloren; ze wordt omgezet.'],
   uitleg: 'Constante snelheid: ΔE<sub>k</sub> = 0, dus Σ<i>W</i> = 0. De positieve arbeid van de zwaartekracht is even groot als de negatieve arbeid van de wrijving: alle E<sub>z</sub> wordt warmte (<i>Q</i> = <i>F</i><sub>w</sub><i>s</i>).' });
 

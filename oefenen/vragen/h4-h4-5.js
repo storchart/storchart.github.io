@@ -25,7 +25,7 @@ window.OEFENSETS['h4h4-5'] = {
     { id: 'h01', v: 'Hoe lang is een snaar vergeleken met de golflengte bij de grondtoon?', o: ['<i>l</i> = ½λ', '<i>l</i> = λ', '<i>l</i> = ¼λ', '<i>l</i> = 2λ'], a: 0, uitleg: 'Grondtoon: K B K, één halve golflengte. De golflengte is dus 2 × de lengte van de snaar.' },
     { id: 'h02', v: 'Hoe lang is een snaar vergeleken met de golflengte bij de eerste boventoon?', o: ['<i>l</i> = λ', '<i>l</i> = ½λ', '<i>l</i> = 1½λ', '<i>l</i> = ¾λ'], a: 0, uitleg: 'Eerste boventoon: K B K B K, twee halve golflengtes = één golflengte.' },
     { id: 'h03', v: 'Hoe lang is een buis met één open uiteinde bij de eerste boventoon?', o: ['<i>l</i> = ¾λ', '<i>l</i> = ½λ', '<i>l</i> = λ', '<i>l</i> = ¼λ'], a: 0, uitleg: 'Eerste boventoon: B K B K, drie kwart golflengtes.' },
-    { id: 'h04', v: 'Wat zijn de frequenties van de boventonen van een snaar?', o: ['Hele veelvouden van de frequentie van de grondtoon', 'Altijd 2 keer zo groot als de grondtoon', 'Kleiner dan de grondtoon', 'Willekeurige frequenties'], a: 0, uitleg: 'De frequenties van de boventonen zijn 2, 3, 4 … keer de frequentie van de grondtoon.' },
+    { id: 'h04', v: 'Wat zijn de frequenties van de boventonen van een snaar?', o: ['Hele veelvouden van de frequentie van de grondtoon', 'Altijd 2 keer zo groot als de frequentie van de grondtoon', 'Hele delen (½, ⅓, …) van de frequentie van de grondtoon', 'Willekeurige frequenties'], a: 0, uitleg: 'De frequenties van de boventonen zijn 2, 3, 4 … keer de frequentie van de grondtoon.' },
     { id: 'h05', v: 'Wat zit er bij een buis met twee open uiteinden aan beide uiteinden?', o: ['Een buik', 'Een knoop', 'Aan één kant een buik en aan de andere kant een knoop', 'Niets'], a: 0, uitleg: 'Aan een open uiteinde kan de lucht vrij trillen: een buik. Twee open uiteinden: B … B, net zo als K … K bij een snaar.' }
   ])},
 
@@ -65,7 +65,7 @@ window.OEFENSETS['h4h4-5'] = {
   /* ═══════════ 3 · LEG UIT ═══════════ */
   { id: 'uitleg', naam: 'Leg uit', ic: '💡', info: 'Knopen en buiken, snaar strakker spannen, temperatuur en stemming, frequentiespectrum: snaar of blaasinstrument.',
     items: K.neem('v4h4-5', 'uitleg', ['u01', 'u02', 'u03', 'u04', 'u05', 'u06', 'u07', 'u08', 'u09', 'u11',
-      ['u10', { o1: ['De golflengte wordt 2, 3 … keer zo klein en de golfsnelheid blijft gelijk', 'De snaar wordt bij hogere tonen strakker', 'De amplitude is bij boventonen groter'], uitleg: 'Grondtoon λ = 2<i>l</i>, eerste boventoon λ = <i>l</i>, tweede boventoon λ = ⅔<i>l</i>. Met dezelfde <i>v</i> is <i>f</i> = <i>v</i>/λ dan 1, 2, 3 keer zo groot.' }],
+      ['u10', { o1: ['De golflengte wordt 2, 3 … keer zo klein en de golfsnelheid blijft gelijk', 'De snaar wordt bij hogere tonen strakker, dus de golfsnelheid wordt 2, 3 … keer zo groot', 'De amplitude wordt 2, 3 … keer zo groot en daarmee ook de frequentie'], uitleg: 'Grondtoon λ = 2<i>l</i>, eerste boventoon λ = <i>l</i>, tweede boventoon λ = ⅔<i>l</i>. Met dezelfde <i>v</i> is <i>f</i> = <i>v</i>/λ dan 1, 2, 3 keer zo groot.' }],
       ]).concat([
     { id: 'h-patroon', a: 0, gen(H) {
         const type = H.kies(['snaar', 'open', 'half']), n = H.int(1, 3), goed = K.patroon(type, n);

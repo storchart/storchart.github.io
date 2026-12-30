@@ -73,7 +73,7 @@ function maak(vwo) {
 
   add([1, 2], { id: 'k-u-twee', type: 'twee', v: 'Een blok hangt stil aan een veer. Je hangt er een tweede, even zwaar blok onder. Beide blokken hangen daarna weer stil.<br><b>Wordt de uitrekking van de veer twee keer zo groot?</b>',
     o1: ['Ja', 'Nee'], a1: 0, fb1: [null, 'Kijk naar de zwaartekracht én naar evenwicht.'],
-    o2: ['De zwaartekracht verdubbelt; in evenwicht verdubbelt de veerkracht dus ook, en bij gelijke <i>C</i> verdubbelt <i>u</i>', 'De veerconstante wordt twee keer zo groot', 'De veer wordt slapper, dus de uitrekking wordt meer dan twee keer zo groot', 'De resulterende kracht wordt twee keer zo groot'], a2: 0,
+    o2: ['De zwaartekracht verdubbelt, dus in evenwicht de veerkracht ook; bij gelijke <i>C</i> verdubbelt <i>u</i>', 'De veerkracht blijft gelijk en de veerconstante wordt twee keer zo groot; daardoor verdubbelt ook <i>u</i>', 'De veer wordt door het extra blok slapper; bij een kleinere <i>C</i> wordt <i>u</i> meer dan twee keer zo groot', 'De resulterende kracht wordt twee keer zo groot'], a2: 0,
     fb2: [null, 'De veerconstante hoort bij de veer en verandert niet.', 'Binnen de wet van Hooke is <i>F</i><sub>v</sub> recht evenredig met <i>u</i>.', 'De blokken hangen stil: <i>F</i><sub>res</sub> = 0.'],
     uitleg: 'Evenwicht: <i>F</i><sub>v</sub> = <i>F</i><sub>z</sub>. Met twee blokken is <i>F</i><sub>z</sub> twee keer zo groot, dus ook <i>F</i><sub>v</sub> = <i>Cu</i>. <i>C</i> blijft gelijk, dus <i>u</i> wordt twee keer zo groot.' });
 
@@ -232,7 +232,7 @@ function maak(vwo) {
 
   add([3, 4], { id: 'k-botsing', type: 'twee', v: 'Een zware vrachtwagen botst op een kleine personenauto.<br><b>Is de kracht van de vrachtwagen op de auto groter dan de kracht van de auto op de vrachtwagen?</b>',
     o1: ['Nee', 'Ja'], a1: 0, fb1: [null, 'Denk aan de derde wet van Newton.'],
-    o2: ['Het is een krachtenpaar, dus even groot; de auto krijgt wel een grotere versnelling, want <i>a</i> = <i>F</i>/<i>m</i> en zijn massa is kleiner', 'De auto krijgt de grootste versnelling, dus op de auto werkt de grootste kracht', 'De vrachtwagen heeft meer massa en oefent dus een grotere kracht uit', 'Beide krijgen dezelfde versnelling, want de krachten zijn even groot'], a2: 0,
+    o2: ['Het is een krachtenpaar, dus even groot; de auto versnelt wel meer, want zijn massa is kleiner', 'De auto krijgt de grootste versnelling, en bij een grotere versnelling hoort altijd een grotere kracht', 'De vrachtwagen heeft meer massa en oefent dus een grotere kracht uit', 'Het is een krachtenpaar, dus even groot; daardoor krijgen beide voertuigen ook dezelfde versnelling'], a2: 0,
     fb2: [null, 'Een grotere versnelling komt door de kleinere massa, niet door een grotere kracht.', 'Massa bepaalt niet hoe groot de kracht in een krachtenpaar is.', 'Gelijke krachten, maar verschillende massa: verschillende versnelling (<i>F</i><sub>res</sub> = <i>ma</i>).'],
     uitleg: 'Derde wet: <i>F</i><sub>AB</sub> = −<i>F</i><sub>BA</sub>, dus even grote krachten. Tweede wet: <i>a</i> = <i>F</i>/<i>m</i>, dus de lichte auto krijgt een veel grotere versnelling dan de vrachtwagen.' });
 
@@ -327,7 +327,7 @@ function maak(vwo) {
 
   add([2, 5], { id: 'k-meergas', type: 'twee', v: 'Een auto rijdt met constante snelheid op een rechte weg. De bestuurder geeft meer gas. Even later rijdt de auto weer met constante snelheid, maar sneller dan eerst.<br><b>Is de motorkracht nu groter dan bij de eerste constante snelheid?</b>',
     o1: ['Ja', 'Nee'], a1: 0, fb1: [null, 'Bij beide snelheden is er evenwicht, maar de weerstand is niet even groot.'],
-    o2: ['Bij constante snelheid is de motorkracht gelijk aan de weerstandskrachten, en de luchtweerstand is bij een hogere snelheid groter', 'Bij constante snelheid is de resulterende kracht groter als je sneller gaat', 'Om sneller te gaan is altijd een resulterende kracht nodig, ook bij constante snelheid', 'De weerstandskrachten hangen niet af van de snelheid'], a2: 0,
+    o2: ['De motorkracht is gelijk aan de weerstandskrachten, en de luchtweerstand is bij een hogere snelheid groter', 'De resulterende kracht is bij constante snelheid niet nul, en die is groter naarmate de auto harder rijdt', 'Om sneller te gaan is altijd een resulterende kracht nodig, ook bij constante snelheid', 'De motorkracht is gelijk aan de weerstandskrachten, en die zijn bij elke constante snelheid even groot'], a2: 0,
     fb2: [null, 'Bij constante snelheid is <i>F</i><sub>res</sub> altijd 0.', 'Alleen om de snelheid te <b>veranderen</b> is een resulterende kracht nodig.', 'De luchtweerstand neemt kwadratisch toe met de snelheid.'],
     uitleg: 'Constante snelheid → <i>F</i><sub>res</sub> = 0 → <i>F</i><sub>motor</sub> = <i>F</i><sub>w,r</sub> + <i>F</i><sub>w,l</sub> (§3.2). Bij een hogere snelheid is <i>F</i><sub>w,l</sub> groter (§3.5), dus ook de motorkracht.' });
 

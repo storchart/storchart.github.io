@@ -30,7 +30,7 @@ add([1, 2], { id: 'k-radar-maan', titel: 'Afstand met een radarpuls, dan de grav
 
 add([1, 2], { id: 'k-zon-maan', type: 'twee', v: 'De maan draait om de aarde. Toch is de gravitatiekracht van de zon op de maan ruim twee keer zo groot als die van de aarde.<br><b>Hoe kan de zon zo hard trekken, terwijl hij 390 keer zo ver weg staat?</b>',
   o1: ['De zon heeft een veel grotere massa', 'De zon trekt alleen overdag', 'De afstand speelt geen rol bij gravitatie'], a1: 0,
-  o2: ['De massa is 3,3·10⁵ keer zo groot, de afstand maakt het maar 390² ≈ 1,5·10⁵ keer kleiner', 'Licht van de zon duwt de maan', 'De zon staat dichter bij de maan dan de aarde'], a2: 0,
+  o2: ['De massa is 3,3·10⁵ keer zo groot, de afstand maakt het maar 390² ≈ 1,5·10⁵ keer kleiner', 'Het licht van de zon duwt de maan ook nog weg, en die kracht telt op bij de gravitatiekracht', 'De maan staat bij nieuwe maan dichter bij de zon dan bij de aarde, dus de afstand telt niet'], a2: 0,
   fb1: [null, 'Gravitatie werkt altijd, dag en nacht.', '<i>F</i> = <i>GMm</i>/<i>r</i>²: de afstand speelt juist een grote rol.'],
   uitleg: '<i>F</i> = <i>GMm</i>/<i>r</i>². De zon is 3,3·10⁵ keer zo zwaar als de aarde; de afstand is 390 keer zo groot, wat de kracht 390² ≈ 1,5·10⁵ keer kleiner maakt. Netto ruim 2 keer zo groot. De maan draait toch om de aarde, omdat de zon aarde en maan bijna even hard aantrekt.' });
 
@@ -55,7 +55,7 @@ add([1, 4], { id: 'k-sonde-ontsnap-zon', titel: 'Energie om aan de zon te ontsna
       uitleg: H.uitw([`<i>r</i> = ${n.t} AE = ${H.f(r, 3)} m, <i>m</i> = ${m.t} kg`, '<i>M</i><sub>zon</sub> = 1,9884·10³⁰ kg'], 'Δ<i>E</i>', [`<i>E</i><sub>g</sub> = −<i>GMm</i>/<i>r</i> = −6,674·10⁻¹¹ × 1,9884·10³⁰ × ${m.t} / ${H.f(r, 3)} = −${H.f(E, 3)} J`, 'Ontsnappen: van <i>E</i><sub>g</sub> naar 0 (oneindig ver weg)', `Δ<i>E</i> = ${H.f(E, 3)} J`]) }; } });
 
 add([1, 4], { id: 'k-eg-verder', type: 'twee', v: 'Een komeet beweegt van 1 AE naar 5 AE van de zon.<br><b>Wat gebeurt er met de gravitatie-energie van de komeet?</b>',
-  o1: ['Die neemt toe (wordt minder negatief)', 'Die neemt af', 'Die blijft gelijk'], a1: 0,
+  o1: ['Die neemt toe (wordt minder negatief)', 'Die neemt af (wordt meer negatief)', 'Die blijft gelijk'], a1: 0,
   o2: ['<i>E</i><sub>g</sub> = −<i>GMm</i>/<i>r</i>: bij grotere <i>r</i> ligt <i>E</i><sub>g</sub> dichter bij 0', 'De gravitatiekracht is kleiner, dus ook de energie', 'Energie is behouden'], a2: 0,
   fb1: [null, 'Let op het minteken: −1/5 is groter dan −1.', 'De komeet verliest juist kinetische energie.'],
   fb2: [null, 'De energie is negatief: kleiner in grootte betekent groter.', 'De totale energie is behouden; <i>E</i><sub>g</sub> zelf verandert.'],
@@ -75,8 +75,8 @@ add([2, 3], { id: 'k-dubbelster', titel: 'Omlooptijd van een dubbelster', gen(H)
       uitleg: H.uitw([`<i>M</i> = ${m.t} × 1,9884·10³⁰ = ${H.f(M, 3)} kg per ster`, `<i>d</i> = ${d.t} AE = ${H.f(dd, 3)} m, baanstraal <i>r</i> = <i>d</i>/2`], '<i>T</i>', ['<i>F</i><sub>g</sub> = <i>GM</i>²/<i>d</i>² = <i>F</i><sub>mpz</sub> = <i>Mv</i>²/(<i>d</i>/2) → <i>v</i>² = <i>GM</i>/(2<i>d</i>)', `<i>v</i> = ${H.f(v, 3)} m s⁻¹`, `<i>T</i> = 2π(<i>d</i>/2)/<i>v</i> = ${H.f(T, 3)} s = ${H.f(T / D, 3)} dagen`]) }; } });
 
 add([2, 3], { id: 'k-gewichtloos', type: 'twee', v: 'Astronauten in het ISS (400 km hoogte) zweven. Op die hoogte is de gravitatieversnelling nog ongeveer 8,7 m s⁻².<br><b>Waarom zweven ze dan toch?</b>',
-  o1: ['Ze vallen samen met het ISS voortdurend om de aarde heen', 'Daar werkt geen zwaartekracht meer', 'De luchtdruk in het ISS houdt ze omhoog'], a1: 0,
-  o2: ['De gravitatiekracht wordt helemaal gebruikt als middelpuntzoekende kracht; er is geen normaalkracht', 'Boven de atmosfeer is <i>g</i> = 0', 'Het ISS beweegt zo snel dat de zwaartekracht wegvalt'], a2: 0,
+  o1: ['Ze vallen samen met het ISS voortdurend om de aarde heen', 'Op die hoogte is de zwaartekracht te klein om ze te laten vallen', 'De luchtdruk in het ISS houdt ze omhoog'], a1: 0,
+  o2: ['De gravitatiekracht wordt helemaal gebruikt als middelpuntzoekende kracht; er is geen normaalkracht', 'Boven de atmosfeer is <i>g</i> = 0; er is geen gravitatiekracht en dus ook geen middelpuntzoekende kracht', 'Het ISS beweegt zo snel dat de middelpuntvliedende kracht groter wordt dan de gravitatiekracht'], a2: 0,
   fb1: [null, '<i>g</i> is daar nog ongeveer 89% van die op aarde.', 'Luchtdruk werkt in alle richtingen.'],
   fb2: [null, 'Dat klopt niet: <i>g</i> = <i>GM</i>/<i>r</i>² is daar nog 8,7 m s⁻².', 'De zwaartekracht valt niet weg; hij houdt het ISS juist in de baan.'],
   uitleg: 'Het ISS en de astronauten zijn in vrije val: de gravitatiekracht zorgt precies voor de middelpuntzoekende kracht. Omdat alles even snel valt, duwt de vloer niet tegen je voeten: je voelt je gewichtloos.' });

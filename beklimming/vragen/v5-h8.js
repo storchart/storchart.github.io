@@ -19,7 +19,7 @@ window.BEKLIMMING_SETS['v5-h8'] = {
       o: ['Veerenergie', 'Kinetische energie', 'Warmte', 'Stralingsenergie'], a: 0,
       uitleg: 'Potentiële energie is opgeslagen door de plaats of toestand van een voorwerp: zwaarte-energie en veerenergie.' },
     { v: 'Wat zegt de wet van behoud van energie?',
-      o: ['De totale energie vóór een omzetting is gelijk aan de totale energie erna', 'Bij elke omzetting verdwijnt een deel van de energie', 'De kinetische energie van een voorwerp blijft altijd gelijk', 'Zwaarte-energie kan niet worden omgezet in warmte'], a: 0,
+      o: ['De totale energie vóór een omzetting is gelijk aan de totale energie erna', 'Bij elke omzetting gaat een deel van de totale energie voorgoed verloren', 'De kinetische energie van een voorwerp blijft bij elke omzetting altijd gelijk', 'Zwaarte-energie kan niet worden omgezet in warmte'], a: 0,
       uitleg: 'ΣE<sub>in</sub> = ΣE<sub>uit</sub>: er komt nooit energie bij en er verdwijnt nooit energie.' },
     { v: 'Hoe bereken je de arbeid van een constante kracht in de richting van de verplaatsing?',
       o: ['Kracht × verplaatsing', 'Kracht ÷ verplaatsing', 'Kracht × tijd', 'Massa × snelheid'], a: 0,
@@ -43,7 +43,7 @@ window.BEKLIMMING_SETS['v5-h8'] = {
   /* ───────────── KAMP 2 · Rotswand (leg uit) ───────────── */
   { vragen: [
     { v: 'Een skiër daalt een helling af. Waarom verricht de normaalkracht géén arbeid?',
-      o: ['De normaalkracht staat loodrecht op de verplaatsing, dus cos 90° = 0', 'De normaalkracht is veel kleiner dan de zwaartekracht', 'De normaalkracht wordt opgeheven door de zwaartekracht', 'De normaalkracht werkt alleen als de skiër stilstaat'], a: 0,
+      o: ['De normaalkracht staat loodrecht op de verplaatsing, dus cos 90° = 0', 'De normaalkracht is op een helling veel kleiner dan de zwaartekracht', 'De normaalkracht wordt opgeheven door de zwaartekracht, dus <i>F</i> = 0', 'De normaalkracht werkt alleen als de skiër stilstaat'], a: 0,
       uitleg: 'W = F·s·cos α met α = 90°. Een kracht loodrecht op de beweging verandert de grootte van de snelheid niet.' },
     { v: 'De maan draait in een (bijna) cirkelvormige baan om de aarde met constante snelheid. Waarom verandert haar kinetische energie niet?',
       o: ['De gravitatiekracht staat loodrecht op de beweging en verricht dus geen arbeid', 'In de ruimte werken geen krachten op de maan', 'De gravitatiekracht en de middelpuntzoekende kracht heffen elkaar op', 'De maan heeft geen massa die verandert'], a: 0,
@@ -64,13 +64,13 @@ window.BEKLIMMING_SETS['v5-h8'] = {
       o: ['De motorkracht is dan even groot als de weerstand, en P = F·v', 'De motor zet alle energie om in warmte', 'Bij constante snelheid verricht de motor geen arbeid', 'Het vermogen van een motor is altijd constant'], a: 0,
       uitleg: 'Constante snelheid → F<sub>res</sub> = 0 → F<sub>motor</sub> = F<sub>w</sub>. Met dezelfde v geeft P = F·v hetzelfde vermogen.' },
     { v: 'Waarom kan het rendement van een energieomzetting nooit groter zijn dan 100%?',
-      o: ['Dan zou er meer energie uitkomen dan erin gaat, en dat is in strijd met de wet van behoud van energie', 'Omdat er altijd wrijving is', 'Omdat een percentage per definitie niet boven 100 kan', 'Omdat warmte nooit nuttige energie is'], a: 0,
+      o: ['Dan zou er meer energie uitkomen dan erin gaat; dat kan niet volgens de wet van behoud van energie', 'Er is altijd wrijving, en zonder wrijving zou het rendement wel groter dan 100% kunnen worden', 'Omdat een percentage per definitie niet boven 100 kan', 'Er ontstaat altijd warmte, en warmte is volgens de wet van behoud van energie nooit nuttige energie'], a: 0,
       uitleg: 'E<sub>nuttig</sub> kan nooit groter zijn dan E<sub>in</sub>: energie ontstaat niet uit het niets.' },
     { v: 'Een brandstofcel op waterstof stoot geen CO₂ uit. Wat is volgens de tekst toch een nadeel?',
       o: ['Waterstof moet eerst gemaakt en samengeperst worden, en dat kost energie', 'De brandstofcel heeft een lager rendement dan een benzinemotor', 'Waterstof heeft een grotere stookwaarde dan benzine', 'Bij de reactie ontstaat koolstofmonoxide'], a: 0,
       uitleg: '§8.5: waterstof maken en samenpersen kost energie, en de stookwaarde is kleiner dan die van benzine.' },
     { v: 'Een hijskraan takelt een kist met constante snelheid omhoog. Wat geldt voor de arbeid van de zwaartekracht?',
-      o: ['Negatief, want de zwaartekracht is tegengesteld aan de verplaatsing', 'Positief en even groot als de arbeid van de spankracht', 'Nul, want de snelheid is constant', 'Nul, want de zwaartekracht werkt verticaal'], a: 0,
+      o: ['Negatief, want de zwaartekracht is tegengesteld aan de verplaatsing', 'Positief, en even groot als de arbeid van de spankracht in de kabel', 'Nul, want bij constante snelheid verricht geen enkele kracht arbeid', 'Nul, want de zwaartekracht werkt verticaal'], a: 0,
       uitleg: 'α = 180°, cos 180° = −1: W<sub>z</sub> is negatief. Samen met de positieve arbeid van de spankracht is ΣW = 0.' }
   ]},
   /* ───────────── KAMP 3 · Gletsjer (eenvoudig rekenen) ───────────── */

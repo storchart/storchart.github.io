@@ -44,12 +44,12 @@ add([1, 3], { id: 'k-maan-halve', titel: 'Van nieuwe maan tot volle maan', gen(H
       uitleg: H.uitw(['<i>r</i> = 384,4·10⁶ m', '<i>T</i> = 27,32 d = 2,360·10⁶ s'], '<i>v</i>', [`<i>v</i> = 2π<i>r</i>/<i>T</i> = 2π × 384,4·10⁶ / 2,360·10⁶ = ${H.f(v, 3)} m s⁻¹`]) }; } });
 
 add([1, 3], { id: 'k-mars-sneller', type: 'twee', v: 'De aarde haalt Mars af en toe in. Mars lijkt dan aan de hemel even terug te bewegen.<br><b>Welke planeet heeft de grootste baansnelheid?</b>', o1: ['De aarde', 'Mars', 'Ze zijn even snel'], a1: 0,
-  o2: ['Uit <i>F</i><sub>g</sub> = <i>F</i><sub>mpz</sub> volgt <i>v</i> = √(<i>GM</i>/<i>r</i>): een kleinere baanstraal geeft een grotere snelheid', 'Mars heeft een kleinere massa en is daardoor sneller', 'Een grotere baan geeft een grotere snelheid', 'De snelheid hangt alleen van de omlooptijd af'], a2: 0,
+  o2: ['Uit <i>F</i><sub>g</sub> = <i>F</i><sub>mpz</sub> volgt <i>v</i> = √(<i>GM</i>/<i>r</i>): een kleinere baanstraal geeft een grotere snelheid', 'Mars heeft een kleinere massa dan de aarde; uit <i>F</i> = <i>ma</i> volgt dat Mars daardoor sneller beweegt', 'Mars heeft een grotere baan; een grotere baanstraal geeft altijd een grotere baansnelheid', 'De snelheid hangt alleen van de omlooptijd af'], a2: 0,
   fb1: [null, 'Dan zou Mars de aarde inhalen.', 'Dan zou de aarde Mars nooit inhalen.'], fb2: [null, 'De massa van de planeet valt weg in <i>GmM</i>/<i>r</i>² = <i>mv</i>²/<i>r</i>.', 'Dichter bij de zon is de gravitatiekracht groter: de snelheid ook.', 'Ook de baanstraal telt mee in <i>v</i> = 2π<i>r</i>/<i>T</i>.'],
   uitleg: 'De aarde staat dichter bij de zon en heeft dus een grotere baansnelheid (<i>v</i> = √(<i>GM</i>/<i>r</i>)) en een kortere omlooptijd. Daardoor haalt de aarde Mars in en lijkt Mars terug te bewegen (retrograde beweging).' });
 
 add([1, 3], { id: 'k-komeet', type: 'twee', v: 'Een komeet beweegt in een langgerekte baan om de zon.<br><b>Waar is de snelheid van de komeet het grootst?</b>', o1: ['Dicht bij de zon', 'Ver van de zon', 'Overal even groot'], a1: 0,
-  o2: ['Op weg naar de zon trekt de gravitatiekracht de komeet in de bewegingsrichting: hij versnelt', 'Ver van de zon is er geen gravitatiekracht', 'Dicht bij de zon smelt het ijs en wordt de komeet lichter', 'De zonnewind duwt de komeet vooruit'], a2: 0,
+  o2: ['Op weg naar de zon trekt de gravitatiekracht de komeet in de bewegingsrichting: hij versnelt', 'Ver van de zon is er geen gravitatiekracht meer die de komeet afremt, dus daar gaat hij het snelst', 'Dicht bij de zon smelt het ijs; de komeet wordt lichter en gaat daardoor vanzelf steeds sneller', 'De zonnewind duwt de komeet vooruit'], a2: 0,
   fb2: [null, 'De gravitatiekracht wordt kleiner, maar is nooit nul.', 'De massa van de komeet bepaalt zijn baan niet.', 'De zonnewind blaast alleen de staart weg.'],
   uitleg: 'In een langgerekte (ellipsvormige) baan staat de gravitatiekracht niet loodrecht op de snelheid. Op weg naar de zon versnelt de komeet, op weg terug remt hij af. Dicht bij de zon is hij het snelst; daar is ook de staart het grootst.' });
 
@@ -71,7 +71,7 @@ add([2, 3], { id: 'k-europa', titel: 'Baansnelheid van een maan van Jupiter', ge
       uitleg: H.uitw([`<i>M</i><sub>Jupiter</sub> = 1,90·10²⁷ kg`, `<i>r</i> = ${sci(r, 4)} m`], '<i>v</i>', ['<i>G</i>·<i>mM</i>/<i>r</i>² = <i>mv</i>²/<i>r</i> → <i>v</i> = √(<i>GM</i>/<i>r</i>)', `<i>v</i> = √(6,674·10⁻¹¹ × 1,90·10²⁷ / ${sci(r, 4)}) = ${sci(v, 3)} m s⁻¹`]) }; } });
 
 add([2, 3], { id: 'k-zweven', type: 'twee', v: 'Astronauten zweven door het ISS, dat op 400 km hoogte om de aarde draait.<br><b>Wat doet de gravitatiekracht van de aarde op de astronauten?</b>', o1: ['Die levert de middelpuntzoekende kracht voor hun cirkelbaan', 'Niets: die is daar nul', 'Die wordt opgeheven door de middelpuntzoekende kracht'], a1: 0,
-  o2: ['De gravitatiekracht is daar nog bijna even groot als op aarde; ISS en astronauten vallen samen rond de aarde', 'In de ruimte is er geen gravitatie', 'De middelpuntzoekende kracht is een extra kracht naar buiten', 'Het ISS schermt de gravitatiekracht af'], a2: 0,
+  o2: ['De gravitatiekracht is daar nog bijna even groot; het ISS en de astronauten vallen samen rond de aarde', 'In de ruimte is geen gravitatie; de astronauten zweven omdat er helemaal geen kracht meer op ze werkt', 'De middelpuntzoekende kracht is een extra kracht naar buiten; die heft de gravitatiekracht precies op', 'Het ISS schermt de gravitatiekracht af'], a2: 0,
   fb1: [null, '<i>F</i><sub>g</sub> = <i>GmM</i>/<i>r</i>² is op 400 km hoogte nog ongeveer 89 % van die op aarde.', 'Er werkt maar één kracht: de gravitatiekracht ís de middelpuntzoekende kracht.'], fb2: [null, 'Gravitatie werkt tussen alle massa’s, ook in de ruimte.', 'Er is geen kracht naar buiten.', 'Gravitatie kun je niet afschermen.'],
   uitleg: 'De gravitatiekracht is op 400 km hoogte nog ongeveer 89 % van die aan het aardoppervlak. Die kracht houdt ISS en astronauten in hun cirkelbaan: ze vallen samen steeds om de aarde heen en zweven daardoor ten opzichte van elkaar.' });
 
@@ -83,12 +83,12 @@ add([1, 4], { id: 'k-schaal-melkweg', titel: 'Het centrum van de Melkweg in het 
       uitleg: H.uitw(['<i>r</i><sub>Neptunus</sub> = 4,498·10¹² m', `model: ${Lm} m`, '<i>d</i> = 2,5·10²⁰ m'], 'afstand in het model', [`schaal: 4,498·10¹² / ${Lm} = ${sci(f, 3)}`, `2,5·10²⁰ / ${sci(f, 3)} = ${sci(x, 3)} m = ${sci(x / 1000, 3)} km`]) }; } });
 
 add([1, 4], { id: 'k-middelpunt', type: 'twee', v: 'In de oudheid dacht men dat de aarde in het middelpunt van alles stond (geocentrisch wereldbeeld). Nu zien we dat alle verre sterrenstelsels van ons af bewegen.<br><b>Bewijst dat dat de Melkweg in het middelpunt van het heelal staat?</b>', o1: ['Nee', 'Ja'], a1: 0,
-  o2: ['In een uitdijend heelal zie je vanuit elk sterrenstelsel alle andere stelsels van je af bewegen', 'Alles beweegt van ons af, dus wij staan in het midden', 'De zon staat in het middelpunt van het heelal', 'De Melkweg staat stil'], a2: 0,
+  o2: ['In een uitdijend heelal zie je vanuit elk sterrenstelsel alle andere stelsels van je af bewegen', 'Alle stelsels bewegen van ons af, en dat kan alleen als wij precies in het midden van het heelal staan', 'De zon staat in het middelpunt van het heelal, en de Melkweg ligt daar net een stukje naast', 'De Melkweg staat stil'], a2: 0,
   fb2: [null, 'Denk aan het ballonmodel: elke stip ziet hetzelfde.', 'De zon staat niet eens in het midden van de Melkweg.', 'Ook de Melkweg beweegt.'],
   uitleg: 'Net zoals de aarde niet het middelpunt van het zonnestelsel is, is de Melkweg niet het middelpunt van het heelal. Het heelal dijt overal uit: vanuit elk stelsel bewegen alle andere stelsels van je af.' });
 
 add([1, 4], { id: 'k-sterren', type: 'twee', v: 'Een ‘vallende ster’ en een ster in een ander sterrenstelsel heten allebei ster.<br><b>Zijn het hetzelfde soort hemellichaam?</b>', o1: ['Nee', 'Ja'], a1: 0,
-  o2: ['Een vallende ster is een meteoor die in de dampkring verbrandt; een ster is een gloeiende gasbol zoals de zon', 'Beide zijn stenen die in de dampkring verbranden', 'Beide zijn gloeiende gasbollen', 'Een vallende ster is een planeet'], a2: 0,
+  o2: ['Een vallende ster is een meteoor die in de dampkring verbrandt; een ster is een gloeiende gasbol', 'Beide zijn stukken steen die in een dampkring verbranden; alleen de afstand tot de aarde is anders', 'Beide zijn gloeiende gasbollen zoals de zon; een vallende ster beweegt alleen veel sneller langs de hemel', 'Een vallende ster is een planeet'], a2: 0,
   fb2: [null, 'Sterren zijn veel groter en heter dan een steentje.', 'Een meteoor is een klein stukje steen.', 'Planeten vallen niet.'],
   uitleg: 'Een vallende ster is een meteoor: een stukje steen dat in de dampkring verbrandt. Een echte ster is een enorme gloeiende gasbol, zoals de zon; sterrenstelsels bevatten er honderden miljarden.' });
 
@@ -100,7 +100,7 @@ add([2, 4], { id: 'k-hubble-lj', titel: 'Snelheid van een sterrenstelsel uit de 
       uitleg: H.uitw([`<i>s</i> = ${d.t}·10⁸ lichtjaar`, '<i>H</i><sub>0</sub> = 2,3·10⁻¹⁸ s⁻¹'], '<i>v</i>', [`<i>s</i> = ${d.t}·10⁸ × 9,461·10¹⁵ = ${sci(s, 3)} m`, `<i>v</i> = 2,3·10⁻¹⁸ × ${sci(s, 3)} = ${sci(v, 3)} m s⁻¹ = ${sci(v / 1000, 3)} km s⁻¹`]) }; } });
 
 add([2, 4], { id: 'k-rood', type: 'twee', v: 'Een verre sterrenstelsel vertoont een sterke roodverschuiving.<br><b>Betekent dit dat de sterren in dat stelsel koel zijn?</b>', o1: ['Nee', 'Ja'], a1: 0,
-  o2: ['Roodverschuiving zegt iets over de snelheid van het stelsel; de temperatuur volgt uit de piek in het spectrum (wet van Wien)', 'Rood licht hoort altijd bij een lage temperatuur', 'Verre sterren zijn altijd koeler', 'Roodverschuiving betekent dat het stelsel naar ons toe komt'], a2: 0,
+  o2: ['Roodverschuiving gaat over de snelheid van het stelsel; de temperatuur volgt uit de piek in het spectrum', 'Roodverschuiving betekent dat het licht roder is; rood licht hoort volgens de wet van Wien bij koele sterren', 'Roodverschuiving hoort bij een grote afstand; sterren die ver weg staan zijn daardoor altijd koeler', 'Roodverschuiving betekent dat het stelsel naar ons toe komt'], a2: 0,
   fb2: [null, 'Het hele spectrum is verschoven doordat het stelsel van ons af beweegt; dat zegt niets over de temperatuur.', 'De afstand bepaalt de temperatuur van een ster niet.', 'Roodverschuiving betekent juist van ons af.'],
   uitleg: 'Bij roodverschuiving zijn de lijnen in het spectrum naar grotere golflengtes verschoven, doordat het stelsel van ons af beweegt. De temperatuur van een ster bepaal je met de wet van Wien uit de piek in het spectrum (eventueel na correctie voor de verschuiving).' });
 
@@ -124,7 +124,7 @@ add([3, 4], { id: 'k-zon-melkweg', titel: 'Omlooptijd van de zon in de Melkweg',
       uitleg: H.uitw([`<i>v</i> = ${v.t}·10⁵ m s⁻¹`, '<i>r</i> = 2,5·10²⁰ m'], '<i>T</i> in jaar', [`<i>T</i> = 2π<i>r</i>/<i>v</i> = 2π × 2,5·10²⁰ / ${v.t}·10⁵ = ${sci(T, 3)} s`, `= ${sci(T, 3)} / 3,156·10⁷ = ${sci(T / JR, 3)} jaar`]) }; } });
 
 add([3, 4], { id: 'k-schommel', type: 'twee', v: 'Een zware exoplaneet draait dicht om zijn ster. Astronomen zien de ster daardoor een beetje heen en weer bewegen.<br><b>Waarom beweegt de ster?</b>', o1: ['De planeet trekt ook aan de ster', 'De ster draait om haar eigen as', 'De zonnewind duwt de ster'], a1: 0,
-  o2: ['Volgens de derde wet van Newton oefent de planeet een even grote gravitatiekracht uit op de ster; ster en planeet draaien om een gemeenschappelijk punt', 'De ster is lichter dan de planeet', 'De planeet duwt de ster weg', 'Alleen de ster oefent een kracht uit'], a2: 0,
+  o2: ['De planeet oefent een even grote kracht uit op de ster (derde wet); ze draaien om een gemeenschappelijk punt', 'De ster is lichter dan de zware planeet, dus draait in dit geval de ster in een kleine baan om de planeet heen', 'De planeet duwt de ster steeds een stukje weg; aan de andere kant van de baan duwt hij de ster weer terug', 'Alleen de ster oefent een kracht uit'], a2: 0,
   fb2: [null, 'De ster is veel zwaarder; daardoor beweegt ze maar een klein beetje.', 'Gravitatie trekt altijd aan.', 'Krachten komen altijd in paren (derde wet van Newton).'],
   uitleg: 'De ster trekt aan de planeet, en de planeet even hard aan de ster. Beide draaien om een gemeenschappelijk middelpunt. Bij een zware planeet dicht bij de ster is de beweging van de ster te meten.' });
 

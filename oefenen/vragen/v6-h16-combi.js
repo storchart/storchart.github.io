@@ -33,14 +33,14 @@ add([1, 2], { id: 'k-H-foton-put', titel: 'Waterstoffoton geabsorbeerd in een pu
 
 add([1, 2], { id: 'k-niveau-afstand', type: 'twee', v: 'Vergelijk de energieniveaus van een deeltje in een oneindig diepe energieput met die van het waterstofatoom.<br><b>Hoe verandert de afstand tussen twee opeenvolgende niveaus als <i>n</i> groter wordt?</b>',
   o1: ['In de put wordt die groter, bij waterstof kleiner', 'Bij beide wordt die groter', 'Bij beide wordt die kleiner', 'In de put wordt die kleiner, bij waterstof groter'], a1: 0,
-  o2: ['In de put is <i>E</i> evenredig met <i>n</i>², bij waterstof is <i>E</i> = −13,6/<i>n</i>² eV en dat nadert 0', 'In de put is <i>E</i> evenredig met 1/<i>n</i>², bij waterstof met <i>n</i>²', 'In beide modellen is <i>E</i> evenredig met <i>n</i>'], a2: 0,
+  o2: ['In de put is <i>E</i> evenredig met <i>n</i>², bij waterstof is <i>E</i> = −13,6/<i>n</i>² eV en dat nadert 0', 'In de put is <i>E</i> evenredig met 1/<i>n</i>², bij waterstof met <i>n</i>²; alleen bij de put nadert <i>E</i> 0', 'In beide modellen is <i>E</i> evenredig met <i>n</i>, dus de afstand blijft bij beide gelijk'], a2: 0,
   fb1: [null, 'Bij waterstof kruipen de niveaus naar 0 eV toe.', 'In de put geldt <i>E</i> ∼ <i>n</i>²: de niveaus lopen steeds verder uiteen.', 'Je hebt de modellen omgedraaid.'],
   uitleg: 'Put: <i>E</i><sub>n</sub> ∼ <i>n</i>², dus <i>E</i><sub>n+1</sub> − <i>E</i><sub>n</sub> = (2<i>n</i> + 1)<i>E</i><sub>1</sub> wordt groter. Waterstof: <i>E</i><sub>n</sub> = −13,6/<i>n</i>² eV, de niveaus liggen steeds dichter bij 0 eV en bij elkaar.' });
 
 /* ═══════════ … + §16.3 ═══════════ */
 add([1, 3], { id: 'k-psi-orbitaal', type: 'twee', v: 'Bij een deeltje in een oneindig diepe energieput teken je Ψ². Bij een atoom teken je een elektronenwolk (orbitaal).<br><b>Wat geven die twee allebei weer?</b>',
-  o1: ['De kans om het elektron op een bepaalde plek aan te treffen', 'De baan waarlangs het elektron beweegt', 'De energie van het elektron op elke plek', 'De lading van de kern'], a1: 0,
-  o2: ['Ψ² is in beide modellen de waarschijnlijkheidsverdeling: het elektron heeft geen vaste baan', 'Het elektron draait in een vaste cirkelbaan, zoals bij Bohr', 'Ψ is de energie en Ψ² de kans op die energie'], a2: 0,
+  o1: ['De kans om het elektron op een bepaalde plek aan te treffen', 'De vaste baan waarlangs het elektron door het atoom beweegt', 'De energie die het elektron op een bepaalde plek heeft', 'De lading van de kern'], a1: 0,
+  o2: ['Ψ² is in beide modellen de waarschijnlijkheidsverdeling: het elektron heeft geen vaste baan', 'Het elektron draait in beide modellen in een vaste cirkelbaan, zoals Bohr had bedacht', 'Ψ is in beide modellen de energie van het elektron, en Ψ² de kans op die energie'], a2: 0,
   fb1: [null, 'Een vaste baan is het model van Bohr; de quantummechanica kent geen banen.', 'De energie hoort bij de hele toestand, niet bij een plek.', 'Het gaat over het elektron, niet over de kern.'],
   uitleg: 'In beide gevallen is Ψ² de waarschijnlijkheidsverdeling. De elektronenwolk is een driedimensionaal beeld van Ψ²: waar de wolk dicht is, is de kans groot om het elektron aan te treffen.' });
 
@@ -62,7 +62,7 @@ add([1, 4], { id: 'k-put-bandgap', titel: 'Put met een overgang zo groot als de 
 
 add([1, 4], { id: 'k-quantumdot', type: 'twee', v: 'In een heel klein kristalletje van een halfgeleider (een quantumdot) zit een elektron opgesloten, net als in een energieput. Het kristalletje wordt nog kleiner gemaakt.<br><b>Hoe verandert de kleur van het licht dat het uitzendt?</b>',
   o1: ['Meer naar blauw (kleinere golflengte)', 'Meer naar rood (grotere golflengte)', 'De kleur verandert niet'], a1: 0,
-  o2: ['Een kleinere put geeft grotere energieverschillen (<i>E</i> ∼ 1/<i>L</i>²), dus fotonen met meer energie', 'Een kleinere put geeft kleinere energieverschillen', 'De energie van de fotonen hangt alleen af van de bandgap van het materiaal'], a2: 0,
+  o2: ['Een kleinere put geeft grotere energieverschillen (<i>E</i> ∼ 1/<i>L</i>²), dus fotonen met meer energie', 'Een kleinere put geeft kleinere energieverschillen (<i>E</i> ∼ <i>L</i>²), dus fotonen met minder energie', 'De energie van de fotonen hangt alleen af van de bandgap van het materiaal, niet van de grootte'], a2: 0,
   fb1: [null, 'Kijk waar <i>L</i> in de formule voor <i>E</i><sub>n</sub> staat.', 'De grootte van de put bepaalt mee hoe groot de energieverschillen zijn.'],
   uitleg: 'In een kleinere put zijn alle energieën groter (<i>E</i> ∼ 1/<i>L</i>²), dus ook de energieverschillen. Fotonen met meer energie hebben een kleinere golflengte: het licht verschuift naar blauw.' });
 
@@ -81,7 +81,7 @@ add([2, 3], { id: 'k-H-toestanden', titel: 'Aantal toestanden bij een energie va
 
 add([2, 3], { id: 'k-2s-2p', type: 'twee', v: 'Een elektron in een waterstofatoom zit in de 2s-orbitaal of in een 2p-orbitaal.<br><b>Wat is de energie van het elektron in een 2p-orbitaal?</b>',
   o1: ['−3,40 eV, net als in de 2s-orbitaal', 'Iets meer dan −3,40 eV, want p ligt hoger dan s', '−13,6 eV', '−1,51 eV'], a1: 0,
-  o2: ['Bij waterstof hangt de energie alleen af van het hoofdquantumgetal <i>n</i>: −13,6/2² = −3,40 eV', 'Het nevenquantumgetal <i>l</i> = 1 bepaalt de energie', 'Een p-orbitaal hoort bij <i>n</i> = 3'], a2: 0,
+  o2: ['Bij waterstof hangt de energie alleen af van het hoofdquantumgetal <i>n</i>: −13,6/2² = −3,40 eV', 'Het nevenquantumgetal <i>l</i> = 1 bepaalt de energie van een p-orbitaal: −13,6/1² = −13,6 eV', 'Een p-orbitaal hoort altijd bij het hoofdquantumgetal <i>n</i> = 3: −13,6/3² = −1,51 eV'], a2: 0,
   fb1: [null, 'Bij waterstof (één elektron) maakt <i>l</i> voor de energie niet uit.', 'Dat is de grondtoestand <i>n</i> = 1.', 'Dat is <i>n</i> = 3.'],
   uitleg: 'Bij waterstof is <i>E</i><sub>n</sub> = −13,6/<i>n</i>² eV. De 2s- en 2p-orbitalen hebben allebei <i>n</i> = 2, dus <i>E</i> = −3,40 eV. Het nevenquantumgetal bepaalt de vorm van de orbitaal.' });
 
@@ -95,20 +95,20 @@ add([2, 4], { id: 'k-H-lijn-halfgeleider', titel: 'Waterstoflicht op een halfgel
 
 add([2, 4], { id: 'k-tunnel-isolator', type: 'twee', v: 'Tussen twee metalen draden zit een heel dun laagje oxide. Dat oxide is een isolator. Toch loopt er een kleine stroom als je een spanning aanlegt.<br><b>Hoe komen de elektronen door het oxide?</b>',
   o1: ['Ze tunnelen door het laagje', 'Ze worden naar de geleidingsband van het oxide getild', 'Het oxide wordt bij een kleine spanning een geleider'], a1: 0,
-  o2: ['De bandgap van het oxide vormt een eindige energiebarrière; bij een dun laagje is de tunnelkans niet nul', 'De elektronen hebben genoeg energie om de bandgap te overbruggen', 'In een isolator is de geleidingsband half gevuld'], a2: 0,
+  o2: ['De bandgap van het oxide vormt een eindige barrière; bij een dun laagje is de tunnelkans niet nul', 'De elektronen krijgen van de spanning genoeg energie om over de bandgap van het oxide heen te springen', 'In een dunne isolator is de geleidingsband half gevuld, zodat elektronen er gewoon door kunnen stromen'], a2: 0,
   fb1: [null, 'Bij een kleine spanning hebben de elektronen veel te weinig energie om over de bandgap heen te komen.', 'Een isolator blijft een isolator: de stroom is juist heel klein.'],
   uitleg: 'Voor de elektronen in het metaal is de isolator een energiebarrière: ze hebben te weinig energie om de geleidingsband van het oxide te bereiken. Omdat de barrière eindig hoog en heel dun is, kunnen ze er met een kleine kans doorheen tunnelen.' });
 
 /* ═══════════ §16.3 + §16.4 ═══════════ */
 add([3, 4], { id: 'k-gallium-dotering', type: 'twee', v: 'Silicium (1s²2s²2p⁶3s²3p²) wordt gedoteerd met een klein beetje gallium (1s²2s²2p⁶3s²3p⁶4s²3d¹⁰4p¹).<br><b>Wat voor halfgeleider ontstaat er?</b>',
   o1: ['Een p-type halfgeleider', 'Een n-type halfgeleider', 'Een isolator'], a1: 0,
-  o2: ['Gallium heeft 3 elektronen in de buitenste schil, silicium 4: bij elk galliumatoom ontbreekt een elektron, dat is een gat', 'Gallium heeft 5 elektronen in de buitenste schil: er komen vrije elektronen bij', 'Gallium heeft een volle buitenste schil en geeft geen elektronen af'], a2: 0,
+  o2: ['Gallium heeft 3 elektronen in de buitenste schil, silicium 4: bij elk galliumatoom ontstaat een gat', 'Gallium heeft 5 elektronen in de buitenste schil, silicium 4: elk galliumatoom geeft een vrij elektron', 'Gallium heeft een volle buitenste schil: de atomen nemen geen elektronen op en staan er ook geen af'], a2: 0,
   fb1: [null, 'Tel de elektronen in de buitenste schil (4s en 4p) van gallium.', 'Doteren maakt een halfgeleider juist beter geleidend.'],
   uitleg: 'Gallium heeft in de buitenste schil 4s²4p¹: 3 elektronen. Silicium heeft er 4 (3s²3p²). Op de plek van een galliumatoom ontbreekt een elektron voor de binding: er ontstaat een gat. Gaten zijn positieve ladingsdragers: p-type.' });
 
 add([3, 4], { id: 'k-natrium-band', type: 'twee', v: 'Natrium heeft de elektronenconfiguratie 1s²2s²2p⁶3s¹. In een natriumkristal vormen de 3s-niveaus van alle atomen samen een energieband.<br><b>Is natrium een geleider of een isolator?</b>',
   o1: ['Een geleider', 'Een isolator', 'Een halfgeleider'], a1: 0,
-  o2: ['De 3s-band heeft plaats voor 2 elektronen per atoom, maar er is er maar 1: de band is half gevuld', 'De 3s-band is helemaal gevuld', 'Er zit een grote bandgap tussen de 3s- en de 3p-band'], a2: 0,
+  o2: ['De 3s-band heeft plaats voor 2 elektronen per atoom, maar er is er maar 1: de band is half gevuld', 'De 3s-band heeft plaats voor 1 elektron per atoom, en dat is er ook: de band is helemaal gevuld', 'Tussen de 3s-band en de 3p-band zit een grote bandgap, waar de elektronen niet overheen kunnen komen'], a2: 0,
   fb1: [null, 'Kijk hoe vol de 3s-band is.', 'Een halfgeleider heeft een volle valentieband en een kleine bandgap.'],
   uitleg: 'Een s-orbitaal kan 2 elektronen bevatten (Pauli), dus de 3s-band heeft 2<i>N</i> plaatsen bij <i>N</i> atomen. Natrium levert er maar <i>N</i>: de band is half gevuld. De elektronen kunnen dan makkelijk naar een iets hoger niveau in dezelfde band: natrium geleidt.' });
 

@@ -29,7 +29,7 @@ add([1, 2], { id: 'k-batterij-weerstand', titel: 'Hoe lang houdt de batterij het
 
 add([1, 2], { id: 'k-dubbele-spanning', type: 'twee', v: 'Over een ohmse weerstand wordt de spanning twee keer zo groot gemaakt.<br><b>Hoeveel keer zo veel energie zet de weerstand per seconde om?</b>',
   o1: ['4 keer zo veel', '2 keer zo veel', 'Evenveel', '8 keer zo veel'], a1: 0,
-  o2: ['Δ<i>E</i> = <i>U</i>·<i>I</i>·<i>t</i>: <i>U</i> wordt 2 keer zo groot en bij een ohmse weerstand <i>I</i> ook', 'Alleen <i>U</i> verandert, de stroomsterkte blijft gelijk', 'De weerstand verandert mee, dus de energie blijft gelijk'], a2: 0,
+  o2: ['Δ<i>E</i> = <i>U</i>·<i>I</i>·<i>t</i>: <i>U</i> wordt 2 keer zo groot en bij een ohmse weerstand <i>I</i> ook', 'Δ<i>E</i> = <i>U</i>·<i>I</i>·<i>t</i>: alleen <i>U</i> verandert, <i>I</i> blijft bij een ohmse weerstand gelijk', 'De weerstand wordt ook 2 keer zo groot, dus de energie per seconde blijft gelijk'], a2: 0,
   fb1: [null, 'Let op: ook de stroomsterkte verandert.', 'Een grotere spanning geeft meer energie per coulomb.', 'Alleen <i>U</i> en <i>I</i> veranderen, elk met een factor 2.'],
   uitleg: 'Bij een ohmse weerstand is <i>I</i> recht evenredig met <i>U</i>. Twee keer zo veel spanning geeft twee keer zo veel stroom. Δ<i>E</i> = <i>U</i>·<i>I</i>·<i>t</i> wordt dan 2 × 2 = 4 keer zo groot.' });
 
@@ -42,7 +42,7 @@ add([1, 2, 3], { id: 'k-draad-energie', titel: 'Energie in een verwarmingsdraad'
 
 add([1, 3], { id: 'k-dikke-draad-lading', type: 'twee', v: 'Twee draden van hetzelfde materiaal zijn even lang. Draad B heeft een <b>twee keer zo grote diameter</b> als draad A. Over beide draden staat dezelfde spanning.<br><b>Hoeveel lading gaat er per seconde door draad B, vergeleken met draad A?</b>',
   o1: ['4 keer zo veel', '2 keer zo veel', 'Evenveel', 'De helft'], a1: 0,
-  o2: ['De doorsnede is 4 keer zo groot, dus de weerstand 4 keer zo klein en de stroom 4 keer zo groot', 'De diameter is 2 keer zo groot, dus de weerstand 2 keer zo klein', 'Bij dezelfde spanning gaat er altijd evenveel lading door'], a2: 0,
+  o2: ['De doorsnede is 4 keer zo groot, dus de weerstand 4 keer zo klein en de stroom 4 keer zo groot', 'De diameter is 2 keer zo groot, dus de weerstand 2 keer zo klein en de stroom 2 keer zo groot', 'Bij dezelfde spanning gaat er per seconde altijd evenveel lading door, hoe dik de draad ook is'], a2: 0,
   fb1: [null, 'De doorsnede hangt af van de diameter in het kwadraat.', 'De weerstand hangt af van de doorsnede.', 'Een dikkere draad heeft juist minder weerstand.'],
   uitleg: '<i>A</i> = ¼π<i>d</i>²: twee keer zo grote diameter geeft een 4 keer zo grote doorsnede. <i>R</i> = ρ<i>l</i>/<i>A</i> wordt 4 keer zo klein, dus <i>I</i> = <i>Q</i>/<i>t</i> wordt 4 keer zo groot.' });
 
@@ -67,7 +67,7 @@ add([1, 4], { id: 'k-lampjes-capaciteit', titel: 'Parallelle lampjes op een batt
 
 add([1, 4], { id: 'k-serie-lading', type: 'twee', v: 'Een groot en een klein lampje staan in serie op een batterij. Het grote lampje brandt feller.<br><b>Door welk lampje gaat per seconde de meeste lading?</b>',
   o1: ['Door beide evenveel', 'Door het grote lampje', 'Door het kleine lampje'], a1: 0,
-  o2: ['In een serieschakeling is de stroomsterkte overal gelijk, en <i>I</i> = <i>Q</i>/<i>t</i>', 'Het fellere lampje krijgt meer stroom', 'De lading raakt op in het eerste lampje'], a2: 0,
+  o2: ['In een serieschakeling is de stroomsterkte overal gelijk, en <i>I</i> = <i>Q</i>/<i>t</i>', 'Het fellere lampje krijgt meer stroom, en meer stroom is meer lading', 'De lading raakt voor een deel op in het lampje dat het eerst komt'], a2: 0,
   fb1: [null, 'Feller branden komt door een grotere spanning over het lampje, niet door meer stroom.', 'In serie is de stroom overal even groot.'],
   uitleg: 'In een serieschakeling is er maar één stroomkring: de stroomsterkte is overal gelijk. Er gaat dus per seconde evenveel lading door beide lampjes. Het grote lampje heeft wel een grotere spanning en zet zo meer energie om.' });
 
@@ -81,7 +81,7 @@ add([2, 4], { id: 'k-lampje-serie', titel: 'Weerstand van een lampje in serie', 
 
 add([2, 4], { id: 'k-serie-parallel-stroom', type: 'twee', v: 'Twee gelijke ohmse weerstanden staan eerst in serie en daarna parallel op dezelfde spanningsbron.<br><b>Hoe verandert de stroomsterkte door de bron?</b>',
   o1: ['Die wordt 4 keer zo groot', 'Die wordt 2 keer zo groot', 'Die blijft gelijk', 'Die wordt 2 keer zo klein'], a1: 0,
-  o2: ['In serie is <i>R</i><sub>tot</sub> = 2<i>R</i>, parallel ½<i>R</i>: de totale weerstand wordt 4 keer zo klein', 'Parallel gaat de stroom door twee takken, dus 2 keer zo veel', 'De bron levert altijd dezelfde stroom'], a2: 0,
+  o2: ['In serie is <i>R</i><sub>tot</sub> = 2<i>R</i>, parallel ½<i>R</i>: de totale weerstand wordt 4 keer zo klein', 'Parallel kan de stroom door twee takken in plaats van één, dus 2 keer zo veel stroom', 'De bron levert altijd dezelfde stroom, hoe je de weerstanden ook schakelt'], a2: 0,
   fb1: [null, 'Reken de totale weerstand in beide gevallen uit.', 'De totale weerstand verandert.', 'Parallel is de totale weerstand juist kleiner.'],
   uitleg: 'Serie: <i>R</i><sub>tot</sub> = <i>R</i> + <i>R</i> = 2<i>R</i>. Parallel: 1/<i>R</i><sub>tot</sub> = 2/<i>R</i>, dus <i>R</i><sub>tot</sub> = ½<i>R</i>. Dat is 4 keer zo klein, dus bij dezelfde spanning is <i>I</i> = <i>U</i>/<i>R</i><sub>tot</sub> 4 keer zo groot.' });
 
@@ -93,7 +93,7 @@ add([3, 4], { id: 'k-draden-serie', titel: 'Twee draden achter elkaar', gen(H) {
 
 add([3, 4], { id: 'k-draad-knippen', type: 'twee', v: 'Een draad heeft een weerstand van 20 Ω. Je knipt de draad doormidden en schakelt de twee helften parallel.<br><b>Hoe groot is de totale weerstand nu?</b>',
   o1: ['5 Ω', '10 Ω', '20 Ω', '40 Ω'], a1: 0,
-  o2: ['Elke helft is half zo lang en heeft 10 Ω; twee keer 10 Ω parallel geeft 5 Ω', 'Elke helft heeft 20 Ω; parallel geeft dat 10 Ω', 'Het is dezelfde draad, dus de weerstand blijft gelijk'], a2: 0,
+  o2: ['Elke helft is half zo lang en heeft 10 Ω; twee keer 10 Ω parallel geeft 5 Ω', 'Elke helft houdt een weerstand van 20 Ω; twee keer 20 Ω parallel geeft 10 Ω', 'Het is nog steeds dezelfde hoeveelheid draad, dus de weerstand blijft 20 Ω'], a2: 0,
   fb1: [null, 'Dat is de weerstand van één helft.', 'De lengte en de schakeling veranderen.', 'Parallel wordt de weerstand juist kleiner.'],
   uitleg: '<i>R</i> is recht evenredig met de lengte: elke helft heeft 10 Ω. Twee gelijke weerstanden parallel: <i>R</i><sub>tot</sub> = ½ × 10 = 5 Ω.' });
 
@@ -118,7 +118,7 @@ add([4, 5], { id: 'k-gemengd-U', titel: 'Spanning over de serieweerstand', gen(H
 
 add([2, 5], { id: 'k-ldr-licht', type: 'twee', v: 'Een LDR staat in serie met een vaste (ohmse) weerstand op een batterij. Het wordt donkerder.<br><b>Wat gebeurt er met de spanning over de vaste weerstand?</b>',
   o1: ['Die wordt kleiner', 'Die wordt groter', 'Die blijft gelijk'], a1: 0,
-  o2: ['De weerstand van de LDR wordt groter, dus de stroom kleiner; <i>U</i> = <i>I</i>·<i>R</i> over de vaste weerstand wordt kleiner', 'De weerstand van de LDR wordt kleiner, dus de stroom groter', 'De spanning over een vaste weerstand hangt niet van de stroom af'], a2: 0,
+  o2: ['<i>R</i><sub>LDR</sub> wordt groter, dus de stroom kleiner; <i>U</i> = <i>I</i>·<i>R</i> over de vaste weerstand wordt kleiner', '<i>R</i><sub>LDR</sub> wordt kleiner, dus de stroom groter; <i>U</i> = <i>I</i>·<i>R</i> over de vaste weerstand wordt groter', 'De weerstand van een vaste weerstand verandert niet, dus blijft de spanning erover ook gelijk'], a2: 0,
   fb1: [null, 'Bij minder licht wordt de LDR-weerstand groter.', 'De totale weerstand verandert, dus de stroom ook.'],
   uitleg: 'In het donker is de weerstand van een LDR groot. De totale weerstand wordt groter, dus de stroom kleiner. Over de vaste weerstand geldt <i>U</i> = <i>I</i>·<i>R</i>: die spanning wordt kleiner (en de spanning over de LDR groter).' });
 

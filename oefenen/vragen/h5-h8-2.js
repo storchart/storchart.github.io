@@ -20,7 +20,7 @@ window.OEFENSETS['h5h8-2'] = K.schoon({
   { id: 'theorie', naam: 'Theorie', ic: '📖', type: 'mc', info: 'Arbeid, wrijvingsarbeid en het verband tussen de totale arbeid en de verandering van de kinetische energie.',
     items: K.neem('v5h8-2', 'theorie', ['t01', 't02', 't03', 't04', 't05', 't06', 't07', 't08', 't09', 't10', 't16'], 'a-')
       .concat(K.neem('v5h8-3', 'theorie', ['t11', 't12'], 'b-')).concat([
-    { id: 'h01', v: 'Welke formule geeft het verband tussen de totale arbeid en de kinetische energie?', o: ['<i>W</i><sub>tot</sub> = Δ<i>E</i><sub>k</sub> = ½<i>mv</i>²<sub>eind</sub> − ½<i>mv</i>²<sub>begin</sub>', '<i>W</i><sub>tot</sub> = <i>E</i><sub>z</sub> − <i>E</i><sub>k</sub>', '<i>W</i><sub>tot</sub> = ½<i>m</i>(<i>v</i><sub>eind</sub> − <i>v</i><sub>begin</sub>)²', '<i>W</i><sub>tot</sub> = <i>F</i><sub>motor</sub>·<i>s</i>'], a: 0,
+    { id: 'h01', v: 'Welke formule geeft het verband tussen de totale arbeid en de kinetische energie?', o: ['<i>W</i><sub>tot</sub> = Δ<i>E</i><sub>k</sub> = ½<i>mv</i>²<sub>eind</sub> − ½<i>mv</i>²<sub>begin</sub>', '<i>W</i><sub>tot</sub> = <i>E</i><sub>k,begin</sub> − <i>E</i><sub>k,eind</sub>', '<i>W</i><sub>tot</sub> = Δ<i>E</i><sub>k</sub> = ½<i>m</i>(<i>v</i><sub>eind</sub> − <i>v</i><sub>begin</sub>)²', '<i>W</i><sub>tot</sub> = <i>F</i><sub>motor</sub>·<i>s</i>'], a: 0,
       fb: [null, 'De zwaarte-energie komt in deze formule niet voor.', 'Je moet eerst de kwadraten nemen en dan aftrekken, niet andersom.', 'De totale arbeid is de som van de arbeid van álle krachten, ook van de weerstandskrachten.'],
       uitleg: '<i>W</i><sub>tot</sub> = Δ<i>E</i><sub>k</sub> = ½<i>mv</i>²<sub>eind</sub> − ½<i>mv</i>²<sub>begin</sub>.' },
     { id: 'h02', v: 'Wat is de totale arbeid op een auto die optrekt?', o: ['De som van de arbeid van de motorkracht en de wrijvingsarbeid', 'Alleen de arbeid van de motorkracht', 'Alleen de wrijvingsarbeid', 'Het verschil tussen de kinetische energie en de warmte'], a: 0,
@@ -45,7 +45,7 @@ window.OEFENSETS['h5h8-2'] = K.schoon({
     items: K.neem('v5h8-2', 'uitleg', ['u01', 'u03', 'u04', 'u05', 'u09', 'u11', 'u12'], 'a-')
       .concat(K.neem('v5h8-3', 'uitleg', ['u02', 'u04', 'u05', 'u08', 'u09', 'u10'], 'b-')).concat([
     { id: 'h-takel', type: 'twee', v: 'Met een takel til je een zware kist op. Je moet daarvoor 4 m touw inhalen om de kist 1 m op te tillen.<br><b>Verricht je met de takel minder arbeid dan zonder takel?</b> (Verwaarloos wrijving.)', o1: ['Nee', 'Ja'], a1: 0,
-      o2: ['De kracht wordt 4× zo klein, maar de afstand 4× zo groot: <i>W</i> = <i>Fs</i> blijft gelijk', 'Met een takel is de kracht kleiner, dus ook de arbeid', 'De takel levert zelf energie', 'De kist wordt lichter door de takel'], a2: 0,
+      o2: ['De kracht wordt 4× zo klein, maar de afstand 4× zo groot: <i>W</i> = <i>Fs</i> blijft gelijk', 'De kracht wordt 4× zo klein en de hoogte blijft 1 m: <i>W</i> = <i>Fs</i> wordt 4× zo klein', 'De takel levert zelf een deel van de energie, dus jij verricht minder arbeid', 'De kist wordt lichter door de takel'], a2: 0,
       fb1: [null, 'Kijk naar <i>W</i> = <i>Fs</i>: wat gebeurt er met de afstand?'], fb2: [null, 'De afstand waarover je trekt wordt groter.', 'Een takel levert geen energie; hij verdeelt de kracht.', 'De zwaartekracht op de kist verandert niet.'],
       uitleg: 'Met de takel is je kracht 4× zo klein, maar je trekt over een 4× zo grote afstand. De arbeid <i>W</i> = <i>Fs</i> is gelijk aan de toename van de zwaarte-energie van de kist.' },
     { id: 'h-koffer', type: 'twee', v: 'Je houdt een koffer 10 minuten stil voor je uit.<br><b>Verricht je spierkracht arbeid op de koffer?</b>', o1: ['Nee', 'Ja'], a1: 0,
@@ -53,7 +53,7 @@ window.OEFENSETS['h5h8-2'] = K.schoon({
       fb1: [null, 'Kijk naar <i>W</i> = <i>Fs</i>: hoe groot is de verplaatsing?'], fb2: [null, 'Je spieren zetten wel chemische energie om in warmte, maar op de koffer wordt geen arbeid verricht.', 'Ook de zwaartekracht verricht geen arbeid: de koffer beweegt niet.', 'Bij stilhouden zijn de krachten even groot.'],
       uitleg: 'Arbeid = kracht × verplaatsing. Zonder verplaatsing is <i>W</i> = 0, ook al is stilhouden vermoeiend.' },
     { id: 'h-trap', type: 'twee', v: 'Je loopt een trap op en daarna weer naar beneden.<br><b>Is de arbeid van je spierkracht samen nul?</b>', o1: ['Nee', 'Ja'], a1: 0,
-      o2: ['Je zwaarte-energie is gelijk gebleven, maar er is (bij omhoog én omlaag) warmte ontstaan', 'Omhoog en omlaag heffen elkaar precies op', 'Omlaag levert je spierkracht energie terug', 'De zwaarte-energie is na afloop groter'], a2: 0,
+      o2: ['Je zwaarte-energie is gelijk gebleven, maar er is (bij omhoog én omlaag) warmte ontstaan', 'Omhoog is de arbeid positief en omlaag even groot maar negatief, dus samen is het precies nul', 'Bij het omlaag lopen krijgen je spieren de zwaarte-energie weer terug als chemische energie', 'De zwaarte-energie is na afloop groter'], a2: 0,
       fb1: [null, 'Denk aan de warmte die je lichaam produceert.'], fb2: [null, 'Je zwaarte-energie heft elkaar op, maar de warmte niet.', 'Je spieren kunnen geen energie terugwinnen.', 'Je staat weer op dezelfde hoogte.'],
       uitleg: 'Netto is er geen verandering van zwaarte-energie, maar je spieren hebben omhoog én omlaag energie omgezet in warmte.' }
   ])},

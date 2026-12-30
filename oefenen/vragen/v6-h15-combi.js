@@ -35,8 +35,8 @@ add([1, 2], { id: 'k-tralie-fotocel', titel: 'Licht uit een tralie-meting op een
       uitleg: H.uitw([`<i>d</i> = ${H.f(d, 3)} m, <i>ℓ</i> = ${l.t} m, <i>x</i> = ${x.t} m`, `<i>E</i><sub>u</sub> = ${kom(Eu)} eV (${m}, BiNaS 24)`], '<i>E</i><sub>k,max</sub>', [`tan α = ${x.t}/${l.t} → α = ${H.f(deg(a), 3)}°`, `λ = <i>d</i> sin α = ${H.f(lam, 3)} m`, `<i>E</i><sub>f</sub> = <i>hc</i>/λ = ${H.f(Ef * EL, 3)} J = ${H.f(Ef, 3)} eV`, `<i>E</i><sub>k,max</sub> = ${H.f(Ef, 3)} − ${kom(Eu)} = ${H.f(Ek, 3)} eV`]) }; } });
 
 add([1, 2], { id: 'k-golf-deeltje', type: 'twee', v: 'Licht geeft een interferentiepatroon achter een tralie, en het maakt elektronen vrij uit een metaal.<br><b>Wat laten die twee proeven zien?</b>',
-  o1: ['Interferentie laat het golfkarakter zien, het foto-elektrisch effect het deeltjeskarakter', 'Allebei het golfkarakter', 'Allebei het deeltjeskarakter'], a1: 0,
-  o2: ['Interferentie ontstaat door weglengteverschillen; bij het foto-elektrisch effect geeft één foton zijn energie <i>hf</i> aan één elektron', 'Bij beide proeven gaat het om de intensiteit', 'Golven kunnen geen elektronen vrijmaken, deeltjes geen patroon geven, dus één van de proeven is fout'], a2: 0,
+  o1: ['Interferentie laat het golfkarakter zien, het foto-elektrisch effect het deeltjeskarakter', 'Allebei het golfkarakter: een golf met genoeg amplitude kan ook elektronen losmaken', 'Interferentie laat het deeltjeskarakter zien, het foto-elektrisch effect het golfkarakter'], a1: 0,
+  o2: ['Interferentie komt door weglengteverschillen; bij het foto-elektrisch effect geeft één foton <i>hf</i> aan één elektron', 'Bij beide proeven gaat het om de intensiteit: veel licht geeft een feller patroon en ook elektronen met meer energie', 'Golven kunnen geen elektronen vrijmaken en deeltjes geven geen patroon, dus kan maar één van de twee proeven kloppen'], a2: 0,
   fb1: [null, 'Het foto-elektrisch effect hangt af van de frequentie per foton, niet van de intensiteit: dat past niet bij een golf.', 'Een interferentiepatroon kun je alleen met golven verklaren.'],
   uitleg: 'Licht gedraagt zich als golf (interferentie, buiging) én als deeltje (fotonen met <i>E</i> = <i>hf</i>). Welk karakter je ziet, hangt af van de proef.' });
 
@@ -63,7 +63,7 @@ add([1, 4], { id: 'k-foton-impuls-elektron', titel: 'Elektron met de impuls van 
       uitleg: H.uitw([`λ = ${Math.round(lam * 1e9)} nm`, '<i>m</i><sub>e</sub> = 9,109·10⁻³¹ kg'], '<i>E</i><sub>k</sub> in eV', [`<i>p</i> = <i>h</i>/λ = ${H.f(p, 3)} kg m s⁻¹`, `<i>E</i><sub>k</sub> = <i>p</i>²/2<i>m</i> = ${H.f(Ek * EL, 3)} J = ${H.f(Ek, 3)} eV`]) }; } });
 
 add([1, 4], { id: 'k-een-foton', type: 'twee', v: 'Je laat licht zo zwak op een dubbelspleet vallen dat er steeds maar één foton tegelijk onderweg is. Na lange tijd zie je toch een interferentiepatroon.<br><b>Hoe verklaar je dat?</b>',
-  o1: ['De golffunctie van elk foton geeft de kans op elke plek; veel fotonen vullen die kansverdeling', 'Fotonen botsen tegen elkaar achter de spleten', 'Er gaan toch steeds twee fotonen tegelijk'], a1: 0,
+  o1: ['De golffunctie van elk foton geeft de kans op elke plek; veel fotonen vullen die kansverdeling', 'De fotonen blijven achter de spleten hangen en botsen daar later tegen elkaar, wat strepen geeft', 'Er gaan door toeval toch steeds twee fotonen tegelijk door de spleten, en die interfereren'], a1: 0,
   o2: ['Ψ² is groot bij de maxima en nul bij de minima', 'Elk foton splitst in twee halve fotonen', 'Het patroon ontstaat pas als je de lamp feller zet'], a2: 0,
   fb1: [null, 'Er is steeds maar één foton onderweg.', 'Dat is uitgesloten bij deze proef.'],
   uitleg: 'Waar een foton terechtkomt is toeval; de kans wordt bepaald door Ψ². Elk foton gaat "door beide spleten" als golf en komt als deeltje op één plek aan. Na veel fotonen zie je het patroon van Ψ².' });
@@ -77,7 +77,7 @@ add([2, 3], { id: 'k-elektron-kristal', titel: 'Elektronen op een kristal als tr
 
 add([2, 3], { id: 'k-elektron-interferentie', type: 'twee', v: 'Een bundel elektronen gaat door een dun kristal. Op het scherm ontstaan ringen, net als bij licht door een tralie.<br><b>Wat laat dat zien?</b>',
   o1: ['Elektronen hebben een golfkarakter', 'Elektronen zijn eigenlijk fotonen', 'Het kristal zendt zelf licht uit'], a1: 0,
-  o2: ['Interferentie kan alleen bij golven; de golflengte is λ = <i>h</i>/<i>p</i>', 'Elektronen botsen terug tegen de atomen', 'Het scherm laat alleen licht zien'], a2: 0,
+  o2: ['Interferentie kan alleen bij golven; de golflengte is λ = <i>h</i>/<i>p</i>', 'Elektronen botsen als deeltjes terug tegen de atomen in het kristal', 'Het scherm laat alleen licht zien, dus elektronen worden daar fotonen'], a2: 0,
   fb1: [null, 'Elektronen hebben massa en lading.', 'De ringen komen van de elektronen.'],
   uitleg: 'Het patroon van maxima en minima ontstaat door interferentie van de debrogliegolven van de elektronen aan de regelmatige atoomrijen; het kristal werkt als een tralie (Davisson en Germer).' });
 
@@ -89,7 +89,7 @@ add([2, 4], { id: 'k-spleet-hoek', titel: 'Spleetbreedte en spreiding van fotone
 
 add([2, 4], { id: 'k-smalle-spleet', type: 'twee', v: 'Je maakt de spleet waar elektronen doorheen gaan steeds smaller.<br><b>Wat gebeurt er met het patroon op het scherm?</b>',
   o1: ['Het wordt breder', 'Het wordt smaller', 'Het blijft gelijk'], a1: 0,
-  o2: ['Kleinere Δ<i>x</i> geeft volgens Heisenberg een grotere Δ<i>p</i><sub>x</sub>: de elektronen waaieren verder uit', 'Er gaan minder elektronen door, dus het patroon krimpt', 'De golflengte wordt kleiner'], a2: 0,
+  o2: ['Kleinere Δ<i>x</i> geeft volgens Heisenberg een grotere Δ<i>p</i><sub>x</sub>: de elektronen waaieren verder uit', 'Er gaan minder elektronen door de spleet, dus het patroon op het scherm wordt smaller', 'De golflengte van de elektronen wordt in een smalle spleet kleiner, dus minder buiging'], a2: 0,
   fb1: [null, 'Je zou dat verwachten bij kogeltjes, niet bij golven.', 'De spleet beïnvloedt de spreiding.'],
   uitleg: 'Een smallere spleet legt de plaats nauwkeuriger vast. Dan moet de impuls in de breedterichting onbepaalder worden (Δ<i>x</i>·Δ<i>p</i> ≥ <i>h</i>/4π): het buigingspatroon wordt breder.' });
 
@@ -108,7 +108,7 @@ add([3, 4], { id: 'k-kern-proton', titel: 'Proton met een golflengte zo groot al
 
 add([3, 4], { id: 'k-zwaar-golf', type: 'twee', v: 'Een elektron en een proton hebben dezelfde snelheid.<br><b>Welk deeltje laat het duidelijkst golfgedrag zien (bijvoorbeeld bij een tralie)?</b>',
   o1: ['Het elektron', 'Het proton', 'Ze zijn gelijk'], a1: 0,
-  o2: ['λ = <i>h</i>/(<i>mv</i>): het lichtere elektron heeft de grotere golflengte', 'Het proton heeft lading +<i>e</i>', 'Zware deeltjes hebben een grotere golflengte'], a2: 0,
+  o2: ['λ = <i>h</i>/(<i>mv</i>): het lichtere elektron heeft de grotere golflengte', 'Het proton heeft lading +<i>e</i>, en alleen positieve deeltjes buigen', 'λ = <i>h</i>/(<i>mv</i>): het zwaardere proton heeft de grotere golflengte'], a2: 0,
   fb1: [null, 'Bij dezelfde snelheid heeft het proton een 1836 keer zo grote impuls.', 'De massa verschilt.'],
   uitleg: 'De debrogliegolflengte λ = <i>h</i>/(<i>mv</i>) is bij gelijke snelheid omgekeerd evenredig met de massa. Een grotere golflengte geeft grotere buigingshoeken: duidelijker golfgedrag.' });
 

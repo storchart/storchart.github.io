@@ -38,7 +38,7 @@ add([1, 2], { id: 'k-wien-uit-f', titel: 'Temperatuur uit de frequentie van de t
 add([1, 2], { id: 'k-uv-ster-kleur', type: 'twee', v: 'De top van de planckkromme van een ster ligt in het ultraviolet.<br><b>Welke kleur heeft de ster voor ons oog?</b>',
   o1: ['Blauwwit', 'Rood', 'Onzichtbaar: we zien hem niet', 'Violet'], a1: 0,
   fb1: [null, 'Een rode ster heeft zijn top in het infrarood.', 'Een planckkromme is breed: er zit ook veel zichtbaar licht in.', 'Het oog mengt alle kleuren; blauw is wel het sterkst.'],
-  o2: ['In het zichtbare gebied (400–760 nm) neemt de intensiteit toe naar de blauwe kant, maar alle kleuren zijn aanwezig', 'Je ziet alleen de golflengte van de top', 'Ultraviolet licht ziet er violet uit', 'Hete sterren zenden geen rood licht uit'], a2: 0,
+  o2: ['In het zichtbare gebied is de intensiteit het grootst aan de blauwe kant, maar alle kleuren zijn aanwezig', 'Je ogen zien alleen de golflengte waar de top van de planckkromme ligt; de rest van de straling is te zwak', 'Ultraviolet licht ziet er violet uit', 'Een ster met een top in het ultraviolet zendt geen rood of geel licht uit, alleen nog blauw en violet licht'], a2: 0,
   fb2: [null, 'Je ziet het hele zichtbare deel van de kromme.', 'Ultraviolet kan het oog niet zien.', 'Ze zenden wél rood uit, alleen minder dan blauw.'],
   uitleg: 'Wien (§11.2): heel heet → top bij kleine golflengte, hier in het UV (§11.1). Het zichtbare stuk van de kromme loopt dan op naar blauw: samen zien we blauwwit.' });
 
@@ -57,7 +57,7 @@ add([1, 3], { id: 'k-21cm', titel: 'De 21-cm-lijn van waterstof', gen(H) {
 add([1, 3], { id: 'k-uv-radio', type: 'twee', v: 'Een radiozender zendt veel meer vermogen uit dan een UV-lamp. Toch kan UV-straling de huid beschadigen en de radiostraling niet.<br><b>Waardoor komt dat?</b>',
   o1: ['Elk UV-foton heeft veel meer energie', 'De UV-lamp zendt meer fotonen uit', 'Radiostraling gaat door de huid heen zonder iets te doen, omdat het geen elektromagnetische straling is'], a1: 0,
   fb1: [null, 'De radiozender zendt juist veel meer fotonen uit.', 'Radiogolven zijn wél elektromagnetische straling.'],
-  o2: ['<i>E</i> = <i>hf</i>: UV heeft een veel hogere frequentie, en één foton heeft genoeg energie om een molecuul te beschadigen', 'Het totale vermogen bepaalt de schade', 'UV heeft een grotere golflengte', 'Radiostraling wordt door de lucht tegengehouden'], a2: 0,
+  o2: ['<i>E</i> = <i>hf</i>: UV heeft een veel hogere frequentie, zodat één foton een molecuul kan beschadigen', 'UV komt van dichtbij: het vermogen per m² bepaalt de schade, en dat is bij een radiozender op afstand klein', '<i>E</i> = <i>hf</i>: UV heeft een veel grotere golflengte, zodat elk foton meer moleculen tegelijk kan raken', 'Radiostraling wordt door de lucht tegengehouden'], a2: 0,
   fb2: [null, 'Het gaat om de energie per foton, niet om het totale vermogen.', 'UV heeft juist een kleinere golflengte.', 'Radiostraling komt gewoon bij ons aan.'],
   uitleg: 'UV heeft een veel hogere frequentie dan radiogolven (§11.1). De energie per foton is <i>E</i> = <i>hf</i> (§11.3): één UV-foton kan een binding in een molecuul breken, één radiofoton niet, hoeveel het er ook zijn.' });
 
@@ -74,7 +74,7 @@ add([2, 3], { id: 'k-straler-fotonen', titel: 'Aantal fotonen van een warmtebron
 add([2, 3], { id: 'k-natriumgas', type: 'twee', v: 'Wit licht van een gloeilamp gaat door een buis met koel natriumgas. Daarna valt het licht op een spectroscoop.<br><b>Wat zie je?</b>',
   o1: ['Een continu spectrum met donkere lijnen bij 589 nm', 'Alleen twee gele lijnen', 'Een continu spectrum zonder lijnen', 'Een continu spectrum met heldere gele lijnen erbij'], a1: 0,
   fb1: [null, 'Dat is een emissiespectrum van heet natriumgas.', 'Het gas doet wel iets met het licht.', 'Koel gas absorbeert; het zendt niet extra uit in jouw richting.'],
-  o2: ['De gloeidraad geeft een continu spectrum; natriumatomen absorberen alleen fotonen met precies de energie van een overgang', 'Natriumgas laat alleen geel licht door', 'Koel gas zendt zelf licht uit', 'Een gloeilamp geeft een lijnenspectrum'], a2: 0,
+  o2: ['De gloeidraad geeft een continu spectrum; natriumatomen absorberen alleen fotonen met de energie van een overgang', 'De gloeidraad geeft een continu spectrum; natriumgas laat daarvan alleen het gele licht door en absorbeert alle andere kleuren', 'Koel gas zendt zelf licht uit', 'De gloeidraad geeft een lijnenspectrum; het natriumgas voegt daar zijn eigen gele lijnen aan toe, omdat het licht uitzendt'], a2: 0,
   fb2: [null, 'Het gas laat alle andere kleuren gewoon door.', 'Koel gas absorbeert; heet gas zendt uit.', 'Een gloeiende vaste stof geeft een continu spectrum.'],
   uitleg: 'Een gloeidraad is een (bijna) zwarte straler met een continu spectrum (§11.2). Natriumatomen absorberen alleen fotonen van 589 nm; die worden in alle richtingen opnieuw uitgezonden, dus in de bundel ontbreken ze: een absorptiespectrum (§11.3).' });
 
@@ -88,7 +88,7 @@ add([1, 4], { id: 'k-overgang-gebied', titel: 'In welk deel van het spectrum lig
 
 add([1, 4], { id: 'k-geen-rontgen', type: 'twee', v: 'Een gasontladingsbuis met waterstof zendt zichtbaar licht, ultraviolet en infrarood uit.<br><b>Kan zo\'n buis ook röntgenstraling uitzenden door overgangen in de waterstofatomen?</b>',
   o1: ['Nee', 'Ja, als je de spanning maar hoog genoeg maakt'], a1: 0, fb1: [null, 'Ook bij een hoge spanning blijven de energieniveaus van waterstof dezelfde.'],
-  o2: ['De grootste sprong in waterstof is 13,6 eV; dat geeft een golflengte van ongeveer 91 nm (ultraviolet). Röntgenfotonen hebben duizenden eV.', 'Röntgenstraling ontstaat alleen in de kern', 'Waterstof heeft maar één energieniveau', 'Röntgenstraling is geen elektromagnetische straling'], a2: 0,
+  o2: ['De grootste sprong in waterstof is 13,6 eV (91 nm, ultraviolet), en röntgenfotonen hebben duizenden eV', 'Röntgenstraling ontstaat alleen in de kern van een atoom; bij waterstof is dat één proton, en dat kan niet vervallen', 'Waterstof heeft maar één elektron en dus maar één energieniveau; er zijn dus geen overgangen met genoeg energie', 'Röntgenstraling is geen elektromagnetische straling'], a2: 0,
   fb2: [null, 'Röntgenstraling ontstaat bij het afremmen van snelle elektronen of in diepe schillen van zware atomen.', 'Waterstof heeft veel energieniveaus.', 'Röntgenstraling is wél elektromagnetisch.'],
   uitleg: 'Het grootste energieverschil in waterstof is de ionisatie-energie, 13,6 eV (§11.4). λ = <i>hc</i>/<i>E</i> ≈ 91 nm: ultraviolet. Röntgenstraling (§11.1) heeft een golflengte van rond 1 nm en fotonen van ongeveer 1 keV of meer.' });
 
@@ -98,9 +98,9 @@ add([2, 4], { id: 'k-straler-lijn', titel: 'Zwarte straler met de top bij een wa
       uitleg: H.uitw([`<i>E</i><sub>${m}</sub> = ${ev(HN[m - 1])} eV, <i>E</i><sub>${n}</sub> = ${ev(HN[n - 1])} eV`], '<i>T</i>', [`Δ<i>E</i> = ${ev(dE)} eV = ${H.f(dE * EL, 4)} J`, `λ = <i>hc</i>/Δ<i>E</i> = ${H.f(l, 4)} m`, `<i>T</i> = <i>k</i><sub>W</sub>/λ = 2,898·10⁻³ / ${H.f(l, 4)} = ${H.f(T, 4)} K`]) }; } });
 
 add([2, 4], { id: 'k-gloei-gas', type: 'twee', v: 'Een gloeilamp geeft een continu spectrum, een gasontladingslamp een lijnenspectrum.<br><b>Waardoor komt dat verschil?</b>',
-  o1: ['In de gloeidraad zitten de atomen dicht op elkaar, in het gas zijn ze vrij', 'De gloeilamp is heter', 'In het gas zitten geen elektronen', 'De gloeilamp heeft een glazen bol'], a1: 0,
+  o1: ['In de gloeidraad zitten de atomen dicht op elkaar, in het gas zijn ze vrij', 'De gloeidraad is veel heter dan het gas en zendt daardoor alle kleuren uit', 'In het gas zitten geen elektronen, in de vaste gloeidraad zitten er heel veel', 'De gloeilamp heeft een glazen bol'], a1: 0,
   fb1: [null, 'Een gasontladingslamp kan ook heet zijn; het gaat om iets anders.', 'In het gas worden elektronen juist aangeslagen.', 'Ook een gasontladingslamp heeft glas.'],
-  o2: ['Vrije atomen hebben vaste energieniveaus en zenden alleen fotonen van bepaalde energie uit; in een vaste stof beïnvloeden de atomen elkaar en zijn alle energieën mogelijk', 'Een heet voorwerp zendt altijd lijnen uit', 'Glas filtert de lijnen weg', 'In een gas kunnen elektronen alle energieën hebben'], a2: 0,
+  o2: ['Vrije atomen hebben vaste energieniveaus; in een vaste stof beïnvloeden de atomen elkaar en zijn alle energieën mogelijk', 'Elk heet voorwerp zendt een lijnenspectrum uit; in een vaste stof zijn de lijnen alleen veel feller en lijken ze samen te vallen', 'Glas filtert de lijnen weg', 'In een gas kunnen de elektronen alle energieën hebben; in een vaste stof zitten ze vast en zijn alleen vaste energieën mogelijk'], a2: 0,
   fb2: [null, 'Een heet vast voorwerp geeft juist een continu spectrum.', 'Glas laat zichtbaar licht door.', 'Juist in vrije atomen zijn de energieën vastgelegd.'],
   uitleg: 'Een gloeiende vaste stof is een (bijna) zwarte straler: een continue planckkromme (§11.2). In een gas zijn de atomen vrij; volgens het model van Bohr (§11.4) passen daar alleen overgangen tussen vaste niveaus bij: losse lijnen.' });
 
@@ -111,9 +111,9 @@ add([3, 4], { id: 'k-halfa-fotonen', titel: 'Fotonen in de Hα-lijn', gen(H) {
       uitleg: H.uitw([`<i>P</i> = ${P.t} mW = ${H.f(P.v * 1e-3, 2)} W`, `<i>E</i><sub>${m}</sub> = ${ev(HN[m - 1])} eV, <i>E</i><sub>2</sub> = ${ev(HN[1])} eV`], 'aantal fotonen per seconde', [`<i>E</i><sub>foton</sub> = Δ<i>E</i> = ${ev(dE)} eV = ${H.f(dE * EL, 4)} J`, `<i>n</i> = <i>P</i>/<i>E</i><sub>foton</sub> = ${H.f(P.v * 1e-3, 2)} / ${H.f(dE * EL, 4)} = ${H.f(N, 3)} per seconde`]) }; } });
 
 add([3, 4], { id: 'k-fraunhofer', type: 'twee', v: 'In het spectrum van de zon zitten donkere lijnen (fraunhoferlijnen).<br><b>Hoe ontstaan die?</b>',
-  o1: ['Atomen in de koelere buitenlaag van de zon absorberen bepaalde golflengtes', 'Die golflengtes worden in de kern van de zon niet gemaakt', 'De dampkring van de aarde absorbeert ze allemaal', 'Het zijn plekken waar de zon kouder is'], a1: 0,
+  o1: ['Atomen in de koelere buitenlaag van de zon absorberen bepaalde golflengtes', 'Die golflengtes worden bij de kernfusie in de kern van de zon niet gemaakt', 'De dampkring van de aarde absorbeert ze allemaal', 'Het zijn donkere plekken op het oppervlak van de zon waar het kouder is'], a1: 0,
   fb1: [null, 'De kern maakt een continu spectrum.', 'Een paar lijnen komen van de dampkring, maar de meeste van de zon zelf.', 'Het gaat om golflengtes, niet om plekken op de zon.'],
-  o2: ['Een foton wordt alleen geabsorbeerd als zijn energie precies past bij het verschil tussen twee energieniveaus; daarna wordt het in alle richtingen uitgezonden', 'Atomen absorberen alle fotonen met genoeg energie', 'Geabsorbeerde fotonen verdwijnen voor altijd', 'De lijnen ontstaan door de wet van Wien'], a2: 0,
+  o2: ['Een foton wordt alleen geabsorbeerd als zijn energie precies past bij het verschil tussen twee energieniveaus', 'Een foton wordt altijd geabsorbeerd als het genoeg energie heeft om een elektron een niveau hoger te krijgen', 'Geabsorbeerde fotonen verdwijnen voor altijd', 'De lijnen ontstaan door de wet van Wien: bij de temperatuur van de zon horen bepaalde golflengtes niet'], a2: 0,
   fb2: [null, 'Alleen fotonen die precies passen.', 'Ze worden weer uitgezonden, maar in alle richtingen.', 'Wien gaat over de top van het continue spectrum.'],
   uitleg: 'Model van Bohr (§11.4): een atoom absorbeert alleen fotonen met <i>E</i> = <i>E</i><sub>m</sub> − <i>E</i><sub>n</sub>. Het weer uitgezonden licht gaat alle kanten op, dus in onze richting ontbreekt die golflengte: een absorptiespectrum (§11.3).' });
 

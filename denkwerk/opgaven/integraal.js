@@ -66,7 +66,7 @@
           hints: ['Bereken eerst de arbeid met <i>u</i> = 0,30 m.', 'De arbeid wordt kinetische energie: <i>W</i> = ½<i>mv</i>²'],
           uitw: '<i>W</i> = ½·200·0,30² + ¼·4,0·10³·0,30⁴ = 9,0 + 8,1 = 17,1 J<br><i>v</i> = √(2·17,1/0,050) = <b>26 m/s</b>' },
         { soort: 'keuze', vraag: 'Je trekt dezelfde katapult twee keer zo ver uit. Wat gebeurt er met de opgeslagen energie?',
-          opties: ['Die wordt meer dan 4× zo groot, maar minder dan 16×.', 'Die wordt precies 2× zo groot.', 'Die wordt precies 4× zo groot.', 'Die wordt meer dan 16× zo groot.'],
+          opties: ['Die wordt meer dan 4× zo groot, maar minder dan 16×.', 'Die wordt 2× zo groot, want je trekt 2× zo ver.', 'Die wordt precies 4× zo groot, net als bij een veer.', 'Die wordt meer dan 16× zo groot.'],
           hints: ['Bekijk de twee termen apart: wat gebeurt er met <i>u</i>² en met <i>u</i>⁴?'],
           uitw: 'De term met <i>u</i>² wordt 4× zo groot en de term met <i>u</i>⁴ 16×. Het totaal zit daartussenin.' }
       ]
@@ -167,7 +167,7 @@
           hints: ['Hoeveel halveringstijden zijn dat? Welk deel van de kernen is dan nog over?'],
           uitw: 'Na 2 halveringstijden is nog ¼ van de kernen over. Dus ¾ is al vervallen: <b>75%</b>. Hiervoor heb je de integraal niet eens nodig, want de oppervlakte onder de (<i>A</i>,<i>t</i>)-grafiek is het aantal vervallen kernen.' },
         { soort: 'keuze', vraag: 'Een andere stof heeft dezelfde beginactiviteit, maar een 2× zo grote halveringstijd. De energie per verval is gelijk. Wat betekent dat voor de dosis?',
-          opties: ['Die wordt 2× zo groot, want er vervallen in totaal 2× zoveel kernen.', 'Die blijft gelijk, want de beginactiviteit is gelijk.', 'Die wordt 2× zo klein, want de stof vervalt langzamer.', 'Die wordt 4× zo groot.'],
+          opties: ['Die wordt 2× zo groot, want er vervallen in totaal 2× zoveel kernen.', 'Die blijft gelijk, want de beginactiviteit en de energie per verval zijn gelijk.', 'Die wordt 2× zo klein, want de stof vervalt 2× zo langzaam.', 'Die wordt 4× zo groot.'],
           hints: ['Kijk naar je formule <i>A</i><sub>0</sub>·<i>t</i><sub>½</sub>/ln 2.'],
           uitw: 'De dosis is evenredig met <i>A</i><sub>0</sub>·<i>t</i><sub>½</sub>. Daarom kiezen ziekenhuizen stoffen met een korte halveringstijd: lang genoeg voor de scan, en daarna snel weg.' }
       ]
@@ -199,7 +199,7 @@
           hints: ['Los op: e<sup>−<i>kt</i>/<i>m</i></sup> = ½.', 'Neem links en rechts de natuurlijke logaritme: −<i>kt</i>/<i>m</i> = −ln 2.'],
           uitw: '<i>t</i> = (<i>m</i>/<i>k</i>)·ln 2 = 6,0·0,693 = <b>4,2 s</b>. Dit is een halveringstijd, net als bij radioactief verval. Het is ook dezelfde wiskunde: hoe snel iets afneemt is evenredig met wat er nog is.' },
         { soort: 'keuze', vraag: 'In het echt staat een kano na een tijdje wél stil. Wat is daarvoor de beste verklaring?',
-          opties: ['Het model klopt niet meer bij heel lage snelheid; kleine stromingen en wind worden dan belangrijker.', 'Het water levert altijd een constante wrijvingskracht.', 'De integraal is verkeerd berekend.', 'De massa van de kano wordt kleiner.'],
+          opties: ['Het model klopt niet meer bij heel lage snelheid; kleine stromingen en wind tellen dan mee.', 'Het model is goed, maar de integraal is verkeerd berekend; de afstand moet oneindig groot zijn.', 'De integraal is verkeerd berekend.', 'De massa van de kano wordt onderweg kleiner, en een lichte kano staat eerder stil.'],
           hints: ['De formule is afgeleid uit de aanname <i>F</i><sub>w</sub> = <i>kv</i>. Geldt die altijd?'],
           uitw: 'Een formule is zo goed als de aannames erachter. Als de snelheid bijna nul is, bepalen wind en stroming wat er gebeurt. De voorspelde afstand van 15 m verandert daar nauwelijks door.' }
       ]

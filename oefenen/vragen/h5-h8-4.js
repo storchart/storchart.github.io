@@ -42,11 +42,11 @@ window.OEFENSETS['h5h8-4'] = K.schoon({
   { id: 'uitleg', naam: 'Leg uit', ic: '💡', type: 'mc', info: 'Nuttige en toegevoerde energie, rendement en stookwaarde.',
     items: K.neem('v5h8-5', 'uitleg', ['u01', 'u02', 'u03', 'u04', 'u05', 'u06', 'u07', 'u09']).concat([
     { id: 'h-lamp', type: 'twee', v: 'Een gloeilamp en een ledlamp geven evenveel licht. De gloeilamp gebruikt 40 W, de ledlamp 4,0 W.<br><b>Welke lamp heeft het grootste rendement?</b>', o1: ['De ledlamp', 'De gloeilamp'], a1: 0,
-      o2: ['Ze leveren hetzelfde nuttige vermogen (licht) met minder toegevoerd vermogen', 'Een ledlamp geeft meer warmte', 'Een groter vermogen betekent altijd een groter rendement', 'Het rendement van lampen is altijd 100%'], a2: 0,
+      o2: ['Ze leveren hetzelfde nuttige vermogen (licht) met minder toegevoerd vermogen', 'Ze zetten een groter deel van de energie om in warmte, en daardoor geven ze licht', 'Een groter toegevoerd vermogen betekent altijd een groter rendement', 'Het rendement van lampen is altijd 100%'], a2: 0,
       fb1: [null, 'Vergelijk <i>P</i><sub>nuttig</sub>/<i>P</i><sub>in</sub> voor beide lampen.'], fb2: [null, 'Juist de gloeilamp zet veel energie om in warmte.', 'Een groot toegevoerd vermogen maakt het rendement juist kleiner.', 'Bij elke omzetting ontstaat warmte.'],
       uitleg: 'η = <i>P</i><sub>nuttig</sub>/<i>P</i><sub>in</sub>. Hetzelfde licht met 10× zo weinig vermogen: de ledlamp heeft een veel groter rendement.' },
     { id: 'h-zweten', type: 'twee', v: 'Je spieren hebben een rendement van ongeveer 20%.<br><b>Waarom ga je zweten als je hard fietst?</b>', o1: ['Er ontstaat veel warmte', 'Je spieren worden koud'], a1: 0,
-      o2: ['Ongeveer 80% van de chemische energie wordt warmte; die moet je lichaam kwijt', 'Zweten levert extra energie voor de spieren', 'Fietsen zet zwaarte-energie om in warmte', 'Het rendement van zweten is 100%'], a2: 0,
+      o2: ['Ongeveer 80% van de chemische energie wordt warmte; die moet je lichaam kwijt', 'Ongeveer 20% van de chemische energie wordt zweet; dat levert extra kracht op', 'Bij het fietsen wordt je zwaarte-energie omgezet in warmte en in zweet', 'Het rendement van zweten is 100%'], a2: 0,
       fb1: [null, 'Denk aan wat er met de niet-nuttige energie gebeurt.'], fb2: [null, 'Zweten koelt je af; het levert geen energie.', 'Het gaat om de chemische energie in je lichaam.', 'Dat zegt niets over de warmte die je kwijt moet.'],
       uitleg: 'Van de chemische energie wordt maar ongeveer 20% arbeid; de rest wordt warmte. Door te zweten raakt je lichaam die warmte kwijt.' }
   ])},

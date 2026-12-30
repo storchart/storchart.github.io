@@ -48,7 +48,7 @@ window.OEFENSETS['v4h5-5'] = {
     items: V.neem('h4h5-5', 'uitleg', ['u01', 'u02', 'u03', 'u04', 'u05', 'u06', 'u07', 'u08', 'u09', 'u10', 'u11', 'u12', 'u13']).concat([
     /* VWO-EXTRA */
     { id: 'u14', type: 'twee', v: 'Eén aluminium plaatje houdt 5% van de γ-straling tegen.<br><b>Houden vijf van zulke plaatjes samen 25% tegen?</b>', o1: ['Nee, minder dan 25%', 'Ja, precies 25%', 'Nee, meer dan 25%'], a1: 0,
-      o2: ['Elk volgend plaatje houdt 5% tegen van wat er nog over is, en dat wordt steeds minder', 'Elk plaatje houdt 5% van de oorspronkelijke straling tegen', 'Na het eerste plaatje gaat alle straling door', 'Vijf plaatjes vormen één halveringsdikte'], a2: 0,
+      o2: ['Elk volgend plaatje houdt 5% tegen van wat er nog over is, en dat wordt steeds minder', 'Elk plaatje houdt 5% van de oorspronkelijke straling tegen, dus vijf plaatjes 5 × 5% = 25%', 'Het eerste plaatje houdt alle zwakke straling tegen; de rest gaat door alle andere heen', 'Vijf plaatjes vormen één halveringsdikte'], a2: 0,
       fb1: [null, 'Dat zou gelden als elk plaatje 5% van het begin tegenhield.', 'Juist minder.'], fb2: [null, 'Nee, van wat er nog over is.', 'Nee.', 'Dat volgt hier niet uit.'], uitleg: 'Doorgelaten: 0,95⁵ = 0,774, dus 22,6% tegengehouden: minder dan 25%.' }
     /* /VWO-EXTRA */
   ])},

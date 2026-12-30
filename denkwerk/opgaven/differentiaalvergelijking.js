@@ -139,7 +139,7 @@
           hints: ['Bereken e<sup>−<i>cgh</i></sup> met <i>h</i> in meter, of (½) tot de macht 8,85/5,96.'],
           uitw: '(½)<sup>8,85/5,96</sup> = 0,36, dus <b>36%</b>. Een klimmer krijgt op de top bij elke ademteug maar ongeveer een derde van de zuurstof binnen.' },
         { soort: 'keuze', vraag: 'In het echt is de druk op de top van de Everest iets <b>lager</b>: ongeveer 33% van die op zeeniveau. Wat is de beste verklaring?',
-          opties: ['Hogerop is het kouder. Koude lucht is dichter, dus daalt de druk sneller.', 'Hogerop is de zwaartekracht veel kleiner.', 'Op de top waait het hard, en wind blaast de druk weg.', 'De top van de berg duwt de lucht opzij.'],
+          opties: ['Hogerop is het kouder. Koude lucht is dichter, dus daalt de druk sneller.', 'Hogerop is de zwaartekracht veel kleiner, dus weegt de lucht bijna niets.', 'Op de top waait het hard. De wind blaast de lucht en dus de druk weg.', 'De top van de berg duwt de lucht opzij.'],
           hints: ['Welke aanname staat er in de inleiding bij <i>ρ</i> = <i>c</i>·<i>p</i>?'],
           uitw: 'Het model neemt aan dat de temperatuur overal gelijk is. In het echt is het op 9 km hoogte ongeveer −40 °C. Koude lucht heeft bij dezelfde druk een grotere dichtheid, dus <i>c</i> is daar groter. De zwaartekracht is op die hoogte maar 0,3% kleiner.' }
       ]

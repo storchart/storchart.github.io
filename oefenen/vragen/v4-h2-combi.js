@@ -39,7 +39,7 @@ add([1, 2], { id: 'k-draad-meting', titel: 'Lengte van een draad uit een meting'
 add([1, 2], { id: 'k-dikke-draad', type: 'twee', v: 'Je vervangt een draad door een draad van hetzelfde materiaal die <b>twee keer zo lang</b> is en een <b>twee keer zo grote diameter</b> heeft. De spanning blijft gelijk.<br><b>Wat gebeurt er met de stroomsterkte?</b>',
   o1: ['Die wordt 2 keer zo groot', 'Die blijft gelijk', 'Die wordt 2 keer zo klein', 'Die wordt 4 keer zo groot'], a1: 0,
   fb1: [null, 'Lengte en diameter heffen elkaar niet precies op.', 'Kijk naar het effect van de diameter op de doorsnede.', 'Vergeet het effect van de lengte niet.'],
-  o2: ['De doorsnede wordt 4 keer zo groot en de lengte 2 keer: <i>R</i> = ρ<i>l</i>/<i>A</i> wordt 2 keer zo klein, en <i>I</i> = <i>U</i>/<i>R</i>', 'De doorsnede wordt 2 keer zo groot, dat heft de lengte op', 'Een langere draad geeft altijd minder stroom', 'De weerstand hangt alleen van het materiaal af'], a2: 0,
+  o2: ['De doorsnede wordt 4 keer zo groot en de lengte 2 keer: <i>R</i> = ρ<i>l</i>/<i>A</i> wordt 2 keer zo klein, en <i>I</i> = <i>U</i>/<i>R</i>', 'De doorsnede wordt 2 keer zo groot en de lengte ook: <i>R</i> = ρ<i>l</i>/<i>A</i> blijft gelijk, en <i>I</i> = <i>U</i>/<i>R</i> dus ook', 'Een langere draad heeft altijd een grotere weerstand: <i>R</i> wordt 2 keer zo groot, en <i>I</i> = <i>U</i>/<i>R</i>', 'De weerstand hangt alleen van het materiaal af'], a2: 0,
   fb2: [null, '<i>A</i> = π<i>r</i>²: twee keer de diameter is vier keer de doorsnede.', 'Ook de doorsnede verandert.', 'Ook lengte en doorsnede tellen mee.'],
   uitleg: '<i>R</i> = ρ<i>l</i>/<i>A</i> (§2.2): <i>l</i> × 2 en <i>A</i> × 4, dus <i>R</i> wordt 2 keer zo klein. Bij dezelfde spanning is <i>I</i> = <i>U</i>/<i>R</i> (§2.1) 2 keer zo groot.' });
 
@@ -74,7 +74,7 @@ add([2, 3], { id: 'k-twee-draden-parallel', titel: 'Twee draden parallel', gen(H
 add([2, 3], { id: 'k-dikke-aders', type: 'twee', v: 'Een apparaat zit met een lange kabel aan het stopcontact. Je vervangt de kabel door een even lange kabel met <b>dikkere</b> koperen aders.<br><b>Wat gebeurt er met de spanning over het apparaat?</b>',
   o1: ['Die wordt iets groter', 'Die blijft gelijk', 'Die wordt iets kleiner'], a1: 0,
   fb1: [null, 'Ook de kabel heeft een (kleine) weerstand.', 'Een dikkere draad heeft juist minder weerstand.'],
-  o2: ['De aders hebben een grotere doorsnede, dus minder weerstand; de kabel staat in serie met het apparaat, dus er blijft minder spanning over de kabel en meer over het apparaat', 'Een dikkere kabel laat meer spanning door', 'De spanning van het stopcontact verandert', 'De weerstand van een kabel is altijd nul'], a2: 0,
+  o2: ['Dikkere aders hebben minder weerstand; de kabel staat in serie met het apparaat en krijgt dus minder spanning', 'Dikkere aders laten meer elektronen tegelijk door; daardoor levert het stopcontact een hogere spanning dan eerst', 'De spanning van het stopcontact verandert', 'De weerstand van een kabel is altijd te verwaarlozen; over het apparaat staat dus bij elke kabel precies 230 V'], a2: 0,
   fb2: [null, 'Spanning "gaat" niet door een draad; het gaat om de verdeling over kabel en apparaat.', 'Het stopcontact blijft 230 V.', 'Een lange kabel heeft wel degelijk weerstand.'],
   uitleg: '<i>R</i> = ρ<i>l</i>/<i>A</i> (§2.2): dikkere aders → kleinere kabelweerstand. Kabel en apparaat staan in serie (§2.3): de spanning verdeelt zich naar verhouding van de weerstanden, dus over het apparaat komt iets meer spanning.' });
 
@@ -107,7 +107,7 @@ add([3, 4], { id: 'k-kerstverlichting', titel: 'Kerstverlichting in serie', gen(
 add([3, 4], { id: 'k-lampen-serie', type: 'twee', v: 'Een lamp van 60 W en een lamp van 100 W (beide voor 230 V) zet je <b>in serie</b> op 230 V.<br><b>Welke lamp brandt het felst?</b>',
   o1: ['De lamp van 60 W', 'De lamp van 100 W', 'Ze branden even fel'], a1: 0,
   fb1: [null, 'Het vermogen op de lamp geldt alleen als hij zelf op 230 V staat.', 'De lampen hebben een verschillende weerstand.'],
-  o2: ['De 60 W-lamp heeft de grootste weerstand; in serie is de stroom gelijk, dus over die lamp staat de grootste spanning en is <i>P</i> = <i>UI</i> het grootst', 'Een lamp van 100 W geeft altijd het meeste licht', 'In serie krijgen beide lampen de helft van de spanning', 'De lamp die het eerst in de kring zit, krijgt de meeste energie'], a2: 0,
+  o2: ['De 60 W-lamp heeft de grootste weerstand; bij gelijke stroom is daar <i>P</i> = <i>I</i>²<i>R</i> het grootst', 'De 100 W-lamp heeft het grootste vermogen; dat staat op de lamp en geldt dus ook in een serieschakeling', 'In serie krijgen beide lampen de helft van de spanning; bij gelijke spanning en stroom is <i>P</i> = <i>UI</i> gelijk', 'De lamp die het eerst in de kring zit, krijgt de meeste energie'], a2: 0,
   fb2: [null, 'Dat geldt alleen als hij op 230 V aangesloten is.', 'De spanning verdeelt zich naar verhouding van de weerstanden.', 'De volgorde in een serieschakeling maakt niets uit.'],
   uitleg: '<i>R</i> = <i>U</i>²/<i>P</i>: de 60 W-lamp heeft de grootste weerstand (§2.4). In serie (§2.3) is <i>I</i> gelijk, dus de spanning over de 60 W-lamp is het grootst en ook <i>P</i> = <i>UI</i>: die lamp brandt het felst.' });
 

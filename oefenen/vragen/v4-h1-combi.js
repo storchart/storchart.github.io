@@ -39,7 +39,7 @@ add([1, 2], { id: 'k-vt-gem', titel: 'Afstand uit een rechte lijn in een (v,t)-d
 
 add([1, 2], { id: 'k-gem-kromme', type: 'twee', v: 'Een auto trekt op van 0 tot 20 m s⁻¹. In het (<i>v</i>,<i>t</i>)-diagram is de grafiek geen rechte lijn: hij wordt steeds minder steil.<br><b>Hoe groot is de gemiddelde snelheid tijdens het optrekken?</b>',
   o1: ['Groter dan 10 m s⁻¹', 'Precies 10 m s⁻¹', 'Kleiner dan 10 m s⁻¹'], a1: 0,
-  o2: ['De snelheid is al snel hoog en blijft het grootste deel van de tijd boven 10 m s⁻¹', '(<i>v</i><sub>begin</sub> + <i>v</i><sub>eind</sub>)/2 geldt bij elke beweging', 'Een kromme lijn betekent dat de auto vertraagt'], a2: 0,
+  o2: ['De snelheid is al snel hoog en blijft het grootste deel van de tijd boven 10 m s⁻¹', '(<i>v</i><sub>begin</sub> + <i>v</i><sub>eind</sub>)/2 geldt bij elke beweging, dus precies (0 + 20)/2 = 10 m s⁻¹', 'De lijn wordt steeds minder steil, dus de auto vertraagt en zit het grootste deel onder 10 m s⁻¹'], a2: 0,
   fb1: [null, '(<i>v</i><sub>begin</sub> + <i>v</i><sub>eind</sub>)/2 mag je alleen gebruiken als de (<i>v</i>,<i>t</i>)-grafiek een rechte lijn is (eenparig versneld).', 'Kijk waar de grafiek het grootste deel van de tijd ligt.'],
   fb2: [null, 'Dat geldt alleen bij een eenparig versnelde beweging.', 'De snelheid neemt nog steeds toe, alleen steeds minder snel.'],
   uitleg: '<i>v</i><sub>gem</sub> = (<i>v</i><sub>begin</sub> + <i>v</i><sub>eind</sub>)/2 geldt alleen bij een rechte lijn. Hier neemt de snelheid eerst snel toe, dus de auto rijdt het grootste deel van de tijd sneller dan 10 m s⁻¹.' });
@@ -156,7 +156,7 @@ add([2, 5], { id: 'k-vt-trein-kmh', titel: 'Afstand van een treinrit uit een (v,
 
 add([3, 5], { id: 'k-xt-naar-vt', type: 'twee', v: 'In een (<i>x</i>,<i>t</i>)-diagram wordt de grafiek van een remmende tram steeds minder steil en loopt aan het eind horizontaal.<br><b>Wat doet de (<i>v</i>,<i>t</i>)-grafiek aan het eind?</b>',
   o1: ['Hij komt op de <i>t</i>-as (<i>v</i> = 0)', 'Hij loopt horizontaal boven de <i>t</i>-as', 'Hij stijgt'], a1: 0,
-  o2: ['De snelheid is de helling van de raaklijn aan het (<i>x</i>,<i>t</i>)-diagram; horizontaal betekent helling 0', 'Een horizontale (<i>x</i>,<i>t</i>)-grafiek geeft ook een horizontale (<i>v</i>,<i>t</i>)-grafiek', 'De plaats blijft gelijk, dus de snelheid blijft gelijk'], a2: 0,
+  o2: ['De snelheid is de helling van de raaklijn aan het (<i>x</i>,<i>t</i>)-diagram; horizontaal betekent helling 0', 'De (<i>v</i>,<i>t</i>)-grafiek heeft dezelfde vorm als de (<i>x</i>,<i>t</i>)-grafiek; loopt de ene horizontaal, dan de andere ook', 'De plaats blijft aan het eind gelijk, dus blijft ook de snelheid gelijk aan wat hij was'], a2: 0,
   fb1: [null, 'Horizontaal in een (<i>x</i>,<i>t</i>)-diagram betekent stilstaan: <i>v</i> = 0, niet een constante snelheid ≠ 0.', 'De tram remt juist.'],
   fb2: [null, 'Alleen als die horizontale (<i>v</i>,<i>t</i>)-lijn op <i>v</i> = 0 ligt.', 'Gelijke plaats betekent dat de snelheid 0 is.'],
   uitleg: 'Steeds minder steil in (<i>x</i>,<i>t</i>) = de snelheid neemt af. Horizontaal = helling 0 = stilstand, dus de (<i>v</i>,<i>t</i>)-grafiek daalt naar de <i>t</i>-as.' });

@@ -66,8 +66,8 @@ add([1, 3], { id: 'k-plaat-massa-P', titel: 'Warmtestroom door een plaat met bek
       uitleg: H.uitw([`<i>m</i> = ${m.t} kg, <i>A</i> = ${kom(A.toFixed(2))} m², Δ<i>T</i> = ${dT.t} K`, `ρ = ${s[5]} kg m⁻³, λ = ${s[8]} W m⁻¹ K⁻¹`], '<i>P</i>', [`<i>V</i> = <i>m</i>/ρ = ${H.f(m.v / s[0], 3)} m³ → <i>d</i> = <i>V</i>/<i>A</i> = ${H.f(d, 3)} m`, `<i>P</i> = λ<i>A</i>Δ<i>T</i>/<i>d</i> = ${s[8]} × ${kom(A.toFixed(2))} × ${dT.t} / ${H.f(d, 3)} = ${H.f(P, 3)} W`]) }; } });
 
 add([1, 3], { id: 'k-lucht-isoleert', type: 'twee', v: 'Stilstaande lucht (λ ≈ 0,025 W m⁻¹ K⁻¹) isoleert veel beter dan water (λ = 0,60 W m⁻¹ K⁻¹).<br><b>Hoe verklaar je dat met het molecuulmodel?</b>',
-  o1: ['In een gas zitten de moleculen ver uit elkaar en botsen ze minder vaak', 'Luchtmoleculen bewegen langzamer dan watermoleculen', 'Lucht is kouder dan water'], a1: 0,
-  o2: ['Warmtegeleiding gaat via botsingen tussen moleculen; minder moleculen per m³ geeft minder doorgifte', 'In lucht kunnen moleculen niet bewegen', 'Lucht heeft geen temperatuur'], a2: 0,
+  o1: ['In een gas zitten de moleculen ver uit elkaar en botsen ze minder vaak', 'In lucht bewegen de moleculen veel langzamer dan in water van dezelfde temperatuur', 'Lucht heeft een kleinere dichtheid en is daardoor altijd kouder dan water'], a1: 0,
+  o2: ['Warmtegeleiding gaat via botsingen tussen moleculen; minder moleculen per m³ geeft minder doorgifte', 'Warmtegeleiding gaat via bewegende moleculen; in stilstaande lucht kunnen de moleculen niet bewegen', 'Warmtegeleiding hangt af van de temperatuur; lucht heeft een lagere temperatuur dan stilstaand water'], a2: 0,
   fb1: [null, 'Bij dezelfde temperatuur bewegen ze niet langzamer.', 'De temperatuur doet hier niet ter zake.'],
   uitleg: 'Bij geleiding geven moleculen hun bewegingsenergie door aan buren. In een gas zitten veel minder moleculen per m³ dan in een vloeistof, dus gaat dat veel langzamer: lucht isoleert goed zolang ze stilstaat.' });
 
@@ -85,7 +85,7 @@ add([2, 3], { id: 'k-pan-bodem', titel: 'Water verwarmen door een stalen pannenb
 
 add([2, 3], { id: 'k-metaal-koud', type: 'twee', v: 'Een metalen leuning en een houten leuning staan allebei al uren buiten bij 5 °C. Je pakt ze beet.<br><b>Waarom voelt de metalen leuning kouder?</b>',
   o1: ['Metaal voert de warmte sneller af uit je hand', 'Het metaal is kouder dan het hout', 'Metaal heeft een grotere soortelijke warmte'], a1: 0,
-  o2: ['Metaal heeft een veel grotere warmtegeleidingscoëfficiënt λ, dus de warmtestroom uit je hand is groter', 'Metaal neemt de buitentemperatuur sneller aan', 'Hout maakt zelf warmte'], a2: 0,
+  o2: ['Metaal heeft een veel grotere warmtegeleidingscoëfficiënt λ, dus de warmtestroom uit je hand is groter', 'Metaal neemt de buitentemperatuur sneller aan dan hout, dus na een paar uur is de metalen leuning kouder', 'Hout maakt zelf een klein beetje warmte, waardoor de houten leuning altijd warmer blijft dan de lucht'], a2: 0,
   fb1: [null, 'Na uren hebben ze allebei de buitentemperatuur.', 'Juist andersom: de meeste metalen hebben een kleine soortelijke warmte.'],
   uitleg: 'Beide hebben dezelfde temperatuur. Wat je voelt is hoe snel je hand warmte kwijtraakt: <i>P</i> = λ<i>A</i>Δ<i>T</i>/<i>d</i> is bij metaal veel groter doordat λ groot is.' });
 

@@ -24,7 +24,7 @@ add([1, 2], { id: 'k-kosten-UI', titel: 'Kosten van een apparaat uit spanning en
 
 add([1, 2], { id: 'k-groep-stroom', type: 'twee', v: 'Op één groep (230 V, zekering 16 A) staan een waterkoker van 2000 W en een magnetron van 1200 W tegelijk aan.<br><b>Slaat de zekering door?</b>',
   o1: ['Nee, de stroom is 14 A', 'Ja, de stroom is 23 A', 'Ja, want 3200 W is meer dan 16 A', 'Nee, de stroom is 3,2 A'], a1: 0,
-  o2: ['De apparaten staan parallel: de stromen tellen op, <i>I</i> = <i>P</i><sub>tot</sub>/<i>U</i> = 3200/230', 'De apparaten staan in serie: de stroom is overal 16 A', 'Watt en ampère kun je direct vergelijken'], a2: 0,
+  o2: ['De apparaten staan parallel: de stromen tellen op, <i>I</i> = <i>P</i><sub>tot</sub>/<i>U</i> = 3200/230', 'De apparaten staan in serie: de stroom is overal gelijk, <i>I</i> = 2000/230 = 8,7 A', 'Watt en ampère kun je direct vergelijken: 3200 is veel meer dan 16'], a2: 0,
   fb1: [null, 'Reken de stroom uit met <i>I</i> = <i>P</i>/<i>U</i>.', 'Watt en ampère zijn verschillende grootheden.', 'Reken met watt, niet met kilowatt.'],
   uitleg: 'In huis staan apparaten parallel op 230 V: de stromen tellen op. <i>I</i> = 3200 / 230 = 13,9 A. Dat is minder dan 16 A, dus de zekering slaat niet door.' });
 
@@ -84,7 +84,7 @@ add([2, 4], { id: 'k-ebike-lading', titel: 'Kosten van één keer opladen', gen(
 
 add([2, 4], { id: 'k-kwh-energie', type: 'twee', v: 'Op de energierekening staat dat een gezin 2900 kWh per jaar gebruikt.<br><b>Wat is de kWh voor een grootheid?</b>',
   o1: ['Energie', 'Vermogen', 'Stroomsterkte'], a1: 0,
-  o2: ['kWh = kilowatt × uur: vermogen maal tijd, en 1 kWh = 3,6 MJ', 'kWh is kilowatt per uur', 'kWh hoort bij de capaciteit van een accu'], a2: 0,
+  o2: ['kWh = kilowatt × uur: vermogen maal tijd, en 1 kWh = 3,6 MJ', 'kWh = kilowatt / uur: vermogen gedeeld door tijd, dus hoe snel je verbruikt', 'kWh = capaciteit van een accu: stroomsterkte maal tijd, net als Ah'], a2: 0,
   fb1: [null, 'Vermogen meet je in W of kW; hier staat er nog een tijd bij.', 'Stroomsterkte meet je in A.'],
   uitleg: 'Energie = vermogen × tijd. 1 kWh is de energie die een apparaat van 1 kW in 1 uur gebruikt: 1000 W × 3600 s = 3,6·10⁶ J = 3,6 MJ.' });
 
@@ -96,8 +96,8 @@ add([3, 4], { id: 'k-generator-rendement', titel: 'Diesel voor een generator met
       uitleg: H.uitw([`<i>P</i> = ${P} kW, <i>t</i> = ${h} h = ${h * 3600} s, η = ${eta}%`, `energiedichtheid = ${ed} MJ kg⁻¹`], '<i>m</i>', [`<i>E</i><sub>el</sub> = ${P}·10³ × ${h * 3600} = ${H.f(Eel, 3)} J`, `<i>E</i><sub>diesel</sub> = ${H.f(Eel, 3)} / ${kom(eta / 100)} = ${H.f(Ein, 3)} J = ${H.f(Ein / 1e6, 3)} MJ`, `<i>m</i> = ${H.f(Ein / 1e6, 3)} / ${ed} = ${H.f(m, 3)} kg`]) }; } });
 
 add([3, 4], { id: 'k-elektrische-auto', type: 'twee', v: 'Een accu heeft een veel kleinere energiedichtheid dan benzine. Toch heeft een elektrische auto voor dezelfde rit veel minder energie nodig dan een benzineauto.<br><b>Hoe komt dat?</b>',
-  o1: ['Het rendement van een elektromotor is veel hoger', 'Een elektrische auto is veel lichter', 'Elektrische energie is goedkoper'], a1: 0,
-  o2: ['Een elektromotor zet ongeveer 90% om in bewegingsenergie, een benzinemotor ongeveer 25%: de rest wordt warmte', 'Een accu weegt bijna niets', 'De prijs bepaalt hoeveel energie je nodig hebt'], a2: 0,
+  o1: ['Het rendement van een elektromotor is veel hoger', 'Een elektrische auto heeft een veel kleinere massa', 'Elektrische energie is veel goedkoper dan benzine'], a1: 0,
+  o2: ['Een elektromotor zet ongeveer 90% om in beweging, een benzinemotor ongeveer 25%: de rest is warmte', 'Een accu weegt bijna niets, een volle benzinetank is zwaar: een lichte auto heeft weinig energie nodig', 'Elektrische energie is goedkoop: voor hetzelfde geld kun je ongeveer vier keer zo ver rijden als met benzine'], a2: 0,
   fb1: [null, 'Een accu is juist zwaar door de lage energiedichtheid.', 'De prijs zegt niets over de hoeveelheid energie.'],
   uitleg: 'Een benzinemotor zet het grootste deel van de chemische energie om in warmte (rendement ongeveer 25%). Een elektromotor heeft een rendement van ongeveer 90%. Voor dezelfde bewegingsenergie is dus veel minder energie nodig.' });
 

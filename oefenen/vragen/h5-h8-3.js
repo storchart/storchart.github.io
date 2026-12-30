@@ -44,11 +44,11 @@ window.OEFENSETS['h5h8-3'] = K.schoon({
   { id: 'uitleg', naam: 'Leg uit', ic: '💡', type: 'mc', info: 'Arbeid en vermogen vergelijken, kWh, en kracht en snelheid bij een constant vermogen.',
     items: K.neem('v5h8-4', 'uitleg', ['u01', 'u02', 'u03', 'u05', 'u06', 'u07', 'u08', 'u09']).concat([
     { id: 'h-optrekken', type: 'twee', v: 'Een auto trekt op met een constant motorvermogen.<br><b>Wordt de motorkracht groter of kleiner naarmate de auto sneller gaat?</b>', o1: ['Kleiner', 'Groter'], a1: 0,
-      o2: ['<i>P</i> = <i>Fv</i> is constant: als <i>v</i> groter wordt, wordt <i>F</i> kleiner', 'Een snellere auto heeft meer kracht nodig', 'De luchtweerstand wordt kleiner', 'De massa van de auto neemt af'], a2: 0,
+      o2: ['<i>P</i> = <i>Fv</i> is constant: als <i>v</i> groter wordt, wordt <i>F</i> kleiner', '<i>P</i> = <i>Fv</i>: als <i>v</i> groter wordt, wordt <i>F</i> ook groter', 'De luchtweerstand wordt bij een hoge snelheid steeds kleiner', 'De massa van de auto neemt af'], a2: 0,
       fb1: [null, 'Kijk naar <i>P</i> = <i>Fv</i> met <i>P</i> constant.'], fb2: [null, 'Bij hetzelfde vermogen kan dat niet: het product <i>Fv</i> ligt vast.', 'De luchtweerstand wordt juist groter.', 'De massa verandert niet.'],
       uitleg: 'Bij een constant vermogen is <i>F</i>·<i>v</i> constant. Hoe sneller de auto, hoe kleiner de motorkracht, en dus ook de versnelling.' },
     { id: 'h-warmte', type: 'twee', v: 'Een auto trekt in 10 s op van 0 naar 100 km h⁻¹. Je berekent het vermogen met <i>P</i> = Δ<i>E</i><sub>k</sub>/<i>t</i>.<br><b>Is het echte motorvermogen groter of kleiner dan je uitkomst?</b>', o1: ['Groter', 'Kleiner'], a1: 0,
-      o2: ['De motor moet ook de arbeid van de weerstandskrachten leveren (warmte)', 'Een deel van de kinetische energie komt uit de wind', 'De auto wordt tijdens het optrekken lichter', 'Het vermogen is altijd precies Δ<i>E</i><sub>k</sub>/<i>t</i>'], a2: 0,
+      o2: ['De motor moet ook de arbeid van de weerstandskrachten leveren (warmte)', 'De motor hoeft minder te leveren, want de lucht duwt de auto een stukje mee', 'De auto wordt tijdens het optrekken lichter', 'De arbeid van de motor is altijd precies gelijk aan Δ<i>E</i><sub>k</sub>'], a2: 0,
       fb1: [null, 'Denk aan de warmte die door de weerstandskrachten ontstaat.'], fb2: [null, 'Dat zou het vermogen juist kleiner maken, en het klopt niet.', 'De massa blijft gelijk.', 'Dat geldt alleen zonder weerstandskrachten.'],
       uitleg: 'De motor levert de toename van de kinetische energie én de warmte door de weerstandskrachten. Het echte vermogen is dus groter.' }
   ])},

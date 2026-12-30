@@ -40,7 +40,7 @@ add([1, 2], { id: 'k-mv-boven-onder', titel: 'Van de hoogste naar de laagste sta
 
 add([1, 2], { id: 'k-amplitude-T', type: 'twee', v: 'Je trekt een massa aan een veer twee keer zo ver uit voordat je hem loslaat.<br><b>Wat gebeurt er met de trillingstijd?</b>',
   o1: ['Die blijft gelijk', 'Die wordt 2 keer zo groot', 'Die wordt √2 keer zo groot'], a1: 0,
-  o2: ['<i>T</i> = 2π√(<i>m</i>/<i>C</i>) hangt niet af van de amplitude', 'Een grotere afstand kost meer tijd', 'De veerkracht wordt 2 keer zo groot'], a2: 0,
+  o2: ['<i>T</i> = 2π√(<i>m</i>/<i>C</i>) hangt niet af van de amplitude', 'Een grotere afstand kost meer tijd, dus <i>T</i> wordt groter', 'De veerkracht wordt 2 keer zo groot, dus <i>T</i> wordt kleiner'], a2: 0,
   fb1: [null, 'De massa legt een grotere afstand af, maar gaat ook sneller.', 'De amplitude staat niet in de formule.'],
   fb2: [null, 'De snelheid wordt ook groter.', 'Dat klopt, maar daardoor wordt ook de versnelling groter: de tijd blijft gelijk.'],
   uitleg: 'De trillingstijd van een massa-veersysteem hangt alleen af van <i>m</i> en <i>C</i>. Een grotere amplitude geeft een grotere maximale snelheid, maar dezelfde <i>T</i> en <i>f</i>.' });
@@ -68,7 +68,7 @@ add([1, 4], { id: 'k-boei', titel: 'Golfsnelheid uit een dobberende boei', gen(H
 
 add([1, 4], { id: 'k-lucht-water', type: 'twee', v: 'Geluid van 440 Hz gaat vanuit de lucht het water in. In water is de geluidssnelheid ruim 4 keer zo groot.<br><b>Wat gebeurt er met de golflengte?</b>',
   o1: ['Die wordt ruim 4 keer zo groot', 'Die blijft gelijk', 'Die wordt ruim 4 keer zo klein'], a1: 0,
-  o2: ['De frequentie (trillingen per seconde) blijft gelijk, en λ = <i>v</i>/<i>f</i>', 'De golflengte hangt alleen af van de bron', 'In water trilt de bron langzamer'], a2: 0,
+  o2: ['De frequentie (trillingen per seconde) blijft gelijk, en λ = <i>v</i>/<i>f</i>', 'De golflengte hangt alleen af van de bron, en die trilt nog hetzelfde', 'De golfsnelheid blijft gelijk en de bron trilt in water langzamer'], a2: 0,
   fb1: [null, 'De snelheid verandert, de frequentie niet: dan moet λ veranderen.', 'λ = <i>v</i>/<i>f</i>: een grotere <i>v</i> bij dezelfde <i>f</i> geeft een grotere λ.'],
   uitleg: 'Elke trilling van de lucht aan het wateroppervlak zet één trilling in het water in gang: de frequentie blijft 440 Hz. Met λ = <i>v</i>/<i>f</i> wordt de golflengte dan net zoveel keer groter als de snelheid.' });
 
@@ -133,7 +133,7 @@ add([3, 4], { id: 'k-deeltje-golf', titel: 'Deeltjessnelheid tegenover golfsnelh
 
 add([3, 5], { id: 'k-staand-fase', type: 'twee', v: 'In een staande golf in een snaar liggen punt P en punt Q vlak naast elkaar, aan weerszijden van een knoop.<br><b>Wat is het faseverschil tussen P en Q?</b>',
   o1: ['½ (ze zijn in tegenfase)', '0 (ze zijn in fase)', '¼'], a1: 0,
-  o2: ['Aan weerszijden van een knoop bewegen de punten precies tegengesteld', 'Ze liggen dicht bij elkaar, dus ze bewegen gelijk', 'Tussen knoop en buik zit een kwart golflengte'], a2: 0,
+  o2: ['Aan weerszijden van een knoop bewegen de punten precies tegengesteld', 'Punten die vlak naast elkaar liggen, bewegen altijd precies gelijk op', 'Tussen een knoop en een buik zit altijd precies een kwart golflengte'], a2: 0,
   fb1: [null, 'Dat geldt voor punten tussen dezelfde twee knopen.', 'In een staande golf zijn punten óf in fase óf in tegenfase.'],
   uitleg: 'In een staande golf bewegen alle punten tussen twee knopen in fase. Over een knoop heen wisselt de richting: punten aan weerszijden van een knoop hebben faseverschil ½.' });
 
@@ -150,8 +150,8 @@ add([4, 5], { id: 'k-snaar-lucht', titel: 'Van snaar naar geluidsgolf in de luch
       uitleg: H.uitw([`<i>l</i> = ${l.t} m, ${NAAM(n)}, <i>v</i><sub>snaar</sub> = ${v.t} m s⁻¹`, `<i>v</i><sub>lucht</sub> = ${VL[c]} m s⁻¹`], 'λ<sub>lucht</sub>', [`λ<sub>snaar</sub> = 2<i>l</i>/<i>n</i> = ${H.f(2 * l.v / n, 3)} m → <i>f</i> = ${v.t} / ${H.f(2 * l.v / n, 3)} = ${H.f(f, 3)} Hz`, 'De lucht trilt met dezelfde frequentie.', `λ<sub>lucht</sub> = ${VL[c]} / ${H.f(f, 3)} = ${H.f(lam, 3)} m`]) }; } });
 
 add([4, 5], { id: 'k-staand-ontstaan', type: 'twee', v: 'In een snaar die aan beide kanten vastzit ontstaat na het tokkelen een staande golf.<br><b>Hoe ontstaat die staande golf?</b>',
-  o1: ['Door twee lopende golven die in tegengestelde richting lopen', 'Door één lopende golf die stil komt te staan', 'Doordat de snaar maar één kant op kan bewegen'], a1: 0,
-  o2: ['De golven kaatsen terug tegen de vaste uiteinden en lopen door elkaar heen', 'De golfsnelheid wordt nul in een snaar', 'De uiteinden houden de golf tegen'], a2: 0,
+  o1: ['Door twee lopende golven die in tegengestelde richting lopen', 'Door één lopende golf die na een tijdje in de snaar stil komt te staan', 'Doordat de snaar maar één kant op kan bewegen'], a1: 0,
+  o2: ['De golven kaatsen terug tegen de vaste uiteinden en lopen door elkaar heen', 'De golfsnelheid in de snaar wordt door de vaste uiteinden precies nul', 'De vaste uiteinden houden de golf tegen, zodat hij in het midden blijft'], a2: 0,
   fb1: [null, 'De golven blijven lopen; alleen het patroon staat stil.', 'Ook in een staande golf bewegen de punten op en neer.'],
   uitleg: 'Een staande golf is de som van twee lopende golven met dezelfde frequentie die in tegengestelde richting lopen; in een snaar ontstaan die door terugkaatsing tegen de vaste uiteinden. Waar ze elkaar steeds uitdoven liggen knopen.' });
 

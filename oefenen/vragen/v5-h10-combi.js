@@ -36,7 +36,7 @@ add([1, 2], { id: 'k-spoel-opheffen', titel: 'Een spoel heft het aardveld op', g
 add([1, 2], { id: 'k-spijker', type: 'twee', v: 'Een ijzeren spijker hangt onder een elektromagneet (spoel met stroom). Je keert de stroomrichting in de spoel om.<br><b>Wat gebeurt er met de spijker?</b>',
   o1: ['Hij blijft hangen', 'Hij valt, want de polen zijn omgedraaid', 'Hij wordt afgestoten'], a1: 0,
   fb1: [null, 'De spijker is geen permanente magneet.', 'IJzer wordt door elke pool aangetrokken.'],
-  o2: ['De polen van de spoel draaien om (rechterhandregel), maar door influentie richten de elementaire magneetjes van de spijker zich opnieuw: weer een tegengestelde pool naar de spoel', 'De spijker houdt zijn oude magnetisme, dus hij wordt afgestoten', 'De stroomrichting maakt voor een spoel niets uit', 'De spijker is zelf geladen'], a2: 0,
+  o2: ['De polen van de spoel draaien om, maar door influentie richten de elementaire magneetjes van de spijker zich opnieuw', 'De polen van de spoel draaien om, maar de spijker houdt zijn oude magnetisme: nu staan er gelijke polen tegenover elkaar', 'De polen van de spoel draaien niet om: de stroomrichting heeft bij een spoel alleen invloed op de sterkte van het veld', 'De spijker is zelf geladen'], a2: 0,
   fb2: [null, 'Zacht ijzer verliest zijn magnetisme snel en wordt opnieuw gemagnetiseerd.', 'De polen draaien wél om.', 'Het gaat om magnetisme, niet om lading.'],
   uitleg: 'Omgekeerde stroom → omgekeerde polen van de spoel (§10.2). De spijker wordt door influentie steeds zó gemagnetiseerd dat er een tegengestelde pool naar de spoel wijst (§10.1): hij blijft aangetrokken.' });
 
@@ -54,7 +54,7 @@ add([1, 3], { id: 'k-proton-aardveld', titel: 'Proton uit de ruimte in het aardv
 
 add([1, 3], { id: 'k-elektron-noord', type: 'twee', v: 'Boven Nederland beweegt een elektron horizontaal naar het noorden.<br><b>Ondervindt het een lorentzkracht door het aardmagnetisch veld?</b>',
   o1: ['Ja', 'Nee'], a1: 0, fb1: [null, 'Kijk naar de richting van de veldlijnen van de aarde in Nederland.'],
-  o2: ['De veldlijnen wijzen in Nederland schuin omlaag: de verticale component staat loodrecht op de snelheid', 'Het elektron beweegt evenwijdig aan de veldlijnen, want die wijzen naar het noorden', 'Een elektron heeft geen massa, dus geen kracht', 'Alleen stroomdraden ondervinden een lorentzkracht'], a2: 0,
+  o2: ['De veldlijnen wijzen in Nederland schuin omlaag: de verticale component staat loodrecht op de snelheid', 'De veldlijnen wijzen naar het noorden: het elektron beweegt evenwijdig aan het veld, dus geen kracht', 'Een elektron heeft geen massa, dus geen kracht', 'De lorentzkracht werkt alleen op stroomdraden: op een los bewegend elektron werkt een elektrische kracht'], a2: 0,
   fb2: [null, 'Alleen de horizontale component wijst naar het noorden; er is ook een grote verticale component.', 'Het gaat om de lading, niet om de massa.', 'Ook bewegende geladen deeltjes: <i>F</i> = <i>Bqv</i>.'],
   uitleg: 'Het aardveld heeft in Nederland een inclinatie van ongeveer 67° (§10.1). De horizontale component is evenwijdig aan <i>v</i>, maar de verticale component staat er loodrecht op: <i>F</i><sub>L</sub> = <i>B</i><sub>v</sub><i>qv</i> (§10.3).' });
 
@@ -71,7 +71,7 @@ add([2, 3], { id: 'k-draad-in-spoel', titel: 'Draad dwars door een spoel', gen(H
 add([2, 3], { id: 'k-twee-draden', type: 'twee', v: 'Twee lange evenwijdige draden hangen naast elkaar. Door beide loopt een stroom in <b>dezelfde</b> richting.<br><b>Wat doen de draden?</b>',
   o1: ['Ze trekken elkaar aan', 'Ze stoten elkaar af', 'Er werkt geen kracht tussen de draden'], a1: 0,
   fb1: [null, 'Gebruik de rechterhandregel en dan de linkerhandregel.', 'Elke draad zit in het veld van de andere.'],
-  o2: ['Draad 1 maakt een veld rond zich (rechterhandregel); de linkerhandregel geeft voor draad 2 in dat veld een kracht naar draad 1', 'Gelijke stromen stoten elkaar af, net als gelijke ladingen', 'De velden van de draden heffen elkaar overal op', 'Stroomdraden zijn ongeladen, dus er werkt geen kracht'], a2: 0,
+  o2: ['Draad 1 maakt een veld rond zich; de linkerhandregel geeft voor draad 2 daarin een kracht naar draad 1', 'Draad 1 maakt een veld rond zich; gelijke stromen stoten elkaar daarin af, net als gelijke ladingen', 'De velden van beide draden zijn even sterk en heffen elkaar overal op; er blijft dus geen kracht over', 'Stroomdraden zijn ongeladen, dus er werkt geen kracht'], a2: 0,
   fb2: [null, 'Bij stromen is het andersom: gelijke richting trekt aan.', 'Alleen tussen de draden zijn de velden tegengesteld; bij de andere draad niet.', 'De lorentzkracht werkt op stroom, niet op lading.'],
   uitleg: 'Het veld van draad 1 (§10.2) staat bij draad 2 loodrecht op de stroom. De linkerhandregel (§10.3) geeft een kracht naar draad 1. Andersom ook: de draden trekken elkaar aan.' });
 
@@ -94,7 +94,7 @@ add([2, 4], { id: 'k-draad-winding', titel: 'Stroom uitschakelen naast een windi
 add([2, 4], { id: 'k-springende-ring', type: 'twee', v: 'Om de bovenkant van een rechtopstaande spoel met ijzeren kern ligt een losse aluminium ring. Je schakelt de stroom door de spoel in.<br><b>Wat doet de ring?</b>',
   o1: ['Hij springt omhoog', 'Hij wordt naar beneden getrokken', 'Er gebeurt niets, want aluminium is niet magnetisch'], a1: 0,
   fb1: [null, 'De inductiestroom werkt de verandering tegen.', 'Er ontstaat wél een inductiestroom in de ring.'],
-  o2: ['De flux door de ring neemt toe; de inductiestroom maakt een veld dat die toename tegenwerkt, met een gelijke pool tegenover de spoel', 'Aluminium wordt door een elektromagneet aangetrokken', 'De inductiestroom versterkt het veld van de spoel', 'Een ring zonder stroombron kan geen magneet worden'], a2: 0,
+  o2: ['De flux door de ring neemt toe; de inductiestroom werkt dat tegen, met een gelijke pool tegenover de spoel', 'De spoel wordt een elektromagneet; die trekt metalen zoals aluminium aan, dus wordt de ring vastgehouden', 'De flux door de ring neemt toe; de inductiestroom versterkt dat, met een ongelijke pool tegenover de spoel', 'Een ring zonder stroombron kan geen magneet worden'], a2: 0,
   fb2: [null, 'Aluminium is geen ferromagnetisch metaal.', 'Het is andersom: de inductiestroom werkt de verandering tegen.', 'De inductiestroom maakt de ring wél tijdelijk tot een magneet.'],
   uitleg: 'Inschakelen: het veld van de spoel (§10.2) groeit, dus de flux door de ring neemt toe. De inductiestroom (§10.4) maakt een veld dat de toename tegenwerkt: de ring wordt een magneet met een gelijke pool tegenover de spoel en wordt afgestoten.' });
 
@@ -105,14 +105,14 @@ add([3, 4], { id: 'k-staaf-rails', titel: 'Staaf over rails in een magnetisch ve
 
 add([3, 4], { id: 'k-luidspreker-microfoon', type: 'twee', v: 'Je sluit een luidspreker aan op een gevoelige spanningsmeter en praat ertegen.<br><b>Meet je een spanning?</b>',
   o1: ['Ja', 'Nee'], a1: 0, fb1: [null, 'Denk aan wat er met de spoel van de luidspreker gebeurt.'],
-  o2: ['Het geluid laat de conus en de spoel trillen in het veld van de magneet; de flux door de spoel verandert, dus er ontstaat een inductiespanning', 'De lorentzkracht op de spoel maakt een spanning', 'Een luidspreker werkt alleen met een stroom erdoor', 'De magneet maakt zelf een wisselspanning'], a2: 0,
+  o2: ['Het geluid laat de spoel trillen in het veld van de magneet; de flux verandert, dus ontstaat er inductiespanning', 'De lorentzkracht op de spoel maakt een spanning', 'Een luidspreker zet alleen elektrische energie om in geluid; zonder stroom door de spoel gebeurt er dus helemaal niets', 'De magneet in de luidspreker levert zelf een wisselspanning; het geluid van je stem maakt die alleen wat groter'], a2: 0,
   fb2: [null, 'De lorentzkracht hoort bij de luidspreker als je er stroom door stuurt; hier gaat het andersom.', 'Zonder stroom kan de spoel wél bewegen, door het geluid.', 'Een stilstaande magneet geeft geen veranderende flux.'],
   uitleg: 'Een luidspreker zet stroom om in beweging via de lorentzkracht (§10.3). Andersom werkt hij als microfoon: de bewegende spoel in het magneetveld geeft een veranderende flux en dus een inductiespanning (§10.4).' });
 
 add([3, 4], { id: 'k-magneet-buis', type: 'twee', v: 'Je laat een sterke magneet vallen door een koperen buis en door een even lange plastic buis.<br><b>Wat zie je?</b>',
-  o1: ['In de koperen buis valt hij veel langzamer', 'In beide buizen valt hij even snel', 'In de koperen buis valt hij sneller'], a1: 0,
+  o1: ['In de koperen buis valt hij veel langzamer', 'In beide buizen valt hij even snel', 'In de koperen buis valt hij veel sneller'], a1: 0,
   fb1: [null, 'Koper is niet magnetisch, maar er gebeurt wel iets.', 'Er werkt juist een remmende kracht.'],
-  o2: ['De vallende magneet wekt inductiestromen op in het koper; die voelen een lorentzkracht en de magneet voelt een even grote remmende kracht terug', 'Koper trekt de magneet aan', 'Plastic remt de magneet door wrijving', 'De zwaartekracht is in een koperen buis kleiner'], a2: 0,
+  o2: ['De vallende magneet wekt inductiestromen op in het koper; die oefenen een remmende kracht uit op de magneet', 'Koper is een metaal en trekt de magneet aan; daardoor schuurt de magneet langs de wand en wordt hij afgeremd', 'Plastic is ruwer dan koper; in de plastic buis wordt de magneet daardoor afgeremd door wrijving met de wand', 'De zwaartekracht is in een koperen buis kleiner'], a2: 0,
   fb2: [null, 'Koper is niet ferromagnetisch.', 'Wrijving is in beide buizen klein.', 'De zwaartekracht is overal gelijk.'],
   uitleg: 'Inductie (§10.4): de flux door elke ring van het koper verandert, dus er lopen inductiestromen. Op die stromen werkt in het veld van de magneet een lorentzkracht (§10.3); de magneet ondervindt een even grote kracht omhoog. In plastic lopen geen stromen.' });
 

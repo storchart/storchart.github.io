@@ -38,7 +38,7 @@ add([1, 2], { id: 'k-ijs-loodrecht', titel: 'Twee loodrechte krachten op het ijs
 
 add([1, 2], { id: 'k-twee-touwen-som', type: 'twee', v: 'Een schilderij hangt stil aan twee touwen die elk schuin omhoog naar een spijker lopen.<br><b>Hoe groot is de som van de grootte van de twee spankrachten (<i>F</i>₁ + <i>F</i>₂) vergeleken met de zwaartekracht?</b>',
   o1: ['Groter dan ' + Fz, 'Gelijk aan ' + Fz, 'Kleiner dan ' + Fz], a1: 0,
-  o2: ['Alleen de vectorsom is gelijk aan ' + Fz + '; de horizontale delen heffen elkaar op en dragen niets', 'Bij evenwicht is ' + Fres + ' = 0, dus <i>F</i>₁ + <i>F</i>₂ = ' + Fz, 'Schuine touwen dragen minder dan rechte touwen'], a2: 0,
+  o2: ['Alleen de vectorsom is gelijk aan ' + Fz + '; de horizontale delen heffen elkaar op en dragen niets', 'Bij evenwicht is ' + Fres + ' = 0, dus de twee spankrachten samen zijn even groot als ' + Fz + ': <i>F</i>₁ + <i>F</i>₂ = ' + Fz, 'Schuine touwen dragen minder dan rechte touwen: een deel van ' + Fz + ' wordt door de spijker gedragen'], a2: 0,
   fb1: [null, 'Dat geldt alleen als de touwen verticaal hangen.', 'De touwen moeten samen minstens ' + Fz + ' verticaal leveren.'],
   fb2: [null, 'Je moet krachten als vectoren optellen (eerste wet + parallellogram), niet als getallen.', 'Juist andersom: schuine touwen moeten harder trekken.'],
   uitleg: 'Evenwicht (eerste wet van Newton): de vectorsom van de spankrachten is even groot als ' + Fz + ' en wijst omhoog. Omdat de touwen schuin staan, is de som van hun groottes groter dan ' + Fz + '.' });
@@ -61,7 +61,7 @@ add([1, 3], { id: 'k-kist-max-trek', titel: 'Hoe hard moet je trekken voordat de
 
 add([1, 3], { id: 'k-trek-duw', type: 'twee', v: 'Je wilt een zware slee over vlakke sneeuw verplaatsen. Je kunt hem met een touw schuin omhoog trekken, of met een stok schuin omlaag duwen, steeds onder dezelfde hoek en met dezelfde kracht.<br><b>Bij welke manier is de wrijvingskracht het kleinst?</b>',
   o1: ['Schuin omhoog trekken', 'Schuin omlaag duwen', 'Dat maakt niet uit'], a1: 0,
-  o2: ['De verticale component van de trekkracht maakt ' + FN + ' kleiner, en ' + Fw + ' = <i>f</i>' + FN, 'Bij trekken is de horizontale component groter', 'De wrijvingskracht hangt alleen af van de ondergrond'], a2: 0,
+  o2: ['De verticale component van de trekkracht maakt ' + FN + ' kleiner, en ' + Fw + ' = <i>f</i>' + FN, 'Bij trekken is de horizontale component groter, dus blijft er minder wrijving over', 'De wrijvingskracht hangt alleen af van de ondergrond, en die is gelijk'], a2: 0,
   fb1: [null, 'Bij duwen wijst de verticale component omlaag: ' + FN + ' wordt juist groter.', 'De normaalkracht verschilt.'],
   fb2: [null, 'Bij dezelfde hoek en kracht is de horizontale component even groot.', 'Ook ' + FN + ' doet mee: ' + Fw + ' = <i>f</i>' + FN + '.'],
   uitleg: 'Ontbind de kracht: bij trekken wijst <i>F</i><sub>y</sub> omhoog, dus ' + FN + ' = ' + Fz + ' − <i>F</i><sub>y</sub>; bij duwen ' + FN + ' = ' + Fz + ' + <i>F</i><sub>y</sub>. Kleinere ' + FN + ' geeft kleinere wrijving.' });
@@ -94,7 +94,7 @@ add([2, 3], { id: 'k-bal-wind', titel: 'Ballon aan een touw in de wind', gen(H) 
 
 add([2, 3], { id: 'k-koord-strakker', type: 'twee', v: 'Een lamp hangt in het midden van een kabel tussen twee gevels. De kabel wordt strakker gespannen, zodat hij minder doorhangt.<br><b>Wat gebeurt er met de spankracht in de kabel?</b>',
   o1: ['Die wordt groter', 'Die wordt kleiner', 'Die blijft gelijk'], a1: 0,
-  o2: ['De verticale componenten moeten samen ' + Fz + ' blijven; bij een kleinere hoek met de horizontaal is daar een grotere spankracht voor nodig', 'Een strakke kabel draagt de lamp makkelijker', 'De lamp blijft even zwaar, dus de spankracht ook'], a2: 0,
+  o2: ['De verticale componenten moeten samen ' + Fz + ' blijven; bij een kleinere hoek met de horizontaal is daar een grotere spankracht voor nodig', 'Een strakke kabel hangt minder door en draagt de lamp makkelijker; daardoor is er een kleinere spankracht nodig', 'De lamp blijft even zwaar, en de verticale componenten samen blijven ' + Fz + '; de spankracht blijft dus ook gelijk'], a2: 0,
   fb1: [null, 'Kijk naar de verticale component: <i>F</i><sub>span</sub> sin α wordt kleiner als α kleiner wordt.', 'De hoek verandert, dus de ontbinding ook.'],
   uitleg: 'Evenwicht: 2<i>F</i><sub>span</sub> sin α = ' + Fz + ', met α de hoek met de horizontaal. Strakker spannen maakt α kleiner, dus sin α kleiner en <i>F</i><sub>span</sub> groter.' });
 
@@ -105,8 +105,8 @@ add([2, 4], { id: 'k-helling-horizontaal', titel: 'Blok op een gladde helling me
       uitleg: H.uitw([`<i>m</i> = ${m.t} kg, helling ${al}°`, 'kracht <i>F</i> horizontaal, geen wrijving'], wat === 'F' ? '<i>F</i>' : FN, ['Evenwicht: ' + FN + ' + <i>F</i> + ' + Fz + ' = 0 (kop-staart een gesloten driehoek)', `${FN} staat loodrecht op de helling: verticaal ${FN} cos ${al}° = ${Fz} = ${H.f(m.v * G, 3)} N`, wat === 'F' ? `Horizontaal: <i>F</i> = ${FN} sin ${al}° → <i>F</i> = ${Fz} tan ${al}° = ${H.f(F, 3)} N` : `${FN} = ${Fz} / cos ${al}° = ${H.f(N, 3)} N`]) }; } });
 
 add([2, 4], { id: 'k-helling-som-NW', type: 'twee', v: 'Een doos staat stil op een ruwe helling.<br><b>Wat weet je van de somkracht van de normaalkracht en de wrijvingskracht?</b>',
-  o1: ['Die is even groot als ' + Fz + ' en wijst recht omhoog', 'Die wijst loodrecht op de helling', 'Die is nul'], a1: 0,
-  o2: ['Bij stilstand is ' + Fres + ' = 0, dus ' + FN + ' + ' + Fw + ' moet ' + Fz + ' precies opheffen', FN + ' is altijd even groot als ' + Fz, 'Wrijving en normaalkracht heffen elkaar op'], a2: 0,
+  o1: ['Die is even groot als ' + Fz + ' en wijst recht omhoog', 'Die wijst loodrecht op de helling en is kleiner dan ' + Fz, 'Die is nul'], a1: 0,
+  o2: ['Bij stilstand is ' + Fres + ' = 0, dus ' + FN + ' + ' + Fw + ' moet ' + Fz + ' precies opheffen', FN + ' is altijd even groot als ' + Fz + ', en ' + Fw + ' is bij stilstand nul', 'Wrijving en normaalkracht staan tegenover elkaar en heffen elkaar bij stilstand op'], a2: 0,
   fb1: [null, 'Dat is alleen de richting van ' + FN + '.', 'Ze staan loodrecht op elkaar en kunnen elkaar dus niet opheffen.'],
   uitleg: 'Er werken drie krachten: ' + Fz + ', ' + FN + ' en ' + Fw + '. Evenwicht betekent dat ' + FN + ' en ' + Fw + ' samen (parallellogram) precies tegengesteld zijn aan ' + Fz + ': even groot en recht omhoog.' });
 

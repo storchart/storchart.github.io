@@ -35,7 +35,7 @@ add([1, 2], { id: 'k-reeks', titel: 'Protonen en neutronen na een vervalreeks', 
 
 add([1, 2], { id: 'k-beta-massagetal', type: 'twee', v: 'Een kern vervalt via β⁻-verval.<br><b>Wat gebeurt er met het massagetal?</b>',
   o1: ['Dat blijft gelijk', 'Dat wordt 1 kleiner', 'Dat wordt 1 groter'], a1: 0,
-  o2: ['Een neutron verandert in een proton: het totaal aantal kerndeeltjes blijft gelijk', 'Er verdwijnt een elektron uit de elektronenwolk', 'Het atoomnummer blijft gelijk'], a2: 0,
+  o2: ['Een neutron verandert in een proton: het totaal aantal kerndeeltjes blijft gelijk', 'Er verdwijnt een elektron uit de elektronenwolk, en dat heeft bijna geen massa', 'Een proton verandert in een neutron: het atoomnummer blijft daardoor gelijk'], a2: 0,
   fb1: [null, 'Er verdwijnt geen kerndeeltje: er verandert er één van soort.', 'Er komt geen kerndeeltje bij.'],
   fb2: [null, 'Het elektron ontstaat in de kern, niet uit de elektronenwolk.', 'Het atoomnummer wordt juist 1 groter.'],
   uitleg: 'Bij β⁻-verval: n → p + e⁻. Het massagetal (protonen + neutronen) blijft gelijk, het atoomnummer wordt 1 groter: er ontstaat een ander element.' });
@@ -49,8 +49,8 @@ add([1, 3], { id: 'k-atomen-over', titel: 'Hoeveel atomen zijn er nog over?', ge
       uitleg: H.uitw([`<i>m</i> = ${m.t} µg = ${H.f(m.v * 1e-9, 2)} kg`, `<i>m</i><sub>atoom</sub> = ${b[0]} u, <i>t</i>½ = ${b[3]} (BiNaS 25A)`], wat === 'over' ? '<i>N</i>' : 'vervallen kernen', [`<i>N</i>₀ = <i>m</i>/<i>m</i><sub>atoom</sub> = ${H.f(m.v * 1e-9, 2)} / (${b[0]} × 1,66054·10⁻²⁷) = ${H.f(N0, 3)}`, `<i>N</i> = <i>N</i>₀·(½)<sup>${kom(t)}/${kom(b[1])}</sup> = ${H.f(N0 * fr, 3)}`, wat === 'weg' ? `vervallen: ${H.f(N0, 3)} − ${H.f(N0 * fr, 3)} = ${H.f(antw, 3)}` : '']) }; } });
 
 add([1, 3], { id: 'k-isotopen-t', type: 'twee', v: 'Koolstof-12 is stabiel, koolstof-14 heeft een halveringstijd van 5730 jaar.<br><b>Hoe kan dat, terwijl het allebei koolstof is?</b>',
-  o1: ['De halveringstijd hangt af van de kern, en die verschilt', 'Koolstof-14 heeft een ander aantal elektronen', 'Koolstof-14 is een ander element'], a1: 0,
-  o2: ['C-14 heeft 2 neutronen meer; de verhouding protonen en neutronen bepaalt of een kern stabiel is', 'Isotopen hebben verschillende chemische eigenschappen', 'Hoe zwaarder een atoom, hoe sneller het vervalt'], a2: 0,
+  o1: ['De halveringstijd hangt af van de kern, en die verschilt', 'Koolstof-14 heeft een ander aantal elektronen in de buitenste schil', 'Koolstof-14 is een ander element met een andere kern'], a1: 0,
+  o2: ['C-14 heeft 2 neutronen meer; de verhouding protonen en neutronen bepaalt of een kern stabiel is', 'C-14 heeft 2 elektronen meer; isotopen hebben daardoor verschillende chemische eigenschappen', 'C-14 is zwaarder dan C-12, en hoe zwaarder een atoom is, hoe sneller het altijd vervalt'], a2: 0,
   fb1: [null, 'Isotopen hebben evenveel elektronen.', 'Isotopen van hetzelfde element hebben hetzelfde aantal protonen.'],
   uitleg: 'Isotopen hebben hetzelfde aantal protonen maar een ander aantal neutronen. Of een kern instabiel is en hoe snel hij vervalt, hangt af van de opbouw van de kern, niet van de elektronen.' });
 
@@ -63,7 +63,7 @@ add([1, 4], { id: 'k-banaan', titel: 'Activiteit van kalium-40 in een banaan', g
 
 add([1, 4], { id: 'k-gelijke-massa', type: 'twee', v: 'Je hebt 1 mg jodium-131 (halveringstijd 8,0 dagen) en 1 mg cesium-137 (halveringstijd 30 jaar). De atoommassa\'s schelen weinig.<br><b>Welke bron heeft de grootste activiteit?</b>',
   o1: ['Jodium-131', 'Cesium-137', 'Ze zijn ongeveer gelijk'], a1: 0,
-  o2: ['Ze hebben ongeveer evenveel kernen, en <i>A</i> = (ln 2/<i>t</i>½)·<i>N</i> is groter bij een kortere halveringstijd', 'Een langere halveringstijd betekent meer straling', 'Bij dezelfde massa is de activiteit altijd gelijk'], a2: 0,
+  o2: ['Ze hebben ongeveer evenveel kernen, en <i>A</i> = (ln 2/<i>t</i>½)·<i>N</i> is groter bij een kortere halveringstijd', 'Ze hebben ongeveer evenveel kernen, en bij een langere halveringstijd komt er meer straling vrij', 'Ze hebben dezelfde massa, en bij dezelfde massa is de activiteit altijd ook even groot'], a2: 0,
   fb1: [null, 'Een lange halveringstijd betekent dat de kernen langzaam vervallen.', 'De halveringstijden verschillen een factor ruim 1000.'],
   uitleg: 'Gelijke massa en bijna gelijke atoommassa → bijna evenveel kernen. Met <i>A</i> = (ln 2/<i>t</i>½)·<i>N</i> heeft jodium-131 met de veel kortere halveringstijd een veel grotere activiteit.' });
 
@@ -76,7 +76,7 @@ add([1, 5], { id: 'k-alfa-ionisaties', titel: 'Hoeveel ionisaties maakt een α-d
 
 add([1, 5], { id: 'k-alfa-sterk', type: 'twee', v: 'α-straling heeft een veel groter ioniserend vermogen dan β⁻-straling.<br><b>Wat betekent dat voor de dracht?</b>',
   o1: ['De dracht van α-straling is veel kleiner', 'De dracht van α-straling is veel groter', 'De dracht is gelijk'], a1: 0,
-  o2: ['Bij elke ionisatie raakt het deeltje energie kwijt; veel ionisaties per mm betekent snel stoppen', 'Een α-deeltje is zwaarder en gaat dus verder', 'De dracht hangt alleen af van het materiaal'], a2: 0,
+  o2: ['Bij elke ionisatie raakt het deeltje energie kwijt; veel ionisaties per mm betekent snel stoppen', 'Een α-deeltje is zwaarder dan een β⁻-deeltje, heeft meer energie en komt daardoor juist verder', 'De dracht hangt alleen af van het materiaal waar de deeltjes doorheen gaan, niet van de straling'], a2: 0,
   fb1: [null, 'Juist andersom: het deeltje is na een paar cm lucht zijn energie kwijt.', 'Het ioniserend vermogen beïnvloedt de dracht.'],
   uitleg: 'Een α-deeltje (2 protonen + 2 neutronen, lading +2) ioniseert per mm heel veel atomen en verliest daarbij steeds energie. Daardoor is de dracht in lucht maar enkele cm; een vel papier houdt het tegen.' });
 
@@ -89,7 +89,7 @@ add([2, 3], { id: 'k-po-lood', titel: 'Hoeveel lood ontstaat uit polonium-210?',
 
 add([2, 3], { id: 'k-c14-stikstof', type: 'twee', v: 'C-14 vervalt via β⁻-verval tot N-14.<br><b>Wat geldt voor het totale aantal kernen C-14 + N-14 in een afgesloten monster?</b>',
   o1: ['Dat blijft gelijk', 'Dat halveert elke 5730 jaar', 'Dat neemt toe'], a1: 0,
-  o2: ['Elke vervallen C-14-kern wordt één N-14-kern', 'Bij verval verdwijnen kernen', 'Bij β⁻-verval ontstaan twee kernen'], a2: 0,
+  o2: ['Elke vervallen C-14-kern wordt één N-14-kern', 'Elke vervallen C-14-kern verdwijnt helemaal', 'Elke vervallen C-14-kern splijt in twee kernen'], a2: 0,
   fb1: [null, 'Alleen het aantal C-14-kernen halveert.', 'Er ontstaan geen extra kernen.'],
   uitleg: 'Bij β⁻-verval verandert een kern van soort; er verdwijnt geen kern. Het aantal C-14 halveert elke 5730 jaar, en het aantal N-14 neemt evenveel toe.' });
 
@@ -101,7 +101,7 @@ add([2, 4], { id: 'k-alfa-vermogen', titel: 'Vermogen van een α-bron', gen(H) {
 
 add([2, 5], { id: 'k-diktemeting', type: 'twee', v: 'Een papierfabriek meet de dikte van papier door een bron aan de ene kant en een detector aan de andere kant te zetten.<br><b>Welke soort straling is daarvoor het best?</b>',
   o1: ['β⁻-straling', 'α-straling', 'γ-straling'], a1: 0,
-  o2: ['Papier houdt een merkbaar deel tegen, maar niet alles: kleine dikteverschillen geven een duidelijk ander signaal', 'β⁻-deeltjes hebben de grootste dracht', 'β⁻-straling ioniseert het sterkst'], a2: 0,
+  o2: ['Papier houdt een deel tegen, maar niet alles: een klein dikteverschil geeft een duidelijk ander signaal', 'Papier houdt deze straling helemaal niet tegen: β⁻-deeltjes hebben de grootste dracht van alle straling', 'Papier wordt door deze straling geïoniseerd: β⁻-straling heeft het grootste ioniserend vermogen'], a2: 0,
   fb1: [null, 'α-deeltjes worden al door een vel papier helemaal tegengehouden.', 'γ-straling gaat er bijna ongehinderd doorheen: je merkt geen verschil.'],
   uitleg: 'Je wilt dat het papier een deel van de straling tegenhoudt, afhankelijk van de dikte. α wordt helemaal tegengehouden, γ bijna niet; β⁻ (dracht in papier ~mm) zit daartussen.' });
 
@@ -134,8 +134,8 @@ add([4, 5], { id: 'k-telsnelheid', titel: 'Telsnelheid achter een afscherming', 
       uitleg: H.uitw([`<i>A</i> = ${A.t} kBq = ${H.f(A.v * 1e3, 3)} Bq, ${kom(fr.toFixed(1))}% richting detector`, `<i>d</i> = ${d.t} cm, <i>d</i>½ = ${kom(dh.toFixed(1))} cm`], 'fotonen per seconde', [`Richting detector: ${H.f(A.v * 1e3 * fr / 100, 3)} per s`, `Door de plaat: (½)<sup>${d.t}/${kom(dh.toFixed(1))}</sup> = ${H.f(Math.pow(0.5, d.v / dh), 3)}`, `${H.f(A.v * 1e3 * fr / 100, 3)} × ${H.f(Math.pow(0.5, d.v / dh), 3)} = ${H.f(n, 3)} per s`]) }; } });
 
 add([4, 5], { id: 'k-activiteit-lood', type: 'twee', v: 'Je zet een loden plaat tussen een γ-bron en een detector. De detector telt nu de helft.<br><b>Wat is er met de activiteit van de bron gebeurd?</b>',
-  o1: ['Niets, die is gelijk gebleven', 'Die is gehalveerd', 'Die is verdubbeld'], a1: 0,
-  o2: ['De activiteit is het aantal vervallen per seconde in de bron; het lood houdt alleen fotonen tegen', 'Het lood absorbeert de radioactieve kernen', 'De plaat is één halveringstijd dik'], a2: 0,
+  o1: ['Niets, die is gelijk gebleven', 'Die is door de plaat gehalveerd', 'Die is verdubbeld'], a1: 0,
+  o2: ['De activiteit is het aantal vervallen per seconde in de bron; het lood houdt alleen fotonen tegen', 'Het lood absorbeert de helft van de radioactieve kernen, dus vervallen er per seconde minder', 'De plaat is één halveringstijd dik, dus na de plaat is de helft van de kernen vervallen'], a2: 0,
   fb1: [null, 'Je meet minder, maar in de bron vervallen evenveel kernen.', 'Lood verandert niets aan de bron zelf.'],
   fb2: [null, 'De kernen zitten in de bron; lood verandert ze niet.', 'De plaat is één halveringsdikte dik, niet één halveringstijd.'],
   uitleg: 'De activiteit hangt af van het aantal instabiele kernen en de halveringstijd. Afscherming verandert alleen hoeveel straling er bij de detector aankomt (de telsnelheid).' });

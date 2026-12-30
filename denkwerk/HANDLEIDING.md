@@ -59,7 +59,7 @@ Voeg een blok toe aan `opgaven` in het themabestand. **Id's nooit hernoemen en g
 | `extra` | variabelen die alleen in de tekst staan (geen invoerknop), bijv. `{ v: {} }` |
 | `stappen` | 4 of 5 stappen, zie hieronder |
 
-Stap: `soort` (`formule`, `getal` of `keuze`), `vraag`, `links` (wat vóór het invoervak staat), `antw`, `eh` (eenheid), `hints`, `uitw`, en `fout`: een lijst `[fout antwoord, uitleg]` voor veelgemaakte fouten. Bij `keuze` staat het **goede antwoord altijd als eerste** in `opties` (de site schudt). `fn` = extra knoppen (`sin`, `ln`, `√`, `e^`), `vars` = andere variabelen voor deze stap, `na` = grafiek na het antwoord, `tol` = ruimere marge bij een formule. Getallen: marge 2%.
+Stap: `soort` (`formule`, `getal` of `keuze`), `vraag`, `links` (wat vóór het invoervak staat), `antw`, `eh` (eenheid), `hints`, `uitw`, en `fout`: een lijst `[fout antwoord, uitleg]` voor veelgemaakte fouten. Bij `keuze` staat het **goede antwoord altijd als eerste** in `opties` (de site schudt). `fn` = extra knoppen (`sin`, `ln`, `√`, `e^`), `vars` = andere variabelen voor deze stap, `na` = grafiek na het antwoord, `tol` = ruimere marge bij een formule. Getallen: marge 2%. Maak de foute opties ongeveer even lang als de goede (zie `oefenen/HANDLEIDING.md`).
 
 In teksten: `$2*pi*A/T$` wordt een nette formule, `{{0|∞}}` een integraalteken met grenzen.
 

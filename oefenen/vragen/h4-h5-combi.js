@@ -30,7 +30,7 @@ add([1, 2], { id: 'k-reeks-protonen', titel: 'Protonen na een paar vervalstappen
 
 add([1, 2], { id: 'k-beta-massagetal', type: 'twee', v: 'Een kern vervalt via β⁻-verval.<br><b>Wat gebeurt er met het massagetal en het atoomnummer?</b>',
   o1: ['Massagetal gelijk, atoomnummer 1 hoger', 'Massagetal 1 lager, atoomnummer gelijk', 'Massagetal 4 lager, atoomnummer 2 lager', 'Allebei 1 hoger'], a1: 0,
-  o2: ['Een neutron verandert in een proton en een elektron; het elektron verlaat de kern', 'Er verlaat een neutron de kern', 'Er verlaat een heliumkern de kern'], a2: 0,
+  o2: ['Een neutron verandert in een proton en een elektron; het elektron verlaat de kern', 'Een proton verandert in een neutron en een elektron; het neutron verlaat de kern', 'De kern raakt 2 protonen en 2 neutronen kwijt; die verlaten samen de kern als heliumkern'], a2: 0,
   fb1: [null, 'Er verlaat geen kerndeeltje de kern.', 'Dat is α-verval.', 'Het aantal kerndeeltjes blijft gelijk.'],
   uitleg: 'Bij β⁻-verval verandert in de kern een neutron in een proton en een elektron. Het elektron wordt uitgezonden. Het aantal kerndeeltjes (massagetal) blijft gelijk, het aantal protonen (atoomnummer) wordt 1 hoger.' });
 
@@ -44,7 +44,7 @@ add([1, 3], { id: 'k-atomen-over', titel: 'Hoeveel kernen zijn er nog over?', ge
 
 add([1, 3], { id: 'k-isotopen-c14', type: 'twee', v: 'Koolstof-12 is stabiel, koolstof-14 is radioactief met een halveringstijd van 5730 jaar.<br><b>Wat is het verschil tussen de kernen?</b>',
   o1: ['C-14 heeft 2 neutronen meer', 'C-14 heeft 2 protonen meer', 'C-14 heeft 2 elektronen meer'], a1: 0,
-  o2: ['Het zijn isotopen: hetzelfde atoomnummer (6), maar een ander massagetal', 'Het zijn verschillende elementen', 'Radioactieve kernen hebben altijd meer protonen'], a2: 0,
+  o2: ['Het zijn isotopen: hetzelfde atoomnummer (6), maar een ander massagetal', 'Het zijn verschillende elementen: een ander atoomnummer en massagetal', 'Het zijn isotopen: hetzelfde massagetal (14), maar een ander atoomnummer'], a2: 0,
   fb1: [null, 'Dan zou het een ander element zijn.', 'Elektronen zitten niet in de kern.'],
   uitleg: 'Koolstof heeft altijd 6 protonen. C-12 heeft 6 neutronen, C-14 heeft er 8. Dat zijn isotopen. Alleen C-14 is instabiel: na 5730 jaar is de helft van de C-14-kernen vervallen.' });
 
@@ -58,14 +58,14 @@ add([1, 4], { id: 'k-act-massa', titel: 'Activiteit uit de massa van een bron', 
 
 add([1, 4], { id: 'k-gelijke-massa', type: 'twee', v: 'Je hebt 1 mg jodium-131 (halveringstijd 8,0 dagen) en 1 mg cesium-137 (halveringstijd 30 jaar).<br><b>Welke bron heeft de grootste activiteit?</b>',
   o1: ['Jodium-131', 'Cesium-137', 'Ze zijn even groot'], a1: 0,
-  o2: ['Ongeveer evenveel kernen (massa 131 u tegen 137 u), maar jodium heeft een veel kortere halveringstijd', 'Cesium is zwaarder, dus meer kernen', 'De activiteit hangt alleen van de massa af'], a2: 0,
+  o2: ['Ongeveer evenveel kernen (massa 131 u tegen 137 u), maar jodium heeft een veel kortere halveringstijd', 'Cesium heeft een grotere massa per kern, dus zitten er in 1 mg cesium ook meer kernen dan in 1 mg jodium', 'De activiteit hangt alleen af van de massa van de bron, en die is bij jodium en cesium allebei 1 mg'], a2: 0,
   fb1: [null, 'Kijk naar de halveringstijden.', 'Ook de halveringstijd bepaalt de activiteit.'],
   uitleg: 'Bij gelijke massa en bijna gelijke atoommassa hebben beide bronnen ongeveer evenveel kernen. <i>A</i> = 0,693·<i>N</i>/<i>t</i>½: de kortere halveringstijd van jodium-131 geeft een veel grotere activiteit.' });
 
 /* ═══════════ … + §5.5 ═══════════ */
 add([1, 5], { id: 'k-alfa-dracht', type: 'twee', v: 'α-straling wordt al door een vel papier of een paar cm lucht tegengehouden, γ-straling niet.<br><b>Hoe komt dat?</b>',
-  o1: ['α-deeltjes ioniseren veel en verliezen zo snel hun energie', 'α-deeltjes hebben geen lading', 'α-deeltjes zijn kleiner dan γ-fotonen'], a1: 0,
-  o2: ['Een α-deeltje is een heliumkern (2 protonen, 2 neutronen): groot en met lading +2', 'Een α-deeltje is een elektron', 'Een α-deeltje is een energiepakketje zonder massa'], a2: 0,
+  o1: ['α-deeltjes ioniseren veel en verliezen zo snel hun energie', 'α-deeltjes hebben geen lading en worden daardoor makkelijk gestopt', 'α-deeltjes hebben geen massa en γ-fotonen juist wel'], a1: 0,
+  o2: ['Een α-deeltje is een heliumkern (2 protonen, 2 neutronen): groot en met lading +2', 'Een α-deeltje is een snel elektron uit de kern: klein, licht en met lading −1', 'Een α-deeltje is een pakketje elektromagnetische energie: zonder massa en zonder lading'], a2: 0,
   fb1: [null, 'α-deeltjes hebben juist een lading van +2<i>e</i>.', 'Een α-deeltje is een heliumkern: veel groter dan een foton.'],
   uitleg: 'Een α-deeltje is een heliumkern: zwaar en met lading +2. Het botst vaak en ioniseert veel atomen. Daarbij verliest het snel zijn energie: het ioniserend vermogen is groot, het doordringend vermogen (dracht) klein.' });
 
@@ -78,7 +78,7 @@ add([2, 3], { id: 'k-po-lood', titel: 'Hoeveel lood ontstaat uit polonium?', gen
 
 add([2, 3], { id: 'k-c14-stikstof', type: 'twee', v: 'C-14 vervalt via β⁻-verval tot N-14. In een afgesloten monster zit aan het begin alleen C-14.<br><b>Wat geldt voor het totale aantal C-14- plus N-14-kernen in de loop van de tijd?</b>',
   o1: ['Dat blijft gelijk', 'Dat halveert elke 5730 jaar', 'Dat wordt groter'], a1: 0,
-  o2: ['Elke vervallen C-14-kern wordt één N-14-kern', 'Bij β⁻-verval verdwijnt de kern', 'Bij elk verval ontstaan twee kernen'], a2: 0,
+  o2: ['Elke vervallen C-14-kern wordt één N-14-kern', 'Elke vervallen C-14-kern verdwijnt helemaal', 'Elke vervallen C-14-kern splijt in twee kernen'], a2: 0,
   fb1: [null, 'Alleen het aantal C-14-kernen halveert.', 'Er ontstaan geen extra kernen.'],
   uitleg: 'Bij β⁻-verval verandert een C-14-kern in een N-14-kern. Het aantal C-14-kernen halveert elke halveringstijd, het aantal N-14-kernen groeit even hard: samen blijft het gelijk.' });
 
@@ -99,7 +99,7 @@ add([3, 4], { id: 'k-act-later', titel: 'Activiteit een tijd later uit het aanta
 
 add([3, 4], { id: 'k-act-halveert', type: 'twee', v: 'Een bron heeft een activiteit van 80 kBq.<br><b>Hoe groot is de activiteit na twee halveringstijden?</b>',
   o1: ['20 kBq', '40 kBq', '0 kBq', '60 kBq'], a1: 0,
-  o2: ['De activiteit is evenredig met het aantal kernen, en dat halveert twee keer', 'Na twee halveringstijden is alles vervallen', 'De activiteit neemt per halveringstijd met 20 kBq af'], a2: 0,
+  o2: ['De activiteit is evenredig met het aantal kernen, en dat halveert twee keer', 'Na de eerste halveringstijd is de helft vervallen, na de tweede de andere helft', 'De activiteit neemt in elke halveringstijd af met evenveel: 20 kBq per keer'], a2: 0,
   fb1: [null, 'Dat is na één halveringstijd.', 'Na elke halveringstijd blijft de helft over.', 'Het verval gaat niet lineair.'],
   uitleg: '<i>A</i> = 0,693·<i>N</i>/<i>t</i>½: de activiteit is recht evenredig met <i>N</i>. Na twee halveringstijden is <i>N</i> een kwart, dus <i>A</i> = ¼ × 80 = 20 kBq.' });
 
@@ -119,7 +119,7 @@ add([4, 5], { id: 'k-fotonen-detector', titel: 'Fotonen achter een afscherming',
 
 add([4, 5], { id: 'k-activiteit-lood', type: 'twee', v: 'Je zet een loden plaat tussen een γ-bron en een detector. De detector meet minder.<br><b>Wat gebeurt er met de activiteit van de bron?</b>',
   o1: ['Die blijft gelijk', 'Die wordt kleiner', 'Die wordt groter'], a1: 0,
-  o2: ['De activiteit is het aantal kernen dat per seconde vervalt; het lood houdt alleen straling tegen', 'Het lood vangt de straling op en remt zo het verval af', 'De activiteit is wat de detector meet'], a2: 0,
+  o2: ['De activiteit is het aantal kernen dat per seconde vervalt; het lood houdt alleen straling tegen', 'Het lood vangt de straling op, waardoor er in de bron minder kernen per seconde kunnen vervallen', 'De activiteit is de straling die de detector per seconde meet; die is achter het lood kleiner'], a2: 0,
   fb1: [null, 'Het lood verandert niets aan de kernen in de bron.', 'Lood maakt het verval niet sneller.'],
   uitleg: 'De activiteit is het aantal kernen in de bron dat per seconde vervalt. Lood heeft daar geen invloed op: het houdt alleen een deel van de straling tegen, waardoor de detector minder meet.' });
 

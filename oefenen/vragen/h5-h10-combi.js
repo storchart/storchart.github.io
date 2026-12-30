@@ -32,7 +32,7 @@ add([1, 2], { id: 'k-zender-fotonen', titel: 'Fotonen van een radiozender', gen(
 
 add([1, 2], { id: 'k-ioniseren-foton', type: 'twee', v: 'Een felle lamp met zichtbaar licht geeft veel meer stralingsenergie per seconde dan een zwakke röntgenbron.<br><b>Welke straling kan atomen ioniseren?</b>',
   o1: ['Alleen de röntgenstraling', 'Alleen het licht van de felle lamp', 'Allebei'], a1: 0,
-  o2: ['Ioniseren hangt af van de energie per foton, <i>E</i> = <i>hf</i>; röntgenfotonen hebben een veel hogere frequentie', 'Ioniseren hangt af van de totale energie per seconde', 'Zichtbaar licht ioniseert altijd'], a2: 0,
+  o2: ['Ioniseren hangt af van de energie per foton, <i>E</i> = <i>hf</i>; röntgenfotonen hebben een veel hogere frequentie', 'Ioniseren hangt af van de totale energie per seconde, <i>P</i> = <i>E</i>/<i>t</i>; de lamp heeft een veel groter vermogen', 'Zichtbaar licht bestaat ook uit fotonen, en elk foton dat op een atoom valt, maakt een elektron los'], a2: 0,
   fb1: [null, 'Eén foton moet genoeg energie hebben om een elektron los te maken.', 'Fotonen van zichtbaar licht hebben te weinig energie.'],
   uitleg: 'Eén foton maakt één elektron los, en daarvoor moet dat foton genoeg energie hebben. <i>E</i><sub>f</sub> = <i>hf</i>: röntgenfotonen hebben duizenden keren meer energie dan fotonen van zichtbaar licht. Veel zwakke fotonen samen ioniseren niet.' });
 
@@ -45,7 +45,7 @@ add([1, 3], { id: 'k-rontgen-water', titel: 'Röntgenstraling door water', gen(H
 
 add([1, 3], { id: 'k-harde-rontgen', type: 'twee', v: 'Een röntgenbuis wordt zo ingesteld dat de fotonen meer energie hebben (kleinere golflengte).<br><b>Wat gebeurt er met de halveringsdikte van bot voor deze straling?</b>',
   o1: ['Die wordt groter', 'Die wordt kleiner', 'Die blijft gelijk'], a1: 0,
-  o2: ['Fotonen met meer energie dringen verder door: er is meer materiaal nodig om de helft tegen te houden', 'Fotonen met meer energie worden sneller geabsorbeerd', 'De halveringsdikte hangt alleen af van het materiaal'], a2: 0,
+  o2: ['Fotonen met meer energie dringen verder door: er is meer materiaal nodig om de helft tegen te houden', 'Fotonen met meer energie worden sneller geabsorbeerd: er is minder materiaal nodig om de helft te stoppen', 'De halveringsdikte hangt alleen af van het materiaal: voor bot is die bij elke fotonenergie even groot'], a2: 0,
   fb1: [null, 'Kijk in BiNaS tabel 28F hoe de halveringsdikte verandert bij hogere energie.', 'De halveringsdikte hangt ook af van de fotonenergie.'],
   uitleg: 'In BiNaS tabel 28F zie je dat de halveringsdikte toeneemt met de fotonenergie (in het gebied van röntgenstraling). Hardere straling dringt verder door en geeft minder contrast tussen bot en weefsel.' });
 
@@ -57,8 +57,8 @@ add([1, 4], { id: 'k-tc-vermogen', titel: 'Stralingsvermogen van een Tc-99m-bron
       uitleg: H.uitw([`<i>A</i> = ${A.t} MBq = ${H.f(A.v * 1e6, 2)} Bq`, `<i>E</i><sub>f</sub> = ${E} keV`], 'energie per seconde', [`<i>E</i><sub>f</sub> = ${E}·10³ × 1,602·10⁻¹⁹ = ${H.f(E * 1e3 * EV, 3)} J`, `per seconde: ${H.f(A.v * 1e6, 2)} × ${H.f(E * 1e3 * EV, 3)} = ${H.f(P, 3)} J s⁻¹ = ${H.f(P, 3)} W`]) }; } });
 
 add([1, 4], { id: 'k-gamma-rontgen', type: 'twee', v: 'Bij nucleaire geneeskunde meet een camera γ-straling uit het lichaam. Bij een röntgenfoto gaat röntgenstraling door het lichaam.<br><b>Wat is het belangrijkste verschil tussen deze twee soorten straling?</b>',
-  o1: ['Waar ze ontstaan: γ-straling in een atoomkern, röntgenstraling buiten de kern', 'γ-straling bestaat uit deeltjes, röntgenstraling uit golven', 'Alleen röntgenstraling is elektromagnetische straling'], a1: 0,
-  o2: ['Beide zijn elektromagnetische straling; de γ-fotonen komen uit kernen van de stof die in het lichaam zit', 'γ-straling bestaat uit heliumkernen', 'Röntgenstraling ontstaat bij radioactief verval'], a2: 0,
+  o1: ['Waar ze ontstaan: γ-straling in een atoomkern, röntgenstraling buiten de kern', 'Waaruit ze bestaan: γ-straling uit geladen deeltjes, röntgenstraling uit golven', 'Hoe snel ze gaan: alleen röntgenstraling gaat met de lichtsnelheid'], a1: 0,
+  o2: ['Beide zijn elektromagnetische straling; de γ-fotonen komen uit kernen van de stof die in het lichaam zit', 'γ-straling bestaat uit heliumkernen die uit de tracer komen; röntgenstraling is elektromagnetische straling', 'Beide zijn elektromagnetische straling; de röntgenfotonen komen uit kernen van een radioactieve stof in de buis'], a2: 0,
   fb1: [null, 'Beide zijn elektromagnetische straling (fotonen).', 'Ook γ-straling is elektromagnetische straling.'],
   uitleg: 'γ-straling en röntgenstraling zijn allebei elektromagnetische straling met fotonen van hoge energie. γ-straling komt uit een atoomkern (hier van de tracer in het lichaam), röntgenstraling ontstaat in een röntgenbuis, buiten de kern.' });
 
@@ -78,7 +78,7 @@ add([2, 3], { id: 'k-bundel-door-bot', titel: 'Vermogen achter een laag bot', ge
 
 add([2, 3], { id: 'k-echo-veilig', type: 'twee', v: 'Bij een zwangere vrouw maakt de arts een echo en geen röntgenfoto.<br><b>Waarom is echografie veiliger voor het ongeboren kind?</b>',
   o1: ['Ultrageluid is geen ioniserende straling', 'Ultrageluid heeft een kleinere halveringsdikte', 'Een echo duurt korter'], a1: 0,
-  o2: ['Ultrageluid is een trilling van moleculen; het maakt geen elektronen los en beschadigt dus geen DNA', 'Ultrageluid bestaat uit fotonen met weinig energie', 'Röntgenstraling dringt niet door weefsel'], a2: 0,
+  o2: ['Ultrageluid is een trilling van moleculen; het maakt geen elektronen los en beschadigt dus geen DNA', 'Ultrageluid bestaat uit fotonen met heel weinig energie; die worden al door de huid van de moeder gestopt', 'Röntgenstraling dringt niet door weefsel; daardoor blijft alle energie bij het ongeboren kind achter'], a2: 0,
   fb1: [null, 'Het gaat om het soort straling, niet om de doordringing.', 'De duur is niet het belangrijkste verschil.'],
   uitleg: 'Ultrageluid is geluid: een drukgolf in het weefsel. Het ioniseert geen atomen. Röntgenfotonen hebben genoeg energie om te ioniseren en kunnen zo cellen en DNA beschadigen.' });
 
@@ -89,8 +89,8 @@ add([2, 4], { id: 'k-camera-fotonen', titel: 'Fotonen op een gammacamera', gen(H
       uitleg: H.uitw([`<i>A</i>₀ = ${A.t} MBq, <i>t</i>½ = 6,0 h`, `<i>t</i> = ${n * t} h = ${n} halveringstijd${n > 1 ? 'en' : ''}`], 'fotonen per seconde', [`<i>A</i> = ${A.t} × (½)${SUP(n)} = ${H.f(A.v / 2 ** n, 3)} MBq = ${H.f(A.v * 1e6 / 2 ** n, 3)} fotonen per seconde`, `naar de camera: × ${kom(fr / 100)} = ${H.f(N, 3)} per seconde`]) }; } });
 
 add([3, 4], { id: 'k-bron-binnen', type: 'twee', v: 'Bij een röntgenfoto zit de bron buiten het lichaam, bij een botscan met een tracer zit de bron in het lichaam.<br><b>Waarom gebruikt men voor een tracer een γ-straler en geen α- of β-straler?</b>',
-  o1: ['γ-straling komt het lichaam uit en kan buiten het lichaam gemeten worden', 'γ-straling heeft de kortste halveringstijd', 'α- en β-straling worden door de camera tegengehouden'], a1: 0,
-  o2: ['γ-straling heeft een groot doordringend vermogen (grote halveringsdikte); α en β worden al in het weefsel geabsorbeerd', 'γ-straling ioniseert het meest', 'α- en β-straling hebben geen energie'], a2: 0,
+  o1: ['γ-straling komt het lichaam uit en kan buiten het lichaam gemeten worden', 'γ-straling heeft de kortste halveringstijd en is dus het snelst weg uit het lichaam', 'α- en β-straling worden door de camera zelf tegengehouden'], a1: 0,
+  o2: ['γ-straling heeft een grote halveringsdikte; α en β worden al in het weefsel geabsorbeerd', 'γ-straling ioniseert het meest, waardoor de camera een sterk signaal krijgt van elk foton', 'α- en β-straling hebben geen energie als ze uit de kern komen en zijn daardoor niet te meten'], a2: 0,
   fb1: [null, 'De halveringstijd hangt af van de stof, niet van de soort straling.', 'Ze bereiken de camera niet eens: ze worden al in het lichaam geabsorbeerd.'],
   uitleg: 'Een tracer moet van buitenaf zichtbaar zijn. γ-straling dringt ver door weefsel en komt het lichaam uit. α- en β-deeltjes worden binnen een paar mm of cm geabsorbeerd en geven daar alleen een extra dosis.' });
 
@@ -126,7 +126,7 @@ add([4, 5], { id: 'k-beta-orgaan', titel: 'Dosis door een β-straler in een orga
 
 add([4, 5], { id: 'k-tc-kort', type: 'twee', v: 'Voor een scan krijgt een patiënt technetium-99m (halveringstijd 6,0 uur, zendt alleen γ-straling uit) in plaats van een stof met een halveringstijd van een paar jaar.<br><b>Waarom is dat beter voor de patiënt?</b>',
   o1: ['De patiënt krijgt een kleinere dosis', 'De straling dringt minder ver door', 'De scan duurt dan langer'], a1: 0,
-  o2: ['Door de korte halveringstijd is de activiteit na een dag bijna weg, en γ-straling ioniseert weinig per cm', 'Een korte halveringstijd geeft een lagere fotonenergie', 'Hoe langer de halveringstijd, hoe minder straling'], a2: 0,
+  o2: ['De activiteit is na een dag bijna weg, en γ-straling ioniseert weinig per cm weefsel', 'Bij een korte halveringstijd hebben de fotonen minder energie, en die ioniseren niet', 'Hoe langer de halveringstijd, hoe lager de activiteit, dus hoe vager het beeld van de camera'], a2: 0,
   fb1: [null, 'γ-straling dringt juist ver door; daardoor kan de camera hem buiten het lichaam meten.', 'De scan zelf duurt maar kort.'],
   uitleg: 'Na 24 uur (4 halveringstijden) is nog maar 1/16 van de Tc-99m over: de bestraling stopt snel. γ-straling heeft een klein ioniserend vermogen en komt grotendeels het lichaam uit, zodat de camera hem kan meten. Zo blijft de dosis klein.' });
 

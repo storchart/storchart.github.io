@@ -129,6 +129,8 @@ window.OEFENSETS['h4h3-1'] = {           // sleutel: zonder punten
 
 Het goede antwoord staat altijd op index 0 (`a: 0`); de engine schudt de opties. HTML mag (`<i>m</i>`, `E<sub>k</sub>`, `m s⁻¹`, `10⁶`). Ids uniek binnen een paragraaf.
 
+**Lengte van antwoorden (30 dec 2026, wens Sjoerd):** het goede antwoord mag niet te herkennen zijn aan de lengte. Maak minstens één of twee foute antwoorden even lang en even concreet als het goede (met reden, getal of formule), op basis van een echte misvatting. Geen opvulwoorden, en een langer fout antwoord mag niet per ongeluk waar zijn. Het goede antwoord is in ongeveer 1 op de 3 à 4 vragen het langste, en zelden veel langer dan de rest. Geldt ook voor de reden bij tweetrapsvragen en voor Denkwerk en De Beklimming. Bij aanpassen: de volgorde van de opties blijft gelijk, want `fb` hoort bij dezelfde index.
+
 **Rekensjabloon**
 ```js
 { id: 'b-ek', titel: 'E<sub>k</sub> berekenen', steun: ['b-…'],   // steun alleen bij gevorderd
