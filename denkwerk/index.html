@@ -86,6 +86,7 @@
   .doel{border-left:4px solid var(--goud);padding:2px 0 2px 14px}
   .extra{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:rgba(255,255,255,.05)}.extra>summary{cursor:pointer;padding:11px 0;font-weight:700}
   .mini{border-top:1px solid var(--line);padding:12px 0}.mini h3{font-size:.92rem;color:var(--goud);margin:0 0 .3rem}
+  .deel{padding:2px 0 14px;outline:0}.deel h3{font-size:1.05rem;color:var(--goud);margin:.4rem 0 .3rem}
   .controle{margin-top:14px;padding:12px 14px;border-radius:10px;border:1px dashed var(--blu)}.controle h3{font-size:1rem;margin:0 0 .3rem;color:var(--blu)}
   .link{background:none;border:0;padding:6px 0;color:var(--blu);text-decoration:underline;font-weight:400;text-align:left}
   .link:is(a){display:inline-block}
@@ -101,19 +102,19 @@
 <dialog id="uitleg" aria-labelledby="utitel"><div class="ukop"><h2 id="utitel">Wiskundige uitleg</h2><button class="ghost" id="usluit" type="button">Sluiten</button></div><div id="uinhoud"></div></dialog>
 
 <!-- ?v=… ophogen bij elke wijziging in deze bestanden én in deze pagina: het nummer voorkomt een mix van oud en nieuw, en hieraan ziet een bewaarde oude pagina dat er een nieuwe is (zie 'bijwerken') -->
-<script src="formule.js?v=20261230a"></script>
-<script src="uitleg.js?v=20261230a"></script>
+<script src="formule.js?v=20261230d"></script>
+<script src="uitleg.js?v=20261230d"></script>
 <!-- thema's: één bestand per thema, volgorde = aanbevolen volgorde op het scherm -->
-<script src="opgaven/afgeleide.js?v=20261230a"></script>
-<script src="opgaven/logaritme.js?v=20261230a"></script>
-<script src="opgaven/integraal.js?v=20261230a"></script>
-<script src="opgaven/differentiaalvergelijking.js?v=20261230a"></script>
+<script src="opgaven/afgeleide.js?v=20261230d"></script>
+<script src="opgaven/logaritme.js?v=20261230d"></script>
+<script src="opgaven/integraal.js?v=20261230d"></script>
+<script src="opgaven/differentiaalvergelijking.js?v=20261230d"></script>
 <!-- leerroutes: ná de opgaven en in deze volgorde, want ze delen lessen -->
-<script src="lessen/gereedschap.js?v=20261230a"></script>
-<script src="lessen/differentiaalvergelijking.js?v=20261230a"></script>
-<script src="lessen/afgeleide.js?v=20261230a"></script>
-<script src="lessen/logaritme.js?v=20261230a"></script>
-<script src="lessen/integraal.js?v=20261230a"></script>
+<script src="lessen/gereedschap.js?v=20261230d"></script>
+<script src="lessen/differentiaalvergelijking.js?v=20261230d"></script>
+<script src="lessen/afgeleide.js?v=20261230d"></script>
+<script src="lessen/logaritme.js?v=20261230d"></script>
+<script src="lessen/integraal.js?v=20261230d"></script>
 <script type="module">
 const F = window.FORMULE, THEMAS = window.DENKWERK;
 const $ = id => document.getElementById(id), main = $('main');
@@ -239,7 +240,7 @@ function grafiek(g) {
   if (g.vlak) h += `<path d="${pad(...g.vlak)}L${X(g.vlak[1])} ${Y(nul)}L${X(g.vlak[0])} ${Y(nul)}Z" fill="#D98276" fill-opacity=".38"/>`;
   (g.staven || []).forEach(([x, d, y]) => h += `<rect x="${X(x)}" y="${Y(y)}" width="${X(x + d) - X(x)}" height="${Y(0) - Y(y)}" fill="#D98276" fill-opacity=".45" stroke="#f2b3aa" stroke-width="${g.staven.length > 40 ? 0 : 1}"/>`);
   h += `<path d="M${l} ${b}V${H - o}M${l} ${Y(nul)}H${W - r}" stroke="#e8eaf4" stroke-width="1.5" fill="none"/>`;
-  h += `<path d="${pad(g.vanaf ?? g.x[0], g.x[1])}" stroke="#f6dc9c" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
+  h += `<path d="${pad(g.vanaf ?? g.x[0], g.tot ?? g.x[1])}" stroke="#f6dc9c" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
   if (g.f2) { const a = g.f; g.f = g.f2; h += `<path d="${pad(...g.x)}" stroke="#8fc4ff" stroke-width="3" stroke-dasharray="7 5" fill="none"/>`; g.f = a; }
   if (g.streep) h += `<path d="${g.streep.map(([a, c, d, e]) => `M${X(a).toFixed(1)} ${Y(c).toFixed(1)}L${X(d).toFixed(1)} ${Y(e).toFixed(1)}`).join('')}" stroke="#8fc4ff" stroke-width="1.6" stroke-opacity=".75"/>`;
   if (g.lijn) g.lijn.forEach(([a, c, d, e]) => h += `<path d="M${X(a)} ${Y(c)}L${X(d)} ${Y(e)}" stroke="#8fc4ff" stroke-width="2.5" stroke-dasharray="7 5"/>`);
@@ -307,6 +308,16 @@ const PROEF = {
       out.innerHTML = `Op <i>t</i> = ${x.toFixed(1).replace('.', ',')} s is de helling van de raaklijn ${h.toFixed(1).replace('.', ',').replace('-', '−')} m/s. ${Math.abs(h) < .05 ? 'De raaklijn is horizontaal: het voorwerp staat even stil.' : h < 0 ? 'Negatief: het voorwerp gaat terug.' : 'Dat is de snelheid.'}`; };
     inp.oninput = t; t();
   },
+  grondtal(el) {   // helling en hoogte van g^t: bij welk grondtal zijn ze gelijk?
+    const k = (x, n = 2) => x.toFixed(n).replace('.', ',');
+    el.innerHTML = '<div></div><label><span></span><input type="range" min="1.5" max="3" step="0.01" value="2"></label><label><span></span><input type="range" min="0" max="2" step="0.05" value="1"></label><output></output><div class="acties"><button class="ghost" type="button">Zet het grondtal op 2</button><button class="ghost" type="button">Zet het grondtal op 3</button></div>';
+    const fig = el.children[0], out = el.querySelector('output'), [ig, it] = el.querySelectorAll('input'), [lg, lt] = el.querySelectorAll('label>span');
+    const t = () => { const g = +ig.value, x = +it.value, h = g ** x, d = h * Math.log(g), a = Math.max(0, x - h / d), b = Math.min(2.2, x + (9 - h) / d), een = k(d / h) === '1,00';
+      lg.innerHTML = `Grondtal: ${k(g)}`; lt.innerHTML = `Punt op <i>t</i> = ${k(x)}`;
+      fig.innerHTML = grafiek({ x: [0, 2.2], y: [0, 9], xl: 't', yl: 'hoogte', f: u => g ** u, tot: Math.min(2.2, Math.log(9) / Math.log(g)), punt: [x, h], lijn: [[a, h + d * (a - x), b, h + d * (b - x)]] });
+      out.innerHTML = `Hoogte: ${k(h)}<br>Helling van de raaklijn: ${k(d)}<br>Helling/hoogte: ${k(d / h)}${een ? '. Gelijk! Verschuif het punt: dat blijft zo.' : ''}`; };
+    ig.oninput = it.oninput = t; el.querySelectorAll('button').forEach((b, i) => { b.onclick = () => { ig.value = 2 + i; t(); }; }); t();
+  },
   strookjes(el) {
     const f = t => 4 - .16 * (t - 5) ** 2, echt = 40 - .16 * 2 * 125 / 3;
     el.innerHTML = '<div></div><label>Aantal strookjes <input type="range" min="0" max="7" step="1" value="1"></label><output></output>';
@@ -366,7 +377,7 @@ const testStand = t => { const s = S.opg[t.test.id]; if (!s || !s.klaar) return 
 const eersteLes = t => { const r = testStand(t) || {}; return t.lessen.find(l => !(S.opg[l.id] || {}).klaar && !r[l.id]); };
 function verderBlok(t) {
   const l = eersteLes(t), begonnen = S.opg[t.test.id] || t.lessen.some(x => S.opg[x.id]);
-  if (!begonnen) return `<div class="vak"><h2>Zo werk je</h2><p>Je kunt dit thema helemaal zelfstandig doen. ${t.start}</p><ol><li>Lees de introductie hieronder.</li><li>Doe de instaptest. Die laat zien met welke les je begint.</li><li>Volg de lessen. Eén les duurt 10 tot 20 minuten.</li><li>Maak de opgaven.</li></ol><p>Weet je iets niet meer? Rechtsonder staat altijd de knop <b>Naslag</b>, met een stappenplan, alle formules en alle uitleg.</p><div class="acties"><a class="knop" href="#${t.test.id}">Naar de instaptest</a><a class="knop ghost" href="#${adres(t, t.lessen[0])}">Meteen naar les 1</a></div></div>`;
+  if (!begonnen) return `<div class="vak"><h2>Zo werk je</h2><p>Je kunt dit thema helemaal zelfstandig doen. ${t.start}</p><ol><li>Lees de introductie hieronder.</li><li>Doe de instaptest. Die laat zien met welke les je begint.</li><li>Volg de lessen. Eén les duurt 10 tot 30 minuten.</li><li>Maak de opgaven.</li></ol><p>Weet je iets niet meer? Rechtsonder staat altijd de knop <b>Naslag</b>, met een stappenplan, alle formules en alle uitleg.</p><div class="acties"><a class="knop" href="#${t.test.id}">Naar de instaptest</a><a class="knop ghost" href="#${adres(t, t.lessen[0])}">Meteen naar les 1</a></div></div>`;
   return `<div class="vak"><h2>Verder waar je was</h2><div class="acties">${l ? `<a class="knop" href="#${adres(t, l)}">Les ${t.lessen.indexOf(l) + 1}: ${l.titel}</a>` : `<a class="knop" href="#${(t.opgaven.find(o => !(S.opg[o.id] || {}).klaar) || t.opgaven[0]).id}">Naar de opgaven</a>`}</div></div>`;
 }
 function lesBlokken(t) {
@@ -401,7 +412,8 @@ function toonLes(th, o) {
     if ($('btnOver')) $('btnOver').onclick = () => { S.opg[o.id] = { klaar: st.klaar }; bewaar(o.id); toonLes(th, o); scrollTo(0, 0); };
   };
   o.stappen.forEach((s, i) => {
-    if (s.voor) { const u = document.createElement('section'); u.className = 'vak'; u.innerHTML = T(s.voor, V) + (s.vfig ? grafiek(s.vfig) : ''); $('stappen').append(u); }
+    if (s.voor) { const u = document.createElement('section'); u.className = 'vak'; u.innerHTML = T(s.voor, V) + (s.vfig ? grafiek(s.vfig) : ''); $('stappen').append(u); if (s.delen) uitlegDelen(o, s, i, u, V); }
+    if (s.oefen) { const u = document.createElement('section'); u.className = 'vak'; u.innerHTML = T(s.oefen, V); $('stappen').append(u); }
     const d = document.createElement('section'); d.className = 'vak stap'; $('stappen').append(d);
     const kop = `Vraag ${i + 1} van ${o.stappen.length}`, k = !DOCENT && ((S.opg[o.id] || {})['s' + i] || {}).k;
     if (k) d.innerHTML = klaarHtml(o, s, kop, k);
@@ -410,6 +422,29 @@ function toonLes(th, o) {
       bewaar(o.id); d.innerHTML = klaarHtml(o, s, kop, k); slot(); } });
   });
   slot();
+}
+/* uitleg in kleine delen, één voor één. Een deel kan een tussenvraag hebben; die telt niet mee en wordt niet bewaard */
+const DEEL = {};
+function uitlegDelen(o, s, i, u, V) {
+  const key = o.id + '.' + i, n = s.delen.length, alles = DOCENT || ((S.opg[o.id] || {})['s' + i] || {}).k;
+  const knop = document.createElement('button'); knop.type = 'button';
+  const toon = (m, nieuw) => {
+    const q = s.delen[m], d = document.createElement('div'); d.className = 'deel'; d.innerHTML = T(q.tekst || q, V) + (q.vfig ? grafiek(q.vfig) : ''); let af;
+    if (q.proef) { const p = document.createElement('div'); p.className = 'proef'; d.append(p); PROEF[q.proef](p); }
+    if (q.vraag) {
+      const uitw = `<div class="uitw getoond"><b>${q.opties[0]}</b><br>${T(q.uitw, V)}</div>`;
+      d.insertAdjacentHTML('beforeend', `<p><b>${T(q.vraag, V)}</b></p><div class="tv">${alles || !nieuw && m < DEEL[key] - 1 ? uitw : `<div class="opties">${schud(q.opties.map((t, k) => [t, k])).map(([t, k]) => `<button type="button" class="optie" data-n="${k}">${t}</button>`).join('')}</div><div role="status"></div>`}</div>`);
+      const tv = d.querySelector('.tv');
+      af = goed => { if (tv.querySelector('.optie')) tv.innerHTML = goed ? uitw.replace(' getoond', '').replace('<b>', '<b>Goed!</b><br><b>') : uitw; };
+      tv.querySelectorAll('.optie').forEach(b => { b.onclick = () => { if (b.dataset.n === '0') return af(true); b.classList.add('mis'); b.disabled = true; tv.querySelector('[role=status]').innerHTML = `<div class="hint"><b>Nog niet.</b> ${T(q.hint, V)}</div>`; }; });
+    }
+    u.insertBefore(d, knop.parentNode === u ? knop : null);
+    knop.textContent = `Volgende stap (${m + 2} van ${n})`; knop.hidden = alles || m >= n - 1;
+    knop.onclick = () => { if (af) af(false); DEEL[key] = m + 2; const e = toon(m + 1, true); e.tabIndex = -1; e.focus({ preventScroll: true }); e.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); };
+    return d;
+  };
+  u.append(knop); DEEL[key] = DEEL[key] || 1;
+  for (let m = 0; m < (alles ? n : DEEL[key]); m++) toon(m);
 }
 /* opslagvak van een stap: S.opg[id].s0, of dieper: s0.c1 (tussenstap), s0.n (controlevraag) */
 function vak(o, pad, maak) {

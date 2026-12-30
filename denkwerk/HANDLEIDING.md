@@ -25,7 +25,7 @@ Laadvolgorde in `denkwerk/index.html` én `oefenen/docent.html`: alle opgavenbes
 
 - `th.inleiding`, `th.voorbeeld`, `th.proeftekst`: introductie, uitgewerkt voorbeeld en tekst bij het proefje
 - `th.test`: instaptest, één meerkeuzevraag per les (`les` = id), één poging; `k` 1 = goed, 3 = fout of weet ik niet
-- `th.lessen`: `id`, `titel`, `sub`, `doel`, `kort` (samenvatting), `stappen` = vragen zoals bij een opgave, met `voor` (uitleg erboven) en `vfig` (grafiek daarbij). Alles is meteen leesbaar; vragen staan los van elkaar
+- `th.lessen`: `id`, `titel`, `sub`, `doel`, `kort` (samenvatting), `stappen` = vragen zoals bij een opgave, met `voor` (uitleg erboven) en `vfig` (grafiek daarbij). Alles is meteen leesbaar; vragen staan los van elkaar. Gebruik per les één situatie voor de uitleg en maak die af; stel daarna de vragen over een andere situatie, met `oefen` (inleiding in een eigen vak vlak voor de vraag). Lastige uitleg in kleine stappen: `delen` naast `voor` (zie `dvl-5`), een lijst die met *Volgende stap* één voor één verschijnt. Een deel is HTML of `{ tekst, vfig, proef, vraag, opties, hint, uitw }`; `proef` is een naam uit `PROEF` (bijv. `grondtal`), `vraag` een tussenvraag die niet meetelt en niet wordt bewaard (goede optie eerst)
 - `th.naslag`: `plan` (stappenplan), `kaart` (formulekaart), `onderwerpen` (id's uit `uitleg.js`); opent met de knop *Naslag* rechtsonder
 - extra bij een opgave: `lessen` (nodig vooraf), `natkort` (benodigde natuurkunde); per stap `klein` (tussenstappen; `kleinOpen` = meteen open), `nog` (controlevraag na een bekeken uitwerking), `zie` (onderwerp bij *Lees terug*)
 
@@ -41,7 +41,7 @@ Voeg een blok toe aan `opgaven` in het themabestand. **Id's nooit hernoemen en g
 | `wis`, `nat` | welke wiskunde nodig is, en bij welk hoofdstuk het hoort |
 | `uitleg` | lijst vaardigheden uit `uitleg.js` voor de knop *Wiskundige uitleg*, in volgorde van gebruik |
 | `intro`, `vraag` | de situatie (HTML) en de hoofdvraag |
-| `fig` | grafiek: `x`, `y` (bereik), `xl`, `yl`, `f`, eventueel `vlak`, `lijn`, `punt`, `punten` (meetpunten), `kaal` (geen getallen), `vanaf` (lijn begint pas hier) |
+| `fig` | grafiek: `x`, `y` (bereik), `xl`, `yl`, `f`, eventueel `vlak`, `lijn`, `punt`, `punten` (meetpunten), `kaal` (geen getallen), `vanaf` en `tot` (lijn loopt alleen hiertussen) |
 | `vars` | variabelen die in een formule mogen: `{ Ri: { b: [1, 9], s: ['R', 'i'], ook: ['ri'] } }`; `b` = bereik voor het vergelijken, `s` = letter + index, `ook` = andere schrijfwijzen |
 | `extra` | variabelen die alleen in de tekst staan (geen invoerknop), bijv. `{ v: {} }` |
 | `stappen` | 4 of 5 stappen, zie hieronder |
@@ -56,7 +56,7 @@ Elke vaardigheid staat één keer in `uitleg.js` en wordt door meer opgaven gebr
 
 ## Nieuw thema
 
-Nieuw bestand in `opgaven/`, met een `<script src>` in `denkwerk/index.html` én in `oefenen/docent.html` (voor het dashboard). Daarna een leerroute in `lessen/`, zie hierboven. `proef` = proefje bij de inleiding (`raaklijn`, `strookjes`, `machtenvantien` of `richtingsveld`, zie `PROEF` in `index.html`).
+Nieuw bestand in `opgaven/`, met een `<script src>` in `denkwerk/index.html` én in `oefenen/docent.html` (voor het dashboard). Daarna een leerroute in `lessen/`, zie hierboven. `proef` = proefje bij de inleiding (`raaklijn`, `grondtal`, `strookjes`, `machtenvantien` of `richtingsveld`, zie `PROEF` in `index.html`).
 
 ## Voortgang
 
