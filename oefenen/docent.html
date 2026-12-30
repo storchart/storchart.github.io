@@ -1245,12 +1245,17 @@ function feedVan(r,a,start){
   return L;
 }
 /* ── 'Over alles': wat deed deze leerling de afgelopen 30 dagen, over alle hoofdstukken heen ── */
-/* Denkwerk (denkwerk/index.html): voortgang/<code>/denkwerk = {laatst, opg:{<id>:{s0:{f,h,k}, …, klaar, t}}}; k 1 = zelf, 2 = uitwerking bekeken */
+/* Denkwerk (denkwerk/index.html): voortgang/<code>/denkwerk = {laatst, opg:{<id>:{s0:{f,h,k}, …, klaar, t}}, oef:{<les-id>:{n1|n2|n3:{n,g,u}, t}}}; k 1 = zelf, 2 = uitwerking bekeken; oef = extra oefenen per niveau (n gemaakt, g meteen goed, u uitwerking bekeken) */
 function denkwerkBlok(S){
-  const D=S&&S.denkwerk;if(!D||!D.opg)return '';
+  const D0=S&&S.denkwerk;if(!D0||!(D0.opg||D0.oef))return '';const D={opg:{},oef:{},...D0};
   const rij=(window.DENKWERK||[]).flatMap(t=>[...(t.test?[{...t.test,titel:t.titel+': instaptest'}]:[]),...(t.lessen||[]).filter(l=>l.van===t.id).map(l=>({...l,titel:t.titel+': les '+l.titel})),...t.opgaven].map(o=>{const x=D.opg[o.id];if(!x)return '';const st=o.stappen.map((_,i)=>x['s'+i]||{}),n=st.filter(s=>s.k).length,som=k=>st.reduce((a,s)=>a+(s[k]||0),0),uit=st.filter(s=>s.k===2).length;
-    return `<tr><td>${esc(o.titel)}<br><small class="hint">${geleden(x.t)}</small></td><td><span class="chip ${x.klaar?'c-klaar':n?'c-bezig':'c-niet'}">${x.klaar?(t.test&&o.id===t.test.id?st.filter(s=>s.k===1).length+'/'+o.stappen.length+' goed':o.van?'klaar':'opgelost'):n+'/'+o.stappen.length}</span></td><td class="n">${som('h')}</td><td class="n">${som('f')}</td><td class="n">${uit}</td></tr>`})).join('');
-  return rij?`<p style="margin:14px 0 4px"><b>Denkwerk</b></p><table style="font-size:.9rem"><tr><th>Opgave</th><th>Stappen</th><th class="n">Hints</th><th class="n">✗</th><th class="n">Uitw.</th></tr>${rij}</table>`:'';
+    return `<tr><td>${esc(o.titel.replace(/&shy;/g,'\u00ad'))}<br><small class="hint">${geleden(x.t)}</small></td><td><span class="chip ${x.klaar?'c-klaar':n?'c-bezig':'c-niet'}">${x.klaar?(t.test&&o.id===t.test.id?st.filter(s=>s.k===1).length+'/'+o.stappen.length+' goed':o.van?'klaar':'opgelost'):n+'/'+o.stappen.length}</span></td><td class="n">${som('h')}</td><td class="n">${som('f')}</td><td class="n">${uit}</td></tr>`})).join('');
+  return (rij?`<p style="margin:14px 0 4px"><b>Denkwerk</b></p><table style="font-size:.9rem"><tr><th>Opgave</th><th>Stappen</th><th class="n">Hints</th><th class="n">✗</th><th class="n">Uitw.</th></tr>${rij}</table>`:'')+denkwerkExtra(D.oef);
+}
+function denkwerkExtra(O){
+  const rij=(window.DENKWERK||[]).flatMap(t=>(t.lessen||[]).filter(l=>l.van===t.id&&O[l.id]).map(l=>{const v=[1,2,3].map(i=>({n:0,g:0,u:0,...O[l.id]['n'+i]})),som=k=>v.reduce((a,x)=>a+x[k],0),n=som('n');
+    return n?`<tr><td>${esc((t.titel+': les '+l.titel).replace(/&shy;/g,'\u00ad'))}<br><small class="hint">${geleden(O[l.id].t)}</small></td>${v.map(x=>`<td class="n">${x.n?x.g+'/'+x.n:'–'}</td>`).join('')}<td class="n">${som('u')}</td></tr>`:''})).join('');
+  return rij?`<p style="margin:14px 0 4px"><b>Denkwerk: extra oefenen</b></p><p class="hint" style="margin:0 0 4px">Meteen goed / gemaakt, per niveau. Meteen goed = in één keer en zonder hint. Dit is vrijwillig.</p><table style="font-size:.9rem"><tr><th>Les</th><th class="n">Basis</th><th class="n">Toep.</th><th class="n">Uitd.</th><th class="n">Uitw.</th></tr>${rij}</table>`:'';
 }
 function overAllesBlok(c){
   const r={c,naam:NAMEN[c]||'',kl:(KLASSEN[klasVan(c)]||{}).naam||'',S:DATA[c]};if(!r.S)return '';

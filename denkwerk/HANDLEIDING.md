@@ -9,9 +9,10 @@ Uitdaging voor sterke leerlingen: met wiskunde ontdekken waar natuurkundeformule
 - `uitleg.js`: de wiskundige uitleg, één blok per vaardigheid (machten, sinus en cosinus, kettingregel, …)
 - `lessen/gereedschap.js`: hulpfuncties voor de lessen (`tabel`, `keuze`, `getal`, `formule`, `deel`, `koppel`)
 - `lessen/<thema>.js`: de leerroute per thema (introductie, instaptest, lessen, naslag)
+- `oefenen/<thema>.js`: extra oefenen aan het einde van een les, met `oefenen/gereedschap.js`
 - `opgaven/<thema>.js`: één bestand per thema (`afgeleide.js`, `integraal.js`, `logaritme.js` en `differentiaalvergelijking.js`, elk 6 opgaven)
 
-**Na elke wijziging in `index.html`, `formule.js`, `uitleg.js`, `opgaven/` of `lessen/`:** hoog in `index.html` het nummer achter `?v=` op (bij alle scripts hetzelfde). Anders combineert de browser tot 10 minuten de nieuwe pagina met oude bestanden en werkt er iets niet (29 dec 2026: de uitlegknop deed niets). De pagina vergelijkt dit nummer bij het openen met de server en laadt één keer opnieuw als de browser een oude versie toonde (gebeurt bijvoorbeeld na een herstart van Chrome). Is de leerling dan al bezig, dan gebeurt dat pas de volgende keer.
+**Na elke wijziging in `index.html`, `formule.js`, `uitleg.js`, `opgaven/`, `lessen/` of `oefenen/`:** hoog in `index.html` het nummer achter `?v=` op (bij alle scripts hetzelfde). Anders combineert de browser tot 10 minuten de nieuwe pagina met oude bestanden en werkt er iets niet (29 dec 2026: de uitlegknop deed niets). De pagina vergelijkt dit nummer bij het openen met de server en laadt één keer opnieuw als de browser een oude versie toonde (gebeurt bijvoorbeeld na een herstart van Chrome). Is de leerling dan al bezig, dan gebeurt dat pas de volgende keer.
 
 ## Leerroute (zelfstandig doorwerken)
 
@@ -25,11 +26,23 @@ Laadvolgorde in `denkwerk/index.html` én `oefenen/docent.html`: alle opgavenbes
 
 - `th.inleiding`, `th.voorbeeld`, `th.proeftekst`: introductie, uitgewerkt voorbeeld en tekst bij het proefje
 - `th.test`: instaptest, één meerkeuzevraag per les (`les` = id), één poging; `k` 1 = goed, 3 = fout of weet ik niet
-- `th.lessen`: `id`, `titel`, `sub`, `doel`, `kort` (samenvatting), `stappen` = vragen zoals bij een opgave, met `voor` (uitleg erboven) en `vfig` (grafiek daarbij). Alles is meteen leesbaar; vragen staan los van elkaar. Gebruik per les één situatie voor de uitleg en maak die af; stel daarna de vragen over een andere situatie, met `oefen` (inleiding in een eigen vak vlak voor de vraag). Lastige uitleg in kleine stappen: `delen` naast `voor` (zie `dvl-5`), een lijst die met *Volgende stap* één voor één verschijnt. Een deel is HTML of `{ tekst, vfig, proef, vraag, opties, hint, uitw }`; `proef` is een naam uit `PROEF` (bijv. `grondtal`), `vraag` een tussenvraag die niet meetelt en niet wordt bewaard (goede optie eerst)
+- `th.lessen`: `id`, `titel`, `sub`, `doel`, `kort` (samenvatting), `stappen` = vragen zoals bij een opgave, met `voor` (uitleg erboven) en `vfig` (grafiek daarbij). Alles is meteen leesbaar; vragen staan los van elkaar. Gebruik per les één situatie voor de uitleg en maak die af; stel daarna de vragen over een andere situatie, met `oefen` (inleiding in een eigen vak vlak voor de vraag). Lastige uitleg in kleine stappen: `delen` naast `voor` (zie `dvl-5`), een lijst die met *Volgende stap* één voor één verschijnt. Een deel is HTML of `{ tekst, vfig, proef, vraag, opties, hint, uitw }`; `proef` is een naam uit `PROEF` (bijv. `grondtal`), `vraag` een tussenvraag die niet meetelt (goede optie eerst). Een deel kan ook alle velden van een gewone vraag hebben (`soort`, `antw`, `fout`, `hints`, …) en `kop`. Het volgende deel komt pas na een antwoord of de bekeken uitwerking. Waar de leerling gebleven is, staat alleen op het apparaat (`denkwerk-delen:<code>` in `localStorage`)
 - `th.naslag`: `plan` (stappenplan), `kaart` (formulekaart), `onderwerpen` (id's uit `uitleg.js`); opent met de knop *Naslag* rechtsonder
 - extra bij een opgave: `lessen` (nodig vooraf), `natkort` (benodigde natuurkunde); per stap `klein` (tussenstappen; `kleinOpen` = meteen open), `nog` (controlevraag na een bekeken uitwerking), `zie` (onderwerp bij *Lees terug*)
 
 Een bestaande opgave krijgt dus kleinere stappen via `klein`, nooit door stappen tussen te voegen. Opslag: `s1.c0`, `s1.c1` (tussenstappen) en `s1.n` (controlevraag), binnen de bestaande stap. Les-id's (`afl-`, `lgl-`, `itl-`, `dvl-`) en `afg-test`, `log-test`, `int-test`, `dv-test` nooit hernoemen.
+
+## Extra oefenen
+Aan het einde van een les staat het blok "Extra oefenen": steeds een nieuwe opgave met andere getallen. Drie niveaus: Basis (één stap), Toepassen (hele opgave), Uitdaging (terugredeneren, fout zoeken). Na 3 keer achter elkaar meteen goed volgt het advies om door te gaan. Elke 5e opgave is een herhaling uit een eerdere les van het thema. Het telt niet mee voor de les. Lessen zonder voorraad tonen het blok niet.
+
+De sjablonen staan in `denkwerk/oefenen/`, één bestand per thema. Een gedeelde les heeft één voorraad, in het thema dat voorop staat. Opbouw: `les('<les-id>', { 1: [sjabloon, …], 2: […], 3: […] })`. Een sjabloon is een functie die een vraag teruggeeft:
+- `getal(vraag, links, antw, eenheid, hints, uitw, fout, extra)`, `formule(vraag, links, antw, vars, hints, uitw, fout, extra)` of `keuze(vraag, opties, hints, uitw)` (goede optie vooraan).
+- Trek getallen met `van(a, b, stap)` en `kies(…)`. Zet ze in de tekst met `n(x)` (komma, 3 cijfers) of `pm(x)` (+ 3 of − 3).
+- Opmaak: `_x_` schuin, `^{…}` boven, `~{…}` onder, `**…**` vet. Het antwoord staat vet in de uitwerking.
+- `fout: [[antwoord, melding], …]`: valt een fout antwoord bij toeval samen met het goede, dan wordt het vanzelf weggelaten.
+- `ok`: het antwoord op een andere manier uitgerekend. Alleen voor de test, die elk sjabloon honderden keren narekent.
+
+Geef per niveau minstens 2 echt verschillende vraagtypes, met een andere context dan in de les. Verwijs niet naar lesnummers.
 
 ## Nieuwe opgave
 
@@ -65,3 +78,5 @@ Nieuw bestand in `opgaven/`, met een `<script src>` in `denkwerk/index.html` én
 - Zonder code: alleen op het apparaat (`localStorage`), niet zichtbaar in het dashboard.
 - Docent: `oefenen/docent.html` › leerling › tabblad *Voortgang* › *Denkwerk*. *Voortgang wissen* wist ook Denkwerk.
 - Actieve minuten van Denkwerk tellen niet mee in het weekoverzicht.
+
+Extra oefenen: `denkwerk/oef/<les-id> = { n1|n2|n3: {n, g, u}, t }`: per niveau het aantal gemaakt, meteen goed (één keer, zonder hint) en uitwerking bekeken. Het dashboard toont dit bij de leerling onder Voortgang.
