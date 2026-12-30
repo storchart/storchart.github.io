@@ -106,28 +106,29 @@
 <dialog id="uitleg" aria-labelledby="utitel"><div class="ukop"><h2 id="utitel">Wiskundige uitleg</h2><button class="ghost" id="usluit" type="button">Sluiten</button></div><div id="uinhoud"></div></dialog>
 
 <!-- ?v=… ophogen bij elke wijziging in deze bestanden én in deze pagina: het nummer voorkomt een mix van oud en nieuw, en hieraan ziet een bewaarde oude pagina dat er een nieuwe is (zie 'bijwerken') -->
-<script src="formule.js?v=20261230i"></script>
-<script src="uitleg.js?v=20261230i"></script>
+<script src="formule.js?v=20261230k"></script>
+<script src="uitleg.js?v=20261230k"></script>
+<script src="tekeningen.js?v=20261230k"></script>
 <!-- thema's: één bestand per thema, volgorde = aanbevolen volgorde op het scherm -->
-<script src="opgaven/afgeleide.js?v=20261230i"></script>
-<script src="opgaven/logaritme.js?v=20261230i"></script>
-<script src="opgaven/integraal.js?v=20261230i"></script>
-<script src="opgaven/differentiaalvergelijking.js?v=20261230i"></script>
-<script src="opgaven/complex.js?v=20261230i"></script>
+<script src="opgaven/afgeleide.js?v=20261230k"></script>
+<script src="opgaven/logaritme.js?v=20261230k"></script>
+<script src="opgaven/integraal.js?v=20261230k"></script>
+<script src="opgaven/differentiaalvergelijking.js?v=20261230k"></script>
+<script src="opgaven/complex.js?v=20261230k"></script>
 <!-- leerroutes: ná de opgaven en in deze volgorde, want ze delen lessen -->
-<script src="lessen/gereedschap.js?v=20261230i"></script>
-<script src="lessen/differentiaalvergelijking.js?v=20261230i"></script>
-<script src="lessen/afgeleide.js?v=20261230i"></script>
-<script src="lessen/logaritme.js?v=20261230i"></script>
-<script src="lessen/integraal.js?v=20261230i"></script>
-<script src="lessen/complex.js?v=20261230i"></script>
+<script src="lessen/gereedschap.js?v=20261230k"></script>
+<script src="lessen/differentiaalvergelijking.js?v=20261230k"></script>
+<script src="lessen/afgeleide.js?v=20261230k"></script>
+<script src="lessen/logaritme.js?v=20261230k"></script>
+<script src="lessen/integraal.js?v=20261230k"></script>
+<script src="lessen/complex.js?v=20261230k"></script>
 <!-- extra oefenen aan het einde van elke les: sjablonen met wisselende getallen -->
-<script src="oefenen/gereedschap.js?v=20261230i"></script>
-<script src="oefenen/differentiaalvergelijking.js?v=20261230i"></script>
-<script src="oefenen/afgeleide.js?v=20261230i"></script>
-<script src="oefenen/logaritme.js?v=20261230i"></script>
-<script src="oefenen/integraal.js?v=20261230i"></script>
-<script src="oefenen/complex.js?v=20261230i"></script>
+<script src="oefenen/gereedschap.js?v=20261230k"></script>
+<script src="oefenen/differentiaalvergelijking.js?v=20261230k"></script>
+<script src="oefenen/afgeleide.js?v=20261230k"></script>
+<script src="oefenen/logaritme.js?v=20261230k"></script>
+<script src="oefenen/integraal.js?v=20261230k"></script>
+<script src="oefenen/complex.js?v=20261230k"></script>
 <script type="module">
 const F = window.FORMULE, THEMAS = window.DENKWERK;
 const $ = id => document.getElementById(id), main = $('main');
@@ -254,7 +255,7 @@ function grafiek(g) {
   if (!g.kaal) as(...g.x).forEach(x => h += `<path d="M${X(x)} ${b}V${H - o}" stroke="#ffffff1c"/><text x="${X(x)}" y="${H - o + 17}" text-anchor="middle">${nl(x)}</text>`);
   if (!g.kaal && !g.kaalY) as(...g.y).forEach(y => h += `<path d="M${l} ${Y(y)}H${W - r}" stroke="#ffffff1c"/><text x="${l - 7}" y="${Y(y) + 4}" text-anchor="end">${nl(y)}</text>`);
   if (g.vlak) h += `<path d="${pad(...g.vlak)}L${X(g.vlak[1])} ${Y(nul)}L${X(g.vlak[0])} ${Y(nul)}Z" fill="#D98276" fill-opacity=".38"/>`;
-  (g.staven || []).forEach(([x, d, y]) => h += `<rect x="${X(x)}" y="${Y(y)}" width="${X(x + d) - X(x)}" height="${Y(0) - Y(y)}" fill="#D98276" fill-opacity=".45" stroke="#f2b3aa" stroke-width="${g.staven.length > 40 ? 0 : 1}"/>`);
+  (g.staven || []).forEach(([x, d, y]) => h += `<rect x="${X(x)}" y="${Y(y)}" width="${X(x + d) - X(x)}" height="${Y(0) - Y(y)}" fill="${g.stKl || '#D98276'}" fill-opacity=".45" stroke="${g.stKl || '#f2b3aa'}" stroke-width="${g.staven.length > 40 ? 0 : 1}"/>`);
   h += `<path d="M${l} ${b}V${H - o}M${l} ${Y(nul)}H${W - r}" stroke="#e8eaf4" stroke-width="1.5" fill="none"/>`;
   h += `<path d="${pad(g.vanaf ?? g.x[0], g.tot ?? g.x[1])}" stroke="${g.kl || '#f6dc9c'}" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
   if (g.f2) { const a = g.f; g.f = g.f2; h += `<path d="${pad(...g.x)}" stroke="${g.kl2 || '#8fc4ff'}" stroke-width="3" stroke-dasharray="7 5" fill="none"/>`; g.f = a; }
@@ -262,7 +263,7 @@ function grafiek(g) {
   if (g.lijn) g.lijn.forEach(([a, c, d, e]) => h += `<path d="M${X(a)} ${Y(c)}L${X(d)} ${Y(e)}" stroke="#8fc4ff" stroke-width="2.5" stroke-dasharray="7 5"/>`);
   (g.punten || []).forEach(([x, y]) => h += `<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="#8fc4ff" stroke="#141a30"/>`);
   if (g.punt) h += `<circle cx="${X(g.punt[0])}" cy="${Y(g.punt[1])}" r="6" fill="#fff"/>`;
-  h += `<text x="${W - r}" y="${g.kaal ? Y(nul) + (g.y[0] < 0 ? -10 : 22) : H - 6}" text-anchor="end" font-style="italic" font-size="15">${g.xl}</text><text x="${g.kaal || g.kaalY ? l - 20 : 6}" y="${b + 3}" font-style="italic" font-size="15"${g.kaal || g.kaalY ? '' : ` transform="rotate(-90 14 ${b + 60}) translate(-46 ${b + 47})"`}>${g.yl}</text></svg>`;
+  h += `<text x="${W - r}" y="${g.kaal ? Y(nul) + (g.y[0] < 0 && !g.xOnder ? -10 : 22) : H - 6}" text-anchor="end" font-style="italic" font-size="15">${g.xl}</text><text x="${g.kaal || g.kaalY ? l - 20 : 6}" y="${b + 3}" font-style="italic" font-size="15"${g.kaal || g.kaalY ? '' : ` transform="rotate(-90 14 ${b + 60}) translate(-46 ${b + 47})"`}>${g.yl}</text></svg>`;
   return `<div class="fig">${h}</div>`;
 }
 /* het complexe vlak: r = bereik, pijlen = [{ z:[a, b], van:[a, b], kl, naam, hulp }] (hulp = stippellijntjes naar de assen), cirkel = straal,
@@ -274,7 +275,8 @@ function vlakFig(g) {
   k.forEach(v => { h += `<path d="M${X(v)} ${M - R}V${M + R}M${M - R} ${Y(v)}H${M + R}" stroke="#ffffff1c"/>`; if (Math.abs(v) > st / 9 && !g.kaal) h += `<text x="${X(v)}" y="${M + 17}" text-anchor="middle">${nl(v)}</text><text x="${M - 7}" y="${Y(v) + 4}" text-anchor="end">${nl(v)}<tspan font-style="italic">i</tspan></text>`; });
   h += `<path d="M${M - R} ${M}H${M + R}M${M} ${M - R}V${M + R}" stroke="#e8eaf4" stroke-width="1.5"/><text x="396" y="${M - 8}" text-anchor="end" font-size="14">reëel</text><text x="${M + 8}" y="18" font-size="14">imaginair</text>`;
   if (g.cirkel) h += `<circle cx="${M}" cy="${M}" r="${g.cirkel * s}" fill="none" stroke="#e8eaf4" stroke-opacity=".5" stroke-dasharray="5 5"/>`;
-  if (g.pad) h += `<path d="${g.pad.map(([a, b], i) => (i ? 'L' : 'M') + X(a) + ' ' + Y(b)).join('')}" fill="none" stroke="#f0a195" stroke-width="2.5" stroke-linejoin="round"/>`;
+  if (g.pad) h += `<path d="${g.pad.map(([a, b], i) => (i ? 'L' : 'M') + X(a) + ' ' + Y(b)).join('')}" fill="none" stroke="${g.padKl || '#f0a195'}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  if (g.schaduw) h += `<path d="M${X(g.schaduw[0])} ${Y(g.schaduw[1])}V${M}" stroke="#e8eaf4" stroke-opacity=".7" stroke-dasharray="4 4"/>`;
   if (g.boog) { const [a, b, r, t] = g.boog, P = [], mid = (a + b) / 2 * Math.PI / 180; for (let i = 0; i <= 40; i++) { const q = (a + (b - a) * i / 40) * Math.PI / 180; P.push((i ? 'L' : 'M') + X(r * Math.cos(q)) + ' ' + Y(r * Math.sin(q))); } h += `<path d="${P.join('')}" fill="none" stroke="#fff" stroke-width="1.8"/>`; if (t) h += `<text x="${+X(r * Math.cos(mid)) + 16 * Math.cos(mid)}" y="${+Y(r * Math.sin(mid)) - 14 * Math.sin(mid) + 4}" text-anchor="${Math.cos(mid) < -.3 ? 'end' : Math.cos(mid) > .3 ? 'start' : 'middle'}">${t}</text>`; }
   g.pijlen.forEach((p, i) => {
     const v = p.van || [0, 0], x0 = X(v[0]), y0 = Y(v[1]), x1 = X(p.z[0]), y1 = Y(p.z[1]), L = Math.hypot(x1 - x0, y1 - y0), kl = p.kl || KL[i % 4], q = Math.atan2(y1 - y0, x1 - x0), c = Math.cos(q), d = Math.sin(q);
@@ -297,7 +299,7 @@ function toonUitleg(o) {
     $('uver').onclick = () => location.reload(); $('uitleg').showModal(); return;
   }
   $('utitel').textContent = 'Wiskundige uitleg';
-  $('uinhoud').innerHTML = `<p>Deze wiskunde heb je nodig bij <b>${o.titel}</b>. De voorbeelden zijn anders dan de opgave: de vertaalslag maak je zelf. Kijken telt niet als hint.</p>` + lijst.map((id, n) => uitlegBlok(id, !n)).join('');
+  $('uinhoud').innerHTML = `<p>Deze wiskunde heb je nodig bij <b>${o.titel}</b>. De voorbeelden zijn anders dan de opgave: de vertaalslag maak je zelf. Kijken telt niet als hint.</p>` + lijst.map((id, n) => uitlegBlok(id, !n)).join(''); vulFig($('uinhoud'));
   $('uitleg').showModal(); $('uitleg').scrollTop = 0;
 }
 /* naslag bij een thema met een leerroute: stappenplan, formulekaart en alle onderwerpen; open = dit onderwerp staat open */
@@ -305,12 +307,12 @@ function toonNaslag(th, open) {
   const N = th.naslag, blok = (t, h) => `<details name="uitleg"${open || t !== 'Stappenplan' ? '' : ' open'}><summary>${t}</summary>${h}</details>`;
   $('utitel').textContent = 'Naslag';
   $('uinhoud').innerHTML = `<p>Hier vind je alles terug. Wat je al had ingevuld, blijft staan. Kijken telt niet als hint.</p>${blok('Stappenplan', N.plan)}${blok('Formulekaart', T(N.kaart, UV))}<h3>Uitleg per onderwerp</h3>${N.onderwerpen.map(id => uitlegBlok(id, id === open)).join('')}<h3>Naar een les</h3>${th.lessen.map((l, i) => `<div><a class="link" href="#${adres(th, l)}">Les ${i + 1}: ${l.titel}</a></div>`).join('')}`;
-  $('uinhoud').querySelectorAll('a').forEach(a => a.onclick = () => $('uitleg').close());
+  vulFig($('uinhoud')); $('uinhoud').querySelectorAll('a').forEach(a => a.onclick = () => $('uitleg').close());
   $('uitleg').showModal(); const el = open && $('uinhoud').querySelector('details[open]'); $('uitleg').scrollTop = el ? el.offsetTop - 70 : 0;
 }
 function uitlegBlok(id, open) {
     const u = window.DENKWERK_UITLEG[id];
-    return `<details name="uitleg"${open ? ' open' : ''}><summary>${u.titel}</summary>${T(u.kern, UV)}<h3>Waarom werkt dit?</h3>${T(u.waarom, UV)}${u.fig ? grafiek(u.fig) : ''}<h3>Voorbeeld</h3>${T(u.voorbeeld, UV)}<h3>Let op</h3><p>${T(u.let, UV)}</p>
+    return `<details name="uitleg"${open ? ' open' : ''}><summary>${u.titel}</summary>${T(u.kern, UV)}<h3>Waarom werkt dit?</h3>${T(u.waarom, UV)}${u.fig ? grafiek(u.fig) : ''}${u.teken ? `<div data-fig="${u.teken}"></div>` : ''}<h3>Voorbeeld</h3>${T(u.voorbeeld, UV)}<h3>Let op</h3><p>${T(u.let, UV)}</p>
       <div class="zelf"><b>Probeer zelf</b><br>${T(u.zelf[0], UV)}<details><summary>Toon het antwoord</summary>${T(u.zelf[1], UV)}</details></div></details>`;
 }
 $('usluit').onclick = () => $('uitleg').close();
@@ -398,6 +400,9 @@ function sleep(fig, r, max, P, na) {   // r = bereik van de figuur, max = groots
   fig.onpointerup = fig.onpointercancel = () => { i = -1; };
 }
 const schuif = (t, min, max, st, v) => `<label><span>${t}</span><input type="range" min="${min}" max="${max}" step="${st}" value="${v}"></label>`;
+/* tekeningen uit tekeningen.js: verstelbaar als proef in een deel, stilstaand waar data-fig in de tekst staat */
+if (window.DENKWERK_TEKEN) Object.assign(PROEF, DENKWERK_TEKEN({ grafiek, vlakFig, schuif, nl }));
+const vulFig = el => el.querySelectorAll('[data-fig]').forEach(d => PROEF[d.dataset.fig] && PROEF[d.dataset.fig](d, true));
 Object.assign(PROEF, {
   draaipijl(el) {   // inleiding: een trilling is de schaduw van een draaiende pijl
     el.innerHTML = `<div></div>${schuif('Tijd', 0, 12, .1, 1)}<output></output><div class="acties"><button class="ghost" type="button">Laat draaien</button></div>`;
@@ -517,7 +522,7 @@ function toonLes(th, o) {
     if ($('btnOver')) $('btnOver').onclick = () => { S.opg[o.id] = { klaar: st.klaar }; bewaar(o.id); o.stappen.forEach((_, i) => deelZet(o.id + '.' + i)); toonLes(th, o); scrollTo(0, 0); };
   };
   o.stappen.forEach((s, i) => {
-    if (s.voor) { const u = document.createElement('section'); u.className = 'vak'; u.innerHTML = T(s.voor, V) + (s.vfig ? grafiek(s.vfig) : ''); $('stappen').append(u); if (s.delen) uitlegDelen(th, o, s, i, u, V); }
+    if (s.voor) { const u = document.createElement('section'); u.className = 'vak'; u.innerHTML = T(s.voor, V) + (s.vfig ? grafiek(s.vfig) : ''); vulFig(u); $('stappen').append(u); if (s.delen) uitlegDelen(th, o, s, i, u, V); }
     if (s.oefen) { const u = document.createElement('section'); u.className = 'vak'; u.innerHTML = T(s.oefen, V); $('stappen').append(u); }
     const d = document.createElement('section'); d.className = 'vak stap'; $('stappen').append(d);
     const kop = `Vraag ${i + 1} van ${o.stappen.length}`, k = !DOCENT && ((S.opg[o.id] || {})['s' + i] || {}).k;

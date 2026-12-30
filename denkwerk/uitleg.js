@@ -3,6 +3,7 @@
 // Gebruik nooit een voorbeeld dat (bijna) gelijk is aan een stap uit een opgave: dan geef je het antwoord weg.
 window.DENKWERK_UITLEG = {
   afgeleide: {
+    teken: 'snijlijn',
     titel: 'Wat is een afgeleide?',
     kern: '<p>De afgeleide vertelt <b>hoe snel iets verandert op één moment</b>. Van een functie <i>y</i>(<i>t</i>) schrijf je de afgeleide als <i>y</i>′(<i>t</i>) of als d<i>y</i>/d<i>t</i>. In een grafiek is het de steilheid van de raaklijn.</p><ul><li><i>y</i>′ positief: <i>y</i> neemt toe</li><li><i>y</i>′ = 0: <i>y</i> verandert op dat moment niet</li><li><i>y</i>′ negatief: <i>y</i> neemt af</li></ul>',
     waarom: '<p>Over een stukje tijd is de verandering (verschil in <i>y</i>)/(verschil in <i>t</i>). Maak je dat stukje steeds korter, dan gaat de uitkomst naar één vast getal. Dat getal is de afgeleide.</p>',
@@ -11,6 +12,7 @@ window.DENKWERK_UITLEG = {
     zelf: ['Voor het water in een regenton geldt <i>V</i>′ = −3 liter per uur. Wat gebeurt er?', 'De ton loopt leeg: op dat moment verdwijnt er 3 liter per uur.'],
   },
   integraal: {
+    teken: 'platslaan',
     titel: 'Wat is een integraal?',
     kern: '<p>Een integraal is een optelsom van heel veel smalle strookjes. In een grafiek is het de <b>oppervlakte onder de lijn</b>.</p><p class="form">{{<i>a</i>|<i>b</i>}} <i>f</i>(<i>x</i>) d<i>x</i></p><p>Lees: tel van <i>a</i> tot <i>b</i> alle strookjes op, elk met hoogte <i>f</i>(<i>x</i>) en breedte d<i>x</i>.</p>',
     waarom: '<p>Hoogte keer breedte werkt alleen als de hoogte gelijk blijft. In een heel smal strookje is dat bijna zo. Maak je de strookjes steeds smaller, dan gaat de som naar één vast getal: de echte oppervlakte.</p>',
@@ -61,6 +63,7 @@ window.DENKWERK_UITLEG = {
     zelf: ['Differentieer <i>f</i>(<i>x</i>) = $6*cos(x/2)$.', '<i>f</i>′(<i>x</i>) = 6 · (−sin(<i>x</i>/2)) · ½ = $-3*sin(x/2)$'],
   },
   product: {
+    teken: 'rechthoek',
     titel: 'De productregel',
     kern: `<p>Staan er twee functies van <i>x</i> <b>keer</b> elkaar, dan differentieer je ze om de beurt:</p><p class="form">[ <i>f</i> · <i>g</i> ]′ = <i>f</i>′ · <i>g</i> + <i>f</i> · <i>g</i>′</p>`,
     waarom: '<p>Denk aan een rechthoek met zijden <i>f</i> en <i>g</i>. Worden beide zijden een klein beetje langer, dan komt er een strook bij langs de ene kant (<i>f</i>′ · <i>g</i>) en een strook langs de andere kant (<i>f</i> · <i>g</i>′). Het hoekje ertussen is zo klein dat het wegvalt.</p>',
@@ -157,6 +160,7 @@ window.DENKWERK_UITLEG = {
     zelf: ['Bij een aardbeving is de uitwijking 10 keer zo groot per stap op de schaal van Richter. Hoeveel keer zo groot is die bij 7,3 vergeleken met 5,3?', 'Het verschil is 2,0, dus 10² = 100 keer.'],
   },
   rechte: {
+    teken: 'logas',
     titel: 'Van een kromme een rechte lijn maken',
     kern: `<p>Een rechte lijn herken je op het oog, een kromme niet. Neem daarom de logaritme:</p><ul><li><b>Exponentieel</b>, <i>y</i> = $b*g^x$: zet log <i>y</i> uit tegen <i>x</i>. De helling is log <i>g</i>.</li><li><b>Machtsverband</b>, <i>y</i> = $b*x^n$: zet log <i>y</i> uit tegen log <i>x</i>. De helling is <i>n</i>.</li></ul><p>Met ln werkt het precies zo.</p>`,
     waarom: '<p>Vergelijk met <i>y</i> = <i>ax</i> + <i>b</i>. Neem je de log van $b*g^x$, dan krijg je log <i>b</i> + <i>x</i> · log <i>g</i>. Dat is een beginwaarde plus een helling keer <i>x</i>. Uit de helling haal je de onbekende.</p>',
@@ -173,6 +177,7 @@ window.DENKWERK_UITLEG = {
     zelf: ['Bereken {{1|3}} $6/x$ d<i>x</i>.', '6·ln 3 − 6·ln 1 = 6·ln 3 = 6,59, want ln 1 = 0'],
   },
   dvwat: {
+    teken: 'stapjes',
     titel: 'Wat is een differentiaalvergelijking?',
     kern: `<p>Een vergelijking waarin een functie <b>en</b> zijn afgeleide voorkomen, bijvoorbeeld <i>y</i>′ = 3<i>y</i>. De oplossing is een functie, geen getal.</p><p>Een oplossing <b>controleren</b> kan altijd, ook als je hem niet zelf kunt vinden:</p><ol><li>Differentieer de voorgestelde functie.</li><li>Vul de functie en de afgeleide in.</li><li>Kijk of links en rechts gelijk zijn, voor élke <i>x</i>.</li><li>Controleer de beginwaarde.</li></ol>`,
     waarom: '<p>De vergelijking vertelt in elk punt hoe steil de grafiek moet lopen. Kies je een beginpunt, dan ligt daarmee de hele grafiek vast: je volgt steeds de voorgeschreven helling. Een computermodel doet precies dat, in kleine stapjes d<i>t</i>.</p>',

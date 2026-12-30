@@ -7,12 +7,13 @@ Uitdaging voor sterke leerlingen: met wiskunde ontdekken waar natuurkundeformule
 - `index.html`: de pagina (inloggen, thema's, opgaven, opslag, grafieken en tekeningen)
 - `formule.js`: leest formules die de leerling typt, toont ze netjes en vergelijkt ze (24 willekeurige punten)
 - `uitleg.js`: de wiskundige uitleg, één blok per vaardigheid (machten, sinus en cosinus, kettingregel, …)
+- `tekeningen.js`: tekeningen en verstelbare grafieken bij de uitleg (ringen, bad, productregel, …)
 - `lessen/gereedschap.js`: hulpfuncties voor de lessen (`tabel`, `keuze`, `getal`, `formule`, `deel`, `koppel`)
 - `lessen/<thema>.js`: de leerroute per thema (introductie, instaptest, lessen, naslag)
 - `oefenen/<thema>.js`: extra oefenen aan het einde van een les, met `oefenen/gereedschap.js`
 - `opgaven/<thema>.js`: één bestand per thema (`afgeleide.js`, `integraal.js`, `logaritme.js`, `differentiaalvergelijking.js` en `complex.js`, elk 6 opgaven)
 
-**Na elke wijziging in `index.html`, `formule.js`, `uitleg.js`, `opgaven/`, `lessen/` of `oefenen/`:** hoog in `index.html` het nummer achter `?v=` op (bij alle scripts hetzelfde). Anders combineert de browser tot 10 minuten de nieuwe pagina met oude bestanden en werkt er iets niet (29 dec 2026: de uitlegknop deed niets). De pagina vergelijkt dit nummer bij het openen met de server en laadt één keer opnieuw als de browser een oude versie toonde (gebeurt bijvoorbeeld na een herstart van Chrome). Is de leerling dan al bezig, dan gebeurt dat pas de volgende keer.
+**Na elke wijziging in `index.html`, `formule.js`, `uitleg.js`, `tekeningen.js`, `opgaven/`, `lessen/` of `oefenen/`:** hoog in `index.html` het nummer achter `?v=` op (bij alle scripts hetzelfde). Anders combineert de browser tot 10 minuten de nieuwe pagina met oude bestanden en werkt er iets niet (29 dec 2026: de uitlegknop deed niets). De pagina vergelijkt dit nummer bij het openen met de server en laadt één keer opnieuw als de browser een oude versie toonde (gebeurt bijvoorbeeld na een herstart van Chrome). Is de leerling dan al bezig, dan gebeurt dat pas de volgende keer.
 
 ## Leerroute (zelfstandig doorwerken)
 
@@ -62,6 +63,8 @@ Voeg een blok toe aan `opgaven` in het themabestand. **Id's nooit hernoemen en g
 Stap: `soort` (`formule`, `getal` of `keuze`), `vraag`, `links` (wat vóór het invoervak staat), `antw`, `eh` (eenheid), `hints`, `uitw`, en `fout`: een lijst `[fout antwoord, uitleg]` voor veelgemaakte fouten. Bij `keuze` staat het **goede antwoord altijd als eerste** in `opties` (de site schudt). `fn` = extra knoppen (`sin`, `ln`, `√`, `e^`), `vars` = andere variabelen voor deze stap, `na` = grafiek na het antwoord, `tol` = ruimere marge bij een formule. Getallen: marge 2%. Maak de foute opties ongeveer even lang als de goede (zie `oefenen/HANDLEIDING.md`).
 
 **Complexe getallen:** zet `vars: { i: { im: true } }`; dan rekent `formule.js` complex en is `i` de imaginaire eenheid. Met `abi: true` bij de stap moet het antwoord uitgewerkt zijn tot a + bi; een goed maar niet uitgewerkt antwoord krijgt een melding en telt niet als fout. Een `vfig` met `pijlen: [{ z: [re, im], naam }]` en `r` (bereik) tekent het complexe vlak; ook `cirkel`, `boog`, `pad` en per pijl `van` (beginpunt), `hulp` en `streep`.
+
+**Tekeningen** (30 dec 2026): elke tekening in `tekeningen.js` heeft een naam: `ringen`, `laagjes`, `rechthoek`, `snijlijn`, `logas`, `stapjes`, `bad`, `platslaan`, `spiraal`. Stilstaand in een lestekst: `<div data-fig="ringen"></div>`. Verstelbaar: `proef: 'snijlijn'` in een deel van `delen`, altijd met een korte kijkvraag (`vraag`, telt niet mee). Bij een vaardigheid in `uitleg.js`: `teken: 'snijlijn'` (stilstaand). Hooguit één of twee per les, direct bij de stap waar ze over gaan. Geen tekening bij puur rekenwerk.
 
 In teksten: `$2*pi*A/T$` wordt een nette formule, `{{0|∞}}` een integraalteken met grenzen.
 
