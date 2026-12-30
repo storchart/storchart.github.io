@@ -100,16 +100,20 @@
 <button id="naslag" type="button" hidden>Naslag</button>
 <dialog id="uitleg" aria-labelledby="utitel"><div class="ukop"><h2 id="utitel">Wiskundige uitleg</h2><button class="ghost" id="usluit" type="button">Sluiten</button></div><div id="uinhoud"></div></dialog>
 
-<!-- ?v=… ophogen bij elke wijziging in deze zeven bestanden én in deze pagina: het nummer voorkomt een mix van oud en nieuw, en hieraan ziet een bewaarde oude pagina dat er een nieuwe is (zie 'bijwerken') -->
-<script src="formule.js?v=20261229e"></script>
-<script src="uitleg.js?v=20261229e"></script>
-<!-- thema's: één bestand per thema, volgorde = volgorde op het scherm -->
-<script src="opgaven/afgeleide.js?v=20261229e"></script>
-<script src="opgaven/integraal.js?v=20261229e"></script>
-<script src="opgaven/logaritme.js?v=20261229e"></script>
-<script src="opgaven/differentiaalvergelijking.js?v=20261229e"></script>
-<!-- leerroute bij een thema: ná het opgavenbestand laden -->
-<script src="lessen/differentiaalvergelijking.js?v=20261229e"></script>
+<!-- ?v=… ophogen bij elke wijziging in deze bestanden én in deze pagina: het nummer voorkomt een mix van oud en nieuw, en hieraan ziet een bewaarde oude pagina dat er een nieuwe is (zie 'bijwerken') -->
+<script src="formule.js?v=20261230a"></script>
+<script src="uitleg.js?v=20261230a"></script>
+<!-- thema's: één bestand per thema, volgorde = aanbevolen volgorde op het scherm -->
+<script src="opgaven/afgeleide.js?v=20261230a"></script>
+<script src="opgaven/logaritme.js?v=20261230a"></script>
+<script src="opgaven/integraal.js?v=20261230a"></script>
+<script src="opgaven/differentiaalvergelijking.js?v=20261230a"></script>
+<!-- leerroutes: ná de opgaven en in deze volgorde, want ze delen lessen -->
+<script src="lessen/gereedschap.js?v=20261230a"></script>
+<script src="lessen/differentiaalvergelijking.js?v=20261230a"></script>
+<script src="lessen/afgeleide.js?v=20261230a"></script>
+<script src="lessen/logaritme.js?v=20261230a"></script>
+<script src="lessen/integraal.js?v=20261230a"></script>
 <script type="module">
 const F = window.FORMULE, THEMAS = window.DENKWERK;
 const $ = id => document.getElementById(id), main = $('main');
@@ -235,7 +239,7 @@ function grafiek(g) {
   if (g.vlak) h += `<path d="${pad(...g.vlak)}L${X(g.vlak[1])} ${Y(nul)}L${X(g.vlak[0])} ${Y(nul)}Z" fill="#D98276" fill-opacity=".38"/>`;
   (g.staven || []).forEach(([x, d, y]) => h += `<rect x="${X(x)}" y="${Y(y)}" width="${X(x + d) - X(x)}" height="${Y(0) - Y(y)}" fill="#D98276" fill-opacity=".45" stroke="#f2b3aa" stroke-width="${g.staven.length > 40 ? 0 : 1}"/>`);
   h += `<path d="M${l} ${b}V${H - o}M${l} ${Y(nul)}H${W - r}" stroke="#e8eaf4" stroke-width="1.5" fill="none"/>`;
-  h += `<path d="${pad(...g.x)}" stroke="#f6dc9c" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
+  h += `<path d="${pad(g.vanaf ?? g.x[0], g.x[1])}" stroke="#f6dc9c" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
   if (g.f2) { const a = g.f; g.f = g.f2; h += `<path d="${pad(...g.x)}" stroke="#8fc4ff" stroke-width="3" stroke-dasharray="7 5" fill="none"/>`; g.f = a; }
   if (g.streep) h += `<path d="${g.streep.map(([a, c, d, e]) => `M${X(a).toFixed(1)} ${Y(c).toFixed(1)}L${X(d).toFixed(1)} ${Y(e).toFixed(1)}`).join('')}" stroke="#8fc4ff" stroke-width="1.6" stroke-opacity=".75"/>`;
   if (g.lijn) g.lijn.forEach(([a, c, d, e]) => h += `<path d="M${X(a)} ${Y(c)}L${X(d)} ${Y(e)}" stroke="#8fc4ff" stroke-width="2.5" stroke-dasharray="7 5"/>`);
@@ -262,7 +266,7 @@ function toonUitleg(o) {
 function toonNaslag(th, open) {
   const N = th.naslag, blok = (t, h) => `<details name="uitleg"${open || t !== 'Stappenplan' ? '' : ' open'}><summary>${t}</summary>${h}</details>`;
   $('utitel').textContent = 'Naslag';
-  $('uinhoud').innerHTML = `<p>Hier vind je alles terug. Wat je al had ingevuld, blijft staan. Kijken telt niet als hint.</p>${blok('Stappenplan', N.plan)}${blok('Formulekaart', T(N.kaart, UV))}<h3>Uitleg per onderwerp</h3>${N.onderwerpen.map(id => uitlegBlok(id, id === open)).join('')}<h3>Naar een les</h3>${th.lessen.map((l, i) => `<div><a class="link" href="#${l.id}">Les ${i + 1}: ${l.titel}</a></div>`).join('')}`;
+  $('uinhoud').innerHTML = `<p>Hier vind je alles terug. Wat je al had ingevuld, blijft staan. Kijken telt niet als hint.</p>${blok('Stappenplan', N.plan)}${blok('Formulekaart', T(N.kaart, UV))}<h3>Uitleg per onderwerp</h3>${N.onderwerpen.map(id => uitlegBlok(id, id === open)).join('')}<h3>Naar een les</h3>${th.lessen.map((l, i) => `<div><a class="link" href="#${adres(th, l)}">Les ${i + 1}: ${l.titel}</a></div>`).join('')}`;
   $('uinhoud').querySelectorAll('a').forEach(a => a.onclick = () => $('uitleg').close());
   $('uitleg').showModal(); const el = open && $('uinhoud').querySelector('details[open]'); $('uitleg').scrollTop = el ? el.offsetTop - 70 : 0;
 }
@@ -333,8 +337,9 @@ const PROEF = {
   },
 };
 
-/* ═══ schermen (adres: # = thema's, #<thema>, #<opgave>) ═══ */
-const vind = id => { for (const th of THEMAS) { const o = [...th.opgaven, ...(th.lessen || []), ...(th.test ? [th.test] : [])].find(x => x.id === id); if (o) return [th, o]; } return []; };
+/* ═══ schermen (adres: # = thema's, #<thema>, #<opgave>, #<les>; een les van een ander thema: #<thema>/<les>) ═══ */
+const adres = (t, x) => x.van && x.van !== t.id ? t.id + '/' + x.id : x.id;
+const vind = pad => { const [tid, id] = pad.includes('/') ? pad.split('/') : [null, pad]; for (const th of THEMAS) { if (tid && th.id !== tid) continue;  const o = [...th.opgaven, ...(th.lessen || []), ...(th.test ? [th.test] : [])].find(x => x.id === id && (tid || !x.van || x.van === th.id)); if (o) return [th, o]; } return []; };
 const stand = o => { const s = S.opg[o.id]; if (s && s.klaar) return ['klaar', 'Opgelost']; const n = klaarN(s); return n ? ['', `Bezig: stap ${n + 1} van ${o.stappen.length}`] : ['', '']; };
 function teken() {
   if (!S) return toonLogin();
@@ -344,14 +349,14 @@ function teken() {
 }
 function toonThemas() {
   main.innerHTML = `<h1>Denkwerk</h1><p class="sub">Waar komen de formules uit je boek vandaan? Met wiskunde ontdek je het zelf.</p>
-    <div class="grid">${THEMAS.map(t => { const n = t.opgaven.filter(o => (S.opg[o.id] || {}).klaar).length, N = t.opgaven.length; return `<a class="blok" href="#${t.id}"><b>${t.titel}</b><small>${t.tekst}</small><span class="stand ${n === N ? 'klaar' : ''}">${n} van ${N} opgelost${t.lessen ? `, ${t.lessen.filter(l => (S.opg[l.id] || {}).klaar).length} van ${t.lessen.length} lessen` : ''}</span></a>`; }).join('')}</div>
-    <div class="vak" style="margin-top:18px"><h2>Hoe werkt het?</h2><p>Elke opgave is een klein onderzoek van ongeveer 15 minuten. Pak pen en papier erbij: het rekenen doe je daar. Hints krijg je alleen als je erom vraagt, en fout antwoorden kost niets.</p></div>`;
+    <div class="grid">${THEMAS.map((t, i) => { const n = t.opgaven.filter(o => (S.opg[o.id] || {}).klaar).length, N = t.opgaven.length; return `<a class="blok" href="#${t.id}"><b>${i + 1}. ${t.titel}</b><small>${t.tekst}</small><span class="stand ${n === N ? 'klaar' : ''}">${n} van ${N} opgelost${t.lessen ? `, ${t.lessen.filter(l => (S.opg[l.id] || {}).klaar).length} van ${t.lessen.length} lessen` : ''}</span></a>`; }).join('')}</div>
+    <div class="vak" style="margin-top:18px"><h2>Hoe werkt het?</h2><p>Is dit nieuw voor je? Volg dan de volgorde 1 tot en met ${THEMAS.length}. Elk thema heeft lessen die bij nul beginnen, en een korte instaptest die laat zien welke lessen je kunt overslaan. Sommige lessen horen bij meer thema's: die hoef je maar één keer te doen.</p><p>Elke opgave is een klein onderzoek van ongeveer 15 minuten. Pak pen en papier erbij: het rekenen doe je daar. Hints krijg je alleen als je erom vraagt, en fout antwoorden kost niets.</p></div>`;
 }
 function toonThema(t) {
   main.innerHTML = `<a class="terug" href="#">← alle thema's</a><h1>${t.titel}</h1>
     ${t.lessen ? verderBlok(t) : ''}
     <div class="vak">${T(t.inleiding, {})}${t.lessen ? '' : '<div class="proef" id="proef"></div>'}</div>
-    ${t.lessen ? `<div class="vak">${t.voorbeeld}</div><div class="vak">${t.proeftekst}<div class="proef" id="proef"></div></div>${lesBlokken(t)}<h2 class="tussen">Opgaven</h2><p class="sub">Hier gebruik je alles door elkaar. De eerste twee gaan in kleine stappen, daarna wordt het lastiger.</p>` : ''}
+    ${t.lessen ? `<div class="vak">${T(t.voorbeeld, {})}</div><div class="vak">${t.proeftekst}<div class="proef" id="proef"></div></div>${lesBlokken(t)}<h2 class="tussen">Opgaven</h2><p class="sub">Hier gebruik je alles door elkaar. De eerste twee gaan in kleine stappen, daarna wordt het lastiger.</p>` : ''}
     <div class="grid">${t.opgaven.map(o => { const [k, s] = stand(o); return `<a class="blok" href="#${o.id}"><b>${o.titel}</b><small>${o.vraag}</small><small>Wiskunde: ${o.wis}</small>${o.lessen ? `<small>Nodig: ${lesNrs(t, o.lessen)}</small>` : ''}${s ? `<span class="stand ${k}">${s}</span>` : ''}</a>`; }).join('')}</div>`;
   if (PROEF[t.proef]) PROEF[t.proef]($('proef'));
 }
@@ -361,29 +366,29 @@ const testStand = t => { const s = S.opg[t.test.id]; if (!s || !s.klaar) return 
 const eersteLes = t => { const r = testStand(t) || {}; return t.lessen.find(l => !(S.opg[l.id] || {}).klaar && !r[l.id]); };
 function verderBlok(t) {
   const l = eersteLes(t), begonnen = S.opg[t.test.id] || t.lessen.some(x => S.opg[x.id]);
-  if (!begonnen) return `<div class="vak"><h2>Zo werk je</h2><p>Je kunt dit thema helemaal zelfstandig doen. Je hoeft nog geen afgeleide of e-macht te kennen: de lessen beginnen bij nul.</p><ol><li>Lees de introductie hieronder.</li><li>Doe de instaptest. Die laat zien met welke les je begint.</li><li>Volg de lessen. Eén les duurt 10 tot 20 minuten.</li><li>Maak de opgaven.</li></ol><p>Weet je iets niet meer? Rechtsonder staat altijd de knop <b>Naslag</b>, met een stappenplan, alle formules en alle uitleg.</p><div class="acties"><a class="knop" href="#${t.test.id}">Naar de instaptest</a><a class="knop ghost" href="#${t.lessen[0].id}">Meteen naar les 1</a></div></div>`;
-  return `<div class="vak"><h2>Verder waar je was</h2><div class="acties">${l ? `<a class="knop" href="#${l.id}">Les ${t.lessen.indexOf(l) + 1}: ${l.titel}</a>` : `<a class="knop" href="#${(t.opgaven.find(o => !(S.opg[o.id] || {}).klaar) || t.opgaven[0]).id}">Naar de opgaven</a>`}</div></div>`;
+  if (!begonnen) return `<div class="vak"><h2>Zo werk je</h2><p>Je kunt dit thema helemaal zelfstandig doen. ${t.start}</p><ol><li>Lees de introductie hieronder.</li><li>Doe de instaptest. Die laat zien met welke les je begint.</li><li>Volg de lessen. Eén les duurt 10 tot 20 minuten.</li><li>Maak de opgaven.</li></ol><p>Weet je iets niet meer? Rechtsonder staat altijd de knop <b>Naslag</b>, met een stappenplan, alle formules en alle uitleg.</p><div class="acties"><a class="knop" href="#${t.test.id}">Naar de instaptest</a><a class="knop ghost" href="#${adres(t, t.lessen[0])}">Meteen naar les 1</a></div></div>`;
+  return `<div class="vak"><h2>Verder waar je was</h2><div class="acties">${l ? `<a class="knop" href="#${adres(t, l)}">Les ${t.lessen.indexOf(l) + 1}: ${l.titel}</a>` : `<a class="knop" href="#${(t.opgaven.find(o => !(S.opg[o.id] || {}).klaar) || t.opgaven[0]).id}">Naar de opgaven</a>`}</div></div>`;
 }
 function lesBlokken(t) {
   const r = testStand(t);
   return `<h2 class="tussen">Lessen</h2><p class="sub">Elke les heeft uitleg, voorbeelden en een paar vragen. ${r ? '' : 'Weet je niet waar je moet beginnen? Doe dan eerst de <a class="link" href="#' + t.test.id + '">instaptest</a>.'}</p>
-    <div class="grid">${t.lessen.map((l, i) => { let [k, s] = stand(l); if (k === 'klaar') s = 'Klaar'; else if (!s && r) s = r[l.id] ? 'Kun je overslaan' : 'Aangeraden na de instaptest'; else if (s) s = `Bezig: ${klaarN(S.opg[l.id])} van ${l.stappen.length} vragen goed`; return `<a class="blok" href="#${l.id}"><small>Les ${i + 1}</small><b>${l.titel}</b><small>${l.sub}</small>${s ? `<span class="stand ${k}">${s}</span>` : ''}</a>`; }).join('')}</div>${r ? `<p style="margin-top:10px"><a class="link" href="#${t.test.id}">Uitslag van de instaptest</a></p>` : ''}`;
+    <div class="grid">${t.lessen.map((l, i) => { let [k, s] = stand(l); if (k === 'klaar') s = 'Klaar'; else if (!s && r) s = r[l.id] ? 'Kun je overslaan' : 'Aangeraden na de instaptest'; else if (s) s = `Bezig: ${klaarN(S.opg[l.id])} van ${l.stappen.length} vragen goed`; return `<a class="blok" href="#${adres(t, l)}"><small>Les ${i + 1}</small><b>${l.titel}</b><small>${l.sub}</small>${s ? `<span class="stand ${k}">${s}</span>` : ''}</a>`; }).join('')}</div>${r ? `<p style="margin-top:10px"><a class="link" href="#${t.test.id}">Uitslag van de instaptest</a></p>` : ''}`;
 }
 const schud = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 /* instaptest: één poging per vraag; k 1 = goed, 3 = fout of 'weet ik niet' */
 function toonTest(th, o) {
   const st = S.opg[o.id] || {}, i = DOCENT ? -1 : o.stappen.findIndex((_, n) => !(st['s' + n] || {}).k), kop = `<a class="terug" href="#${th.id}">← ${th.titel}</a><h1>${o.titel}</h1>`;
-  if (DOCENT) { main.innerHTML = kop + o.stappen.map((q, n) => `<div class="vak stap"><h2>Vraag ${n + 1} (hoort bij ${lesNrs(th, [q.les])})</h2><p>${q.vraag}</p><p><b>${q.opties[0]}</b><br>${q.opties.slice(1).join('<br>')}</p></div>`).join(''); return; }
+  if (DOCENT) { main.innerHTML = kop + o.stappen.map((q, n) => `<div class="vak stap"><h2>Vraag ${n + 1} (hoort bij ${lesNrs(th, [q.les])})</h2><p>${T(q.vraag, {})}</p><p><b>${T(q.opties[0], {})}</b><br>${T(q.opties.slice(1).join('<br>'), {})}</p></div>`).join(''); return; }
   if (i >= 0) {
     const q = o.stappen[i];
-    main.innerHTML = `${kop}<p class="sub">${o.stappen.length} korte vragen. Weet je iets niet? Dat is prima, daar zijn de lessen voor.</p><div class="vak stap"><h2>Vraag ${i + 1} van ${o.stappen.length}</h2><p>${q.vraag}</p><div class="opties">${schud(q.opties.map((t, n) => [t, n])).map(([t, n]) => `<button type="button" class="optie" data-n="${n}">${t}</button>`).join('')}<button type="button" class="optie" data-n="9">Weet ik niet</button></div></div>`;
+    main.innerHTML = `${kop}<p class="sub">${o.stappen.length} korte vragen. Weet je iets niet? Dat is prima, daar zijn de lessen voor.</p><div class="vak stap"><h2>Vraag ${i + 1} van ${o.stappen.length}</h2><p>${T(q.vraag, {})}</p><div class="opties">${schud(q.opties.map((t, n) => [t, n])).map(([t, n]) => `<button type="button" class="optie" data-n="${n}">${T(t, {})}</button>`).join('')}<button type="button" class="optie" data-n="9">Weet ik niet</button></div></div>`;
     main.querySelectorAll('.optie').forEach(b => b.onclick = () => { const s = S.opg[o.id] = S.opg[o.id] || {}; s['s' + i] = { f: b.dataset.n === '0' ? 0 : 1, h: 0, k: b.dataset.n === '0' ? 1 : 3 }; if (i === o.stappen.length - 1) s.klaar = Date.now(); bewaar(o.id); toonTest(th, o); });
     return;
   }
   const r = testStand(th) || {}, goed = Object.values(r).filter(Boolean).length, l = eersteLes(th);
   main.innerHTML = `${kop}<div class="vak"><h2>${goed} van ${o.stappen.length} goed</h2><p>${goed === o.stappen.length ? 'Je kunt meteen aan de opgaven beginnen.' : goed ? 'De lessen bij je goede antwoorden kun je overslaan. Lees de samenvatting onderaan zo\'n les wel even door.' : 'Begin bij les 1. Daar begint alles bij nul.'}</p>
-    <ul class="goedfout">${th.lessen.map((x, n) => `<li><a class="link" href="#${x.id}">Les ${n + 1}: ${x.titel}</a><br><small>${r[x.id] ? 'Goed: overslaan mag' : 'Deze les heb je nodig'}</small></li>`).join('')}</ul>
-    <div class="acties"><a class="knop" href="#${l ? l.id : th.opgaven[0].id}">${l ? `Begin met les ${th.lessen.indexOf(l) + 1}` : 'Naar de opgaven'}</a><button class="ghost" id="btnOver" type="button">Test opnieuw doen</button></div></div>`;
+    <ul class="goedfout">${th.lessen.map((x, n) => `<li><a class="link" href="#${adres(th, x)}">Les ${n + 1}: ${x.titel}</a><br><small>${(S.opg[x.id] || {}).klaar ? 'Al gedaan' : r[x.id] ? 'Goed: overslaan mag' : 'Deze les heb je nodig'}</small></li>`).join('')}</ul>
+    <div class="acties"><a class="knop" href="#${l ? adres(th, l) : th.opgaven[0].id}">${l ? `Begin met les ${th.lessen.indexOf(l) + 1}` : 'Naar de opgaven'}</a><button class="ghost" id="btnOver" type="button">Test opnieuw doen</button></div></div>`;
   $('btnOver').onclick = () => { S.opg[o.id] = {}; bewaar(o.id); toonTest(th, o); };
 }
 /* les: alle uitleg is meteen leesbaar, elke vraag staat los van de andere */
@@ -392,7 +397,7 @@ function toonLes(th, o) {
   main.innerHTML = `<a class="terug" href="#${th.id}">← ${th.titel}</a><h1>Les ${nr + 1}: ${o.titel}</h1><p class="tags">${o.sub}</p><div class="vak"><p class="doel"><b>Na deze les:</b> ${o.doel[0].toLowerCase() + o.doel.slice(1)}</p></div><div id="stappen"></div><div class="vak"><h2>Samengevat</h2>${T(o.kort, V)}</div><div id="slot"></div>`;
   const slot = () => {
     const st = S.opg[o.id] || {}, af = !DOCENT && o.stappen.every((_, i) => (st['s' + i] || {}).k), hulp = o.stappen.some((_, i) => (st['s' + i] || {}).k === 2);
-    $('slot').innerHTML = af || DOCENT ? `<div class="vak"><h2>Les ${nr + 1} is klaar</h2><p>${hulp ? 'Bij een of meer vragen heb je de uitwerking bekeken. Maak die les later nog eens, of oefen met het onderwerp in de naslag.' : 'Je hebt alle vragen zelf beantwoord.'}</p><div class="acties"><a class="knop" href="#${volg ? volg.id : th.opgaven[0].id}">${volg ? `Les ${nr + 2}: ${volg.titel}` : 'Naar de opgaven'}</a>${DOCENT ? '' : '<button class="ghost" id="btnOver" type="button">Les opnieuw maken</button>'}</div></div>` : `<div class="vak"><p>Beantwoord alle vragen om de les af te ronden. Je mag ook alvast verder kijken.</p><div class="acties"><a class="knop ghost" href="#${volg ? volg.id : th.opgaven[0].id}">${volg ? 'Naar les ' + (nr + 2) : 'Naar de opgaven'}</a></div></div>`;
+    $('slot').innerHTML = af || DOCENT ? `<div class="vak"><h2>Les ${nr + 1} is klaar</h2><p>${hulp ? 'Bij een of meer vragen heb je de uitwerking bekeken. Maak die les later nog eens, of oefen met het onderwerp in de naslag.' : 'Je hebt alle vragen zelf beantwoord.'}</p><div class="acties"><a class="knop" href="#${volg ? adres(th, volg) : th.opgaven[0].id}">${volg ? `Les ${nr + 2}: ${volg.titel}` : 'Naar de opgaven'}</a>${DOCENT ? '' : '<button class="ghost" id="btnOver" type="button">Les opnieuw maken</button>'}</div></div>` : `<div class="vak"><p>Beantwoord alle vragen om de les af te ronden. Je mag ook alvast verder kijken.</p><div class="acties"><a class="knop ghost" href="#${volg ? adres(th, volg) : th.opgaven[0].id}">${volg ? 'Naar les ' + (nr + 2) : 'Naar de opgaven'}</a></div></div>`;
     if ($('btnOver')) $('btnOver').onclick = () => { S.opg[o.id] = { klaar: st.klaar }; bewaar(o.id); toonLes(th, o); scrollTo(0, 0); };
   };
   o.stappen.forEach((s, i) => {
@@ -443,7 +448,7 @@ function toonOpgave(th, o) {
   const nu = DOCENT ? o.stappen.length : o.stappen.findIndex((_, i) => !(st['s' + i] || {}).k), tot = nu < 0 ? o.stappen.length : nu;
   const i0 = th.opgaven.indexOf(o), volg = th.opgaven[i0 + 1];
   main.innerHTML = `<a class="terug" href="#${th.id}">← ${th.titel}</a><h1>${o.titel}</h1><p class="tags">Wiskunde: ${o.wis}<br>Natuurkunde: ${o.nat}</p>
-    <div class="vak">${T(o.intro, V)}${o.fig ? grafiek(o.fig) : ''}${Object.keys(EIGEN).filter(k => o[k]).map(k => EIGEN[k]()).join('')}<p class="hoofdvraag">${o.vraag}</p>${o.natkort ? `<details class="extra"><summary>Natuurkunde die je nodig hebt</summary>${T(o.natkort, V)}</details>` : ''}${o.lessen ? `<p style="margin-bottom:0">Handig om eerst te doen: ${o.lessen.map(id => `<a class="link" href="#${id}">les ${th.lessen.findIndex(l => l.id === id) + 1}</a>`).join(', ')}</p>` : ''}<div class="acties"><button class="ghost" id="btnUitleg" type="button">Wiskundige uitleg</button></div></div><div id="stappen"></div><div id="slot"></div>`;
+    <div class="vak">${T(o.intro, V)}${o.fig ? grafiek(o.fig) : ''}${Object.keys(EIGEN).filter(k => o[k]).map(k => EIGEN[k]()).join('')}<p class="hoofdvraag">${o.vraag}</p>${o.natkort ? `<details class="extra"><summary>Natuurkunde die je nodig hebt</summary>${T(o.natkort, V)}</details>` : ''}${o.lessen ? `<p style="margin-bottom:0">Handig om eerst te doen: ${o.lessen.map(id => `<a class="link" href="#${adres(th, th.lessen.find(l => l.id === id))}">les ${th.lessen.findIndex(l => l.id === id) + 1}</a>`).join(', ')}</p>` : ''}<div class="acties"><button class="ghost" id="btnUitleg" type="button">Wiskundige uitleg</button></div></div><div id="stappen"></div><div id="slot"></div>`;
   $('btnUitleg').onclick = () => toonUitleg(o);
   o.stappen.forEach((s, i) => {
     if (i > tot) return;

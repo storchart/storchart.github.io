@@ -49,7 +49,8 @@ denkwerk/
   formule.js              ← formules van leerlingen lezen, tonen en vergelijken
   uitleg.js               ← wiskundige uitleg per vaardigheid (knop bij elke opgave)
   opgaven/<thema>.js      ← afgeleide.js, integraal.js, logaritme.js, differentiaalvergelijking.js; ook geladen in oefenen/docent.html
-  lessen/<thema>.js       ← leerroute bij een thema (introductie, instaptest, lessen, naslag); nu differentiaalvergelijking.js
+  lessen/<thema>.js       ← leerroute bij een thema (introductie, instaptest, lessen, naslag); zelfde vier namen als opgaven/; ook geladen in oefenen/docent.html
+  lessen/gereedschap.js   ← hulpfuncties voor de lessen, vóór de lesbestanden laden
   HANDLEIDING.md          ← opgaven en thema's toevoegen
 docent/
   index.html              ← docentendashboard escape rooms + Beklimming + klassenduel Ken je helden;

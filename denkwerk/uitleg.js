@@ -10,6 +10,14 @@ window.DENKWERK_UITLEG = {
     let: '<i>y</i>′(4) = 8 zegt niet hoe groot <i>y</i> is, maar hoe snel <i>y</i> verandert. De eenheid is die van <i>y</i> gedeeld door die van <i>t</i>, bijvoorbeeld m/s.',
     zelf: ['Voor het water in een regenton geldt <i>V</i>′ = −3 liter per uur. Wat gebeurt er?', 'De ton loopt leeg: op dat moment verdwijnt er 3 liter per uur.'],
   },
+  integraal: {
+    titel: 'Wat is een integraal?',
+    kern: '<p>Een integraal is een optelsom van heel veel smalle strookjes. In een grafiek is het de <b>oppervlakte onder de lijn</b>.</p><p class="form">{{<i>a</i>|<i>b</i>}} <i>f</i>(<i>x</i>) d<i>x</i></p><p>Lees: tel van <i>a</i> tot <i>b</i> alle strookjes op, elk met hoogte <i>f</i>(<i>x</i>) en breedte d<i>x</i>.</p>',
+    waarom: '<p>Hoogte keer breedte werkt alleen als de hoogte gelijk blijft. In een heel smal strookje is dat bijna zo. Maak je de strookjes steeds smaller, dan gaat de som naar één vast getal: de echte oppervlakte.</p>',
+    voorbeeld: '<p>Een batterij levert 2,0 A gedurende 10 s, en daarna 0,5 A gedurende 20 s. De oppervlakte onder de (<i>I</i>,<i>t</i>)-grafiek is de lading:</p><ul><li>eerste stuk: 2,0 · 10 = 20 C</li><li>tweede stuk: 0,5 · 20 = 10 C</li><li>samen 30 C</li></ul>',
+    let: 'De eenheid van een integraal is die van de verticale as keer die van de horizontale as. Oppervlakte onder de horizontale as telt negatief.',
+    zelf: ['Een grafiek geeft de versnelling (m/s²) tegen de tijd (s). Wat is de oppervlakte eronder?', 'm/s² · s = m/s: de verandering van de snelheid.'],
+  },
   balans: {
     titel: 'Zelf een differentiaalvergelijking opstellen',
     kern: '<p class="form">verandering = wat erbij komt − wat eraf gaat</p><p>Bij beweging gebruik je krachten: <i>m</i>·<i>v</i>′ = krachten vooruit − krachten achteruit.</p><p>Lees “evenredig met” als: een vast getal <b>keer</b>.</p>',

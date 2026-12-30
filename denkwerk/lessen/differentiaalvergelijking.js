@@ -1,8 +1,9 @@
 // Denkwerk – leerroute bij het thema Differentiaalvergelijkingen: introductie, instaptest, lessen, naslag en extra hulp bij de opgaven.
-// Laden ná opgaven/differentiaalvergelijking.js. Opbouw: zie denkwerk/HANDLEIDING.md. Id's (dvl-…, dv-test) nooit hernoemen en geen vragen tussenvoegen.
+// Laden ná opgaven/differentiaalvergelijking.js en gereedschap.js, en vóór de andere lesbestanden: die lenen dvl-1 en dvl-3. Opbouw: zie denkwerk/HANDLEIDING.md. Id's (dvl-…, dv-test) nooit hernoemen en geen vragen tussenvoegen.
 (() => {
   const th = window.DENKWERK.find(t => t.id === 'differentiaalvergelijking');
   const t = { b: [.1, 3] };
+  th.start = 'Je hoeft nog geen afgeleide of e-macht te kennen: de lessen beginnen bij nul. Heb je de andere thema\'s al gedaan, dan kun je een paar lessen overslaan.';
   const tabel = (kop, rijen) => `<div class="tabel"><table><tr>${kop.map(x => `<th>${x}</th>`).join('')}</tr>${rijen.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
 
   /* ═══ introductie ═══ */
@@ -131,7 +132,7 @@
           fout: [['6*e^(-0.5t)', 'Het getal uit de exponent moet er nog als factor voor.'], ['3*e^(-0.5t)', 'Let op het teken: de functie daalt.'], ['-0.5*e^(-0.5t)', 'Je bent de factor 6 vergeten.'], ['-3*e^(-1.5t)', 'De exponent verandert niet. Dat gebeurt alleen bij machten zoals <i>t</i>³.']],
           hints: ['Het getal in de exponent is −0,5.', '6 · (−0,5) = −3'], uitw: '6 · (−0,5) · e<sup>−0,5<i>t</i></sup> = <b>$-3*e^(-0.5t)$</b>' },
         { soort: 'formule',
-          voor: `<h2>Je eerste opgeloste differentiaalvergelijking</h2><p>Kijk nog eens naar 5·e<sup>−2<i>t</i></sup>. De afgeleide is −2 keer de functie zelf. Dus dit is een oplossing van <i>y</i>′ = −2<i>y</i>. En op <i>t</i> = 0 is e<sup>0</sup> = 1, dus <i>y</i>(0) = 5. In het algemeen:</p><p class="form"><i>y</i>′ = <i>k</i>·<i>y</i> &nbsp;→&nbsp; <i>y</i>(<i>t</i>) = <i>y</i>(0) · $e^(k*t)$</p><p>De differentiaalvergelijking geeft het getal in de exponent. De beginwaarde geeft het getal ervoor.</p>`,
+          voor: `<h2>Je eerste opgeloste differentiaalvergelijking</h2><p>Kijk nog eens naar 5·e<sup>−2<i>t</i></sup>. De afgeleide is −2 keer de functie zelf. Dus dit is een oplossing van <i>y</i>′ = −2<i>y</i>. Zo'n vergelijking, met een functie en zijn eigen afgeleide erin, heet een differentiaalvergelijking. En op <i>t</i> = 0 is e<sup>0</sup> = 1, dus <i>y</i>(0) = 5. In het algemeen:</p><p class="form"><i>y</i>′ = <i>k</i>·<i>y</i> &nbsp;→&nbsp; <i>y</i>(<i>t</i>) = <i>y</i>(0) · $e^(k*t)$</p><p>De differentiaalvergelijking geeft het getal in de exponent. De beginwaarde geeft het getal ervoor.</p>`,
           vraag: 'Geef de oplossing van <i>y</i>′ = −4<i>y</i> met <i>y</i>(0) = 10.', links: '<i>y</i>(<i>t</i>) =', antw: '10*e^(-4t)', fn: ['e^'],
           fout: [['e^(-4t)', 'Op <i>t</i> = 0 moet er 10 uitkomen.'], ['10*e^(4t)', 'Het getal in de exponent is −4.'], ['10-4t', 'Dit is een rechte lijn. Die verandert steeds even snel.'], ['-40*e^(-4t)', 'Dit is de afgeleide <i>y</i>′. Gevraagd is <i>y</i>.']],
           hints: ['Welk getal komt in de exponent, en welk getal ervoor?'], uitw: '<b>$10*e^(-4t)$</b>. Controle: de afgeleide is −40·e<sup>−4<i>t</i></sup>, en dat is −4 keer de functie.' },
@@ -365,5 +366,5 @@
         { zie: 'sincos', nog: { soort: 'getal', vraag: 'Bereken ook je snelheid in het middelpunt van de maan.', links: '<i>v</i> =', antw: Math.sqrt(6.674e-11 * 7.35e22 / 1.738e6) / 1000, eh: 'km/s', hints: ['<i>v</i><sub>max</sub> = <i>ωR</i>'], uitw: '9,67·10⁻⁴·1,738·10⁶ = 1,7·10³ m/s = <b>1,7 km/s</b>' } },
         { zie: 'dvtrilling' }] },
   };
-  th.opgaven.forEach(o => { const h = hulp[o.id]; if (!h) return; const { stappen, ...rest } = h; Object.assign(o, rest); stappen.forEach((s, i) => Object.assign(o.stappen[i], s)); });
+  window.LES.koppel(th, hulp);
 })();

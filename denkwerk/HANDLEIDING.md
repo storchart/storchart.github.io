@@ -7,13 +7,21 @@ Uitdaging voor sterke leerlingen: met wiskunde ontdekken waar natuurkundeformule
 - `index.html`: de pagina (inloggen, thema's, opgaven, opslag, grafieken en tekeningen)
 - `formule.js`: leest formules die de leerling typt, toont ze netjes en vergelijkt ze (24 willekeurige punten)
 - `uitleg.js`: de wiskundige uitleg, één blok per vaardigheid (machten, sinus en cosinus, kettingregel, …)
+- `lessen/gereedschap.js`: hulpfuncties voor de lessen (`tabel`, `keuze`, `getal`, `formule`, `deel`, `koppel`)
+- `lessen/<thema>.js`: de leerroute per thema (introductie, instaptest, lessen, naslag)
 - `opgaven/<thema>.js`: één bestand per thema (`afgeleide.js`, `integraal.js`, `logaritme.js` en `differentiaalvergelijking.js`, elk 6 opgaven)
 
-**Na elke wijziging in `index.html`, `formule.js`, `uitleg.js`, `opgaven/` of `lessen/`:** hoog in `index.html` het nummer achter `?v=` op (bij alle zeven de scripts hetzelfde). Anders combineert de browser tot 10 minuten de nieuwe pagina met oude bestanden en werkt er iets niet (29 dec 2026: de uitlegknop deed niets). De pagina vergelijkt dit nummer bij het openen met de server en laadt één keer opnieuw als de browser een oude versie toonde (gebeurt bijvoorbeeld na een herstart van Chrome). Is de leerling dan al bezig, dan gebeurt dat pas de volgende keer.
+**Na elke wijziging in `index.html`, `formule.js`, `uitleg.js`, `opgaven/` of `lessen/`:** hoog in `index.html` het nummer achter `?v=` op (bij alle scripts hetzelfde). Anders combineert de browser tot 10 minuten de nieuwe pagina met oude bestanden en werkt er iets niet (29 dec 2026: de uitlegknop deed niets). De pagina vergelijkt dit nummer bij het openen met de server en laadt één keer opnieuw als de browser een oude versie toonde (gebeurt bijvoorbeeld na een herstart van Chrome). Is de leerling dan al bezig, dan gebeurt dat pas de volgende keer.
 
 ## Leerroute (zelfstandig doorwerken)
 
-`lessen/differentiaalvergelijking.js` breidt het thema uit; laden ná het opgavenbestand, ook in `oefenen/docent.html`. Uitgangspunt: de leerling kan nog **niet** differentiëren (keuze Sjoerd, 29 dec 2026). Dezelfde velden werken bij elk thema:
+Alle vier de thema's hebben dezelfde indeling (akkoord Sjoerd, 30 dec 2026). Uitgangspunt: de leerling heeft de stof nog **niet** gehad en kan nog niet differentiëren. Aanbevolen volgorde: Afgeleide, Logaritmes, Integraal, Differentiaalvergelijkingen; Logaritmes kan ook los.
+
+Laadvolgorde in `denkwerk/index.html` én `oefenen/docent.html`: alle opgavenbestanden (bepalen de volgorde van de thema's), `lessen/gereedschap.js`, `lessen/differentiaalvergelijking.js` (bevat gedeelde lessen), daarna afgeleide, logaritme en integraal. Elk lesbestand sluit af met `LES.koppel(th, hulp)`; `hulp` zet de extra velden op bestaande opgaven.
+
+**Gedeelde lessen:** `LES.deel('dvl-1')` zet een les uit een ander thema in de lijst. De voortgang hangt aan het les-id, dus één keer doen telt overal. `van` = het thema waar de les vandaan komt; in een ander thema is het adres `#<thema>/<les-id>`. Nu gedeeld: `dvl-1` (afgeleide), `dvl-3` (e-macht) en `afl-exp` (halveren en verdubbelen). Verwijs in een gedeelde les nooit naar een lesnummer: dat verschilt per thema.
+
+- `th.start`: zin over de benodigde voorkennis
 
 - `th.inleiding`, `th.voorbeeld`, `th.proeftekst`: introductie, uitgewerkt voorbeeld en tekst bij het proefje
 - `th.test`: instaptest, één meerkeuzevraag per les (`les` = id), één poging; `k` 1 = goed, 3 = fout of weet ik niet
@@ -21,7 +29,7 @@ Uitdaging voor sterke leerlingen: met wiskunde ontdekken waar natuurkundeformule
 - `th.naslag`: `plan` (stappenplan), `kaart` (formulekaart), `onderwerpen` (id's uit `uitleg.js`); opent met de knop *Naslag* rechtsonder
 - extra bij een opgave: `lessen` (nodig vooraf), `natkort` (benodigde natuurkunde); per stap `klein` (tussenstappen; `kleinOpen` = meteen open), `nog` (controlevraag na een bekeken uitwerking), `zie` (onderwerp bij *Lees terug*)
 
-Een bestaande opgave krijgt dus kleinere stappen via `klein`, nooit door stappen tussen te voegen. Opslag: `s1.c0`, `s1.c1` (tussenstappen) en `s1.n` (controlevraag), binnen de bestaande stap. Id's `dvl-1` t/m `dvl-7` en `dv-test` nooit hernoemen.
+Een bestaande opgave krijgt dus kleinere stappen via `klein`, nooit door stappen tussen te voegen. Opslag: `s1.c0`, `s1.c1` (tussenstappen) en `s1.n` (controlevraag), binnen de bestaande stap. Les-id's (`afl-`, `lgl-`, `itl-`, `dvl-`) en `afg-test`, `log-test`, `int-test`, `dv-test` nooit hernoemen.
 
 ## Nieuwe opgave
 
@@ -33,7 +41,7 @@ Voeg een blok toe aan `opgaven` in het themabestand. **Id's nooit hernoemen en g
 | `wis`, `nat` | welke wiskunde nodig is, en bij welk hoofdstuk het hoort |
 | `uitleg` | lijst vaardigheden uit `uitleg.js` voor de knop *Wiskundige uitleg*, in volgorde van gebruik |
 | `intro`, `vraag` | de situatie (HTML) en de hoofdvraag |
-| `fig` | grafiek: `x`, `y` (bereik), `xl`, `yl`, `f`, eventueel `vlak`, `lijn`, `punt`, `punten` (meetpunten), `kaal` (geen getallen) |
+| `fig` | grafiek: `x`, `y` (bereik), `xl`, `yl`, `f`, eventueel `vlak`, `lijn`, `punt`, `punten` (meetpunten), `kaal` (geen getallen), `vanaf` (lijn begint pas hier) |
 | `vars` | variabelen die in een formule mogen: `{ Ri: { b: [1, 9], s: ['R', 'i'], ook: ['ri'] } }`; `b` = bereik voor het vergelijken, `s` = letter + index, `ook` = andere schrijfwijzen |
 | `extra` | variabelen die alleen in de tekst staan (geen invoerknop), bijv. `{ v: {} }` |
 | `stappen` | 4 of 5 stappen, zie hieronder |
@@ -48,7 +56,7 @@ Elke vaardigheid staat één keer in `uitleg.js` en wordt door meer opgaven gebr
 
 ## Nieuw thema
 
-Nieuw bestand in `opgaven/`, met een `<script src>` in `denkwerk/index.html` én in `oefenen/docent.html` (voor het dashboard). `proef` = proefje bij de inleiding (`raaklijn`, `strookjes`, `machtenvantien` of `richtingsveld`, zie `PROEF` in `index.html`).
+Nieuw bestand in `opgaven/`, met een `<script src>` in `denkwerk/index.html` én in `oefenen/docent.html` (voor het dashboard). Daarna een leerroute in `lessen/`, zie hierboven. `proef` = proefje bij de inleiding (`raaklijn`, `strookjes`, `machtenvantien` of `richtingsveld`, zie `PROEF` in `index.html`).
 
 ## Voortgang
 
