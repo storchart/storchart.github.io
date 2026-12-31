@@ -91,6 +91,22 @@ window.DENKWERK_TEKEN = ({ grafiek, vlakFig, schuif, nl }) => {
   return {
     klank(el) { klank(el, false); },
     klankspectrum(el) { klank(el, true); },
+    /* 1 euro met 100% rente, in n delen per jaar: het eindbedrag kruipt naar e */
+    rente(el, vast) {
+      const N = [1, 2, 4, 12, 52, 365], D = ['één keer per jaar', 'elk half jaar', 'elk kwartaal', 'elke maand', 'elke week', 'elke dag'];
+      const fig = i => { const n = N[i], f = x => (1 + 1 / n) ** Math.floor(x * n + 1e-9);
+        return [golf({ x: [0, 1], y: [0, 3.5], N: 1200, h: 260, yl: 'bedrag (euro)', as: [[0, '0'], [.5, 'half jaar'], [1, '1 jaar']], L: [{ f: () => Math.E, kl: B, w: 2, d: 1 }, { f, kl: G }], extra: (X, Y) => t(X(0) + 8, Y(Math.E) - 6, 'e = 2,718…', B, 'start', 17) + [1, 2].map(v => t(X(0) - 8, Y(v) + 6, v, W, 'end', 17)).join(''), label: `Bedrag in een jaar als de rente in ${n} delen komt` }),
+          `Rente ${D[i]}: ${n} keer ${n === 1 ? 100 : k(100 / n, n > 100 ? 3 : n > 10 ? 2 : 0)}%.<br>Na een jaar: ${k((1 + 1 / n) ** n, 3)} euro.`]; };
+      if (vast) { el.innerHTML = fig(3)[0]; return; }
+      bouw(el, schuif('Vaker rente (naar rechts)', 0, 5, 1, 0), fig);
+    },
+    /* van een bedrag naar de exponent: ln aflezen in de grafiek van e^x */
+    lnaf(el, vast) {
+      const fig = a => { const q = Math.log(a); return [golf({ x: [0, 3.2], y: [0, 22], h: 260, yl: 'bedrag (euro)', as: [0, 1, 2, 3].map(x => [x, x]), L: [{ f: x => Math.exp(x), kl: G, tot: Math.log(22) }], extra: (X, Y) => `<path d="M${f1(X(0))} ${f1(Y(a))}H${f1(X(q))}V${f1(Y(0))}" fill="none" stroke="${B}" stroke-width="2.5" stroke-dasharray="7 5"/><circle cx="${f1(X(q))}" cy="${f1(Y(a))}" r="6" fill="#fff"/><circle cx="${f1(X(q))}" cy="${f1(Y(0))}" r="6" fill="${B}"/>` + t(X(3.2), Y(0) - 8, 'jaar', W, 'end', 17) + [10, 20].map(v => t(X(0) - 6, Y(v) + 6, v, W, 'end', 17)).join(''), label: `Bij een bedrag van ${k(a)} euro hoort ${k(q, 2)} jaar` }),
+        `Bedrag: ${k(a, a % 1 ? 1 : 0)} euro.<br>ln ${k(a, a % 1 ? 1 : 0)} = ${k(q, 2)}, dus na ${k(q, 2)} jaar.`]; };
+      if (vast) { el.innerHTML = fig(5)[0]; return; }
+      bouw(el, schuif('Bedrag', 1, 20, .5, 5), fig);
+    },
     /* zelfde amplitudes, andere fase */
     fase(el) {
       bouw(el, schuif('Nummer 3 opzij schuiven', 0, 360, 10, 0), g => { const p = g * Math.PI / 180, f = x => Math.sin(x) + .5 * Math.sin(3 * x + p); el.dataset.p = p;
