@@ -11,15 +11,15 @@ Uitdaging voor sterke leerlingen: met wiskunde ontdekken waar natuurkundeformule
 - `lessen/gereedschap.js`: hulpfuncties voor de lessen (`tabel`, `keuze`, `getal`, `formule`, `deel`, `koppel`)
 - `lessen/<thema>.js`: de leerroute per thema (introductie, instaptest, lessen, naslag)
 - `oefenen/<thema>.js`: extra oefenen aan het einde van een les, met `oefenen/gereedschap.js`
-- `opgaven/<thema>.js`: één bestand per thema (`afgeleide.js`, `integraal.js`, `logaritme.js`, `differentiaalvergelijking.js` en `complex.js`, elk 6 opgaven)
+- `opgaven/<thema>.js`: één bestand per thema (`afgeleide.js`, `integraal.js`, `logaritme.js`, `differentiaalvergelijking.js`, `complex.js` en `fourier.js`, elk 6 opgaven)
 
 **Na elke wijziging in `index.html`, `formule.js`, `uitleg.js`, `tekeningen.js`, `opgaven/`, `lessen/` of `oefenen/`:** hoog in `index.html` het nummer achter `?v=` op (bij alle scripts hetzelfde). Anders combineert de browser tot 10 minuten de nieuwe pagina met oude bestanden en werkt er iets niet (29 dec 2026: de uitlegknop deed niets). De pagina vergelijkt dit nummer bij het openen met de server en laadt één keer opnieuw als de browser een oude versie toonde (gebeurt bijvoorbeeld na een herstart van Chrome). Is de leerling dan al bezig, dan gebeurt dat pas de volgende keer.
 
 ## Leerroute (zelfstandig doorwerken)
 
-Alle vijf de thema's hebben dezelfde indeling (akkoord Sjoerd, 30 dec 2026). Uitgangspunt: de leerling heeft de stof nog **niet** gehad en kan nog niet differentiëren. Aanbevolen volgorde: Afgeleide, Logaritmes, Integraal, Differentiaalvergelijkingen, Complexe getallen; Logaritmes kan ook los. Complexe getallen bouwt op `dvl-3` (e-macht) en `dvl-7` (trilling).
+Alle zes de thema's hebben dezelfde indeling (akkoord Sjoerd, 30 dec 2026). Uitgangspunt: de leerling heeft de stof nog **niet** gehad en kan nog niet differentiëren. Aanbevolen volgorde: Afgeleide, Logaritmes, Integraal, Differentiaalvergelijkingen, Complexe getallen, Fourier; Logaritmes kan ook los. Fourier: les 1 t/m 4 kunnen zonder voorkennis van andere thema's, les 5 gebruikt Integraal en les 6 en 7 Complexe getallen. Complexe getallen bouwt op `dvl-3` (e-macht) en `dvl-7` (trilling).
 
-Laadvolgorde in `denkwerk/index.html` én `oefenen/docent.html`: alle opgavenbestanden (bepalen de volgorde van de thema's), `lessen/gereedschap.js`, `lessen/differentiaalvergelijking.js` (bevat gedeelde lessen), daarna afgeleide, logaritme, integraal en complex. Elk lesbestand sluit af met `LES.koppel(th, hulp)`; `hulp` zet de extra velden op bestaande opgaven.
+Laadvolgorde in `denkwerk/index.html` én `oefenen/docent.html`: alle opgavenbestanden (bepalen de volgorde van de thema's), `lessen/gereedschap.js`, `lessen/differentiaalvergelijking.js` (bevat gedeelde lessen), daarna afgeleide, logaritme, integraal, complex en fourier. Elk lesbestand sluit af met `LES.koppel(th, hulp)`; `hulp` zet de extra velden op bestaande opgaven.
 
 **Gedeelde lessen:** `LES.deel('dvl-1')` zet een les uit een ander thema in de lijst. De voortgang hangt aan het les-id, dus één keer doen telt overal. `van` = het thema waar de les vandaan komt; in een ander thema is het adres `#<thema>/<les-id>`. Nu gedeeld: `dvl-1` (afgeleide), `dvl-3` (e-macht) en `afl-exp` (halveren en verdubbelen). Verwijs in een gedeelde les nooit naar een lesnummer: dat verschilt per thema.
 
@@ -64,7 +64,13 @@ Stap: `soort` (`formule`, `getal` of `keuze`), `vraag`, `links` (wat vóór het 
 
 **Complexe getallen:** zet `vars: { i: { im: true } }`; dan rekent `formule.js` complex en is `i` de imaginaire eenheid. Met `abi: true` bij de stap moet het antwoord uitgewerkt zijn tot a + bi; een goed maar niet uitgewerkt antwoord krijgt een melding en telt niet als fout. Een `vfig` met `pijlen: [{ z: [re, im], naam }]` en `r` (bereik) tekent het complexe vlak; ook `cirkel`, `boog`, `pad` en per pijl `van` (beginpunt), `hulp` en `streep`.
 
-**Tekeningen** (30 dec 2026): elke tekening in `tekeningen.js` heeft een naam: `ringen`, `laagjes`, `rechthoek`, `snijlijn`, `logas`, `stapjes`, `bad`, `platslaan`, `spiraal`, `hr`, `hrstraal`. Stilstaand in een lestekst: `<div data-fig="ringen"></div>`. Verstelbaar: `proef: 'snijlijn'` in een deel van `delen`, altijd met een korte kijkvraag (`vraag`, telt niet mee). Bij een vaardigheid in `uitleg.js`: `teken: 'snijlijn'` (stilstaand). Hooguit één of twee per les, direct bij de stap waar ze over gaan. Geen tekening bij puur rekenwerk.
+**Tekeningen** (30 dec 2026): elke tekening in `tekeningen.js` heeft een naam: `ringen`, `laagjes`, `rechthoek`, `snijlijn`, `logas`, `stapjes`, `bad`, `platslaan`, `spiraal`, `hr`, `hrstraal`, en voor Fourier `klank`, `klankspectrum`, `fase`, `blokgolf`, `product`, `truc`, `wikkel`, `pauze`, `piep`. Stilstaand in een lestekst: `<div data-fig="ringen"></div>`. Verstelbaar: `proef: 'snijlijn'` in een deel van `delen`, altijd met een korte kijkvraag (`vraag`, telt niet mee). Bij een vaardigheid in `uitleg.js`: `teken: 'snijlijn'` (stilstaand). Hooguit één of twee per les, direct bij de stap waar ze over gaan. Geen tekening bij puur rekenwerk.
+
+**Geluid** (31 dec 2026, alleen bij Fourier): `speel(amplitudes, f0, duur)` in `tekeningen.js`. Klinkt alleen na een klik op een knop, zacht en hooguit 1,5 s. Nooit vanzelf laten afspelen.
+
+**Losse verdieping:** `th.verdieping = { titel, tekst }` in een lesbestand geeft een dichtgeklapt vak onder de opgaven. Telt niet mee voor de voortgang. Nu alleen bij Fourier (Laplace); weghalen = dat blok schrappen.
+
+Id's bij Fourier: lessen `frl-…`, opgaven `fr-…`, instaptest `fr-test`.
 
 In teksten: `$2*pi*A/T$` wordt een nette formule, `{{0|∞}}` een integraalteken met grenzen.
 

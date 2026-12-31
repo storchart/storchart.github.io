@@ -35,7 +35,114 @@ window.DENKWERK_TEKEN = ({ grafiek, vlakFig, schuif, nl }) => {
     return h;
   };
 
+  /* ═══ Fourier: golven, staafjes en geluid ═══ */
+  const P2 = 2 * Math.PI, GR = '#8fe3a0';
+  /* golven in één figuur: x en y = bereik, L = [{ f, kl, w, d (streepjes), van, tot }], vul = functie (boven nul groen, onder nul roze), as = [[x, tekst], …], extra(X, Y) */
+  const golf = (g) => {
+    const b = 460, h = g.h || 200, l = 34, o = g.as ? 26 : 10, X = x => l + (x - g.x[0]) / (g.x[1] - g.x[0]) * (b - l - 10), Y = y => 22 + (g.y[1] - y) / (g.y[1] - g.y[0]) * (h - 22 - o), kl = v => Math.min(Math.max(v, g.y[0]), g.y[1]);
+    const pad = (f, a, z, N = g.N || 480) => { let d = ''; for (let i = 0; i <= N; i++) { const x = a + (z - a) * i / N; d += (i ? 'L' : 'M') + f1(X(x)) + ' ' + f1(Y(kl(f(x)))); } return d; };
+    let s = '';
+    if (g.vul) for (const [q, c] of [[1, GR], [-1, R]]) s += `<path d="${pad(x => q * Math.max(0, q * g.vul(x)), ...g.x)}L${f1(X(g.x[1]))} ${f1(Y(0))}L${f1(X(g.x[0]))} ${f1(Y(0))}Z" fill="${c}" fill-opacity=".55"/>`;
+    s += `<path d="M${l} 22V${h - o}M${l} ${f1(Y(kl(0)))}H${b - 10}" stroke="${W}" stroke-opacity=".7" stroke-width="1.5" fill="none"/>`;
+    (g.as || []).forEach(([x, tx]) => { s += `<path d="M${f1(X(x))} ${h - o}v5" stroke="${W}"/>` + t(x === g.x[1] ? b : X(x), h - 6, tx, W, x === g.x[1] ? 'end' : 'middle', 17); });
+    g.L.forEach(q => { s += `<path d="${pad(q.f, q.van ?? g.x[0], q.tot ?? g.x[1])}" fill="none" stroke="${q.kl}" stroke-width="${q.w || 3}" stroke-linejoin="round"${q.d ? ' stroke-dasharray="7 5"' : ''}/>`; });
+    if (g.extra) s += g.extra(X, Y);
+    s += t(4, 14, g.yl || '', W, 'start', 17) + (g.xl ? t(b - 10, Y(kl(0)) - 6, g.xl, W, 'end', 17) : '');
+    return `<div class="fig"><svg viewBox="0 0 ${b} ${h}" role="img" aria-label="${g.label}" font-family="system-ui,sans-serif">${s}</svg></div>`;
+  };
+  /* spectrum: A = amplitudes van nummer 1, 2, … */
+  const staafjes = (A, max = 1) => { const b = 460, h = 130, n = A.length, X = i => 60 + i * (380 / n) + 190 / n, Y = a => 100 - a / max * 78;
+    return `<div class="fig"><svg viewBox="0 0 ${b} ${h}" role="img" aria-label="Spectrum met amplitudes ${A.map((a, i) => 'nummer ' + (i + 1) + ': ' + k(a)).join(', ')}" font-family="system-ui,sans-serif"><path d="M34 18V100H450" stroke="${W}" stroke-width="1.5" fill="none"/>${A.map((a, i) => (a ? `<rect x="${f1(X(i) - 7)}" y="${f1(Y(a))}" width="14" height="${f1(100 - Y(a))}" fill="${B}"/>` : '') + t(X(i), 120, i + 1, W, 'middle', 17)).join('')}${t(4, 12, 'amplitude', W, 'start', 17)}${t(34, 120, 'nr.', W, 'middle', 17)}</svg></div>`; };
+  /* geluid: alleen na een klik, zacht, en nooit twee tegelijk. A = [amplitude, fase] of amplitude per nummer */
+  let ctx = null, bron = null;
+  const speel = (A, f0 = 220, duur = 1.5) => {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume();
+      if (bron) { try { bron.stop(); } catch (e) {} }
+      const re = new Float32Array(A.length + 1), im = new Float32Array(A.length + 1); let som = 0;
+      A.forEach((a, i) => { const [m, p] = [].concat(a, 0); re[i + 1] = m * Math.sin(p); im[i + 1] = m * Math.cos(p); som += m; }); if (!som) return;
+      const o = ctx.createOscillator(), g = ctx.createGain(), n = ctx.currentTime + .03, rand = Math.min(.02, duur / 10), v = .12 / Math.max(1, som);
+      o.setPeriodicWave(ctx.createPeriodicWave(re, im, { disableNormalization: true })); o.frequency.value = f0; o.connect(g); g.connect(ctx.destination);
+      g.gain.setValueAtTime(0, n); g.gain.linearRampToValueAtTime(v, n + rand); g.gain.setValueAtTime(v, n + duur - rand); g.gain.linearRampToValueAtTime(0, n + duur); o.start(n); o.stop(n + duur + .02); bron = o;
+    } catch (e) { console.warn(e); }
+  };
+  const knoppen = L => `<div class="acties" style="margin-bottom:10px">${L.map(s => `<button type="button" class="ghost">${s}</button>`).join('')}</div>`;
+  const KLANK = { Sinus: [1, 0, 0, 0, 0, 0], Fluit: [1, .15, .05, 0, 0, 0], Gitaar: [1, .55, .3, .2, .15, .05], Klarinet: [1, .05, .7, .05, .4, .05] };
+  const klank = (el, metSpectrum) => {
+    const A0 = metSpectrum ? KLANK.Gitaar : [1, 0, 0, 0, 0], N = A0.length;
+    el.innerHTML = `<div></div><div></div>${metSpectrum ? knoppen(Object.keys(KLANK)) : ''}<div class="acties" style="margin-bottom:10px"><button type="button" class="ghost luister">Luister</button></div>${A0.map((a, i) => schuif(`Nummer ${i + 1}${i ? '' : ' (grondtoon)'}`, 0, 1, .05, a)).join('')}<output></output>`;
+    const [fa, fb] = el.children, inp = [...el.querySelectorAll('input')], A = () => inp.map(i => +i.value);
+    const z = () => { const a = A(), f = x => a.reduce((s, q, i) => s + q * Math.sin((i + 1) * x), 0), top = Math.max(1.2, ...Array.from({ length: 200 }, (_, i) => Math.abs(f(i * P2 / 200))));
+      fa.innerHTML = golf({ x: [0, 2 * P2], y: [-top, top], yl: 'drukverschil', xl: 'tijd', L: [{ f, kl: G }], extra: (X) => `<path d="M${f1(X(P2))} 24V190" stroke="${W}" stroke-opacity=".5" stroke-dasharray="4 5"/>` + t(X(P2 / 2), 198, 'periode 1', W, 'middle', 17) + t(X(P2 * 1.5), 198, 'periode 2', W, 'middle', 17), h: 204, label: 'De som van de sinussen, twee perioden' });
+      fb.innerHTML = metSpectrum ? staafjes(a) : ''; const mee = a.map((q, i) => q ? i + 1 : 0).filter(Boolean);
+      el.querySelector('output').textContent = mee.length ? `${mee.length === 1 ? 'Nummer' : 'Nummers'} ${mee.join(', ').replace(/, (\d+)$/, ' en $1')} ${mee.length === 1 ? 'klinkt' : 'klinken'}. De grondtoon is 220 Hz.` : 'Alle schuiven staan op nul: stilte.'; };
+    inp.forEach(i => { i.oninput = z; }); el.querySelector('.luister').onclick = () => speel(A());
+    if (metSpectrum) el.querySelectorAll('.acties')[0].querySelectorAll('button').forEach((b, i) => { b.onclick = () => { Object.values(KLANK)[i].forEach((q, j) => { inp[j].value = q; }); z(); speel(A()); }; });
+    z();
+  };
+  const blok = x => Math.sin(x) >= 0 ? 1 : -1, blokSom = (N, x) => { let s = 0; for (let n = 1; n < 2 * N; n += 2) s += Math.sin(n * x) / n; return 4 / Math.PI * s; };
+  /* gemiddelde over een hele periode (0 tot 2π); nul echt als nul tonen */
+  const gem = f => { let s = 0; for (let i = 0; i < 720; i++) s += f((i + .5) * P2 / 720); s /= 720; return Math.abs(s) < 1e-9 ? 0 : s; };
+  const SA = [3, 1.5, 0, 1, 0], ONB = x => SA.reduce((s, a, i) => s + a * Math.sin((i + 1) * x), 0);
+  /* gemiddelde van [2cos(2π2t) + 1,4cos(2π5t)]·e^(−2πift) over 2 s: precies uitgerekend */
+  const wik = (f, D = 2) => { const st = (A, q) => { const w = P2 * q; return Math.abs(w) < 1e-9 ? [A / 2, 0] : [A / 2 * Math.sin(w * D) / (w * D), A / 2 * (1 - Math.cos(w * D)) / (w * D)]; }; return [[2, 2 - f], [2, -2 - f], [1.4, 5 - f], [1.4, -5 - f]].map(a => st(...a)).reduce((a, b) => [a[0] + b[0], a[1] + b[1]]); };
+  const sinc = x => Math.abs(x) < 1e-9 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x);
+
   return {
+    klank(el) { klank(el, false); },
+    klankspectrum(el) { klank(el, true); },
+    /* zelfde amplitudes, andere fase */
+    fase(el) {
+      bouw(el, schuif('Nummer 3 opzij schuiven', 0, 360, 10, 0), g => { const p = g * Math.PI / 180, f = x => Math.sin(x) + .5 * Math.sin(3 * x + p); el.dataset.p = p;
+        return [golf({ x: [0, 2 * P2], y: [-1.6, 1.6], yl: 'drukverschil', xl: 'tijd', L: [{ f, kl: G }], h: 180, label: 'Som van nummer 1 en een verschoven nummer 3' }) + staafjes([1, 0, .5, 0, 0]), `Verschuiving: ${g}°. De amplitudes zijn nog steeds 1 en 0,5.`]; });
+      el.insertAdjacentHTML('beforeend', knoppen(['Luister'])); el.querySelector('button').onclick = () => speel([1, 0, [.5, +el.dataset.p]]);
+    },
+    /* blokgolf uit steeds meer sinussen */
+    blokgolf(el, vast) {
+      const fig = N => { let top = 0; for (let i = 1; i < 4000; i++) top = Math.max(top, blokSom(N, i * Math.PI / 4000)); return [golf({ x: [-.6, P2 + .6], y: [-1.45, 1.45], N: 900, xl: 'x', L: [{ f: blok, kl: B, w: 2, d: 1 }, { f: x => blokSom(N, x), kl: G, w: 2.5 }], h: 230, label: `Blokgolf benaderd met ${N} sinussen` }), `${N === 1 ? 'Alleen nummer 1' : `${N} sinussen: nummer ${N < 5 ? Array.from({ length: N }, (_, i) => 2 * i + 1).join(', ').replace(/, (\d+)$/, ' en $1') : `1, 3, 5, … tot en met ${2 * N - 1}`}`}.<br>Hoogste punt: ${k(top, 2)}`]; };
+      if (vast) { el.innerHTML = fig(5)[0]; return; }
+      bouw(el, schuif('Aantal sinussen', 1, 40, 1, 1), N => { el.dataset.n = N; return fig(N); });
+      el.insertAdjacentHTML('beforeend', knoppen(['Luister'])); el.querySelector('button').onclick = () => speel(Array.from({ length: 2 * el.dataset.n - 1 }, (_, i) => i % 2 ? 0 : 1 / (i + 1)));
+    },
+    /* product van twee sinussen: boven nul groen, onder nul roze */
+    product(el, vast) {
+      const fig = (a, b) => { const p = x => Math.sin(a * x) * Math.sin(b * x), m = gem(p); return [golf({ x: [0, P2], y: [-1.2, 1.2], yl: 'twee sinussen', L: [{ f: x => Math.sin(a * x), kl: G }, { f: x => Math.sin(b * x), kl: B, d: 1 }], h: 150, label: `Sinus nummer ${a} en sinus nummer ${b}` }) + golf({ x: [0, P2], y: [-1.2, 1.2], yl: 'product', vul: p, L: [{ f: p, kl: W, w: 2 }, { f: () => m, kl: '#fff', w: 2, d: 1 }], h: 170, label: `Het product van de twee sinussen, met gemiddelde ${k(m, 1)}` }), `Nummer ${a} (geel) keer nummer ${b} (blauw).<br>Gemiddelde van het product: ${m ? '½' : '0'}${m ? '. De nummers zijn gelijk.' : ''}`]; };
+      if (vast) { el.innerHTML = fig(2, 3)[0]; return; }
+      bouw(el, schuif('Nummer van de gele sinus', 1, 6, 1, 2) + schuif('Nummer van de blauwe sinus', 1, 6, 1, 3), fig);
+    },
+    /* onbekend signaal: kies een testsinus en lees het gemiddelde af */
+    truc(el) {
+      el.innerHTML = `<div></div><p style="margin-bottom:4px">Testsinus nummer:</p>${knoppen([1, 2, 3, 4, 5])}<output></output>`; const kn = [...el.querySelectorAll('button')];
+      const z = n => { const p = x => ONB(x) * Math.sin(n * x), m = gem(p); kn.forEach((b, i) => { b.setAttribute('aria-pressed', i + 1 === n); b.style.borderColor = i + 1 === n ? G : ''; });
+        el.firstChild.innerHTML = golf({ x: [0, P2], y: [-5, 5], yl: 'signaal en testsinus', L: [{ f: ONB, kl: G }, { f: x => Math.sin(n * x), kl: B, d: 1 }], h: 170, label: `Het onbekende signaal en testsinus nummer ${n}` }) + golf({ x: [0, P2], y: [-5, 5], yl: 'product', vul: p, L: [{ f: p, kl: W, w: 2 }, { f: () => m, kl: '#fff', w: 2, d: 1 }], h: 170, label: `Het product, met gemiddelde ${k(m, 2)}` });
+        el.querySelector('output').innerHTML = `Testsinus ${n}: het gemiddelde van het product is ${m ? k(m, 2) : '0'}.`; };
+      kn.forEach((b, i) => { b.onclick = () => z(i + 1); }); z(1);
+    },
+    /* signaal om een cirkel wikkelen: 2cos(2π·2t) + 1,4cos(2π·5t), 2 seconde */
+    wikkel(el, vast) {
+      const u = x => 2 * Math.cos(P2 * 2 * x) + 1.4 * Math.cos(P2 * 5 * x);
+      const fig = f => { const c = wik(f), L = Math.hypot(...c), pad = Array.from({ length: 801 }, (_, i) => { const x = i / 400, h = -P2 * f * x; return [u(x) * Math.cos(h), u(x) * Math.sin(h)]; });
+        return [naast(half(vlakFig({ r: 3.6, kaal: true, pad, padKl: G, pijlen: [{ z: c, kl: B }], label: `Het signaal gewikkeld om een cirkel met testfrequentie ${k(f, 2)} hertz` })), half(golf({ x: [0, 7], y: [0, 1.15], yl: 'lengte van de pijl', as: [0, 1, 2, 3, 4, 5, 6, 7].map(x => [x, x]), L: [{ f: x => Math.hypot(...wik(x)), kl: B }], extra: (X, Y) => `<circle cx="${f1(X(f))}" cy="${f1(Y(L))}" r="7" fill="#fff"/>` + t(X(7), 40, 'testfrequentie (Hz)', W, 'end', 17), h: 260, label: 'Lengte van de gemiddelde pijl tegen de testfrequentie, met toppen bij 2 en 5 hertz' }))), `Testfrequentie: ${k(f, 2)} Hz. Lengte van de blauwe pijl: ${k(L, 2)}`]; };
+      if (vast) { el.innerHTML = fig(2)[0]; return; }
+      bouw(el, schuif('Testfrequentie', .3, 7, .05, 1.2), fig);
+    },
+    /* dezelfde piep met steeds langere pauzes: de lijnen kruipen naar elkaar toe onder dezelfde heuvel */
+    pauze(el) {
+      const D = .1;
+      bouw(el, schuif('Tijd <i>T</i> tussen het begin van twee piepen', .2, 2, .1, .3), T => { const N = Math.floor(20 / T), F = f => Math.abs(sinc((f - 10) * D)) ;
+        return [golf({ x: [0, 2.2], y: [-1.2, 1.2], N: 1300, yl: 'signaal', as: [[0, '0'], [1, '1 s'], [2, '2 s']], L: [{ f: x => x % T < D ? Math.sin(P2 * 10 * (x % T)) : 0, kl: G, w: 2 }], h: 140, label: `Een korte piep die elke ${k(T)} seconde terugkomt` })
+          + golf({ x: [0, 20], y: [0, 1.15], yl: 'spectrum', as: [0, 5, 10, 15, 20].map(x => [x, x + (x === 20 ? ' Hz' : '')]), L: [{ f: F, kl: W, w: 1.5, d: 1 }], extra: (X, Y) => { let d = ''; for (let n = 1; n <= N; n++) d += `M${f1(X(n / T))} ${f1(Y(0))}V${f1(Y(F(n / T)))}`; return `<path d="${d}" stroke="${B}" stroke-width="2.5"/>`; }, h: 170, label: `Spectrum met lijnen die ${k(1 / T, 2)} hertz uit elkaar liggen` }),
+        `<i>T</i> = ${k(T)} s. De lijnen liggen 1/<i>T</i> = ${k(1 / T, 2)} Hz uit elkaar. De hoogtes zijn geschaald: de hoogste mogelijke lijn is steeds 1.`]; });
+    },
+    /* één piep van 500 Hz: hoe korter, hoe breder het spectrum */
+    piep(el, vast) {
+      const fig = D => [golf({ x: [0, 40], y: [-1.2, 1.2], N: 1200, yl: 'signaal', as: [0, 10, 20, 30, 40].map(x => [x, x + (x === 40 ? ' ms' : '')]), L: [{ f: x => x < D ? Math.sin(P2 * .5 * x) : 0, kl: G, w: 2 }], h: 140, label: `Een toon van 500 hertz die ${D} milliseconde duurt` })
+        + golf({ x: [0, 1000], y: [0, 1.15], N: 800, yl: 'spectrum', as: [0, 250, 500, 750, 1000].map(x => [x, x + (x === 1000 ? ' Hz' : '')]), L: [{ f: f => Math.abs(sinc((f - 500) * D / 1000)), kl: B }], extra: (X, Y) => [-1, 1].map(q => 500 + q * 1000 / D).filter(f => f >= 0 && f <= 1000).map(f => `<circle cx="${f1(X(f))}" cy="${f1(Y(0))}" r="6" fill="${R}"/>`).join(''), h: 170, label: `Spectrum met een top bij 500 hertz en nulpunten ${nl(1000 / D)} hertz ernaast` }),
+      `Duur: ${D} ms. Eerste nulpunten (roze): ${nl(1000 / D)} Hz naast de top.`];
+      if (vast) { el.innerHTML = fig(10)[0]; return; }
+      bouw(el, schuif('Duur van de piep', 2, 40, 2, 10), D => { el.dataset.d = D; return fig(D); });
+      el.insertAdjacentHTML('beforeend', knoppen(['Luister'])); el.querySelector('button').onclick = () => speel([1], 500, el.dataset.d / 1000);
+    },
     /* een cirkel uit ringen: knippen, openleggen, alles onder elkaar */
     ringen(el) {
       const ring = [30, 50, 70, 90, 110];
