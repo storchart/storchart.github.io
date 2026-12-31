@@ -152,6 +152,7 @@ window.DENKWERK_UITLEG = {
     zelf: ['Los op: 3 · log <i>x</i> = 6.', 'log <i>x</i> = 2, dus <i>x</i> = 10² = 100'],
   },
   logschaal: {
+    teken: 'hr',
     titel: 'Werken met een logaritmische schaal',
     kern: '<p>Op een gewone schaal komt er per stap een vast bedrag <b>bij</b>. Op een logaritmische schaal ga je per stap een vast aantal <b>keer</b> zo ver. Een verhouding wordt dus een verschil:</p><p class="form">log(<i>x</i><sub>2</sub>/<i>x</i><sub>1</sub>) = log <i>x</i><sub>2</sub> − log <i>x</i><sub>1</sub></p>',
     waarom: '<p>Zet 1, 1000 en 1 000 000 op een gewone getallenlijn en de eerste twee vallen samen. Neem je de log, dan krijg je 0, 3 en 6: netjes verdeeld. Je oren en ogen werken ook ongeveer zo: je merkt vooral <b>hoeveel keer</b> iets sterker wordt.</p>',

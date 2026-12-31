@@ -13,6 +13,28 @@ window.DENKWERK_TEKEN = ({ grafiek, vlakFig, schuif, nl }) => {
   /* bouwt de vaste delen van een verstelbare tekening: figuur, schuifje, uitkomst */
   const bouw = (el, schuiven, teken) => { el.innerHTML = `<div></div>${schuiven}<output></output>`; const inp = [...el.querySelectorAll('input')], out = el.querySelector('output'), z = () => { const [fig, tekst] = teken(...inp.map(i => +i.value)); el.firstChild.innerHTML = fig; out.innerHTML = tekst; }; inp.forEach(i => { i.oninput = z; }); z(); };
 
+  /* sterren: [naam, P/Pzon, T in K, tekst links van het punt]; afgeronde waarden uit de Engelse Wikipedia (dec 2026) */
+  const STER = [['zon', 1, 5772], ['Sirius A', 25, 9850], ['Sirius B', .0245, 25400], ['Wega', 47, 9500, 1], ['Aldebaran', 440, 3900, 1], ['Betelgeuze', 8e4, 3780, 1], ['Rigel', 1.2e5, 12100, 1], ['61 Cygni A', .15, 4400, 1], ['Proxima Centauri', .0016, 2830, 1]];
+  const LZ = Math.log10(5772), HRL = 'Hertzsprung-Russelldiagram: het vermogen van negen sterren tegen de temperatuur. Heet staat links, koel rechts.';
+  /* log = verticale as logaritmisch; eigen = { lt, lp }: eigen ster, met lijnen van gelijke straal */
+  const HR = (log, eigen) => {
+    const X = l => 62 + (4.7 - l) / 1.4 * 322, Y = l => 330 - (l + 4) / 10 * 296, Yg = p => 330 - p / 125000 * 296, kleur = T => T > 9000 ? '#a9ccff' : T > 5000 ? '#fff0b8' : '#ffb27a';
+    let h = '';
+    for (const l of [4.6, 4.4, 4.2, 4, 3.8, 3.6, 3.4]) h += `<path d="M${f1(X(l))} 34V330" stroke="#ffffff1c"/>` + t(X(l), 348, k(l), W, 'middle', 15);
+    if (log) for (let l = -4; l <= 6; l++) h += `<path d="M62 ${f1(Y(l))}H384" stroke="#ffffff1c"/>` + t(55, Y(l) + 4, String(l).replace('-', '−'), W, 'end', 15);
+    else for (let p = 0; p <= 1.2e5; p += 2e4) h += `<path d="M62 ${f1(Yg(p))}H384" stroke="#ffffff1c"/>` + t(55, Yg(p) + 4, p ? p / 1000 + ' 000' : '0', W, 'end', 14);
+    if (log) h += `<path d="${[[4.6, 5.2], [4.4, 4], [4.2, 2.8], [4, 1.5], [3.9, .8], [3.76, 0], [3.65, -.9], [3.55, -1.9], [3.45, -2.8]].map(([a, b], i) => (i ? 'L' : 'M') + f1(X(a)) + ' ' + f1(Y(b))).join('')}" fill="none" stroke="${G}" stroke-opacity=".2" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>` + `<text transform="translate(${f1(X(4.33))} ${f1(Y(3) + 2)}) rotate(41)" font-size="14" fill="${G}" text-anchor="middle">hoofdreeks</text>`;
+    if (eigen) for (const r of [-2, -1, 0, 1, 2, 3]) { // log P = 2 log R + 4 (log T − log Tzon)
+      const a = Math.min(4.7, LZ + (6 - 2 * r) / 4), b = Math.max(3.3, LZ + (-4 - 2 * r) / 4), q = l => 2 * r + 4 * (l - LZ); if (a <= b) continue;
+      const m = b + (a - b) * (r > 1 ? .55 : r < 0 ? .6 : .13), hoek = Math.atan2(Y(q(b)) - Y(q(a)), X(b) - X(a)) * 180 / Math.PI;
+      h += `<path d="M${f1(X(a))} ${f1(Y(q(a)))}L${f1(X(b))} ${f1(Y(q(b)))}" stroke="${B}" stroke-width="1.5" stroke-dasharray="6 5"/><text transform="translate(${f1(X(m))} ${f1(Y(q(m)) - 5)}) rotate(${f1(hoek)})" text-anchor="middle" font-size="13" fill="${B}" stroke="${D}" stroke-width="3" paint-order="stroke">${nl(10 ** r)} ${I('R')}<tspan font-size="10" dy="3">zon</tspan></text>`; }
+    h += `<path d="M62 34V330H384" fill="none" stroke="${W}" stroke-width="1.5"/>` + `<text x="6" y="18" font-size="14" fill="${W}">${log ? `log(${I('P')}/${I('P')}<tspan font-size="10" dy="3">zon</tspan><tspan dy="-3">)</tspan>` : `${I('P')}/${I('P')}<tspan font-size="10" dy="3">zon</tspan>`}</text>` + t(384, 370, `log ${I('T')}`, W, 'end', 16) + t(62, 370, '← heet', '#a9ccff', 'start', 16) + t(300, 370, 'koel →', '#ffb27a', 'end', 16);
+    const dun = eigen ? .55 : 1;
+    STER.forEach(([naam, p, T, links]) => { const x = X(Math.log10(T)), y = log ? Y(Math.log10(p)) : Yg(p); h += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${naam === 'zon' ? 6 : 5}" fill="${kleur(T)}" stroke="${D}" fill-opacity="${dun}"/>`; if ((log || p > 1e4) && (!eigen || naam === 'zon')) h += `<text x="${f1(x + (links ? -9 : 9))}" y="${f1(y + (naam === 'Wega' ? 0 : naam === 'Sirius A' ? 9 : 5))}" text-anchor="${links ? 'end' : 'start'}" font-size="15" fill="#fff" stroke="${D}" stroke-width="3" paint-order="stroke">${naam}</text>`; });
+    if (eigen && eigen.lp >= -4 && eigen.lp <= 6) h += `<circle cx="${f1(X(eigen.lt))}" cy="${f1(Y(eigen.lp))}" r="9" fill="${R}" stroke="#fff" stroke-width="2"/>`;
+    return h;
+  };
+
   return {
     /* een cirkel uit ringen: knippen, openleggen, alles onder elkaar */
     ringen(el) {
@@ -77,6 +99,20 @@ window.DENKWERK_TEKEN = ({ grafiek, vlakFig, schuif, nl }) => {
       const fig = h => grafiek({ x: [0, 5.5], y: [0, 16], xl: 't (s)', yl: 'v (m/s)', f: x => .6 * x * x, tot: 5, vlak: [0, 5], staven: [[0, 5, h]], stKl: B });
       if (vast) { el.innerHTML = fig(5) + '<p style="text-align:center;font-size:.95rem">Ook een gemiddelde vind je met de oppervlakte. De rechthoek (blauw) is even breed als de berg (roze) en heeft dezelfde oppervlakte. Zijn hoogte is het gemiddelde.</p>'; return; }
       bouw(el, schuif('Hoogte van de rechthoek', 0, 15, .5, 7.5), h => [fig(h), `Berg (roze): 25 m. Rechthoek (blauw): 5 s × ${k(h)} m/s = ${k(5 * h)} m.<br>${h === 5 ? 'Even groot! De gemiddelde snelheid is 5,0 m/s.' : h > 5 ? 'De rechthoek is te groot.' : 'De rechthoek is te klein.'}`]);
+    },
+    /* Hertzsprung-Russelldiagram, zelfde assen als bij V6 H14: log(P/Pzon) tegen log T, heet staat links */
+    hr(el, vast) {
+      if (vast) { el.innerHTML = naast(vak(400, 390, HR(true), HRL, 'Sterren in een Hertzsprung-Russelldiagram. Elke stap omhoog is 10 keer zoveel vermogen.', 460, 280)); return; }
+      const N = ['Gewone schaal', 'Log-schaal'], U = ['Alleen Rigel en Betelgeuze komen van de bodem los. De andere sterren lijken allemaal nul.', 'Nu heeft elke ster zijn eigen plek. Elke stap omhoog is 10 keer zoveel vermogen.'];
+      el.innerHTML = `<div></div><div class="acties">${N.map(s => `<button type="button" class="ghost">${s}</button>`).join('')}</div><output></output>`;
+      const kn = [...el.querySelectorAll('button')], z = i => { el.firstChild.innerHTML = naast(vak(400, 390, HR(i), HRL, '', 460, 280)); kn.forEach((b, j) => { b.setAttribute('aria-pressed', i === j); b.style.borderColor = i === j ? G : ''; }); el.querySelector('output').textContent = U[i]; };
+      kn.forEach((b, i) => { b.onclick = () => z(i); }); z(0);
+    },
+    /* zelf een ster maken: straal en temperatuur bepalen de plek; stippellijnen = gelijke straal */
+    hrstraal(el) {
+      bouw(el, schuif('Straal (stappen van keer 10 en ertussenin)', -2, 3, .1, 0) + schuif('Temperatuur (naar rechts is koeler)', -4.5, -3.45, .01, -3.76), (r, mt) => {
+        const lt = -mt, T = 10 ** lt, lp = Math.abs(r) < .001 && Math.abs(lt - 3.76) < .006 ? 0 : 2 * r + 4 * (lt - LZ), S = 10 ** r;
+        return [naast(vak(400, 390, HR(1, { lt, lp }), 'Hertzsprung-Russelldiagram met lijnen van gelijke straal en jouw ster.', '', 460, 280)), `Straal: ${nl(+S.toPrecision(2))} keer de zon. Temperatuur: ${nl(+T.toPrecision(2))} K.<br>log(<i>P</i>/<i>P</i><sub>zon</sub>) = ${k(lp, 2)}${lp < -4 || lp > 6 ? ' (valt buiten het diagram)' : ''}`]; });
     },
     /* e^(kt) als pijl die draait en krimpt, met de schaduw op de reële as; k = −0,2 + 2i */
     spiraal(el, vast) {

@@ -64,7 +64,7 @@ Stap: `soort` (`formule`, `getal` of `keuze`), `vraag`, `links` (wat vóór het 
 
 **Complexe getallen:** zet `vars: { i: { im: true } }`; dan rekent `formule.js` complex en is `i` de imaginaire eenheid. Met `abi: true` bij de stap moet het antwoord uitgewerkt zijn tot a + bi; een goed maar niet uitgewerkt antwoord krijgt een melding en telt niet als fout. Een `vfig` met `pijlen: [{ z: [re, im], naam }]` en `r` (bereik) tekent het complexe vlak; ook `cirkel`, `boog`, `pad` en per pijl `van` (beginpunt), `hulp` en `streep`.
 
-**Tekeningen** (30 dec 2026): elke tekening in `tekeningen.js` heeft een naam: `ringen`, `laagjes`, `rechthoek`, `snijlijn`, `logas`, `stapjes`, `bad`, `platslaan`, `spiraal`. Stilstaand in een lestekst: `<div data-fig="ringen"></div>`. Verstelbaar: `proef: 'snijlijn'` in een deel van `delen`, altijd met een korte kijkvraag (`vraag`, telt niet mee). Bij een vaardigheid in `uitleg.js`: `teken: 'snijlijn'` (stilstaand). Hooguit één of twee per les, direct bij de stap waar ze over gaan. Geen tekening bij puur rekenwerk.
+**Tekeningen** (30 dec 2026): elke tekening in `tekeningen.js` heeft een naam: `ringen`, `laagjes`, `rechthoek`, `snijlijn`, `logas`, `stapjes`, `bad`, `platslaan`, `spiraal`, `hr`, `hrstraal`. Stilstaand in een lestekst: `<div data-fig="ringen"></div>`. Verstelbaar: `proef: 'snijlijn'` in een deel van `delen`, altijd met een korte kijkvraag (`vraag`, telt niet mee). Bij een vaardigheid in `uitleg.js`: `teken: 'snijlijn'` (stilstaand). Hooguit één of twee per les, direct bij de stap waar ze over gaan. Geen tekening bij puur rekenwerk.
 
 In teksten: `$2*pi*A/T$` wordt een nette formule, `{{0|∞}}` een integraalteken met grenzen.
 
